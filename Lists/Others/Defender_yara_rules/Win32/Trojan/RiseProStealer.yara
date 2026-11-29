@@ -559,3 +559,53 @@ rule Trojan_Win32_RiseProStealer_ADG_2147918115_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_RiseProStealer_2147983007_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/RiseProStealer!atmn"
+        threat_id = "2147983007"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "RiseProStealer"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "40"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "cmd.exe" wide //weight: 10
+        $x_10_2 = "/k copy" wide //weight: 10
+        $x_10_3 = "Emotions.cmd" wide //weight: 10
+        $x_10_4 = "exit" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_RiseProStealer_2147983007_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/RiseProStealer!atmn"
+        threat_id = "2147983007"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "RiseProStealer"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "60"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "schtasks.exe" wide //weight: 10
+        $x_10_2 = "/create" wide //weight: 10
+        $x_10_3 = "/tn SecureHawk" wide //weight: 10
+        $x_10_4 = {2f 00 74 00 72 00 20 00 77 00 73 00 63 00 72 00 69 00 70 00 74 00 20 00 2f 00 2f 00 42 00 20 00 27 00 [0-23] 5c 00 41 00 70 00 70 00 44 00 61 00 74 00 61 00 5c 00 4c 00 6f 00 63 00 61 00 6c 00 5c 00 4c 00 69 00 6e 00 6b 00 47 00 75 00 61 00 72 00 64 00 20 00 44 00 79 00 6e 00 61 00 6d 00 69 00 63 00 73 00 5c 00 53 00 65 00 63 00 75 00 72 00 65 00 48 00 61 00 77 00 6b 00 2e 00 6a 00 73 00 27 00}  //weight: 10, accuracy: Low
+        $x_10_5 = "/sc onlogon" wide //weight: 10
+        $x_10_6 = "/RL HIGHEST" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

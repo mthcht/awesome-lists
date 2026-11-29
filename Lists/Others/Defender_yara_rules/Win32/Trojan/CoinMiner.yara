@@ -3504,3 +3504,58 @@ rule Trojan_Win32_CoinMiner_RMX_2147981508_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_CoinMiner_2147982760_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/CoinMiner!atmn"
+        threat_id = "2147982760"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "CoinMiner"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "netsh" wide //weight: 10
+        $x_10_2 = "advfirewall" wide //weight: 10
+        $x_10_3 = "delete" wide //weight: 10
+        $x_10_4 = "rule" wide //weight: 10
+        $x_10_5 = {70 00 72 00 6f 00 67 00 72 00 61 00 6d 00 3d 00 22 00 [0-23] 5c 00 41 00 70 00 70 00 44 00 61 00 74 00 61 00 5c 00 4c 00 6f 00 63 00 61 00 6c 00 5c 00 4d 00 69 00 63 00 72 00 6f 00 73 00 6f 00 66 00 74 00 5c 00 57 00 69 00 6e 00 64 00 6f 00 77 00 73 00 5c 00 55 00 70 00 64 00 61 00 74 00 65 00 5c 00 4d 00 69 00 63 00 72 00 6f 00 73 00 6f 00 66 00 74 00 55 00 70 00 64 00 61 00 74 00 65 00 57 00 6f 00 72 00 6b 00 65 00 72 00 2e 00 65 00 78 00 65 00 22 00}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_CoinMiner_2147982760_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/CoinMiner!atmn"
+        threat_id = "2147982760"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "CoinMiner"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "100"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "/tn WSearchHostWatchdog" wide //weight: 10
+        $x_10_2 = "/sc minute" wide //weight: 10
+        $x_10_3 = "-WindowStyle" wide //weight: 10
+        $x_10_4 = "-NonInteractive" wide //weight: 10
+        $x_10_5 = "Get-Process" wide //weight: 10
+        $x_10_6 = "-ErrorAction" wide //weight: 10
+        $x_10_7 = "SilentlyContinue" wide //weight: 10
+        $x_10_8 = "Start-Process" wide //weight: 10
+        $x_10_9 = "C:\\ProgramData\\Microsoft\\WSearch\\Host\\WSearchHost.exe" wide //weight: 10
+        $x_10_10 = "/rl HIGHEST" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

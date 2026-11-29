@@ -652,3 +652,26 @@ rule Trojan_Win32_AsyncRAT_2147982334_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_AsyncRAT_2147982334_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/AsyncRAT!atmn"
+        threat_id = "2147982334"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "AsyncRAT"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "bitsadmin.exe" wide //weight: 10
+        $x_10_2 = "https://droomsoft.com/wp-admin/images/information3.txt" wide //weight: 10
+        $x_10_3 = "\\AppData\\Local\\TempVB" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

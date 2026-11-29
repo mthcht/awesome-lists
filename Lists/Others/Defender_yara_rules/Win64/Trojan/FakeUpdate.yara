@@ -85,3 +85,27 @@ rule Trojan_Win64_FakeUpdate_GK_2147982540_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_FakeUpdate_GM_2147983014_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/FakeUpdate.GM!MTB"
+        threat_id = "2147983014"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "FakeUpdate"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = {44 0f b6 4c 08 17 44 32 4c 10 0f 46 88 4c 00 17 48 ff c8 83 f8 f0}  //weight: 5, accuracy: High
+        $x_5_2 = {44 0f b6 0c 08 44 32 0c 10 46 88 0c 00 48 ff c8 83 f8 ff}  //weight: 5, accuracy: High
+        $x_1_3 = "GetInstallDetailsPayload" ascii //weight: 1
+        $x_1_4 = "Global\\InstanceMutex" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -9,6 +9,52 @@ rule Trojan_Win32_NIKRAT_2147982849_0
         family = "NIKRAT"
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "schtasks" wide //weight: 10
+        $x_10_2 = "/Query" wide //weight: 10
+        $x_10_3 = "/TN NIKGuardian" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_NIKRAT_2147982849_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/NIKRAT!atmn"
+        threat_id = "2147982849"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "NIKRAT"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "cscript" wide //weight: 10
+        $x_10_2 = "//Nologo" wide //weight: 10
+        $x_10_3 = {5c 00 41 00 70 00 70 00 44 00 61 00 74 00 61 00 5c 00 4c 00 6f 00 63 00 61 00 6c 00 5c 00 54 00 65 00 6d 00 70 00 5c 00 6e 00 69 00 6b 00 5f 00 31 00 37 00 39 00 33 00 33 00 37 00 37 00 32 00 [0-9] 30 00 30 00 2e 00 76 00 62 00 73 00}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_NIKRAT_2147982849_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/NIKRAT!atmn"
+        threat_id = "2147982849"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "NIKRAT"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_PEHSTR"
         threshold = "13"
         strings_accuracy = "High"
@@ -24,7 +70,7 @@ rule Trojan_Win32_NIKRAT_2147982849_0
         (all of ($x*))
 }
 
-rule Trojan_Win32_NIKRAT_2147982849_1
+rule Trojan_Win32_NIKRAT_2147982849_3
 {
     meta:
         author = "defender2yara"
@@ -50,7 +96,7 @@ rule Trojan_Win32_NIKRAT_2147982849_1
         (all of ($x*))
 }
 
-rule Trojan_Win32_NIKRAT_2147982849_2
+rule Trojan_Win32_NIKRAT_2147982849_4
 {
     meta:
         author = "defender2yara"

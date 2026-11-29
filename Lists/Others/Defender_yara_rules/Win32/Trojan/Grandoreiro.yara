@@ -799,3 +799,26 @@ rule Trojan_Win32_Grandoreiro_GQ_2147982590_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Grandoreiro_GO_2147983015_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Grandoreiro.GO!MTB"
+        threat_id = "2147983015"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Grandoreiro"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "15"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = {4b 00 61 00 76 00 72 00 6f 00 73 00 42 00 69 00 6e 00 64}  //weight: 5, accuracy: High
+        $x_5_2 = {4b 00 61 00 76 00 72 00 6f 00 73 00 20 00 45 00 6d 00 62 00 65 00 72 00 44 00 6f 00 63 00 73}  //weight: 5, accuracy: High
+        $x_5_3 = "Kavros Emberstride" wide //weight: 5
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
