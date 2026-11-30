@@ -2,7 +2,6 @@ dest_ip,metadata_id,metadata_serviceArea,metadata_serviceAreaDisplayName,metadat
 13.107.6.152/31,1,Exchange,Exchange Online,"['outlook.cloud.microsoft', 'outlook.office.com', 'outlook.office365.com']","80,443",443,True,Optimize,True,
 13.107.18.10/31,1,Exchange,Exchange Online,"['outlook.cloud.microsoft', 'outlook.office.com', 'outlook.office365.com']","80,443",443,True,Optimize,True,
 13.107.128.0/22,1,Exchange,Exchange Online,"['outlook.cloud.microsoft', 'outlook.office.com', 'outlook.office365.com']","80,443",443,True,Optimize,True,
-23.103.160.0/20,1,Exchange,Exchange Online,"['outlook.cloud.microsoft', 'outlook.office.com', 'outlook.office365.com']","80,443",443,True,Optimize,True,
 40.96.0.0/13,1,Exchange,Exchange Online,"['outlook.cloud.microsoft', 'outlook.office.com', 'outlook.office365.com']","80,443",443,True,Optimize,True,
 40.104.0.0/15,1,Exchange,Exchange Online,"['outlook.cloud.microsoft', 'outlook.office.com', 'outlook.office365.com']","80,443",443,True,Optimize,True,
 52.96.0.0/14,1,Exchange,Exchange Online,"['outlook.cloud.microsoft', 'outlook.office.com', 'outlook.office365.com']","80,443",443,True,Optimize,True,
@@ -10,7 +9,7 @@ dest_ip,metadata_id,metadata_serviceArea,metadata_serviceAreaDisplayName,metadat
 132.245.0.0/16,1,Exchange,Exchange Online,"['outlook.cloud.microsoft', 'outlook.office.com', 'outlook.office365.com']","80,443",443,True,Optimize,True,
 150.171.32.0/22,1,Exchange,Exchange Online,"['outlook.cloud.microsoft', 'outlook.office.com', 'outlook.office365.com']","80,443",443,True,Optimize,True,
 204.79.197.215/32,1,Exchange,Exchange Online,"['outlook.cloud.microsoft', 'outlook.office.com', 'outlook.office365.com']","80,443",443,True,Optimize,True,
-2603:1006::/40,1,Exchange,Exchange Online,"['outlook.cloud.microsoft', 'outlook.office.com', 'outlook.office365.com']","80,443",443,True,Optimize,True,
+2603:1006::/36,1,Exchange,Exchange Online,"['outlook.cloud.microsoft', 'outlook.office.com', 'outlook.office365.com']","80,443",443,True,Optimize,True,
 2603:1016::/36,1,Exchange,Exchange Online,"['outlook.cloud.microsoft', 'outlook.office.com', 'outlook.office365.com']","80,443",443,True,Optimize,True,
 2603:1026::/36,1,Exchange,Exchange Online,"['outlook.cloud.microsoft', 'outlook.office.com', 'outlook.office365.com']","80,443",443,True,Optimize,True,
 2603:1036::/36,1,Exchange,Exchange Online,"['outlook.cloud.microsoft', 'outlook.office.com', 'outlook.office365.com']","80,443",443,True,Optimize,True,
@@ -29,7 +28,6 @@ dest_ip,metadata_id,metadata_serviceArea,metadata_serviceAreaDisplayName,metadat
 13.107.6.152/31,2,Exchange,Exchange Online,"['outlook.office365.com', 'smtp.office365.com']","143, 587, 993, 995",,True,Allow,False,"POP3, IMAP4, SMTP Client traffic"
 13.107.18.10/31,2,Exchange,Exchange Online,"['outlook.office365.com', 'smtp.office365.com']","143, 587, 993, 995",,True,Allow,False,"POP3, IMAP4, SMTP Client traffic"
 13.107.128.0/22,2,Exchange,Exchange Online,"['outlook.office365.com', 'smtp.office365.com']","143, 587, 993, 995",,True,Allow,False,"POP3, IMAP4, SMTP Client traffic"
-23.103.160.0/20,2,Exchange,Exchange Online,"['outlook.office365.com', 'smtp.office365.com']","143, 587, 993, 995",,True,Allow,False,"POP3, IMAP4, SMTP Client traffic"
 40.96.0.0/13,2,Exchange,Exchange Online,"['outlook.office365.com', 'smtp.office365.com']","143, 587, 993, 995",,True,Allow,False,"POP3, IMAP4, SMTP Client traffic"
 40.104.0.0/15,2,Exchange,Exchange Online,"['outlook.office365.com', 'smtp.office365.com']","143, 587, 993, 995",,True,Allow,False,"POP3, IMAP4, SMTP Client traffic"
 52.96.0.0/14,2,Exchange,Exchange Online,"['outlook.office365.com', 'smtp.office365.com']","143, 587, 993, 995",,True,Allow,False,"POP3, IMAP4, SMTP Client traffic"
@@ -37,7 +35,7 @@ dest_ip,metadata_id,metadata_serviceArea,metadata_serviceAreaDisplayName,metadat
 132.245.0.0/16,2,Exchange,Exchange Online,"['outlook.office365.com', 'smtp.office365.com']","143, 587, 993, 995",,True,Allow,False,"POP3, IMAP4, SMTP Client traffic"
 150.171.32.0/22,2,Exchange,Exchange Online,"['outlook.office365.com', 'smtp.office365.com']","143, 587, 993, 995",,True,Allow,False,"POP3, IMAP4, SMTP Client traffic"
 204.79.197.215/32,2,Exchange,Exchange Online,"['outlook.office365.com', 'smtp.office365.com']","143, 587, 993, 995",,True,Allow,False,"POP3, IMAP4, SMTP Client traffic"
-2603:1006::/40,2,Exchange,Exchange Online,"['outlook.office365.com', 'smtp.office365.com']","143, 587, 993, 995",,True,Allow,False,"POP3, IMAP4, SMTP Client traffic"
+2603:1006::/36,2,Exchange,Exchange Online,"['outlook.office365.com', 'smtp.office365.com']","143, 587, 993, 995",,True,Allow,False,"POP3, IMAP4, SMTP Client traffic"
 2603:1016::/36,2,Exchange,Exchange Online,"['outlook.office365.com', 'smtp.office365.com']","143, 587, 993, 995",,True,Allow,False,"POP3, IMAP4, SMTP Client traffic"
 2603:1026::/36,2,Exchange,Exchange Online,"['outlook.office365.com', 'smtp.office365.com']","143, 587, 993, 995",,True,Allow,False,"POP3, IMAP4, SMTP Client traffic"
 2603:1036::/36,2,Exchange,Exchange Online,"['outlook.office365.com', 'smtp.office365.com']","143, 587, 993, 995",,True,Allow,False,"POP3, IMAP4, SMTP Client traffic"
