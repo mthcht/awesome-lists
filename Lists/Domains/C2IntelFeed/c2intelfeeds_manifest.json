@@ -1,16 +1,16 @@
 {
   "branch": "master",
-  "changed_files": 0,
+  "changed_files": 21,
   "downloaded_files": 62,
   "files": [
     {
       "saved_as": "DNSC2Domains-30day.csv",
-      "saved_sha256": "6cfcf2f3f26d5adb4454d670f6e8ea56a46c5807deb974747f1db54c299f6d10",
-      "saved_size_bytes": 2037,
+      "saved_sha256": "fba229e68b072af71379d5f23adf881f42536430390166bf79ffdc1dcccad364",
+      "saved_size_bytes": 2036,
       "source_path": "feeds/DNSC2Domains-30day.csv",
-      "source_sha256": "4a9309787a741cc2372fa4b514ac61361c2f21ca4b7315a05a61b2cdda32e881",
-      "source_size_bytes": 2177,
-      "status": "unchanged"
+      "source_sha256": "af2f50dce05108413f4de3f96b212cf1b3d48b2636cb42b5d4cc4d89853a2d69",
+      "source_size_bytes": 2176,
+      "status": "updated"
     },
     {
       "saved_as": "DNSC2Domains.csv",
@@ -239,174 +239,174 @@
     },
     {
       "saved_as": "unverified/unverified__DomainC2s-30day.csv",
-      "saved_sha256": "fe5bdd2031613ff97e2a80a099d742ea9610206159383f35a32d664058348102",
-      "saved_size_bytes": 216129,
+      "saved_sha256": "aedb11d4f3b7b4560d2cf51d590c79c4cc6479c272ccaf4bfd36873b5302cc90",
+      "saved_size_bytes": 269684,
       "source_path": "feeds/unverified/DomainC2s-30day.csv",
-      "source_sha256": "d377e405378ca35eb60d975ada6c19ccb0dcd83469c6b8419d64d881eb7839a3",
-      "source_size_bytes": 216117,
-      "status": "unchanged"
+      "source_sha256": "c8e8a6d064503fdf429c07b97fbd6641ce68eaae135d680f0a8207fc9e7c5c7d",
+      "source_size_bytes": 269672,
+      "status": "updated"
     },
     {
       "saved_as": "unverified/unverified__DomainC2s-90day.csv",
-      "saved_sha256": "13d8103212038dbd9ef6973a41e9a1ea845b9ba643a818ad213fa74367820fdd",
-      "saved_size_bytes": 252812,
+      "saved_sha256": "b879801348320a7585c1765a192b08d2f6b00dae10a117e9d16bb95722070c05",
+      "saved_size_bytes": 315435,
       "source_path": "feeds/unverified/DomainC2s-90day.csv",
-      "source_sha256": "34d4ba375afcf3ac085533544c15cec6a10d4c8c7e3af2e67dd5707562cacef4",
-      "source_size_bytes": 252800,
-      "status": "unchanged"
+      "source_sha256": "58c75d13c82de62fc11f94698b22281f6994f2364b4768b5e96bd0686ff13919",
+      "source_size_bytes": 315423,
+      "status": "updated"
     },
     {
       "saved_as": "unverified/unverified__DomainC2s.csv",
-      "saved_sha256": "1a26efdffdc844301691bac0542b7175a15eba6322b86e93f7f1dbb92ace138c",
-      "saved_size_bytes": 168880,
+      "saved_sha256": "fd4ace15637fc2b25c9e90157eb27df49211f01603b3df954406825411806d0a",
+      "saved_size_bytes": 211683,
       "source_path": "feeds/unverified/DomainC2s.csv",
-      "source_sha256": "e07ca62a89c7b3f9a27b91214bba1690f8ae20f4be20d7ed68bd135c471313a4",
-      "source_size_bytes": 168868,
-      "status": "unchanged"
+      "source_sha256": "257e82a373becf16ce041c00f93a5493d251efb0d81f852920fcc633c8145858",
+      "source_size_bytes": 211671,
+      "status": "updated"
     },
     {
       "saved_as": "unverified/unverified__DomainKVM-30day.csv",
-      "saved_sha256": "12280ac9b46a332b97eefe9e9ba9a1a72bbb61def19669ec1ddc75192dd23705",
-      "saved_size_bytes": 29796,
+      "saved_sha256": "b23c96efabf7f06fdb94eca021cc5c7c076fcca3f4ce131db4ed05b4004427dc",
+      "saved_size_bytes": 40052,
       "source_path": "feeds/unverified/DomainKVM-30day.csv",
-      "source_sha256": "1e1581530fc2d0c57782b58c761087222fc92fb265597008aa19483ede238801",
-      "source_size_bytes": 29784,
-      "status": "unchanged"
+      "source_sha256": "effcb293f896acd9135474a988035fbe58eafc7a67de63cfeed6b8049f6a85cb",
+      "source_size_bytes": 40040,
+      "status": "updated"
     },
     {
       "saved_as": "unverified/unverified__DomainKVM-90day.csv",
-      "saved_sha256": "1e32599553661a7b5933a39d7941aa23a231ae1f52bc48e57a58aeb3eb025713",
-      "saved_size_bytes": 34963,
+      "saved_sha256": "860a91f4863f11b3497156e6bf1a37382c55c1d79d3ef531d2ae147d77000856",
+      "saved_size_bytes": 47342,
       "source_path": "feeds/unverified/DomainKVM-90day.csv",
-      "source_sha256": "d685b6427b6563da91a86690c898c645e439d98c421848ff43270351a899071b",
-      "source_size_bytes": 34951,
-      "status": "unchanged"
+      "source_sha256": "fe7deea8f0d6cce1aa441103ec0456bb776bedcc5418ce804270e593c3b23639",
+      "source_size_bytes": 47330,
+      "status": "updated"
     },
     {
       "saved_as": "unverified/unverified__DomainKVM.csv",
-      "saved_sha256": "5d381a0d1cc97d7b769f19f5510bc8fc96ccf54b4b8b4431b6b02e4d58cdfcca",
-      "saved_size_bytes": 24964,
+      "saved_sha256": "407447a4a3c8232d5dbfb0359b7d134c7e7d5a256a8bdeafe5fcaadcc1da7f6c",
+      "saved_size_bytes": 34059,
       "source_path": "feeds/unverified/DomainKVM.csv",
-      "source_sha256": "6c39468d0821855689f139dd95cf348003fbaa960c5699519262d1bb2e47d8be",
-      "source_size_bytes": 24952,
-      "status": "unchanged"
+      "source_sha256": "de78f1da9c00dffc244313319c6e33142d703afb8581570f44e3c7426ec85a98",
+      "source_size_bytes": 34047,
+      "status": "updated"
     },
     {
       "saved_as": "unverified/unverified__DomainPortC2s-30day.csv",
-      "saved_sha256": "6fd7e8d6bc818d6b1bbb1fc4402d244540ad35e263b5f22decff79761a26e0a4",
-      "saved_size_bytes": 310078,
+      "saved_sha256": "4d37faca0fc53e7ec8248428c20ca74bc1b7dd6b526eca62555fd534140a29e0",
+      "saved_size_bytes": 414419,
       "source_path": "feeds/unverified/DomainPortC2s-30day.csv",
-      "source_sha256": "cee40068dc72485a1f678d633e4621f84be242f89cb1ef830c296b7873d33437",
-      "source_size_bytes": 310066,
-      "status": "unchanged"
+      "source_sha256": "dfa425ccc1b37e6be61612cbd65474c9d9c7ecb6c1b56abd7526390c19c870b8",
+      "source_size_bytes": 414407,
+      "status": "updated"
     },
     {
       "saved_as": "unverified/unverified__DomainPortC2s-90day.csv",
-      "saved_sha256": "61f4f13359fa53c615f6c7320fa2f1bc89a82e67159e8a2ecc1265583c8c9d27",
-      "saved_size_bytes": 359608,
+      "saved_sha256": "90106be12840fc5a1dcee430741439d6a7bdeb094139725293910d453dd4b24e",
+      "saved_size_bytes": 478100,
       "source_path": "feeds/unverified/DomainPortC2s-90day.csv",
-      "source_sha256": "b059ffc35a190916ee53f37b854261f1be55689b00181eb438580a01c4a277c6",
-      "source_size_bytes": 359596,
-      "status": "unchanged"
+      "source_sha256": "8de8c06eb6c3bddaef406fe107f11478c031c595fd745905212c14ce881c9089",
+      "source_size_bytes": 478088,
+      "status": "updated"
     },
     {
       "saved_as": "unverified/unverified__DomainPortC2s.csv",
-      "saved_sha256": "5731d9c11037c6b62b92039d1a54447e02b6e571536a1e1b50d8babe9a326fa1",
-      "saved_size_bytes": 248455,
+      "saved_sha256": "e5cf8def9d21bbf0062afdb2e238bd1e77894eef6439266a930f0a9036835aad",
+      "saved_size_bytes": 333501,
       "source_path": "feeds/unverified/DomainPortC2s.csv",
-      "source_sha256": "bffcce182709cbb159de31dae9808fa8f4ee2efdc6f4117fa572957aee806d2e",
-      "source_size_bytes": 248443,
-      "status": "unchanged"
+      "source_sha256": "df4175de4d716de4ecdde8d1fc23a8461bca19e5a95c246a8420afb20aeed9e7",
+      "source_size_bytes": 333489,
+      "status": "updated"
     },
     {
       "saved_as": "unverified/unverified__DomainPortKVM-30day.csv",
-      "saved_sha256": "66a3b87ffb834e3bb58037080595f4383597fe5545d0ff4c11a86b213a71eff2",
-      "saved_size_bytes": 36460,
+      "saved_sha256": "15c57b53101802511d49e244c78d9190386cec9e223bda91278cba6c27302e24",
+      "saved_size_bytes": 50890,
       "source_path": "feeds/unverified/DomainPortKVM-30day.csv",
-      "source_sha256": "e5391cf804e320f33d2666ec5495ae538a38b915336fb348f00e77046499d263",
-      "source_size_bytes": 36448,
-      "status": "unchanged"
+      "source_sha256": "1e9d1e7fbc5ab991ffbf123c419b27317812bc1c1cb09e6fe315256cfa23e406",
+      "source_size_bytes": 50878,
+      "status": "updated"
     },
     {
       "saved_as": "unverified/unverified__DomainPortKVM-90day.csv",
-      "saved_sha256": "d2045297338d516f63bdc43eba8df8095a90373dcc259606b77a6b25fe494c26",
-      "saved_size_bytes": 44282,
+      "saved_sha256": "15016d7491dd1d69c536fb21504403ea67c24293b7c7c575a87e9495141ad538",
+      "saved_size_bytes": 62295,
       "source_path": "feeds/unverified/DomainPortKVM-90day.csv",
-      "source_sha256": "00805240a0a8e4ac4b7a491b4e6c76f46d9e86265a0e24ccdd037eff25e974af",
-      "source_size_bytes": 44270,
-      "status": "unchanged"
+      "source_sha256": "821d1e3f244e30d51bd94edfe06571984551ee6163b73d4f927e6f28eb533743",
+      "source_size_bytes": 62283,
+      "status": "updated"
     },
     {
       "saved_as": "unverified/unverified__DomainPortKVM.csv",
-      "saved_sha256": "f9ccfc40c48307cc7ad3102d6ba3819701d737e3820711bb0b94af6f28ffbaef",
-      "saved_size_bytes": 29823,
+      "saved_sha256": "142da52897c265fb0f6c74c78990ce85aed5ae1ffa252640ffe1e0c806a19572",
+      "saved_size_bytes": 42564,
       "source_path": "feeds/unverified/DomainPortKVM.csv",
-      "source_sha256": "8cd9bd375b44065dd3c355775ef1ba4e6b9339b2424f7a91fee86ed8be7032c7",
-      "source_size_bytes": 29811,
-      "status": "unchanged"
+      "source_sha256": "4eed65b38374efcc199e09c2083432ce67b45c212da82c1ac4d57aedd73fe4a7",
+      "source_size_bytes": 42552,
+      "status": "updated"
     },
     {
       "saved_as": "unverified/unverified__DomainPortRMM-30day.csv",
-      "saved_sha256": "084ba831601503a8572a90ed042f2df7362cf9bdab31613d5f5d77b01075f4e6",
-      "saved_size_bytes": 1631656,
+      "saved_sha256": "436cca7cd9593c62aed571ebaa07ff49dcf5eb2ee1cb131cdf6d222392beafe4",
+      "saved_size_bytes": 2144618,
       "source_path": "feeds/unverified/DomainPortRMM-30day.csv",
-      "source_sha256": "6691abb49c839a8c00f5c62d8faaaa9339024fbb201acf7a79762277c7e6c6ce",
-      "source_size_bytes": 1631644,
-      "status": "unchanged"
+      "source_sha256": "a030ff16e166138dcbae8ac6fdb2f691121761d51000106955e91ce14d288ee1",
+      "source_size_bytes": 2144606,
+      "status": "updated"
     },
     {
       "saved_as": "unverified/unverified__DomainPortRMM-90day.csv",
-      "saved_sha256": "0295f354614723b4312e5e7e792decd1598484832ae9e05be549395375d40cea",
-      "saved_size_bytes": 1955550,
+      "saved_sha256": "2f00c2dd99d08d6aa4977d94edb6c9a3d72e418ebeda2e2257ae825224652479",
+      "saved_size_bytes": 2543784,
       "source_path": "feeds/unverified/DomainPortRMM-90day.csv",
-      "source_sha256": "f3980120e74393b3536760a018c704505e78e03835eee6d3c5d90331fbbf2a19",
-      "source_size_bytes": 1955538,
-      "status": "unchanged"
+      "source_sha256": "75c561f5bc5eb0adb2ac21bf0d2bb9acf861a09397c7290fb0aede920dc1216c",
+      "source_size_bytes": 2543772,
+      "status": "updated"
     },
     {
       "saved_as": "unverified/unverified__DomainPortRMM.csv",
-      "saved_sha256": "7b28f4671072c826eefbfab36d849aa7ba4e6b7ceda6ea47e92b49a7bd0fcfcf",
-      "saved_size_bytes": 1431586,
+      "saved_sha256": "c8710c1961fbb3440f3af64dbf482c4a76ba2d57e5ab5d6a5ba8d85031139e66",
+      "saved_size_bytes": 1889930,
       "source_path": "feeds/unverified/DomainPortRMM.csv",
-      "source_sha256": "2ab81577ed8630044490adadd57302038e1dc6e8be59656c713b8be2ad1e3218",
-      "source_size_bytes": 1431574,
-      "status": "unchanged"
+      "source_sha256": "f7f389a4374333deaa4b22b976cf9d5d7a6464125e4c48f119fdacae1f7aa4db",
+      "source_size_bytes": 1889918,
+      "status": "updated"
     },
     {
       "saved_as": "unverified/unverified__DomainRMM-30day.csv",
-      "saved_sha256": "d649bdf0c3a61d49e013e306faf08b636a77b25e659a3eb0a54ab2e0df27ad45",
-      "saved_size_bytes": 1235643,
+      "saved_sha256": "72997043833cee4a35c068df29849137debfce3105216afd197486c01977baf8",
+      "saved_size_bytes": 1558388,
       "source_path": "feeds/unverified/DomainRMM-30day.csv",
-      "source_sha256": "92b9e6bdfe40f398de902af3d14d62553498051c7177ed5fc2cbf5e82edaf496",
-      "source_size_bytes": 1235631,
-      "status": "unchanged"
+      "source_sha256": "6996a267f28b92a7b3bd49a80247c5e9794d354963347466d8579241a7eefe0c",
+      "source_size_bytes": 1558376,
+      "status": "updated"
     },
     {
       "saved_as": "unverified/unverified__DomainRMM-90day.csv",
-      "saved_sha256": "beecde7e312bed6a1ccae38cc4d4ee35d5f954f003949737002d864402c6c1bf",
-      "saved_size_bytes": 1481012,
+      "saved_sha256": "3632a54127ceaca58f10f5f94d4532946a7971b016798a58e23ab692f4eba319",
+      "saved_size_bytes": 1855102,
       "source_path": "feeds/unverified/DomainRMM-90day.csv",
-      "source_sha256": "368b0ba42c69e68cc222a7c4d3d5d44a97e91f195b0bd00d5a0acb4738689469",
-      "source_size_bytes": 1481000,
-      "status": "unchanged"
+      "source_sha256": "a7d40bb61f16a2287f8e23cfc1cd7db133170066605e4a1ab62eb52ab937f164",
+      "source_size_bytes": 1855090,
+      "status": "updated"
     },
     {
       "saved_as": "unverified/unverified__DomainRMM.csv",
-      "saved_sha256": "77f6d44e4d058700ba95d0b8d7ae6126f71a50796ae83e8064c114ef97d0766d",
-      "saved_size_bytes": 1084432,
+      "saved_sha256": "a7077e4e44d63b88394181818ccfad98aac74dba2795fe8a40dc014d4cf0bd89",
+      "saved_size_bytes": 1370804,
       "source_path": "feeds/unverified/DomainRMM.csv",
-      "source_sha256": "5e7f559df0272baea4155ca4e715e20bb411747011d5975d86d9f02864a15f39",
-      "source_size_bytes": 1084420,
-      "status": "unchanged"
+      "source_sha256": "7edd238939c1996bd0e9267884e55e91e9646035915ac70c9f70732841dfda59",
+      "source_size_bytes": 1370792,
+      "status": "updated"
     },
     {
       "saved_as": "unverified/unverified__IPC2s-30day.csv",
-      "saved_sha256": "031cb645036d648b1bfc95a5f4c3d9f5a304cd866f2665e7de52f30f0096d289",
-      "saved_size_bytes": 853755,
+      "saved_sha256": "ada2a808136aece3a1f356ab260b79409dce255e79e30f38cf5d13684a46da98",
+      "saved_size_bytes": 852768,
       "source_path": "feeds/unverified/IPC2s-30day.csv",
-      "source_sha256": "480e9343c2ba20dc0606c2c2dac1ed766bd2c4eaa85c50c60acd135d90e3ced1",
-      "source_size_bytes": 853743,
-      "status": "unchanged"
+      "source_sha256": "c1804e253ebe44023c14e8d88277dc7d7ee7c93db395b4a69ddbd2d92c34e1eb",
+      "source_size_bytes": 852756,
+      "status": "updated"
     },
     {
       "saved_as": "unverified/unverified__IPC2s-90day.csv",
@@ -455,12 +455,12 @@
     },
     {
       "saved_as": "unverified/unverified__IPPortC2s-30day.csv",
-      "saved_sha256": "8ccc5ddcc62813bb95bb59718f7a348c8e22d45d59153e60f536f1f730d9b60f",
-      "saved_size_bytes": 1286052,
+      "saved_sha256": "997ad31c037afd87005a79f9cb6df90489a61fd9f455f1b44f5f6144cf5251d0",
+      "saved_size_bytes": 1284753,
       "source_path": "feeds/unverified/IPPortC2s-30day.csv",
-      "source_sha256": "a6d128fae355ff9594bc4d9d0a8190ad56c6afe23eb86654b6c05443db17a1b0",
-      "source_size_bytes": 1286040,
-      "status": "unchanged"
+      "source_sha256": "4edb64bc36b3365371164ae338f1a34de4967d582bcdc5f6359c368f9631a244",
+      "source_size_bytes": 1284741,
+      "status": "updated"
     },
     {
       "saved_as": "unverified/unverified__IPPortC2s-90day.csv",
@@ -564,5 +564,5 @@
   ],
   "source": "drb-ra/C2IntelFeeds",
   "source_dir": "feeds",
-  "updated_at_utc": "2026-11-30T03:01:22+00:00"
+  "updated_at_utc": "2026-11-30T04:01:20+00:00"
 }
