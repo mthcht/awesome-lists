@@ -62,6 +62,28 @@ rule Trojan_Win64_GlassWorm_AGW_2147967902_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_GlassWorm_DB_2147967962_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/GlassWorm.DB!MTB"
+        threat_id = "2147967962"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "GlassWorm"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {66 6b bb 5c 66 6b bb 5c 66 6b bb 48 0d 68 ba 56 66 6b bb 48 0d 6f ba 4f 66 6b bb 48 0d 6e ba fe 66 6b bb 0e 0e 68 ba 55 66 6b bb 48 0d 6d ba 5d 66 6b bb 0e 0e 6f ba 7d 66 6b bb 0e 0e 6e ba 1c 66 6b bb 48 0d 6a ba 53 66 6b bb 5c 66 6a bb c8 66 6b bb f2 0f 62 ba 5d 66 6b bb f2 0f 94 bb 5d 66 6b bb 5c 66 fc bb 5d 66 6b bb f2}  //weight: 10, accuracy: High
+        $x_10_2 = {6e 32 f2 cb 6f 2d 99 cf 6e 32 f2 cc 6f 23 99 cf 6e 32 f2 ca 6f b2 99 cf 6e 74 f1 cb 6f 37 99 cf 6e 74 f1 cc 6f 2e 99 cf 6e 74 f1 ca 6f 0f 99 cf 6e 32 f2 ce 6f 2d 99 cf 6e 26 99 ce 6e 58 99 cf 6e 88 f0 c6 6f 27 99 cf 6e 88 f0 30 6e 27 99 cf 6e 26 99 58 6e 27 99 cf 6e 88 f0 cd 6f 27 99 cf 6e 52 69 63}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (1 of ($x*))
+}
+
 rule Trojan_Win64_GlassWorm_DA_2147968075_0
 {
     meta:

@@ -3355,6 +3355,32 @@ rule Trojan_Win32_CryptInject_DSA_2147756795_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_CryptInject_2147756935_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/CryptInject!atmn"
+        threat_id = "2147756935"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "CryptInject"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "60"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "schtasks" wide //weight: 10
+        $x_10_2 = "/Create" wide //weight: 10
+        $x_10_3 = "/SC MINUTE" wide //weight: 10
+        $x_10_4 = "/MO 10" wide //weight: 10
+        $x_10_5 = {2f 00 54 00 4e 00 20 00 [0-1] 77 00 75 00 61 00 75 00 63 00 6c 00 74 00 5f 00 74 00 61 00 73 00 6b 00}  //weight: 10, accuracy: Low
+        $x_10_6 = {2f 00 54 00 52 00 20 00 [0-30] 5c 00 41 00 70 00 70 00 44 00 61 00 74 00 61 00 5c 00 52 00 6f 00 61 00 6d 00 69 00 6e 00 67 00 5c 00 77 00 75 00 61 00 75 00 63 00 6c 00 74 00 5c 00 77 00 75 00 61 00 75 00 63 00 6c 00 74 00 2e 00 65 00 78 00 65 00 [0-1] 20 00 2d 00 2d 00 77 00 61 00 74 00 63 00 68 00}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win32_CryptInject_PZ_2147757719_0
 {
     meta:

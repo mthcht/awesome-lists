@@ -5516,3 +5516,26 @@ rule Trojan_Win64_Zusy_AT_2147982439_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Zusy_AZ_2147983128_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Zusy.AZ!MTB"
+        threat_id = "2147983128"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Zusy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {89 c1 80 f1 ?? 40 00 e9 30 0c 07 48 ff c0 48 39 c3 75}  //weight: 10, accuracy: Low
+        $x_6_2 = {49 89 c2 43 0f b6 34 08 49 ff c1 48 31 f0 49 0f af c3 49 83 f9}  //weight: 6, accuracy: High
+        $x_4_3 = {8a 14 01 30 54 01 ?? 48 ff c0 48 83 f8}  //weight: 4, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

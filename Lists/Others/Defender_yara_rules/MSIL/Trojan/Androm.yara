@@ -2346,3 +2346,24 @@ rule Trojan_MSIL_Androm_DE_2147980963_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Androm_EJ_2147983141_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Androm.EJ!MTB"
+        threat_id = "2147983141"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Androm"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {03 19 5b 0a 03 06 19 5a 59 0b 06 04 7b ?? ?? 00 04 fe 01 16 fe 01 0c 08 2c 32 00 06 04 7b ?? ?? 00 04 5b 0d 06 09 04 7b ?? ?? 00 04 5a 59 13 04 04 02 7b ?? ?? 00 04 09 11 04 6f ?? ?? 00 0a 7d ?? ?? 00 04 04 06 7d ?? ?? 00 04 00 07 2c 1e 07 17 2e 0d 04 7c ?? ?? 00 04 28 ?? ?? 00 0a 2b 0b 04 7c ?? ?? 00 04 28 ?? ?? 00 0a 2b 0b 04 7c ?? ?? 00 04 28 ?? ?? 00 0a 13 05 2b 00 11 05 2a}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

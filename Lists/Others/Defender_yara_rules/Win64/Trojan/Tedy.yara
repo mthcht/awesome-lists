@@ -9455,3 +9455,34 @@ rule Trojan_Win64_Tedy_BN_2147982920_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Tedy_AZ_2147983129_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Tedy.AZ!MTB"
+        threat_id = "2147983129"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_2_1 = {0f b6 c0 31 d8 41 88 04 0a 48 98 41 88 0c 03 48 83 c1}  //weight: 2, accuracy: High
+        $x_10_2 = "schtasks /Create /TN WinUpd /TR \"\\\"%s\\\"\" /SC ONLOGON /RL LIMITED /F" ascii //weight: 10
+        $x_6_3 = "%s\\svc_%s.exe" ascii //weight: 6
+        $x_4_4 = "swag.%s.exe" ascii //weight: 4
+        $x_8_5 = {37 00 37 00 2e 00 32 00 33 00 39 00 2e 00 31 00 [0-10] 31 00}  //weight: 8, accuracy: Low
+        $x_8_6 = {37 37 2e 32 33 39 2e 31 [0-10] 31}  //weight: 8, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_10_*) and 1 of ($x_8_*) and 1 of ($x_6_*) and 1 of ($x_4_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_8_*) and 1 of ($x_4_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_8_*) and 1 of ($x_6_*))) or
+            (all of ($x*))
+        )
+}
+

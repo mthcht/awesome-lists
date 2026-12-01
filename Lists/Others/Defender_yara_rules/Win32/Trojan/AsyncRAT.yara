@@ -675,3 +675,36 @@ rule Trojan_Win32_AsyncRAT_2147982334_1
         (all of ($x*))
 }
 
+rule Trojan_Win32_AsyncRAT_2147982334_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/AsyncRAT!atmn"
+        threat_id = "2147982334"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "AsyncRAT"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "55"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "schtasks" wide //weight: 10
+        $x_10_2 = "/create" wide //weight: 10
+        $x_10_3 = "/RL HIGHEST" wide //weight: 10
+        $x_10_4 = "/sc minute" wide //weight: 10
+        $x_10_5 = "/mo 1" wide //weight: 10
+        $x_2_6 = {2f 00 74 00 6e 00 20 00 [0-1] 73 00 6f 00 66 00 74 00}  //weight: 2, accuracy: Low
+        $x_2_7 = "/tn NIKService" wide //weight: 2
+        $x_3_8 = {2f 00 74 00 72 00 20 00 [0-29] 5c 00 41 00 70 00 70 00 44 00 61 00 74 00 61 00 5c 00 52 00 6f 00 61 00 6d 00 69 00 6e 00 67 00 5c 00 73 00 6f 00 66 00 74 00}  //weight: 3, accuracy: Low
+        $x_3_9 = {2f 00 74 00 72 00 20 00 [0-30] 5c 00 41 00 70 00 70 00 44 00 61 00 74 00 61 00 5c 00 52 00 6f 00 61 00 6d 00 69 00 6e 00 67 00 5c 00 4d 00 69 00 63 00 72 00 6f 00 73 00 6f 00 66 00 74 00 5c 00 57 00 69 00 6e 00 64 00 6f 00 77 00 73 00 5c 00 4e 00 65 00 74 00 77 00 6f 00 72 00 6b 00 5c 00 73 00 76 00 63 00 68 00 6f 00 73 00 74 00 2e 00 65 00 78 00 65 00 [0-1] 20 00 2d 00 2d 00 72 00 65 00 73 00 69 00 6c 00 69 00}  //weight: 3, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (
+            ((5 of ($x_10_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((5 of ($x_10_*) and 2 of ($x_3_*))) or
+            (all of ($x*))
+        )
+}
+

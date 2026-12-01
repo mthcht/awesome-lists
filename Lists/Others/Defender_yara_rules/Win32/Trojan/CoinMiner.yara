@@ -3541,6 +3541,33 @@ rule Trojan_Win32_CoinMiner_2147982760_1
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "70"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "schtasks" wide //weight: 10
+        $x_10_2 = "/Create" wide //weight: 10
+        $x_10_3 = "/SC onstart" wide //weight: 10
+        $x_10_4 = "/RU SYSTEM" wide //weight: 10
+        $x_10_5 = "/RL HIGHEST" wide //weight: 10
+        $x_10_6 = {2f 00 54 00 4e 00 20 00 [0-1] 5c 00 4d 00 69 00 63 00 72 00 6f 00 73 00 6f 00 66 00 74 00 5c 00 57 00 69 00 6e 00 64 00 6f 00 77 00 73 00 5c 00 45 00 64 00 67 00 65 00 55 00 70 00 64 00 61 00 74 00 65 00 5c 00 45 00 64 00 67 00 65 00 52 00 75 00 6e 00 74 00 69 00 6d 00 65 00 55 00 70 00 64 00 61 00 74 00 65 00 72 00}  //weight: 10, accuracy: Low
+        $x_10_7 = "\\AppData\\Local\\EdgeRuntime\\EdgeRuntime.exe" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_CoinMiner_2147982760_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/CoinMiner!atmn"
+        threat_id = "2147982760"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "CoinMiner"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
         threshold = "100"
         strings_accuracy = "High"
     strings:

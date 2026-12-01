@@ -2392,6 +2392,29 @@ rule Trojan_Win32_AgentTesla_2147976550_0
         family = "AgentTesla"
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "schtasks" wide //weight: 10
+        $x_10_2 = "/run" wide //weight: 10
+        $x_10_3 = {2f 00 74 00 6e 00 20 00 [0-1] 46 00 6c 00 6f 00 77 00 4f 00 6e 00 65 00}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_AgentTesla_2147976550_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/AgentTesla!atmn"
+        threat_id = "2147976550"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "AgentTesla"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_PEHSTR"
         threshold = "12"
         strings_accuracy = "High"
@@ -2406,7 +2429,7 @@ rule Trojan_Win32_AgentTesla_2147976550_0
         (all of ($x*))
 }
 
-rule Trojan_Win32_AgentTesla_2147976550_1
+rule Trojan_Win32_AgentTesla_2147976550_2
 {
     meta:
         author = "defender2yara"

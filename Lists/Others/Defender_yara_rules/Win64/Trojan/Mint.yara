@@ -80,6 +80,27 @@ rule Trojan_Win64_Mint_AB_2147961181_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_6_1 = {48 63 c3 4c 8d 05 a9 be 00 00 45 8b cf 44 89 6c 24 20 41 8b d7 4c 8d 34 47 49 8b ce ff 15 51 65 00 00 41 3b c4 74 20 41 03 dd 3b de 7e d2}  //weight: 6, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Mint_AB_2147961181_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Mint.AB!MTB"
+        threat_id = "2147961181"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Mint"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "10"
         strings_accuracy = "High"
     strings:

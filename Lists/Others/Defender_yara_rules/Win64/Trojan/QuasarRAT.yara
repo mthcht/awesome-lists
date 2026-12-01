@@ -431,3 +431,29 @@ rule Trojan_Win64_QuasarRAT_BC_2147980901_1
         (all of ($x*))
 }
 
+rule Trojan_Win64_QuasarRAT_BK_2147983080_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/QuasarRAT.BK!MTB"
+        threat_id = "2147983080"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "QuasarRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "Software\\Microsoft\\Windows\\CurrentVersion\\Run" ascii //weight: 1
+        $x_1_2 = "77.239.124.181" ascii //weight: 1
+        $x_1_3 = "!kill" ascii //weight: 1
+        $x_1_4 = "using encrypt then mac" ascii //weight: 1
+        $x_1_5 = "swag.%s.exe" ascii //weight: 1
+        $x_1_6 = "!selfrep" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

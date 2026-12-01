@@ -1706,3 +1706,26 @@ rule Trojan_MSIL_DarkCloud_PD_2147977625_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_DarkCloud_EH_2147983077_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/DarkCloud.EH!MTB"
+        threat_id = "2147983077"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "DarkCloud"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {02 8e 69 0c 08 17 da 17 d6 8d ?? 00 00 01 0d 02 16 09 16 08 28 ?? 00 00 0a 00 06 1f 09 7d ?? 00 00 04 06 20 eb 00 00 00 7d ?? 00 00 04 06 fe ?? ?? 00 00 06 73 ?? 00 00 0a 13 04 06 fe ?? ?? 00 00 06 73 ?? 00 00 0a 13 05}  //weight: 5, accuracy: Low
+        $x_2_2 = {16 13 06 2b 27 11 04 11 06 6f ?? 00 00 0a 13 08 11 08 2c 10 09 11 06 11 05 09 11 06 91 6f ?? 00 00 0a 9c 00 00 11 06 17 d6 13 06 00 11 06 08 fe 04 13 09 11 09 2d ce}  //weight: 2, accuracy: Low
+        $x_2_3 = {03 02 7b 21 00 00 04 61 28 ?? 00 00 0a 0a 2b 00 06 2a}  //weight: 2, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

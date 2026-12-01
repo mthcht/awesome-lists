@@ -3681,15 +3681,21 @@ rule Trojan_Win32_ClickFix_ZFB_2147940951_0
         severity = "Critical"
         signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
         threshold = "8"
-        strings_accuracy = "High"
+        strings_accuracy = "Low"
     strings:
         $x_2_1 = "powershell" wide //weight: 2
         $x_2_2 = "-w" wide //weight: 2
         $x_2_3 = "curl" wide //weight: 2
         $x_2_4 = "|iex" wide //weight: 2
+        $x_8_5 = {69 00 72 00 6d 00 20 00 27 00 68 00 74 00 74 00 70 00 73 00 3a 00 2f 00 2f 00 [0-255] 6d 00 79 00 3f 00 73 00 69 00 64 00 3d 00 [0-255] 27 00 7c 00 69 00 65 00 78 00}  //weight: 8, accuracy: Low
+        $x_8_6 = {69 00 72 00 6d 00 20 00 22 00 68 00 74 00 74 00 70 00 73 00 3a 00 2f 00 2f 00 [0-255] 6d 00 79 00 3f 00 73 00 69 00 64 00 3d 00 [0-255] 22 00 7c 00 69 00 65 00 78 00}  //weight: 8, accuracy: Low
     condition:
         (filesize < 20MB) and
-        (all of ($x*))
+        (
+            ((4 of ($x_2_*))) or
+            ((1 of ($x_8_*))) or
+            (all of ($x*))
+        )
 }
 
 rule Trojan_Win32_ClickFix_ZI_2147940953_0

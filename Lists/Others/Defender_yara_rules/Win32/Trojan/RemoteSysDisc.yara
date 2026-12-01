@@ -86,6 +86,7 @@ rule Trojan_Win32_RemoteSysDisc_B_2147769389_0
         $x_1_2 = "nltest " wide //weight: 1
         $n_10_3 = " /dc" wide //weight: -10
         $n_10_4 = "/dsgetdc" wide //weight: -10
+        $n_10_5 = "/sc_reset:" wide //weight: -10
     condition:
         (filesize < 20MB) and
         (not (any of ($n*))) and

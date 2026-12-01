@@ -161,3 +161,25 @@ rule Trojan_Win32_ShellcodeLoader_SA_2147980929_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_ShellcodeLoader_AU_2147983142_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ShellcodeLoader.AU!MTB"
+        threat_id = "2147983142"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ShellcodeLoader"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "15"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {53 56 57 33 db 64 a1 30 00 00 00 8b 40 0c 8b 70 0c 8b fe 8b 36 3b f7 74 18 8b 46 30 85 c0 74}  //weight: 10, accuracy: High
+        $x_5_2 = {8b d9 33 d2 8a 06 32 82 ?? ?? ?? ?? 88 07 46 47 42 49 74}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

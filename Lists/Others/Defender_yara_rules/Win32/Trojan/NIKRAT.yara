@@ -55,6 +55,33 @@ rule Trojan_Win32_NIKRAT_2147982849_2
         family = "NIKRAT"
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "70"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "schtasks" wide //weight: 10
+        $x_10_2 = "/create" wide //weight: 10
+        $x_10_3 = "/RL HIGHEST" wide //weight: 10
+        $x_10_4 = "/sc minute" wide //weight: 10
+        $x_10_5 = "/mo 1" wide //weight: 10
+        $x_10_6 = {2f 00 74 00 6e 00 20 00 [0-1] 4e 00 6f 00 74 00 69 00 66 00 79 00}  //weight: 10, accuracy: Low
+        $x_10_7 = {5c 00 41 00 70 00 70 00 44 00 61 00 74 00 61 00 5c 00 52 00 6f 00 61 00 6d 00 69 00 6e 00 67 00 5c 00 4d 00 69 00 63 00 72 00 6f 00 73 00 6f 00 66 00 74 00 5c 00 50 00 72 00 6f 00 74 00 65 00 63 00 74 00 5c 00 [0-39] 5c 00 4e 00 6f 00 74 00 69 00 66 00 79 00 2e 00 65 00 78 00 65 00}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_NIKRAT_2147982849_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/NIKRAT!atmn"
+        threat_id = "2147982849"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "NIKRAT"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_PEHSTR"
         threshold = "13"
         strings_accuracy = "High"
@@ -70,7 +97,7 @@ rule Trojan_Win32_NIKRAT_2147982849_2
         (all of ($x*))
 }
 
-rule Trojan_Win32_NIKRAT_2147982849_3
+rule Trojan_Win32_NIKRAT_2147982849_4
 {
     meta:
         author = "defender2yara"
@@ -96,7 +123,7 @@ rule Trojan_Win32_NIKRAT_2147982849_3
         (all of ($x*))
 }
 
-rule Trojan_Win32_NIKRAT_2147982849_4
+rule Trojan_Win32_NIKRAT_2147982849_5
 {
     meta:
         author = "defender2yara"

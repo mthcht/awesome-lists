@@ -314,6 +314,31 @@ rule Trojan_Win64_Yogi_AA_2147980320_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Yogi_AA_2147980320_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Yogi.AA!MTB"
+        threat_id = "2147980320"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Yogi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_8_1 = {31 d1 89 ca c1 ea ?? 31 d1 89 ca c1 e2 ?? 31 d1 89 4d f4 30 c8 88 45 3d}  //weight: 8, accuracy: Low
+        $x_2_2 = {48 89 c1 49 d3 e1 49 83 e9 ?? 49 83 f1 ff 48 89 d0 4c 09 c8 49 83}  //weight: 2, accuracy: Low
+        $x_1_3 = "sc delete GoogleUpdate" ascii //weight: 1
+        $x_3_4 = "%s\\bin\\uninstall.cmd" ascii //weight: 3
+        $x_6_5 = "%s\\bin\\updater.exe" ascii //weight: 6
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Yogi_D_2147981056_0
 {
     meta:
