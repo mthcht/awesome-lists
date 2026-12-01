@@ -292,3 +292,45 @@ rule Trojan_Win64_GoCrypt_D_2147982554_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_GoCrypt_E_2147983055_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/GoCrypt.E!MTB"
+        threat_id = "2147983055"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "GoCrypt"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {0f b6 14 01 d0 c2 88 14 08 48 ff c1 66 0f 1f 84 00 00 00 00 00 48 81 f9 ?? ?? ?? ?? 7c}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_GoCrypt_F_2147983056_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/GoCrypt.F!MTB"
+        threat_id = "2147983056"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "GoCrypt"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {0f b6 14 01 c0 c2 ?? 88 14 08 48 ff c1 ?? ?? ?? ?? 00 00 00 00 48 81 f9 ?? ?? ?? ?? 7c}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

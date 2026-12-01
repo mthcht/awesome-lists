@@ -46,3 +46,26 @@ rule Trojan_Win64_Miner_MX_2147978749_0
         )
 }
 
+rule Trojan_Win64_Miner_ZMX_2147983029_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Miner.ZMX!MTB"
+        threat_id = "2147983029"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Miner"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "22"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = "mine started" wide //weight: 20
+        $x_1_2 = "anchor injected into viewer" wide //weight: 1
+        $x_1_3 = "selfrepair" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

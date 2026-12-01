@@ -1212,8 +1212,11 @@ rule Trojan_Win32_Injuke_C_2147957028_0
         $x_1_1 = "-bxor" wide //weight: 1
         $x_1_2 = ".replace" wide //weight: 1
         $x_1_3 = "base64" wide //weight: 1
+        $n_100_4 = "XABFAG0AZQB4AEwAaQBuAGsAXABQAG8AcgB0AGEAYgBsAGUAQwBvAHIAZQBcAHMAYwBhAGYAZgBvAGwAZAAtAHYAMAAuADE" wide //weight: -100
+        $n_100_5 = "\\ E m e x L i n k \\ P o r t a b l e C o r e \\ s c a f f o l d - v 0 . 1" wide //weight: -100
     condition:
         (filesize < 20MB) and
+        (not (any of ($n*))) and
         (all of ($x*))
 }
 

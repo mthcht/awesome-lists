@@ -353,6 +353,27 @@ rule Ransom_MSIL_FileCoder_AF_2147807870_1
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "1"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = {12 08 11 07 6f ?? 00 00 0a 7d ?? 00 00 04 12 08 08 7d ?? 00 00 04 02 7b ?? 00 00 04 08 02 fe ?? 02 00 00 06 73 ?? 00 00 0a 73 ?? 00 00 0a a2 02 7b ?? 00 00 04 08 9a 11 08 8c ?? 00 00 02 6f ?? 00 00 0a 08 17 58 0c 11 06 17 58 13 06 11 06 11 05 8e 69}  //weight: 1, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Ransom_MSIL_FileCoder_AF_2147807870_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Ransom:MSIL/FileCoder.AF!MTB"
+        threat_id = "2147807870"
+        type = "Ransom"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "FileCoder"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "3"
         strings_accuracy = "High"
     strings:
@@ -364,7 +385,7 @@ rule Ransom_MSIL_FileCoder_AF_2147807870_1
         (all of ($x*))
 }
 
-rule Ransom_MSIL_FileCoder_AF_2147807870_2
+rule Ransom_MSIL_FileCoder_AF_2147807870_3
 {
     meta:
         author = "defender2yara"

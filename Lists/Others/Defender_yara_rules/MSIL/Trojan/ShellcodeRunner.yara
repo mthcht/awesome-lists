@@ -468,6 +468,28 @@ rule Trojan_MSIL_ShellcodeRunner_A_2147977359_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "High"
+    strings:
+        $x_30_1 = {07 08 17 58 02 08 91 06 61 d2 9c 08 17 58 0c 08 02 8e 69 32 eb}  //weight: 30, accuracy: High
+        $x_20_2 = "HttpListenerDotNetShellcode" ascii //weight: 20
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_ShellcodeRunner_A_2147977359_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/ShellcodeRunner.A!MTB"
+        threat_id = "2147977359"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "ShellcodeRunner"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "30"
         strings_accuracy = "High"
     strings:
@@ -478,7 +500,7 @@ rule Trojan_MSIL_ShellcodeRunner_A_2147977359_0
         (all of ($x*))
 }
 
-rule Trojan_MSIL_ShellcodeRunner_A_2147977359_1
+rule Trojan_MSIL_ShellcodeRunner_A_2147977359_2
 {
     meta:
         author = "defender2yara"

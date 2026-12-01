@@ -694,12 +694,12 @@ rule _PseudoThreat_c00009bd_0
         (2 of ($x*))
 }
 
-rule _PseudoThreat_c0000aaf_0
+rule _PseudoThreat_c0000ab0_0
 {
     meta:
         author = "defender2yara"
-        detection_name = "!PseudoThreat_c0000aaf"
-        threat_id = "3221228207"
+        detection_name = "!PseudoThreat_c0000ab0"
+        threat_id = "3221228208"
         severity = "7"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "3"

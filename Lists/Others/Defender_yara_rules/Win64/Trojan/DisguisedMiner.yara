@@ -103,3 +103,30 @@ rule Trojan_Win64_DisguisedMiner_KMX_2147982208_0
         )
 }
 
+rule Trojan_Win64_DisguisedMiner_ZMX_2147983030_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/DisguisedMiner.ZMX!MTB"
+        threat_id = "2147983030"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "DisguisedMiner"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "22"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "Demasiados shares sin respuesta" ascii //weight: 10
+        $x_10_2 = "--run-seconds" ascii //weight: 10
+        $x_2_3 = "syshelper_miner.exe" ascii //weight: 2
+        $x_2_4 = "WindowsLogonService.exe" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (
+            ((2 of ($x_10_*) and 1 of ($x_2_*))) or
+            (all of ($x*))
+        )
+}
+

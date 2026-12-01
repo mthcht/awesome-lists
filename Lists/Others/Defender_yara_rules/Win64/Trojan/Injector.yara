@@ -1161,6 +1161,28 @@ rule Trojan_Win64_Injector_A_2147977412_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "Low"
+    strings:
+        $x_30_1 = {48 ba 65 53 28 9f 0b 19 ed b2 48 03 d7 4c 8b d2 49 3b c2 41 b8 ?? 00 00 00 41 ba ?? 00 00 00 45 0f 44 c2}  //weight: 30, accuracy: Low
+        $x_20_2 = {b9 26 d5 8c fe 80 f1 ?? 41 89 d1 41 d3 e1 41 8b 0c 83 c1 e1}  //weight: 20, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Injector_A_2147977412_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Injector.A!MTB"
+        threat_id = "2147977412"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Injector"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "15"
         strings_accuracy = "Low"
     strings:
@@ -1171,7 +1193,7 @@ rule Trojan_Win64_Injector_A_2147977412_0
         (all of ($x*))
 }
 
-rule Trojan_Win64_Injector_A_2147977412_1
+rule Trojan_Win64_Injector_A_2147977412_2
 {
     meta:
         author = "defender2yara"

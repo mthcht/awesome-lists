@@ -19397,3 +19397,27 @@ rule Trojan_MSIL_FormBook_MZK_2147981970_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_FormBook_TB_2147983044_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/FormBook.TB!MTB"
+        threat_id = "2147983044"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "FormBook"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "8"
+        strings_accuracy = "Low"
+    strings:
+        $x_2_1 = {00 02 6f 24 01 00 0a 0a 02 6f ?? ?? ?? ?? 0b 06 07 5a 19 5a 0c 16 08 03 28 26 01 00 0a 28 25 00 00 0a 0d 09 28 c3 00 00 06 13 04 06 1f 61 5a 07 20 83 00 00 00 5a 58 1b 28 bb 00 00 06 13 05 09 19 28 26 01 00 0a 28 bc 00 00 06 13 06 11 06 6f ?? ?? ?? ?? 11 05 16 5f 58 13 07 09 73 28 01 00 0a 13 08 15 13 09 12 0a fe 15 2d 00 00 01 00 09 28 bd 00 00 06 6f ?? ?? ?? ?? 13 0b 2b 6c}  //weight: 2, accuracy: Low
+        $x_4_2 = {11 0b 6f 14 00 00 0a 13 0c 00 11 0c 17 7d bb 00 00 04 11 04 7b b6 00 00 04 2c 10 11 0c 7b b9 00 00 04 11 09 fe 01 16 fe 01 2b 01 17 13 0d 11 0d 2c 1b 00 02 07 11 0c 7b b9 00 00 04 28 be 00 00 06 13 0a 11 0c 7b b9 00 00 04 13 09 00 11 08 11 0a 11 0c 7b ba 00 00 04 28 bf 00 00 06 6f ?? ?? ?? ?? 00 11 0c 18 7d bb 00 00 04 00 11 0b 6f ?? ?? ?? ?? 2d 8b de 0d 11 0b 2c 08 11 0b 6f ?? ?? ?? ?? 00 dc 11 07 8c 50 00 00 01 28 2a 01 00 0a 00 11 04 7b b7 00 00 04 28 2a 01 00 0a 00 11 08 13 0e 2b 00 11 0e 2a}  //weight: 4, accuracy: Low
+        $x_1_3 = "PormangBaklad" ascii //weight: 1
+        $x_1_4 = "DutchTrap" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

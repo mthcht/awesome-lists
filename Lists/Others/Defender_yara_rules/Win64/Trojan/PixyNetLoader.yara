@@ -20,3 +20,24 @@ rule Trojan_Win64_PixyNetLoader_AL_2147981256_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_PixyNetLoader_AB_2147983070_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/PixyNetLoader.AB!MTB"
+        threat_id = "2147983070"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "PixyNetLoader"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_6_1 = {45 0f b6 04 1a 41 0f b6 cc 32 c8 41 03 c0 41 32 c8 41 88 0c 1a 41 ff c2 8b c8 c1 e9 08 41 32 cb 45 0f b6 04 1a 41 32 c8 41 03 c0 41 88 0c 1a 41 ff c2 8b c8 c1 e9 10 41 32 cf 45 0f b6 04 1a 41 32 c8 41 03 c0 41 88 0c 1a 41 ff c2 8b c8 c1 e9 18 41 32 cd 45 0f b6 04 1a 41 32 c8 41 03 c0 41 88 0c 1a 41 ff c2 49 83 e9 01 75 94}  //weight: 6, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

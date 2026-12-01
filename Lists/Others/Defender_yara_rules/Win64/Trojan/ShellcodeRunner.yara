@@ -1082,6 +1082,28 @@ rule Trojan_Win64_ShellcodeRunner_B_2147936273_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_ShellcodeRunner_B_2147936273_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ShellcodeRunner.B!MTB"
+        threat_id = "2147936273"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ShellcodeRunner"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {8b 4c 24 48 2b c8 8b c1 8b 4c 24 4c 48 8b 54 24 50 48 03 d1 48 8b ca 48 c7 44 24 20 00 00 00 00 4c 8d 4c 24 70 44 8b c0 48 8b d1 48 8b 4c 24 60 ff 94 24 a8 00 00 00}  //weight: 20, accuracy: High
+        $x_10_2 = {0f b6 44 24 44 8b 4c 24 40 03 c8 8b c1 0f b6 4c 24 44 8b 54 24 40 23 d1 8b ca d1 e1 2b c1 8b 4c 24 40 88 84 0c e0 02 00 00}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_ShellcodeRunner_NR_2147936333_0
 {
     meta:
@@ -4450,6 +4472,28 @@ rule Trojan_Win64_ShellcodeRunner_YBK_2147982901_0
         strings_accuracy = "Low"
     strings:
         $x_10_1 = {41 f7 f9 41 8a 04 10 42 30 04 19 49 ff c3 4c 3b 5c 24 20 b8 ?? ?? ?? ?? 0f 44 c6 48}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_ShellcodeRunner_AU_2147983035_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ShellcodeRunner.AU!MTB"
+        threat_id = "2147983035"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ShellcodeRunner"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_6_1 = {49 33 f8 49 0f af f9 4c 8b d7 49 c1 ea ?? 49 31 fa c1 e1 ?? 80 f1 ?? 49 8b fa 48 d3 ef 42 30 3c 1e 49 ff c3 4d 39 e3}  //weight: 6, accuracy: Low
+        $x_4_2 = "other land at great right good their was me ask you" ascii //weight: 4
     condition:
         (filesize < 20MB) and
         (all of ($x*))

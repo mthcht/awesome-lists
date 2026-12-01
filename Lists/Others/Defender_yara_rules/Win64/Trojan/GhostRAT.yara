@@ -10,6 +10,28 @@ rule Trojan_Win64_GhostRAT_A_2147897903_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "Low"
+    strings:
+        $x_30_1 = {41 fe c0 86 c2 45 32 c8 4e 8d 44 04 10 66 41 8b 5c 08 cf c1 44 04 df ?? 0f}  //weight: 30, accuracy: Low
+        $x_20_2 = {8b 0c 38 66 41 c1 c0 ?? 41 33 c9 8b e8 41 8b d8 0f b7 d0 0f c9}  //weight: 20, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_GhostRAT_A_2147897903_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/GhostRAT.A!MTB"
+        threat_id = "2147897903"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "GhostRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "6"
         strings_accuracy = "Low"
     strings:

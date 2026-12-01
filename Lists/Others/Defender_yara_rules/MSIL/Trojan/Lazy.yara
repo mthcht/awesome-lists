@@ -4776,3 +4776,24 @@ rule Trojan_MSIL_Lazy_WW_2147982056_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Lazy_AI_2147983032_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Lazy.AI!MTB"
+        threat_id = "2147983032"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Lazy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {07 08 07 8e 69 5d 91 0d 02 08 91 13 04 11 04 05 61 08 1d 5d 1f 09 58 61 d2 13 04 11 04 04 61 08 1f 0b 5d 1a 58 61 d2 13 04 11 04 19 63 11 04 1b 62 60 d2 13 04 11 04 03 61 09 61 d2 13 04 06 08 11 04 9c 08 17 58 0c 08 02 8e 69}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

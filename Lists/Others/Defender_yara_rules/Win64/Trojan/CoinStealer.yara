@@ -42,3 +42,24 @@ rule Trojan_Win64_CoinStealer_AC_2147977109_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_CoinStealer_MDB_2147983023_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/CoinStealer.MDB!MTB"
+        threat_id = "2147983023"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "CoinStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "1"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "ID: \"imiLKftMMQdWPQDv66u-/" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
