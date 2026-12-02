@@ -1605,6 +1605,39 @@ rule Trojan_MSIL_DCRat_K_2147900186_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_DCRat_K_2147900186_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/DCRat.K!MTB"
+        threat_id = "2147900186"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "DCRat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "14"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "PCRT" ascii //weight: 1
+        $x_1_2 = "Screens" ascii //weight: 1
+        $x_1_3 = "Webcams" ascii //weight: 1
+        $x_1_4 = "Microphones" ascii //weight: 1
+        $x_1_5 = "SteamPath" ascii //weight: 1
+        $x_1_6 = "TelegramPath" ascii //weight: 1
+        $x_1_7 = "DiscordPath" ascii //weight: 1
+        $x_1_8 = "PLUGINCONFIGS" ascii //weight: 1
+        $x_2_9 = "DCRat-Log#" ascii //weight: 2
+        $x_1_10 = "usermaindata" ascii //weight: 1
+        $x_1_11 = "ConfigPluginName" ascii //weight: 1
+        $x_1_12 = "CommandName" ascii //weight: 1
+        $x_1_13 = "aHR0cHM6Ly9pcGluZm8uaW8vanNvbg==" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_DCRat_PTFC_2147900424_0
 {
     meta:
@@ -2872,6 +2905,28 @@ rule Trojan_MSIL_DCRat_MCV_2147966858_0
         strings_accuracy = "High"
     strings:
         $x_1_1 = "iICxDKAe4m2b93oRdfANzhnaqSxFXJTKz8pqFeS" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_DCRat_AV_2147983269_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/DCRat.AV!MTB"
+        threat_id = "2147983269"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "DCRat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "2"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "Mediscope.exe" ascii //weight: 1
+        $x_1_2 = "TRU-SOLUTIONS 2007" ascii //weight: 1
     condition:
         (filesize < 20MB) and
         (all of ($x*))

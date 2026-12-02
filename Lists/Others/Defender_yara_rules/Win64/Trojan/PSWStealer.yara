@@ -63,6 +63,34 @@ rule Trojan_Win64_PSWStealer_ARAC_2147975778_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_PSWStealer_BMX_2147977165_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/PSWStealer.BMX!MTB"
+        threat_id = "2147977165"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "PSWStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "13"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "celestium" ascii //weight: 10
+        $x_1_2 = "browser extraction crashed" ascii //weight: 1
+        $x_1_3 = "Webhook: discord account" ascii //weight: 1
+        $x_1_4 = "passwords" ascii //weight: 1
+        $x_1_5 = "sending ZIP attachment" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_10_*) and 3 of ($x_1_*))) or
+            (all of ($x*))
+        )
+}
+
 rule Trojan_Win64_PSWStealer_PAHT_2147979311_0
 {
     meta:

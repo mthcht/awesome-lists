@@ -80,6 +80,29 @@ rule Trojan_MSIL_Bladabindi_A_2147746000_2
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "60"
+        strings_accuracy = "High"
+    strings:
+        $x_30_1 = "66C38ED8DCAF709E16334F02CD01E02A559A3AF0478CDC692E603E00B1AE2F31" ascii //weight: 30
+        $x_20_2 = "A231EEFB3A5DF599D80D5897F5D43E872A62472891EFD720359F24A96917B7F8" ascii //weight: 20
+        $x_10_3 = "Payload.bin" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Bladabindi_A_2147746000_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Bladabindi.A!MTB"
+        threat_id = "2147746000"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Bladabindi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "7"
         strings_accuracy = "High"
     strings:
@@ -5090,5 +5113,33 @@ rule Trojan_MSIL_Bladabindi_D_2147982948_0
             ((1 of ($x_10_*) and 1 of ($x_1_*))) or
             (all of ($x*))
         )
+}
+
+rule Trojan_MSIL_Bladabindi_E_2147983201_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Bladabindi.E!MTB"
+        threat_id = "2147983201"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Bladabindi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "8"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "KilerRat" ascii //weight: 1
+        $x_1_2 = "get_Computer" ascii //weight: 1
+        $x_1_3 = "get_Application" ascii //weight: 1
+        $x_1_4 = "get_User" ascii //weight: 1
+        $x_1_5 = "get_Forms" ascii //weight: 1
+        $x_1_6 = "get_WebServices" ascii //weight: 1
+        $x_1_7 = "Anti55" ascii //weight: 1
+        $x_1_8 = "GetAV" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
 }
 

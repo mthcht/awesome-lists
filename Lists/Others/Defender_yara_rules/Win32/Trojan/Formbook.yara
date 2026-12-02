@@ -1745,3 +1745,29 @@ rule Trojan_Win32_Formbook_KMX_2147972553_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Formbook_2147983235_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Formbook!atmn"
+        threat_id = "2147983235"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Formbook"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "60"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "powershell.exe" wide //weight: 10
+        $x_10_2 = "-NoP" wide //weight: 10
+        $x_10_3 = "-NonI" wide //weight: 10
+        $x_10_4 = "-W Hidden" wide //weight: 10
+        $x_10_5 = "-EP Bypass" wide //weight: 10
+        $x_10_6 = "-EncodedCommand JABhAD0ATgBlAHcALQBTAGMAaABlAGQAdQBsAGUAZABUAGEAcwBrAEEAYwB0AGkAbwBuACAALQBFAHgAZQBj" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

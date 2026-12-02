@@ -9979,6 +9979,30 @@ rule Trojan_MSIL_Heracles_MK_2147965149_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "KEYLOG|START" ascii //weight: 10
+        $x_5_2 = "SHELL_OUT|Hata:" ascii //weight: 5
+        $x_3_3 = "DOWNLOAD|EXEC|" ascii //weight: 3
+        $x_2_4 = "PASS|RECOVERY" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Heracles_MK_2147965149_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Heracles.MK!MTB"
+        threat_id = "2147965149"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Heracles"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "40"
         strings_accuracy = "Low"
     strings:
@@ -9990,7 +10014,7 @@ rule Trojan_MSIL_Heracles_MK_2147965149_0
         (all of ($x*))
 }
 
-rule Trojan_MSIL_Heracles_MK_2147965149_1
+rule Trojan_MSIL_Heracles_MK_2147965149_2
 {
     meta:
         author = "defender2yara"

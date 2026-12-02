@@ -606,6 +606,28 @@ rule Trojan_Win64_Yogi_MK_2147981552_1
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "35"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {44 0f b7 76 06 0f b7 46 14 44 8b a6 a0 00 00 00 44 8b be a4 00 00 00 48 03 f0 4b 8d 14 b6 48 c1 e2 03 48 8d 4e 18}  //weight: 20, accuracy: High
+        $x_15_2 = {43 8d 04 64 c1 e0 02 8b 0c 08 89 4c 24 20 41 3b c9 ?? ?? ?? ?? ?? ?? 45 8b 68 1c 43 8d 04 29 3b c8}  //weight: 15, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Yogi_MK_2147981552_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Yogi.MK!MTB"
+        threat_id = "2147981552"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Yogi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
         strings_accuracy = "High"
     strings:
         $x_15_1 = "main: phantom ntdll set" ascii //weight: 15

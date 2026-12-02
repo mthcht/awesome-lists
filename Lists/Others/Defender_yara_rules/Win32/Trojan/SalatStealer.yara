@@ -991,3 +991,33 @@ rule Trojan_Win32_SalatStealer_2147982759_1
         (all of ($x*))
 }
 
+rule Trojan_Win32_SalatStealer_2147982759_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/SalatStealer!atmn"
+        threat_id = "2147982759"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "SalatStealer"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "100"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "powershell.exe -Command" wide //weight: 10
+        $x_10_2 = "CurrentDomain.DefineDynamicAssembly(" wide //weight: 10
+        $x_10_3 = "[Reflection.Emit.AssemblyBuilderAccess]::" wide //weight: 10
+        $x_10_4 = "[Reflection.CallingConventions]::" wide //weight: 10
+        $x_10_5 = "CurrentDomain.GetAssemblies(" wide //weight: 10
+        $x_10_6 = "+''+'l'+'3'+'2'+''+'.'+''+'d'+'ll" wide //weight: 10
+        $x_10_7 = "[Runtime.InteropServices.Marshal]::GetDelegateForFunctionPointer(" wide //weight: 10
+        $x_10_8 = "[Runtime.InteropServices.Marshal]::Copy(" wide //weight: 10
+        $x_10_9 = "[Reflection.Assembly]::Load(" wide //weight: 10
+        $x_10_10 = "[Microsoft.Win32.Registry]::" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

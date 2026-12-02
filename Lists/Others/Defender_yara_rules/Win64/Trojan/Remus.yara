@@ -816,3 +816,128 @@ rule Trojan_Win64_Remus_PAHY_2147982932_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Remus_NG_2147983158_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Remus.NG!MTB"
+        threat_id = "2147983158"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Remus"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "1"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = {8b 44 24 30 ff 44 24 30 8b 44 24 30 69 c0 1b 43 0b 10 31 c2 8b 44 24 30 85 c0 74 e4}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Remus_YBC_2147983171_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Remus.YBC!MTB"
+        threat_id = "2147983171"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Remus"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {44 0f b6 04 10 49 89 c1 49 c1 e1 05 49 29 c1 45 29 c8 41 83 c0 ?? 44 88 04 02 48 ff c0 0f 1f 80 00 00 00 00 48 3d}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Remus_YBE_2147983172_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Remus.YBE!MTB"
+        threat_id = "2147983172"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Remus"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "11"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {0f b6 14 01 c0 c2 06 88 14 08 48 ff c1 48 81 f9}  //weight: 10, accuracy: High
+        $x_1_2 = {0f b6 14 01 48 6b d9 1d 8d 14 1a 8d 52 06 88 14 08 48 ff c1}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Remus_YBS_2147983173_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Remus.YBS!MTB"
+        threat_id = "2147983173"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Remus"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {8b 44 24 2c 48 98 ff 44 24 2c 8b 4c 24 2c 69 c9 71 80 ff ff 66 31 4c 44 30 8b 44 24 2c}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Remus_ZX_2147983226_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Remus.ZX"
+        threat_id = "2147983226"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Remus"
+        severity = "Critical"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {84 1b 10 48 d3 fa f7 e2 c3 c8 3d a2 25 d6 13 74 d6 23 e3 19 69 0f 33 ea 7a 6b be 35 2b f2 ec f8 15 9d 47 3c 55 73 8e 22 e2 2f e7 77 36 75 77 4b 05 ca d6 43 c7 78 01 20 d4 e5 3a bf 16 f8 5d 8f 7f 87 ed 22 8e 3d 39 10}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Remus_ZW_2147983227_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Remus.ZW"
+        threat_id = "2147983227"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Remus"
+        severity = "Critical"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {48 83 ec 10 4c 89 14 24 4c 89 5c 24 08 4d 31 db 4c 8d 54 24 18 49 29 c2 4d 0f 42 da 65 4c 8b 1c 25 10 00 00 00 4d 39 da 73 15 66 41 81 e2 00 f0 4d 8d 9b 00 f0 ff ff 45 84 1b 4d 39 da 72 f1 4c 8b 14 24 4c 8b 5c 24 08 48 83 c4 10 c3}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

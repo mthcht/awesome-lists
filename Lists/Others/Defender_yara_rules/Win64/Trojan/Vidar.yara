@@ -1226,6 +1226,28 @@ rule Trojan_Win64_Vidar_AMTB_2147958431_1
         family = "Vidar"
         severity = "Critical"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "16"
+        strings_accuracy = "High"
+    strings:
+        $x_7_1 = "ttps://steamcommunity.com/profiles/765611986" ascii //weight: 7
+        $x_7_2 = "ttps://t.me/gk6p2s" ascii //weight: 7
+        $x_2_3 = "4f8a2b1c9d3e7f6a0b5c1d8e2f9a4b7c6d3e0f1a2b5c8d9e0f1a2b3c4d5e6f7a" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Vidar_AMTB_2147958431_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Vidar!AMTB"
+        threat_id = "2147958431"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Vidar"
+        severity = "Critical"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "41"
         strings_accuracy = "High"
     strings:
@@ -1243,7 +1265,7 @@ rule Trojan_Win64_Vidar_AMTB_2147958431_1
         )
 }
 
-rule Trojan_Win64_Vidar_AMTB_2147958431_2
+rule Trojan_Win64_Vidar_AMTB_2147958431_3
 {
     meta:
         author = "defender2yara"

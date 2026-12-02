@@ -308,3 +308,29 @@ rule Trojan_Win64_FileCoder_C_2147982292_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_FileCoder_MK_2147983209_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/FileCoder.MK!MTB"
+        threat_id = "2147983209"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "FileCoder"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "55"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = "main.wipeBackups" ascii //weight: 20
+        $x_15_2 = "main.getDrives" ascii //weight: 15
+        $x_10_3 = "main.encryptFile" ascii //weight: 10
+        $x_5_4 = "main.stopServices" ascii //weight: 5
+        $x_3_5 = "main.isAdmin" ascii //weight: 3
+        $x_2_6 = "main.melt" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

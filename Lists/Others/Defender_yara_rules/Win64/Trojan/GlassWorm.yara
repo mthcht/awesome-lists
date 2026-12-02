@@ -107,3 +107,28 @@ rule Trojan_Win64_GlassWorm_DA_2147968075_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_GlassWorm_DC_2147983208_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/GlassWorm.DC!MTB"
+        threat_id = "2147983208"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "GlassWorm"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {95 05 60 76 00 00 01 03 7d 07 90 1f 01 00 4e a6 00 3c 02 40 04 21 02 06 81 04 0a 68 0c 29 02 0a 7e 10 b0 12 9c 2e 81 02 30 55 02 12 c4 2a 15 03 2c c5 03 2a 35 04 14 dc 1e ba 20 88 22 62 24 6a 20 81 02 26 66 20 a2 28 e9 02 20 ed 03 14 31 02 16 39 04 18 88 16 21 03 1a a1 03 16 31 08 00 7a 30 16 08 1e 06 16 30 0c 14 0c 20 18 14 00}  //weight: 10, accuracy: High
+        $x_10_2 = {f4 ab c7 90 b0 ca a9 c3 b0 ca a9 c3 b0 ca a9 c3 c9 4b ac c2 10 ca a9 c3 c9 4b ad c2 a2 ca a9 c3 c9 4b aa c2 b8 ca a9 c3 39 41 aa c2 ba ca a9 c3 39 41 ad c2 a0 ca a9 c3 39 41 ac c2 e8 ca a9 c3 c9 4b a8 c2 b3 ca a9 c3 b0 ca a8 c3 cc ca a9 c3 2c 47 a0 c2 b2 ca a9 c3 2c 47 ab c2 b1 ca a9 c3 52 69 63 68 b0 ca a9 c3 00}  //weight: 10, accuracy: High
+        $x_10_3 = {02 3a c0 78 00 00 90 36 1d 02 02 dd 02 04 28 06 0d 02 04 28 06 d8 04 42 0a 2a 08 a2 04 cd 02 0c 9e 0e 11 02 04 59 06 06 71 02 04 6d 02 06 aa 04 c0 06 29 02 04 f0 06 6e 04 61 02 06 f2 04 ce 06 2e 04 be 06 fe 02 5c 04 00 19 2a 0b 00 1c 34 1e 00}  //weight: 10, accuracy: High
+        $x_10_4 = {0d bc 5d fd ff 4b 8d 14 fe 4b 8b 8c e9 c0 51 04 00 42 8a 04 36 88 44 0a 3e ff c7 49 ff c6 48 63 c7 49 3b c0 7c df 44 01 43 04 eb 56 4d 85 c9 7e 28 4c 8b c7 4c 8b 55 c7 4b 8d 14 f8 4b 8b 8c d4 c0 51 04 00 41 8a 04 30 88 44 0a 3e ff c7 49 ff c0 48 63 c7 49 3b c1 7c df 44 01 4b 04 eb 23 47 88 4c f8 3e 4b 8b 84 eb c0 51 04 00 42 80 4c f8 3d 04 8d 42}  //weight: 10, accuracy: High
+        $x_10_5 = {5b 4d 45 4d 4c 4f 41 44 45 52 5d 20 50 6c 75 67 69 6e 20 6c 6f 61 64 65 64 20 73 75 63 63 65 73 73 66 75 6c 6c 79 3a 20 25 73 0a}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (1 of ($x*))
+}
+

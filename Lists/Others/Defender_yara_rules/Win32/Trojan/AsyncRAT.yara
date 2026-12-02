@@ -708,3 +708,65 @@ rule Trojan_Win32_AsyncRAT_2147982334_2
         )
 }
 
+rule Trojan_Win32_AsyncRAT_2147982334_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/AsyncRAT!atmn"
+        threat_id = "2147982334"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "AsyncRAT"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "45"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "schtasks" wide //weight: 10
+        $x_10_2 = "/create" wide //weight: 10
+        $x_10_3 = "/sc ONLOGON" wide //weight: 10
+        $x_10_4 = "/rl HIGHEST" wide //weight: 10
+        $x_2_5 = "/tn host" wide //weight: 2
+        $x_2_6 = "/tn 2mic.my" wide //weight: 2
+        $x_2_7 = "/tn Opera GX Updater" wide //weight: 2
+        $x_2_8 = "/tn https://slotcatalog.co" wide //weight: 2
+        $x_2_9 = "/tn shadiar.co" wide //weight: 2
+        $x_2_10 = "/tn lensflow" wide //weight: 2
+        $x_2_11 = "/tn Quasar Client Startup" wide //weight: 2
+        $x_2_12 = "/tn https://champion-casino-pzy.buzz/" wide //weight: 2
+        $x_2_13 = "/tn flash" wide //weight: 2
+        $x_2_14 = "/tn ThunderBird" wide //weight: 2
+        $x_2_15 = "/tn StorageHealth_Logon_Init" wide //weight: 2
+        $x_2_16 = "/tn https://138club.co/" wide //weight: 2
+        $x_2_17 = "/tn ChromeUpdate" wide //weight: 2
+        $x_3_18 = {2f 00 74 00 72 00 20 00 [0-23] 5c 00 41 00 70 00 70 00 44 00 61 00 74 00 61 00 5c 00 52 00 6f 00 61 00 6d 00 69 00 6e 00 67 00 5c 00 53 00 75 00 62 00 44 00 69 00 72 00 5c 00 75 00 73 00 62 00 6d 00 6f 00 75 00 73 00 65 00 2e 00 65 00 78 00 65 00 5c 00 22 00}  //weight: 3, accuracy: Low
+        $x_3_19 = {2f 00 74 00 72 00 20 00 [0-23] 5c 00 41 00 70 00 70 00 44 00 61 00 74 00 61 00 5c 00 52 00 6f 00 61 00 6d 00 69 00 6e 00 67 00 5c 00 43 00 68 00 72 00 6f 00 6d 00 65 00 55 00 70 00 64 00 61 00 74 00 65 00 2e 00 65 00 78 00 65 00 22 00}  //weight: 3, accuracy: Low
+        $x_3_20 = {2f 00 74 00 72 00 20 00 [0-23] 5c 00 41 00 70 00 70 00 44 00 61 00 74 00 61 00 5c 00 52 00 6f 00 61 00 6d 00 69 00 6e 00 67 00 5c 00 73 00 76 00 63 00 68 00 6f 00 73 00 74 00 2e 00 65 00 78 00 65 00 22 00}  //weight: 3, accuracy: Low
+        $x_3_21 = {2f 00 74 00 72 00 20 00 [0-23] 5c 00 41 00 70 00 70 00 44 00 61 00 74 00 61 00 5c 00 4c 00 6f 00 63 00 61 00 6c 00 5c 00 54 00 65 00 6d 00 70 00 5c 00 73 00 68 00 61 00 64 00 69 00 61 00 72 00 2e 00 63 00 6f 00 2e 00 65 00 78 00 65 00 22 00}  //weight: 3, accuracy: Low
+        $x_3_22 = {2f 00 74 00 72 00 20 00 [0-23] 5c 00 41 00 70 00 70 00 44 00 61 00 74 00 61 00 5c 00 4c 00 6f 00 63 00 61 00 6c 00 5c 00 54 00 65 00 6d 00 70 00 5c 00 32 00 6d 00 69 00 63 00 2e 00 6d 00 79 00 2e 00 65 00 78 00 65 00 22 00}  //weight: 3, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_10_*) and 3 of ($x_3_*) and 13 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 4 of ($x_3_*) and 12 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 5 of ($x_3_*) and 10 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 13 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_3_*) and 11 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_3_*) and 10 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_3_*) and 8 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 4 of ($x_3_*) and 7 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 5 of ($x_3_*) and 5 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 8 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_3_*) and 6 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_3_*) and 5 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 3 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 4 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 5 of ($x_3_*))) or
+            ((4 of ($x_10_*) and 3 of ($x_2_*))) or
+            ((4 of ($x_10_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((4 of ($x_10_*) and 2 of ($x_3_*))) or
+            (all of ($x*))
+        )
+}
+

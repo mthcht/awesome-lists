@@ -713,6 +713,28 @@ rule Trojan_Win64_Ulise_MK_2147980074_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Ulise_MK_2147980074_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Ulise.MK!MTB"
+        threat_id = "2147980074"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Ulise"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {49 8b 01 49 8b 49 08 42 0f b7 0c 41 66 42 33 0c 40 66 43 89 0c 42 49 ff c0 41 0f b7 41 10 4c 3b c0}  //weight: 20, accuracy: High
+        $x_15_2 = {49 8b 01 49 8b 49 08 41 8a 0c 08 41 32 0c 00 43 88 0c 10 49 ff c0 41 0f b7 41 10 4c 3b c0}  //weight: 15, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Ulise_B_2147981305_0
 {
     meta:
@@ -751,6 +773,72 @@ rule Trojan_Win64_Ulise_AV_2147981548_0
         strings_accuracy = "Low"
     strings:
         $x_10_1 = {45 8a 04 01 41 83 f0 ?? 44 88 84 01 ?? ?? ?? ?? 48 ff c0 48 3d ?? ?? ?? ?? 75}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Ulise_MKA_2147983212_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Ulise.MKA!MTB"
+        threat_id = "2147983212"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Ulise"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {49 8b 49 08 49 8b 11 44 0f b6 04 08 44 32 04 10 46 88 04 10 48 ff c0 41 0f b7 49 10 48 3b c1}  //weight: 20, accuracy: High
+        $x_15_2 = {49 8b 41 08 49 8b 09 42 0f b7 14 40 66 42 33 14 41 66 43 89 14 42 49 ff c0 41 0f b7 41 10 4c 3b c0}  //weight: 15, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Ulise_MKB_2147983213_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Ulise.MKB!MTB"
+        threat_id = "2147983213"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Ulise"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {49 8b 01 49 8b 49 08 42 0f b7 0c 41 66 42 33 0c 40 66 42 89 0c 42 49 ff c0 41 0f b7 41 10 4c 3b c0}  //weight: 20, accuracy: High
+        $x_15_2 = {49 8b 0b 49 8b 02 8a 0c 0a 32 0c 02 88 0c 32 48 ff c2 0f b7 0b 48 3b d1}  //weight: 15, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Ulise_MKC_2147983214_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Ulise.MKC!MTB"
+        threat_id = "2147983214"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Ulise"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {49 8b 02 49 8b 09 41 0f b6 14 00 41 32 14 08 41 88 14 38 49 ff c0 41 0f b7 03 4c 3b c0}  //weight: 20, accuracy: High
+        $x_15_2 = {0f b7 84 4a 9e 00 00 00 66 33 44 4a 0a 66 89 44 4d e0 48 ff c1 48 83 f9 4a}  //weight: 15, accuracy: High
     condition:
         (filesize < 20MB) and
         (all of ($x*))

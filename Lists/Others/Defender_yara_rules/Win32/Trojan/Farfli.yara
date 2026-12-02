@@ -1536,6 +1536,28 @@ rule Trojan_Win32_Farfli_B_2147811679_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Farfli_B_2147811679_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Farfli.B!MTB"
+        threat_id = "2147811679"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Farfli"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {ff 55 c4 8b f0 c7 45 d8 01 00 00 00 33 ff 89 7d fc 8d 45 cc 50 68 00 01 00 00 8d 85 c4 fe ff ff 50 6a 02 ff 75 08 ff 55 e0}  //weight: 20, accuracy: High
+        $x_10_2 = {8a 14 01 80 ea 7a 80 f2 19 88 14 01 41 3b 4c 24 08}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win32_Farfli_CK_2147811826_0
 {
     meta:

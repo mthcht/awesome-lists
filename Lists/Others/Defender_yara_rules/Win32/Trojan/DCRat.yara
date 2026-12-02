@@ -485,3 +485,26 @@ rule Trojan_Win32_DCRat_EM_2147977031_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_DCRat_2147983236_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/DCRat!atmn"
+        threat_id = "2147983236"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "DCRat"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "powershell.exe" wide //weight: 10
+        $x_10_2 = {2d 00 45 00 6e 00 63 00 6f 00 64 00 65 00 64 00 43 00 6f 00 6d 00 6d 00 61 00 6e 00 64 00 20 00 90 00 02 00 01 00 50 00 41 00 41 00 6a 00 41 00 48 00 45 00 41 00 5a 00 51 00 42 00 7a 00 41 00 43 00 4d 00 41 00 50 00 67 00 42 00 42 00 41 00 47 00 51 00 41 00 5a 00 41 00 41 00 74 00 41 00 45 00 30 00 41 00 63 00 41 00 42 00 51 00 41 00 48 00 49 00 41 00 5a 00 51 00 42 00 6d 00 41 00 47 00 55 00 41 00 63 00 67 00 42 00 6c 00 41 00 47 00 34 00 41 00 59 00 77 00 42 00 6c 00 41 00 43 00 41 00 41 00 50 00 41 00 41 00 6a 00}  //weight: 10, accuracy: High
+        $x_10_3 = "AEAAKAAkAGUAbgB2ADoAVQBzAGUAcgBQAHIAbwBmAGkAbABlACwAJABlAG4AdgA6AFMAeQBzAHQAZQBtAEQAcgBpAHYAZQApACAA" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

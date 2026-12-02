@@ -258,6 +258,28 @@ rule TrojanDownloader_Win64_Zusy_MK_2147982678_0
         threshold = "35"
         strings_accuracy = "High"
     strings:
+        $x_15_1 = {89 c2 83 c0 08 4c 8b 84 14 50 02 00 00 39 c8 4c 89 44 15 00}  //weight: 15, accuracy: High
+        $x_20_2 = {48 8b 84 24 60 03 00 00 48 8d 7b 03 c6 04 18 00 4c 8b a4 24 60 03 00 00 48 89 9c 24 68 03 00 00 49 39 ec}  //weight: 20, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule TrojanDownloader_Win64_Zusy_MK_2147982678_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "TrojanDownloader:Win64/Zusy.MK!MTB"
+        threat_id = "2147982678"
+        type = "TrojanDownloader"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Zusy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
         $x_20_1 = {89 f0 83 e0 05 89 f1 83 e1 02 89 f2 83 ca 02 0f af d1 83 f1 02 0f af c8 89 f0 83 f0 1f 01 d0 01 c8 32 84 34 f0 05 00 00 04 c2 88 84 34 f0 05 00 00 48 ff c6 48 83 fe 05}  //weight: 20, accuracy: High
         $x_15_2 = {0f b6 0e 8d 90 8a ff ba f2 09 ca f7 d2 44 8d 80 8a 00 00 00 41 21 c8 41 09 d0 44 89 c1 81 f1 ea 00 00 00 41 83 e0 15 45 01 c0 41 29 c8 44 88 06 48 ff c8 48 ff c6}  //weight: 15, accuracy: High
     condition:

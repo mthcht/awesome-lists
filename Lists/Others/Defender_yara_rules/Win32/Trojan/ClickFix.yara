@@ -17328,3 +17328,29 @@ rule Trojan_Win32_ClickFix_NL_2147982726_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_ClickFix_JH8_2147983202_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ClickFix.JH8"
+        threat_id = "2147983202"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ClickFix"
+        severity = "Critical"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "24"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {25 00 54 00 4d 00 50 00 25 00 5c 00 [0-16] 2e 00 63 00 6d 00 64 00}  //weight: 10, accuracy: Low
+        $x_5_2 = "cmd" wide //weight: 5
+        $x_5_3 = "curl" wide //weight: 5
+        $x_1_4 = ">nul&" wide //weight: 1
+        $x_1_5 = "--ssl-no-revoke" wide //weight: 1
+        $x_1_6 = "<nul&" wide //weight: 1
+        $x_1_7 = "http" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
