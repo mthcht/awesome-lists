@@ -3192,3 +3192,25 @@ rule Trojan_MSIL_Tedy_AA_2147982844_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Tedy_PT_2147983354_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Tedy.PT!MTB"
+        threat_id = "2147983354"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = "SKt84riLV7UDGx6ZIGsGvOPaigZJwHbGDLTnMntkKS9qI2VMhk0xu3n/EHOlsAC2JT3mqXNcICuzdCF8uVM1cwqe3WLEi9cdT8h7c+TzKaFpWTQwpZjB6Q" ascii //weight: 5
+        $x_5_2 = "LvAkSv4zGZ4GGGyZn2TluuE7GdGlDITezth8DyGen4ENEfAT7hVvJTOCJwuofaUFqnAWE4TR3lZOUMrNWnhE126hNEjbZ9aI5g0JbGFlPyP18au8GdjaFVf" ascii //weight: 5
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

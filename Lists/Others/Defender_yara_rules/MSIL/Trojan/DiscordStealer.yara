@@ -199,6 +199,29 @@ rule Trojan_MSIL_DiscordStealer_MK_2147960947_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_DiscordStealer_MK_2147960947_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/DiscordStealer.MK!MTB"
+        threat_id = "2147960947"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "DiscordStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_30_1 = {02 11 06 17 28 64 00 00 0a 11 06 73 65 00 00 0a 13 07 11 07 6f 66 00 00 0a 2c 21 11 07 6f 67 00 00 0a 16 6a 31 16 11 07 6f 67 00 00 0a 03 6e 30 0b 11 06 28 68 00 00 0a 13 08}  //weight: 30, accuracy: High
+        $x_3_2 = "collected_loot" wide //weight: 3
+        $x_2_3 = "logins.json" wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_DiscordStealer_PAHH_2147961189_0
 {
     meta:

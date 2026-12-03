@@ -19,6 +19,31 @@ rule Trojan_Win32_QuasarRAT_A_2147893085_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_QuasarRAT_AMTB_2147938027_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/QuasarRAT!AMTB"
+        threat_id = "2147938027"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "QuasarRAT"
+        severity = "Critical"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "4"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "$exclusionPath = \"$env:APPDATA\\SecurityHealth\"" ascii //weight: 1
+        $x_1_2 = "Add-MpPreference -ExclusionPath $exclusionPath" ascii //weight: 1
+        $x_1_3 = "$outputFile = [System.IO.Path]::Combine($env:APPDATA, 'SecurityHealth', 'fontdrvhost.exe'" ascii //weight: 1
+        $x_1_4 = "schtasks /create /tn \"DeleteSelf\" /tr \"powershell -Command Remove-Item -Path '$exePath' -Force\"" ascii //weight: 1
+        $x_1_5 = "schtasks /run /tn \"DeleteSelf\"" ascii //weight: 1
+        $x_1_6 = "schtasks /delete /tn \"DeleteSelf\" /f" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (4 of ($x*))
+}
+
 rule Trojan_Win32_QuasarRAT_AYA_2147940213_0
 {
     meta:

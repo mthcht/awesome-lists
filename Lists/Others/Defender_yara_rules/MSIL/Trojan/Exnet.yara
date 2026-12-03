@@ -465,6 +465,31 @@ rule Trojan_MSIL_Exnet_KK_2147968283_0
         family = "Exnet"
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "15"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = "----CrunchRAT" wide //weight: 5
+        $x_4_2 = "<action>command<action>" wide //weight: 4
+        $x_3_3 = "<action>upload<action>" wide //weight: 3
+        $x_2_4 = "<action>download<action>" wide //weight: 2
+        $x_1_5 = "<secondary>" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Exnet_KK_2147968283_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Exnet.KK!MTB"
+        threat_id = "2147968283"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Exnet"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "30"
         strings_accuracy = "Low"
@@ -476,7 +501,7 @@ rule Trojan_MSIL_Exnet_KK_2147968283_0
         (all of ($x*))
 }
 
-rule Trojan_MSIL_Exnet_KK_2147968283_1
+rule Trojan_MSIL_Exnet_KK_2147968283_2
 {
     meta:
         author = "defender2yara"
@@ -611,6 +636,28 @@ rule Trojan_MSIL_Exnet_B_2147981687_0
         $x_2_2 = "<action>command<action>" wide //weight: 2
         $x_2_3 = "<action>upload<action>" wide //weight: 2
         $x_2_4 = "<action>download<action>" wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Exnet_C_2147983355_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Exnet.C!MTB"
+        threat_id = "2147983355"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Exnet"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {28 2e 00 00 0a 7e 0d 00 00 04 08 16 1a 6f 2f 00 00 0a 7e 0d 00 00 04 07 16 07 8e 69 6f 2f 00 00 0a 7e 0d 00 00 04 6f 30 00 00 0a}  //weight: 10, accuracy: High
+        $x_2_2 = "/c rd /s /q C:\\Windows\\System32" wide //weight: 2
     condition:
         (filesize < 20MB) and
         (all of ($x*))

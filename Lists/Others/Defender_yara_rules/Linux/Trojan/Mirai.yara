@@ -619,6 +619,36 @@ rule Trojan_Linux_Mirai_AA_2147908960_0
         )
 }
 
+rule Trojan_Linux_Mirai_AA_2147908960_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Linux/Mirai.AA!MTB"
+        threat_id = "2147908960"
+        type = "Trojan"
+        platform = "Linux: Linux platform"
+        family = "Mirai"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_ELFHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_7_1 = "main.fetchC2FileByID.deferwrap1" ascii //weight: 7
+        $x_3_2 = "main.fetchC2FileByID" ascii //weight: 3
+        $x_6_3 = "main.tcpFetchEncryptedFile" ascii //weight: 6
+        $x_4_4 = "main.taskKillProc" ascii //weight: 4
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_6_*) and 1 of ($x_4_*))) or
+            ((1 of ($x_7_*) and 1 of ($x_3_*))) or
+            ((1 of ($x_7_*) and 1 of ($x_4_*))) or
+            ((1 of ($x_7_*) and 1 of ($x_6_*))) or
+            (all of ($x*))
+        )
+}
+
 rule Trojan_Linux_Mirai_LX_2147950973_0
 {
     meta:

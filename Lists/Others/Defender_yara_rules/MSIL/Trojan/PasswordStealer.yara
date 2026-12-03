@@ -89,3 +89,27 @@ rule Trojan_MSIL_PasswordStealer_AAB_2147972888_0
         )
 }
 
+rule Trojan_MSIL_PasswordStealer_B_2147983331_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/PasswordStealer.B!AMTB"
+        threat_id = "2147983331"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "PasswordStealer"
+        severity = "Critical"
+        info = "AMTB: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = "Stealer_ProcessedByFody" ascii //weight: 2
+        $x_2_2 = "\\Documents\\Stealer - Copy\\obj\\Release\\net6.0\\win-x64\\Stealer.pdb" ascii //weight: 2
+        $x_1_3 = "Program+<<<Main>$>g__Userinfo" ascii //weight: 1
+        $x_1_4 = "User IP: <code>" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

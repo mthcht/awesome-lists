@@ -112,3 +112,26 @@ rule Trojan_Win32_Yogi_2147982854_0
         )
 }
 
+rule Trojan_Win32_Yogi_KK_2147983367_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Yogi.KK!MTB"
+        threat_id = "2147983367"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Yogi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {e1 0d 7c e5 50 6a 01 [0-10] a0 11 00 10 ff d0}  //weight: 20, accuracy: Low
+        $x_10_2 = {32 8c 05 e4 fd ff ff 40 3b c2 72}  //weight: 10, accuracy: High
+        $x_5_3 = "Local\\714A8790-6FA3-43AA-A2BC-BAF9DAC079FD" wide //weight: 5
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

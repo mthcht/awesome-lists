@@ -6470,6 +6470,32 @@ rule Trojan_Win64_Lazy_LR_2147964502_11
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "21"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "/uploadimg.asp" ascii //weight: 1
+        $x_2_2 = "bin\\TLBBDownload.bin" ascii //weight: 2
+        $x_3_3 = "%s_%s_%s_MIBAO.jpg" ascii //weight: 3
+        $x_4_4 = "emailInfo.password" ascii //weight: 4
+        $x_5_5 = "%s_USERINFO.txt" ascii //weight: 5
+        $x_6_6 = "%sLPK.dll" ascii //weight: 6
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Lazy_LR_2147964502_12
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Lazy.LR!MTB"
+        threat_id = "2147964502"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Lazy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "30"
         strings_accuracy = "Low"
     strings:

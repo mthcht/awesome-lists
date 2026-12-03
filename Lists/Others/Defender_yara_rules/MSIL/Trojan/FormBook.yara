@@ -19444,3 +19444,25 @@ rule Trojan_MSIL_FormBook_TB_2147983044_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_FormBook_TU_2147983403_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/FormBook.TU!MTB"
+        threat_id = "2147983403"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "FormBook"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_4_1 = "$F9D8C7A6-4E5B-3A2D-9F1C-8B7A6E5D4F3C" ascii //weight: 4
+        $x_3_2 = "Noogen.Validation.g.resources" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

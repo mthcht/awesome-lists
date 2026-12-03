@@ -7653,3 +7653,25 @@ rule Trojan_MSIL_DarkTortilla_DA_2147980662_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_DarkTortilla_EK_2147983363_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/DarkTortilla.EK!MTB"
+        threat_id = "2147983363"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "DarkTortilla"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {0a 00 09 18 6f ?? 00 00 0a 00 00 09 6f ?? 00 00 0a 13 05 11 05 14 72 ?? ?? 00 70 19 8d ?? 00 00 01 25 16 02 a2 25 17 16 8c ?? 00 00 01 a2 25 18 02 8e 69 8c ?? 00 00 01 a2 25 13 06 14 14 19 8d ?? 00 00 01 25 16 17 9c 25 13 07 28 ?? 00 00 0a 13 08 11 07 16 91 2d 02 2b 1f 11 06 16 9a 28 ?? 00 00 0a d0 ?? 00 00 1b 28 ?? 00 00 0a 28 ?? 00 00 0a 74 ?? 00 00 1b 10 00 11 08 74 ?? 00 00 1b 0a de 1f}  //weight: 5, accuracy: Low
+        $x_1_2 = "CreateDecryptor" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -6242,6 +6242,31 @@ rule Trojan_Win64_Tedy_LR_2147964862_7
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "15"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = ", encPayload.size=" ascii //weight: 1
+        $x_2_2 = "\\browser_decryption.log" ascii //weight: 2
+        $x_3_3 = "wallet.json.encrypted" ascii //weight: 3
+        $x_4_4 = "Payload DLL: DecryptData SUCCESS, key_len=%d bytes" ascii //weight: 4
+        $x_5_5 = "Payload DLL: Completed successfully" ascii //weight: 5
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Tedy_LR_2147964862_8
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Tedy.LR!MTB"
+        threat_id = "2147964862"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "28"
         strings_accuracy = "High"
     strings:

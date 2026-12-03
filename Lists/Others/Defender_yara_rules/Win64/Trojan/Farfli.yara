@@ -727,6 +727,28 @@ rule Trojan_Win64_Farfli_LR_2147968427_1
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {4c 8b bc 24 50 02 00 00 4c 8b b4 24 58 02 00 00 4c 8b a4 24 60 02 00 00 48 8b bc 24 68 02 00 00 48 8b ac 24 70 02 00 00 48 8b 8c 24 40 02 00 00 48 33 cc}  //weight: 20, accuracy: High
+        $x_10_2 = "Windows\\windefender.exe" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Farfli_LR_2147968427_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Farfli.LR!MTB"
+        threat_id = "2147968427"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Farfli"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
         strings_accuracy = "Low"
     strings:
         $x_20_1 = {0f b6 84 11 ?? ?? ?? ?? 32 c1 48 ff c1 34 5a 88 84 11 0f 92 02 00 48 83 f9 03 72}  //weight: 20, accuracy: Low
@@ -736,7 +758,7 @@ rule Trojan_Win64_Farfli_LR_2147968427_1
         (all of ($x*))
 }
 
-rule Trojan_Win64_Farfli_LR_2147968427_2
+rule Trojan_Win64_Farfli_LR_2147968427_3
 {
     meta:
         author = "defender2yara"
@@ -758,7 +780,7 @@ rule Trojan_Win64_Farfli_LR_2147968427_2
         (all of ($x*))
 }
 
-rule Trojan_Win64_Farfli_LR_2147968427_3
+rule Trojan_Win64_Farfli_LR_2147968427_4
 {
     meta:
         author = "defender2yara"
@@ -784,7 +806,7 @@ rule Trojan_Win64_Farfli_LR_2147968427_3
         (all of ($x*))
 }
 
-rule Trojan_Win64_Farfli_LR_2147968427_4
+rule Trojan_Win64_Farfli_LR_2147968427_5
 {
     meta:
         author = "defender2yara"

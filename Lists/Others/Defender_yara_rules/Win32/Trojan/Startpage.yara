@@ -3826,6 +3826,35 @@ rule Trojan_Win32_Startpage_AMTB_2147949351_0
         family = "Startpage"
         severity = "Critical"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "cmd /c sc delete LYTC" ascii //weight: 1
+        $x_1_2 = "cmd /c sc delete Messenger" ascii //weight: 1
+        $x_1_3 = "cmd /c sc stop Messenger" ascii //weight: 1
+        $x_1_4 = "cmd /c sc stop LYTC" ascii //weight: 1
+        $x_1_5 = "cmd /c taskkill /im conime.exe /f" ascii //weight: 1
+        $x_1_6 = "cmd /c taskkill /im iejore.exe /f" ascii //weight: 1
+        $x_1_7 = "cmd /c sc delete JavaServe" ascii //weight: 1
+        $x_1_8 = "@echo a>>b.dat" ascii //weight: 1
+        $x_1_9 = "@echo bin>>b.dat" ascii //weight: 1
+        $x_1_10 = "@echo get z.exe>>b.dat" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (7 of ($x*))
+}
+
+rule Trojan_Win32_Startpage_AMTB_2147949351_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Startpage!AMTB"
+        threat_id = "2147949351"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Startpage"
+        severity = "Critical"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "10"
         strings_accuracy = "High"
     strings:

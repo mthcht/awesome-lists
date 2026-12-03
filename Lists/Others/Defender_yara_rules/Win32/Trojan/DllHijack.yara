@@ -117,6 +117,28 @@ rule Trojan_Win32_DllHijack_A_2147927936_1
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {8d 44 24 10 c7 06 b8 01 40 00 50 c7 46 04 80 c2 0c 00 ff 74 24 14 6a 08 56 ff d7}  //weight: 20, accuracy: High
+        $x_10_2 = {8d 44 24 3c 50 57 83 ec 10 8b c4 0f 11 00 8b 44 24 34 50 8b 00 ff 90 94 00 00 00 8d 44 24 3c 50}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_DllHijack_A_2147927936_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/DllHijack.A!MTB"
+        threat_id = "2147927936"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "DllHijack"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "60"
         strings_accuracy = "High"
     strings:

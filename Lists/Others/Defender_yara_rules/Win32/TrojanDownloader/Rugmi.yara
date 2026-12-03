@@ -1,3 +1,25 @@
+rule TrojanDownloader_Win32_Rugmi_A_2147765484_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "TrojanDownloader:Win32/Rugmi.A!MTB"
+        threat_id = "2147765484"
+        type = "TrojanDownloader"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Rugmi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "Low"
+    strings:
+        $x_30_1 = {8b 54 24 5c 69 c0 ?? ?? 00 00 29 d0 89 44 24 58 8b 44 24 40 35}  //weight: 30, accuracy: Low
+        $x_20_2 = {01 d0 89 44 24 44 8b 44 24 58 8b 54 24 48 31 d0 89 44 24 58}  //weight: 20, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule TrojanDownloader_Win32_Rugmi_B_2147898934_0
 {
     meta:

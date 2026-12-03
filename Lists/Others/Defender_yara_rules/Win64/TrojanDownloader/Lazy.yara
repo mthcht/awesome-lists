@@ -143,3 +143,25 @@ rule TrojanDownloader_Win64_Lazy_MK_2147969956_1
         (all of ($x*))
 }
 
+rule TrojanDownloader_Win64_Lazy_A_2147983307_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "TrojanDownloader:Win64/Lazy.A!MTB"
+        threat_id = "2147983307"
+        type = "TrojanDownloader"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Lazy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "Low"
+    strings:
+        $x_30_1 = {45 0f b6 c0 45 0f b6 ca 45 0f 43 c8 44 6b c2 ?? 41 0f b6 d1 44 31 c2 48 ff c0 eb}  //weight: 30, accuracy: Low
+        $x_20_2 = {49 01 f4 41 0f b7 04 6c 49 01 f6 41 8b 1c 86 48 01 f3 eb}  //weight: 20, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

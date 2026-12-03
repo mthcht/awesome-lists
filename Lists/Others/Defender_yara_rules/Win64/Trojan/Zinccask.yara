@@ -1,0 +1,43 @@
+rule Trojan_Win64_Zinccask_AZ_2147983404_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Zinccask.AZ!MTB"
+        threat_id = "2147983404"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Zinccask"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "3"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = {41 89 cc 44 2b e0 41 81 f2 7d 3f 41 26 31 d2 41 8b c0 41 f7 f2 41 89 c2 66 bd 39 61 81 f5 5d 61 00 00 89 c8 31 d2 66 f7 f5 66 b9 40 58 80 f1 41 d3 e0 23 c3 42 0f b7 04 30}  //weight: 2, accuracy: High
+        $x_1_2 = {4d 8b d1 49 c1 e2 0d 4d 33 d1 4d 89 d0 49 c1 e8 07 4d 31 d0 4d 89 c1 49 c1 e1 11 4d 33 c8 4d 89 ca 4c 0f af d0 4d 33 d3 c1 e1 03 80 f1 38 4d 8b c2 49 d3 e8 44 30 04 16 48 ff c2}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Zinccask_AB_2147983407_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Zinccask.AB!MTB"
+        threat_id = "2147983407"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Zinccask"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_6_1 = {48 8b ca 48 83 e1 07 75 28 4d 8b d3 49 c1 e2 0d 4d 33 d3 4d 89 d1 49 c1 e9 07 4d 33 ca 4d 89 cb 49 c1 e3 11 4d 31 cb 4d 89 da 4c 0f af d0 4d 33 d0 4d 89 d1 c1 e1 03 49 d3 e9 44 30 0c 16 48 ff c2 4c 39 e2 75 ba}  //weight: 6, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

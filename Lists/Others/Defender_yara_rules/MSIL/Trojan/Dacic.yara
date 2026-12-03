@@ -226,3 +226,27 @@ rule Trojan_MSIL_Dacic_AHB_2147973000_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Dacic_A_2147983308_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Dacic.A!MTB"
+        threat_id = "2147983308"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Dacic"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "100"
+        strings_accuracy = "High"
+    strings:
+        $x_40_1 = "<DiscordPayloadPropInit>b" ascii //weight: 40
+        $x_30_2 = "<GetWallets>b__0" ascii //weight: 30
+        $x_20_3 = "Falha ao criar wallets.zip:" ascii //weight: 20
+        $x_10_4 = "Falha ao criar browsers.zip:" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

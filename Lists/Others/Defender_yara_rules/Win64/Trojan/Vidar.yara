@@ -635,6 +635,28 @@ rule Trojan_Win64_Vidar_KK_2147955082_4
         threshold = "30"
         strings_accuracy = "Low"
     strings:
+        $x_20_1 = {48 f7 ea 48 d1 fa 48 89 de 48 c1 fb 3f 48 29 da 48 8d 3c 52 48 8d 14 7a 48 29 d6 48 8b 94 24 ?? ?? 00 00 48 89 d7 48 c1 ea 3f 48 01 fa 48 d1 fa 48 85 f6 bf 07 00 00 00 48 0f 44 f7 48 89 31 48 01 f2}  //weight: 20, accuracy: Low
+        $x_10_2 = {48 17 83 e1 1f 48 83 f9 14 75 0a 48 8b 40 40 48 83 c4 08 5d c3 e8 16 ff ff ff 48 89 d8 48 83 c4 08 5d c3 48 89 44 24 08 e8 83 fc 05 00 48 8b 44}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Vidar_KK_2147955082_5
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Vidar.KK!MTB"
+        threat_id = "2147955082"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Vidar"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
         $x_20_1 = {c7 44 24 30 da e1 cd 17 c7 44 24 34 65 c8 53 4b c7 44 24 38 33 8b 2a 63 c7 44 24 3c 2b 2b 83 06 c7 44 24 40 81 e0 a0 64 c7 44 24 44 cd 8b 1e 14 c7 44 24 48 48 45 64 4d c7 44 24 4c a3 30 83 0e c7 44 24 50 bd 01 e2 3c}  //weight: 20, accuracy: High
         $x_10_2 = {41 8d 4a 02 41 8b c5 f7 e9 8b c2 c1 e8 1f 03 d0 8d 04 52 2b c8 48 63 c1 44 8b 04 83 43 8b 04 93 69 c8 ?? ?? ?? ?? 44 33 c1 47 89 04 93 41 ff c2 41 83 fa 03}  //weight: 10, accuracy: Low
     condition:
@@ -642,7 +664,7 @@ rule Trojan_Win64_Vidar_KK_2147955082_4
         (all of ($x*))
 }
 
-rule Trojan_Win64_Vidar_KK_2147955082_5
+rule Trojan_Win64_Vidar_KK_2147955082_6
 {
     meta:
         author = "defender2yara"
@@ -664,7 +686,7 @@ rule Trojan_Win64_Vidar_KK_2147955082_5
         (all of ($x*))
 }
 
-rule Trojan_Win64_Vidar_KK_2147955082_6
+rule Trojan_Win64_Vidar_KK_2147955082_7
 {
     meta:
         author = "defender2yara"
@@ -686,7 +708,7 @@ rule Trojan_Win64_Vidar_KK_2147955082_6
         (all of ($x*))
 }
 
-rule Trojan_Win64_Vidar_KK_2147955082_7
+rule Trojan_Win64_Vidar_KK_2147955082_8
 {
     meta:
         author = "defender2yara"
@@ -5442,6 +5464,28 @@ rule Trojan_Win64_Vidar_YBC_2147980584_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Vidar_YBC_2147980584_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Vidar.YBC!MTB"
+        threat_id = "2147980584"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Vidar"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {44 0f b6 0c 02 44 88 0c 08 44 88 04 10 48 ff c1 48 ff ca 48 39 ca 7e}  //weight: 5, accuracy: High
+        $x_5_2 = {0f b6 14 01 c0 c2 06 88 14 08 48 ff c1 48 81 f9 ?? ?? 0f 00 7c ea}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Vidar_YBF_2147980660_0
 {
     meta:
@@ -6141,6 +6185,27 @@ rule Trojan_Win64_Vidar_BS_2147983078_0
         strings_accuracy = "High"
     strings:
         $x_1_1 = {c7 45 c7 3e b0 99 a0 33 c0 c7 45 cb 76 f8 73 c3 c7 45 cf ac 60 e3 9e c7 45 d3 0c f5 56 c9 c7 45 d7 e3 07 8a 26 c7 45 db c5 15 88 e9 c7 45 df 29 60 7b 07 c7 45 e3 36 2f b5 0d}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Vidar_AM_2147983394_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Vidar.AM!MTB"
+        threat_id = "2147983394"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Vidar"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "1"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = {83 f8 05 77 7b 41 8b 8c 87 cc 0e 06 00 49 03 cf ff e1 8b 85 a0 00 00 00 35 4c ff ce f2 eb 6f 8b 85 a0 00 00 00 25 6f eb eb bf eb 62 8b 85 a0 00 00 00 c1 e0 06 2d 5c b8 04 49 eb 52}  //weight: 1, accuracy: High
     condition:
         (filesize < 20MB) and
         (all of ($x*))

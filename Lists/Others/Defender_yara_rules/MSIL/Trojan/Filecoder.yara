@@ -1,3 +1,24 @@
+rule Trojan_MSIL_Filecoder_A_2147754071_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Filecoder.A!MTB"
+        threat_id = "2147754071"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Filecoder"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "1"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = {69 28 26 00 00 0a 00 11 08 72 ?? ?? ?? ?? 28 35 00 00 0a 13 0f 11 0f 11 0e 28 36 00 00 0a 00 00 11 08 28 37 00 00 0a 00}  //weight: 1, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_Filecoder_AGC_2147783706_0
 {
     meta:

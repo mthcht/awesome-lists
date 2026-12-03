@@ -198,3 +198,31 @@ rule Trojan_Win64_Fragtor_BV_2147982909_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Fragtor_KK_2147983366_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Fragtor.KK!MTB"
+        threat_id = "2147983366"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Fragtor"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "36"
+        strings_accuracy = "High"
+    strings:
+        $x_8_1 = "SCREENSHOT:%s.bmp:%i" ascii //weight: 8
+        $x_7_2 = "Failed to inject the DLL" ascii //weight: 7
+        $x_6_3 = "Failed to open the target process" ascii //weight: 6
+        $x_5_4 = "paradoxiaPID:%s" ascii //weight: 5
+        $x_4_5 = "record paradoxia notify" ascii //weight: 4
+        $x_3_6 = "ReflectiveLoader" ascii //weight: 3
+        $x_2_7 = "DLL_OK:%ld" ascii //weight: 2
+        $x_1_8 = "F_OK,%s,%i,%s\\%s" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
