@@ -3143,3 +3143,25 @@ rule Trojan_Win32_ClipBanker_2147976555_2
         )
 }
 
+rule Trojan_Win32_ClipBanker_B_2147983497_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ClipBanker.B!MTB"
+        threat_id = "2147983497"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ClipBanker"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {8d 55 9c c7 45 ac 01 00 00 00 66 0f d6 45 88 c7 45 90 00 00 00 00 8b 08 52 50 ff 51 0c}  //weight: 20, accuracy: High
+        $x_10_2 = {8b 45 94 52 c7 45 a8 ff ff ff ff 8d 55 9c c7 45 ac 01 00 00 00 66 0f d6 45 88 c7 45 90 00 00 00 00 8b 08 52 50 ff 51 0c}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

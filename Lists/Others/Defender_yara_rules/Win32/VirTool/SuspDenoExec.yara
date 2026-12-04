@@ -9,17 +9,14 @@ rule VirTool_Win32_SuspDenoExec_A_2147981499_0
         family = "SuspDenoExec"
         severity = "Critical"
         signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
-        threshold = "6"
-        strings_accuracy = "High"
+        threshold = "7"
+        strings_accuracy = "Low"
     strings:
         $x_5_1 = {5c 00 64 00 65 00 6e 00 6f 00 2e 00 65 00 78 00 65 00 00 00}  //weight: 5, accuracy: High
-        $x_1_2 = "run -A https://" wide //weight: 1
-        $x_1_3 = "run -A http://" wide //weight: 1
+        $x_1_2 = "run -" wide //weight: 1
+        $x_1_3 = {20 00 68 00 74 00 74 00 70 00 [0-2] 3a 00 2f 00 2f 00}  //weight: 1, accuracy: Low
     condition:
         (filesize < 20MB) and
-        (
-            ((1 of ($x_5_*) and 1 of ($x_1_*))) or
-            (all of ($x*))
-        )
+        (all of ($x*))
 }
 

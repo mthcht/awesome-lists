@@ -1144,3 +1144,25 @@ rule Trojan_Win32_ValleyRat_EL_2147983364_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_ValleyRat_YU_2147983545_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ValleyRat.YU!MTB"
+        threat_id = "2147983545"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ValleyRat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "8"
+        strings_accuracy = "High"
+    strings:
+        $x_6_1 = {bf 6c bf 12 10 57 8d 85 ec f7 ff ff 50 ff d6 68 68 bf 12 10 8d 85 ec f7 ff ff 50 ff d6 68 64 bf 12 10 8d 85 ec f7 ff ff 50 ff d6 57 8d 85 ec f7 ff ff 50 ff d6 68 60 bf 12 10 8d 85 ec f7 ff ff 50 ff d6 68 5c bf 12 10 8d 85 ec f7 ff ff 50 ff d6 68 58 bf 12 10 8d 85 ec f7 ff ff 50 ff d6 68 54 bf 12 10 8d 85 ec f7 ff ff 50 ff d6 68 50 bf 12 10 8d 85 ec f7 ff ff 50 ff d6 bf 4c bf 12 10 57 8d 85 ec f7 ff ff 50 ff d6 57 8d 85 ec f7 ff ff 50 ff d6 8d 45 ec 50 8d 85 ec f7 ff ff 50 ff 15 c4 b2 12 10 50 ff 15 c0 b2 12 10 6a 40 68 00 30 00 00 ff b5 e8 f7 ff ff 6a 00 53 ff d0 85 c0 74 16 6a 00 ff b5 e8 f7 ff ff ff b5 e4 f7 ff ff 50 53 ff 15 d0 b2 12 10}  //weight: 6, accuracy: High
+        $x_2_2 = "SSOStringBundle" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

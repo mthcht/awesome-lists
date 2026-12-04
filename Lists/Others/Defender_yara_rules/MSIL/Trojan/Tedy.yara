@@ -3214,3 +3214,36 @@ rule Trojan_MSIL_Tedy_PT_2147983354_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Tedy_F_2147983544_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Tedy.F!MTB"
+        threat_id = "2147983544"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "13"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "ReadEmbeddedBytes" ascii //weight: 1
+        $x_1_2 = "PatchWinHttpHooks" ascii //weight: 1
+        $x_1_3 = "PatchNetHooks" ascii //weight: 1
+        $x_1_4 = "VirtualDecrypt" ascii //weight: 1
+        $x_1_5 = "stage2-cache.bin" ascii //weight: 1
+        $x_1_6 = "cheatglobal.png" ascii //weight: 1
+        $x_1_7 = "runas" wide //weight: 1
+        $x_1_8 = "[SF] hook " wide //weight: 1
+        $x_1_9 = "[SF] URLDownloadToFileW url=" wide //weight: 1
+        $x_1_10 = "[SF] ShellExecuteA file=" wide //weight: 1
+        $x_1_11 = "JustSmerss" wide //weight: 1
+        $x_1_12 = "discord.png" wide //weight: 1
+        $x_1_13 = "-CrackedBySmers.exe" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

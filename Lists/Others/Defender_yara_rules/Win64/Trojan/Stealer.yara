@@ -1677,3 +1677,29 @@ rule Trojan_Win64_Stealer_AV_2147982143_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Stealer_D_2147983542_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Stealer.D!AMTB"
+        threat_id = "2147983542"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Stealer"
+        severity = "Critical"
+        info = "AMTB: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "X-Ghost-Enroll" ascii //weight: 1
+        $x_1_2 = "Local\\Ghost_" ascii //weight: 1
+        $x_1_3 = "/api/v1/loot" ascii //weight: 1
+        $x_1_4 = "\\gcache\\k.bin" ascii //weight: 1
+        $x_1_5 = "\\gcache\\crash.log" ascii //weight: 1
+        $x_1_6 = "cadence.txt" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

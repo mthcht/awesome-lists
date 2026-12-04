@@ -135,3 +135,29 @@ rule Trojan_Win32_Yogi_KK_2147983367_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Yogi_D_2147983498_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Yogi.D!MTB"
+        threat_id = "2147983498"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Yogi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "Global\\BitsPersistPayload" wide //weight: 1
+        $x_1_2 = "[3]PFRO: scripts.ini=%s gpt.ini=%s err=%lu" wide //weight: 1
+        $x_1_3 = "Remove-Item env:_SC_VN -EA SilentlyContinue" wide //weight: 1
+        $x_1_4 = "[4]InjectW7DAT" wide //weight: 1
+        $x_1_5 = "[5]DetectPageSize" wide //weight: 1
+        $x_1_6 = "[6]InjectESE" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

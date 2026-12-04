@@ -42,13 +42,9 @@ rule VirTool_Win32_SuspLolbinLaunch_H_2147983143_0
         $x_1_3 = "for " wide //weight: 1
         $x_1_4 = " /f " wide //weight: 1
         $x_1_5 = " in (" wide //weight: 1
-        $x_1_6 = "') do @" wide //weight: 1
-        $x_1_7 = "') do %" wide //weight: 1
+        $x_1_6 = "') do " wide //weight: 1
     condition:
         (filesize < 20MB) and
-        (
-            ((1 of ($x_5_*) and 5 of ($x_1_*))) or
-            (all of ($x*))
-        )
+        (all of ($x*))
 }
 

@@ -6703,6 +6703,36 @@ rule Trojan_MSIL_XWorm_SD_2147978550_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_XWorm_SD_2147978550_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/XWorm.SD!MTB"
+        threat_id = "2147978550"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "XWorm"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "PING!" ascii //weight: 1
+        $x_1_2 = "pong" ascii //weight: 1
+        $x_1_3 = "Xchat" ascii //weight: 1
+        $x_1_4 = "UACFunc" ascii //weight: 1
+        $x_1_5 = "Urlhide" ascii //weight: 1
+        $x_1_6 = "StartDDos" ascii //weight: 1
+        $x_1_7 = "RunShell" ascii //weight: 1
+        $x_1_8 = "sendPlugin" ascii //weight: 1
+        $x_1_9 = "PCRestart" ascii //weight: 1
+        $x_1_10 = "OfflineKeylogger" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_XWorm_AVN_2147978598_0
 {
     meta:

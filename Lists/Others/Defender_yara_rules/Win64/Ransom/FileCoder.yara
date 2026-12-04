@@ -1669,3 +1669,33 @@ rule Ransom_Win64_FileCoder_G_2147983421_0
         (all of ($x*))
 }
 
+rule Ransom_Win64_FileCoder_J_2147983541_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Ransom:Win64/FileCoder.J!AMTB"
+        threat_id = "2147983541"
+        type = "Ransom"
+        platform = "Win64: Windows 64-bit platform"
+        family = "FileCoder"
+        severity = "Critical"
+        info = "AMTB: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "VictimNum" ascii //weight: 1
+        $x_1_2 = ".behappy" ascii //weight: 1
+        $x_1_3 = "DESTROYING ALL FILES!" ascii //weight: 1
+        $x_2_4 = "INFECTED" ascii //weight: 2
+        $x_2_5 = "New host activity." ascii //weight: 2
+        $x_1_6 = "Drive %s has been encrypted!" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_2_*) and 3 of ($x_1_*))) or
+            ((2 of ($x_2_*) and 1 of ($x_1_*))) or
+            (all of ($x*))
+        )
+}
+

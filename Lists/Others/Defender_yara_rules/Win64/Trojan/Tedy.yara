@@ -9532,3 +9532,24 @@ rule Trojan_Win64_Tedy_AU_2147983183_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Tedy_I_2147983505_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Tedy.I!MTB"
+        threat_id = "2147983505"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {41 0f b6 ca 41 0f b7 c2 80 e1 ?? 4d 8d 49 02 c0 e1 ?? 48 8b d3 48 d3 ea 49 ff c2 66 43 33 54 0b fe 6b c8 11 66 03 cf 66 33 d1 66 41 89 51 fe 4d 3b d0 72}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
