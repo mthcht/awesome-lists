@@ -1387,6 +1387,29 @@ rule Trojan_Win64_ValleyRat_AT_2147978000_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_ValleyRat_AT_2147978000_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ValleyRat.AT!MTB"
+        threat_id = "2147978000"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ValleyRat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "3"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "agent: pid=%lu session=%lu system=%lu exe=%S temp=%S" ascii //weight: 1
+        $x_1_2 = "main: service ctx=%d (2=scm-handled 1=not-service 0=error) cmdline" ascii //weight: 1
+        $x_1_3 = "idle forever" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_ValleyRat_BK_2147978052_0
 {
     meta:

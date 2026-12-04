@@ -112023,3 +112023,93 @@ rule Trojan_MSIL_AgentTesla_WZ_2147982398_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_AgentTesla_TU_2147983411_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/AgentTesla.TU!MTB"
+        threat_id = "2147983411"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "AgentTesla"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = "$e58b8f36-391d-44a6-95fb-67ff94b0d1e3" ascii //weight: 5
+        $x_3_2 = "VenetianMirror.Properties.Resources.resources" ascii //weight: 3
+        $x_1_3 = "get_Grok" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_AgentTesla_YU_2147983412_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/AgentTesla.YU!MTB"
+        threat_id = "2147983412"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "AgentTesla"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "Low"
+    strings:
+        $x_4_1 = {00 d0 39 00 00 01 28 ?? 00 00 0a 72 17 31 00 70 20 00 01 00 00 14 14 17 8d 15 00 00 01 25 16 02 7b ef 00 00 04 28 ?? 00 00 2b a2 28 ?? 00 00 0a 75 39 00 00 01 13 00 38 01 f5 ff ff 00 02 7b f3 00 00 04 72 21 31 00 70 6f}  //weight: 4, accuracy: Low
+        $x_3_2 = {7e ed 00 00 04 72 26 30 00 70 28 2f 01 00 0a 13 06}  //weight: 3, accuracy: High
+        $x_2_3 = {02 7b fe 00 00 04 20 c8 00 00 00 20 d7 00 00 00 20 e6 00 00 00 28 7e 00 00 0a 6f 86 00 00 0a}  //weight: 2, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_AgentTesla_VW_2147983424_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/AgentTesla.VW!MTB"
+        threat_id = "2147983424"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "AgentTesla"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {5b 06 02 7b ?? 00 00 04 5d 6f ?? 00 00 0a 7d ?? 00 00 04 02 06 7d ?? 00 00 04 00 07 2c 1e 07 17 2e 0d 02 7c ?? 00 00 04 28 ?? 00 00 0a 2b 0b 02 7c ?? 00 00 04 28 ?? 00 00 0a 2b 0b 02 7c ?? 00 00 04 28 ?? 00 00 0a 0d 2b 00 09 2a}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_AgentTesla_VX_2147983425_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/AgentTesla.VX!MTB"
+        threat_id = "2147983425"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "AgentTesla"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_6_1 = {09 06 08 11 04 58 1f 0f 5f 94 61 0d 07 09 6a 58 0b 02 08 11 04 6f ?? 00 00 0a 13 05 11 11}  //weight: 6, accuracy: Low
+        $x_2_2 = {11 08 1f 10 63 20 ff 00 00 00 5f d2 9c 25 17 11 08 1e 63 20 ff 00 00 00 5f d2 9c 25 18 11 08 20 ff 00 00 00 5f d2 9c 6f ?? 00 00 0a 11 11}  //weight: 2, accuracy: Low
+        $x_2_3 = {25 16 12 05 28 ?? 00 00 0a 9c 25 17 12 05 28 ?? 00 00 0a 9c 25 18 12 05 28 ?? 00 00 0a 9c 13 0a 11 11}  //weight: 2, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

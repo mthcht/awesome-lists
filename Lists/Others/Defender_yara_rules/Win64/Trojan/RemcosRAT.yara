@@ -69,3 +69,30 @@ rule Trojan_Win64_RemcosRAT_NP_2147978887_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_RemcosRAT_SD_2147983435_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/RemcosRAT.SD!MTB"
+        threat_id = "2147983435"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "RemcosRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "\\Fremskridtskvindens" ascii //weight: 1
+        $x_1_2 = "sceptering" ascii //weight: 1
+        $x_1_3 = "%Madeleine%\\dataformater\\bedragede" ascii //weight: 1
+        $x_1_4 = "\\gene\\eksamensvant.gif" ascii //weight: 1
+        $x_1_5 = "\\Indeksercere137" ascii //weight: 1
+        $x_1_6 = "Sygeplejen" ascii //weight: 1
+        $x_1_7 = "fedtlderstvlernes" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

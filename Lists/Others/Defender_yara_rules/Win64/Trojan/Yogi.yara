@@ -428,6 +428,28 @@ rule Trojan_Win64_Yogi_E_2147981156_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {48 8b 0c ca 88 81 ?? 00 00 00 b0 ?? 34 ?? 88 81 ?? 00 00 00 b0 ?? 34 ?? 88 81 ?? 00 00 00}  //weight: 20, accuracy: Low
+        $x_30_2 = {4f 8b 0c cb 4d 8b 1c 12 4c 03 d8 4f 89 9c 11 ?? 00 00 00 ff c1 4c 01 c0 49 83 c2 ?? 83 f9 ?? 76}  //weight: 30, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Yogi_E_2147981156_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Yogi.E!MTB"
+        threat_id = "2147981156"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Yogi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "15"
         strings_accuracy = "Low"
     strings:
@@ -1013,6 +1035,28 @@ rule Trojan_Win64_Yogi_GQ_2147982994_0
         $x_10_1 = {4d 33 ff 49 8b c7 49 97 49 97 0f 01 f9 48 c1 e2 20 48 0b c2 4c 8b f0 49 c7 c4 00 00 00 00 49 83 c4 01 49 83 ec 01 49 bd 00 28 6b ee 00 00 00 00 53 d9 fc 5b 0f 01 f9 48 c1 e2 20 48 0b c2 49 2b c6 49 3b c5 72}  //weight: 10, accuracy: High
         $x_1_2 = "CreateBuglyAgent" ascii //weight: 1
         $x_1_3 = "client_extension.dll" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Yogi_AJ_2147983462_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Yogi.AJ!MTB"
+        threat_id = "2147983462"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Yogi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_11_1 = {4d 8b 04 09 4c 33 c0 44 8b 1d ?? ?? ?? ?? 65 48 8b 34 25 ?? ?? ?? ?? 4e 8b 1c de 4f 89 84 0b ?? ?? ?? ?? ff c2 49 03 c2 49 83 c1}  //weight: 11, accuracy: Low
+        $x_9_2 = {41 0f b6 14 2f c1 e0 06 44 0f b6 b4 14 ?? ?? ?? ?? 44 0b f0 83 ff 02 0f 83 ?? ?? ?? ?? 83 c7 06 48 ff c5 44 89 f0 49 39 ed}  //weight: 9, accuracy: Low
     condition:
         (filesize < 20MB) and
         (all of ($x*))

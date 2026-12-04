@@ -1519,6 +1519,29 @@ rule Trojan_Win64_Lazy_AMAD_2147912887_1
         (all of ($x*))
 }
 
+rule Trojan_Win64_Lazy_AJ_2147913159_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Lazy.AJ!MTB"
+        threat_id = "2147913159"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Lazy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_4_1 = {1a 07 03 d7 ff e7 3e 32 31}  //weight: 4, accuracy: High
+        $x_6_2 = {54 49 26 08 0c c8 0c f2 22 22 66 32 f4 df 6e}  //weight: 6, accuracy: High
+        $x_10_3 = {63 6a 48 48 46 47 3c ?? 30 37 30 23 23 1a}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Lazy_AI_2147913601_0
 {
     meta:

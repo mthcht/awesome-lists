@@ -394,3 +394,30 @@ rule Ransom_Win64_LockBit_A_2147977289_0
         (all of ($x*))
 }
 
+rule Ransom_Win64_LockBit_AMTB_2147983423_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Ransom:Win64/LockBit!AMTB"
+        threat_id = "2147983423"
+        type = "Ransom"
+        platform = "Win64: Windows 64-bit platform"
+        family = "LockBit"
+        severity = "Critical"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "C:\\locker_progress.txt" ascii //weight: 1
+        $x_1_2 = "Win32_ShadowCopy.ID=\"%s\"" ascii //weight: 1
+        $x_1_3 = "README_RESTORE.txt" ascii //weight: 1
+        $x_3_4 = "%s.l0ckbit" ascii //weight: 3
+        $x_3_5 = "os arquivos .l0ckbit " ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (
+            ((2 of ($x_3_*) and 1 of ($x_1_*))) or
+            (all of ($x*))
+        )
+}
+

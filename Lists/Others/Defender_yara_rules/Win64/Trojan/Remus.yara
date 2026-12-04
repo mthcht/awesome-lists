@@ -315,6 +315,28 @@ rule Trojan_Win64_Remus_NZ_2147976949_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Remus_A_2147976968_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Remus.A!MTB"
+        threat_id = "2147976968"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Remus"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "High"
+    strings:
+        $x_30_1 = {4c 8b 04 fa 4d 89 c1 49 d1 f8 4d 31 c1 4c 89 0c fb 45 31 c0 66 90 e9}  //weight: 30, accuracy: High
+        $x_20_2 = "03GE_7Y3KQuaNfXh-DM" ascii //weight: 20
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Remus_NY_2147976974_0
 {
     meta:
@@ -961,5 +983,58 @@ rule Trojan_Win64_Remus_RA_2147983292_0
     condition:
         (filesize < 20MB) and
         (all of ($x*))
+}
+
+rule Trojan_Win64_Remus_BN_2147983436_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Remus.BN!MTB"
+        threat_id = "2147983436"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Remus"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "rMy-4NIBWyr-65YDO5pAIdduq9BSM0t9ZfX7Fvy309cXy05Jl" ascii //weight: 1
+        $x_1_2 = "PTr-dhSHLrX0XWSnrmf31s_19CbibI24WEhS5np8yKkFdxeJvphaVJQjnX" ascii //weight: 1
+        $x_1_3 = "generate code uses this module been deprecated while" ascii //weight: 1
+        $x_2_4 = "internal 2-pass ratecontrol second pass three-pass encoding" ascii //weight: 2
+        $x_1_5 = "UvJ0312eXy-C_ahfdZ1mp_Y_7Hf4BUc-gbg-RMqCTZ_C_x8l4W3vE92nnt6gSp_U" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Remus_B_2147983437_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Remus.B!MTB"
+        threat_id = "2147983437"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Remus"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "Low"
+    strings:
+        $x_30_1 = {4c 8b 04 fa 4d 89 c1 49 d1 f8 4d 31 c1 4c 89 0c fb 45 31 c0 66 90 e9 ?? ?? ?? ?? 4c 8b ?? ?? ?? ?? 00 00 4d 89 04 f9}  //weight: 30, accuracy: Low
+        $x_20_2 = "Q-A6FTFdIDoJ0b8nbOmx" ascii //weight: 20
+        $x_20_3 = "WxNcR1CuSDBgcr0xYK2I" ascii //weight: 20
+        $x_20_4 = "G6PriO2leh6TxN1uQQeP" ascii //weight: 20
+    condition:
+        (filesize < 20MB) and
+        (
+            ((3 of ($x_20_*))) or
+            ((1 of ($x_30_*) and 1 of ($x_20_*))) or
+            (all of ($x*))
+        )
 }
 

@@ -321,3 +321,28 @@ rule Trojan_MSIL_Donut_MK_2147964741_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Donut_AMTB_2147983422_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Donut!AMTB"
+        threat_id = "2147983422"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Donut"
+        severity = "Critical"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "StealCreditCards" ascii //weight: 1
+        $x_1_2 = "CreateVictimZip" ascii //weight: 1
+        $x_1_3 = "StealSessionCookies" ascii //weight: 1
+        $x_1_4 = "StealAllPasswords" ascii //weight: 1
+        $x_1_5 = "StealerClient" ascii //weight: 1
+        $x_1_6 = "StealDownloadsHistory" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

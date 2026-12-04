@@ -187,3 +187,24 @@ rule Trojan_Win64_Coins_AQ_2147981335_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Coins_AU_2147983464_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Coins.AU!MTB"
+        threat_id = "2147983464"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Coins"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {31 c0 48 39 c7 74 ?? 8a 8c 05 ?? ?? ?? ?? 32 0c 03 41 88 0c 07 48 ff c0 eb}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

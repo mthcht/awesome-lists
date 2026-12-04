@@ -17354,3 +17354,29 @@ rule Trojan_Win32_ClickFix_JH8_2147983202_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_ClickFix_PO_2147983484_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ClickFix.PO!MTB"
+        threat_id = "2147983484"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ClickFix"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "11"
+        strings_accuracy = "High"
+    strings:
+        $x_6_1 = "powershell" wide //weight: 6
+        $x_1_2 = "$env:TEMP" wide //weight: 1
+        $x_1_3 = "[Net.WebClient]" wide //weight: 1
+        $x_1_4 = "Unblock-File" wide //weight: 1
+        $x_1_5 = "-ep bypass -c" wide //weight: 1
+        $x_1_6 = "SEE_MASK_NOZONECHECKS=1" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

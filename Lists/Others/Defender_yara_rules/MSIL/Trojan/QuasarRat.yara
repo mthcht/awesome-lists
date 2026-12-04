@@ -897,3 +897,32 @@ rule Trojan_MSIL_QuasarRat_PA_2147972927_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_QuasarRat_AQ_2147983483_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/QuasarRat.AQ!MTB"
+        threat_id = "2147983483"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "QuasarRat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = {0b 07 2d 02 de 22 07 06 6f ?? 00 00 0a 2c 08 07 06 16 6f ?? 00 00 0a de 0a 07 2c 06 07 6f}  //weight: 1, accuracy: Low
+        $x_2_2 = {2d 0f 06 28 ?? 00 00 0a 2d 07 06 28 ?? 00 00 0a 26 7e ?? 00 00 04 28 ?? 00 00 0a 0b 28 ?? 00 00 0a 28 ?? 00 00 0a 0c 07 08 1b 28 ?? 00 00 0a 2c 08 02 28}  //weight: 2, accuracy: Low
+        $x_1_3 = "KillProcessCommand" ascii //weight: 1
+        $x_1_4 = "StartProcessCommand" ascii //weight: 1
+        $x_1_5 = "ElevateCommand" ascii //weight: 1
+        $x_1_6 = "RefreshCommand" ascii //weight: 1
+        $x_1_7 = "MONITOR_POWER_OFF" ascii //weight: 1
+        $x_1_8 = "MONITOR_POWER_ON" ascii //weight: 1
+        $x_1_9 = "get_KEEP_ALIVE_INTERVAL" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
