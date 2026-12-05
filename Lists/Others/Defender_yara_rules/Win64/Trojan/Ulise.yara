@@ -844,3 +844,30 @@ rule Trojan_Win64_Ulise_MKC_2147983214_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Ulise_AR_2147983564_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Ulise.AR!MTB"
+        threat_id = "2147983564"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Ulise"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "29"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = {30 04 00 40 00 00 00 03 00 00 11 1f 1a 28}  //weight: 2, accuracy: High
+        $x_6_2 = "/..%252f..%252f..%252fwindows/win.ini" ascii //weight: 6
+        $x_4_3 = "/uploads/payload.exe" ascii //weight: 4
+        $x_8_4 = "HIJACK: hosts OK" ascii //weight: 8
+        $x_3_5 = "STEALTH: Explorer suspended" ascii //weight: 3
+        $x_1_6 = "<UsbSpreadLoop>b__b" ascii //weight: 1
+        $x_5_7 = "message_id\":\\d+.*?\"chat\":\\{\"id\":(-?\\d+)" ascii //weight: 5
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

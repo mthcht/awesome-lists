@@ -3781,6 +3781,33 @@ rule Trojan_MSIL_Stealer_KK_2147970613_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Stealer_KK_2147970613_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Stealer.KK!MTB"
+        threat_id = "2147970613"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Stealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "28"
+        strings_accuracy = "High"
+    strings:
+        $x_7_1 = "GetTable_MessagingAndVaults" ascii //weight: 7
+        $x_6_2 = "GatherPriorityCatalog" ascii //weight: 6
+        $x_5_3 = "SynchronizeCatalogBatched" ascii //weight: 5
+        $x_4_4 = "PostJsonStream" ascii //weight: 4
+        $x_3_5 = "X-P7-Token" wide //weight: 3
+        $x_2_6 = "%APPDATA%\\Exodus\\exodus.wallet" wide //weight: 2
+        $x_1_7 = "encoded_data" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_Stealer_D_2147971773_0
 {
     meta:

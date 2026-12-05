@@ -18,8 +18,10 @@ rule Trojan_Win32_RegPersis_B_2147955909_0
         $x_1_3 = ".Substring($" wide //weight: 1
         $x_1_4 = "split" wide //weight: 1
         $x_1_5 = "-join" wide //weight: 1
+        $n_100_6 = "Workspace\\Work\\svom-license-analysis" wide //weight: -100
     condition:
         (filesize < 20MB) and
+        (not (any of ($n*))) and
         (all of ($x*))
 }
 

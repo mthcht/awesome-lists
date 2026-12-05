@@ -552,3 +552,25 @@ rule Trojan_Win64_SalatStealer_LMX_2147982922_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_SalatStealer_AR_2147983567_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/SalatStealer.AR!MTB"
+        threat_id = "2147983567"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "SalatStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "15"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {48 8b cb 4c 8d 8c 24 b0 00 00 00 41 b8 04 00 00 00 48 8b d5 ff 15}  //weight: 5, accuracy: High
+        $x_10_2 = {41 0f b6 ca 44 6b c1 ?? 48 8b c8 83 e1 1f 81 c2 ?? ?? ?? ?? 89 54 24 28 0f b6 14 0f 41 80 e8 ?? 41 2a d0 43 30 14 0b 44 8b d0 85 c0}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

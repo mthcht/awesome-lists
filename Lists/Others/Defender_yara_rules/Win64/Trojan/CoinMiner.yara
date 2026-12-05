@@ -564,6 +564,32 @@ rule Trojan_Win64_CoinMiner_EN_2147851463_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_CoinMiner_EN_2147851463_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/CoinMiner.EN!MTB"
+        threat_id = "2147851463"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "CoinMiner"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Internet Settings\\ZoneMap" ascii //weight: 1
+        $x_1_2 = "WinHttpOpenRequest" ascii //weight: 1
+        $x_1_3 = "ChromeUpdateState.dat" ascii //weight: 1
+        $x_2_4 = "version\":\"131.0.6778.%d\",\"state\":\"idle\",\"last_check\":%lld,\"checks\":%lu,\"cpu\":%d" ascii //weight: 2
+        $x_1_5 = "IsProcessorFeaturePresent" ascii //weight: 1
+        $x_1_6 = "AppData\\Roaming" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_CoinMiner_PABA_2147890330_0
 {
     meta:

@@ -112113,3 +112113,25 @@ rule Trojan_MSIL_AgentTesla_VX_2147983425_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_AgentTesla_MDC_2147983571_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/AgentTesla.MDC!MTB"
+        threat_id = "2147983571"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "AgentTesla"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "2"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "69 74 27 6C 6C 20 63 75 72 65 20 79 6F 75 72 20 62 72 61 69 6E 20 72 6F 74 20 66 6F 72 65 76 65 72" wide //weight: 1
+        $x_1_2 = {46 00 6f 00 67 00 43 00 61 00 74 00 63 00 68 00 65 00 72}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

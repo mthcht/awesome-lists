@@ -2673,6 +2673,30 @@ rule Trojan_Win64_Zusy_KK_2147946085_8
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "26"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {42 8a 04 2f 88 44 24 2e 45 31 ff 44 8a 64 24 2e 41 30 ec 41 0f 98 c7 49 ff c7 48 8b 03 4c 29 f0 49 39 c7 77}  //weight: 20, accuracy: High
+        $x_3_2 = "loadpe (self-hollow, no drop)" ascii //weight: 3
+        $x_2_3 = "pe_stub_spawn.log" ascii //weight: 2
+        $x_1_4 = "pe_stub_fail.log" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Zusy_KK_2147946085_9
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Zusy.KK!MTB"
+        threat_id = "2147946085"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Zusy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "15"
         strings_accuracy = "High"
     strings:
@@ -2686,7 +2710,7 @@ rule Trojan_Win64_Zusy_KK_2147946085_8
         (all of ($x*))
 }
 
-rule Trojan_Win64_Zusy_KK_2147946085_9
+rule Trojan_Win64_Zusy_KK_2147946085_10
 {
     meta:
         author = "defender2yara"
@@ -2709,7 +2733,7 @@ rule Trojan_Win64_Zusy_KK_2147946085_9
         (all of ($x*))
 }
 
-rule Trojan_Win64_Zusy_KK_2147946085_10
+rule Trojan_Win64_Zusy_KK_2147946085_11
 {
     meta:
         author = "defender2yara"
@@ -2731,7 +2755,7 @@ rule Trojan_Win64_Zusy_KK_2147946085_10
         (all of ($x*))
 }
 
-rule Trojan_Win64_Zusy_KK_2147946085_11
+rule Trojan_Win64_Zusy_KK_2147946085_12
 {
     meta:
         author = "defender2yara"
@@ -2754,7 +2778,7 @@ rule Trojan_Win64_Zusy_KK_2147946085_11
         (all of ($x*))
 }
 
-rule Trojan_Win64_Zusy_KK_2147946085_12
+rule Trojan_Win64_Zusy_KK_2147946085_13
 {
     meta:
         author = "defender2yara"
@@ -2779,7 +2803,7 @@ rule Trojan_Win64_Zusy_KK_2147946085_12
         (all of ($x*))
 }
 
-rule Trojan_Win64_Zusy_KK_2147946085_13
+rule Trojan_Win64_Zusy_KK_2147946085_14
 {
     meta:
         author = "defender2yara"
@@ -2808,7 +2832,7 @@ rule Trojan_Win64_Zusy_KK_2147946085_13
         )
 }
 
-rule Trojan_Win64_Zusy_KK_2147946085_14
+rule Trojan_Win64_Zusy_KK_2147946085_15
 {
     meta:
         author = "defender2yara"

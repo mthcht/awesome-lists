@@ -1011,6 +1011,27 @@ rule Trojan_MSIL_Noon_AI_2147982928_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {11 06 11 04 6f ?? 00 00 0a 7d ?? 00 00 04 38 ?? ff ff ff 04 7c ?? 00 00 04 28 ?? 00 00 0a 38 ?? 00 00 00 38 ?? 00 00 00 38 ?? ff ff ff 38 ?? ff ff ff 03 11 00 19 5a 59 13 01}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Noon_AI_2147982928_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Noon.AI!MTB"
+        threat_id = "2147982928"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Noon"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "20"
         strings_accuracy = "Low"
     strings:
