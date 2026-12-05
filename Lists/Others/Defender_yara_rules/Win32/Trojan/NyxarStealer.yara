@@ -10,6 +10,29 @@ rule Trojan_Win32_NyxarStealer_2147983234_0
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "query" wide //weight: 10
+        $x_10_2 = "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\Run" wide //weight: 10
+        $x_10_3 = "/v WindowsUpdateCache" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_NyxarStealer_2147983234_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/NyxarStealer!atmn"
+        threat_id = "2147983234"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "NyxarStealer"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
         threshold = "50"
         strings_accuracy = "High"
     strings:
@@ -23,7 +46,7 @@ rule Trojan_Win32_NyxarStealer_2147983234_0
         (all of ($x*))
 }
 
-rule Trojan_Win32_NyxarStealer_2147983234_1
+rule Trojan_Win32_NyxarStealer_2147983234_2
 {
     meta:
         author = "defender2yara"
@@ -50,7 +73,7 @@ rule Trojan_Win32_NyxarStealer_2147983234_1
         (all of ($x*))
 }
 
-rule Trojan_Win32_NyxarStealer_2147983234_2
+rule Trojan_Win32_NyxarStealer_2147983234_3
 {
     meta:
         author = "defender2yara"

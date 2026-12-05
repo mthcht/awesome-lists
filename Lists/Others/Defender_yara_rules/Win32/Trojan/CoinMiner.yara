@@ -3541,6 +3541,32 @@ rule Trojan_Win32_CoinMiner_2147982760_1
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "60"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "powershell.exe" wide //weight: 10
+        $x_10_2 = "-NoProfile" wide //weight: 10
+        $x_10_3 = "-NonInteractive" wide //weight: 10
+        $x_10_4 = "-WindowStyle Hidden" wide //weight: 10
+        $x_10_5 = "Set-MpPreference" wide //weight: 10
+        $x_10_6 = "://tools.lumma.cy/" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_CoinMiner_2147982760_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/CoinMiner!atmn"
+        threat_id = "2147982760"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "CoinMiner"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
         threshold = "50"
         strings_accuracy = "Low"
     strings:
@@ -3554,7 +3580,7 @@ rule Trojan_Win32_CoinMiner_2147982760_1
         (all of ($x*))
 }
 
-rule Trojan_Win32_CoinMiner_2147982760_2
+rule Trojan_Win32_CoinMiner_2147982760_3
 {
     meta:
         author = "defender2yara"
@@ -3581,7 +3607,7 @@ rule Trojan_Win32_CoinMiner_2147982760_2
         (all of ($x*))
 }
 
-rule Trojan_Win32_CoinMiner_2147982760_3
+rule Trojan_Win32_CoinMiner_2147982760_4
 {
     meta:
         author = "defender2yara"
@@ -3611,7 +3637,7 @@ rule Trojan_Win32_CoinMiner_2147982760_3
         (all of ($x*))
 }
 
-rule Trojan_Win32_CoinMiner_2147982760_4
+rule Trojan_Win32_CoinMiner_2147982760_5
 {
     meta:
         author = "defender2yara"

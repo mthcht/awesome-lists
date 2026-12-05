@@ -1003,6 +1003,38 @@ rule Trojan_Win32_SalatStealer_2147982759_2
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "powershell" wide //weight: 10
+        $x_10_2 = "-NoProfile" wide //weight: 10
+        $x_10_3 = "-ExecutionPolicy Bypass" wide //weight: 10
+        $x_2_4 = "[IO.File]::ReadAllText(" wide //weight: 2
+        $x_2_5 = "ir*m" wide //weight: 2
+        $x_3_6 = {5c 00 41 00 70 00 70 00 44 00 61 00 74 00 61 00 5c 00 4c 00 6f 00 63 00 61 00 6c 00 5c 00 54 00 65 00 6d 00 70 00 5c 00 [0-11] 5c 00 73 00 66 00 5f 00 65 00 6d 00 62 00 65 00 64 00 64 00 65 00 64 00 2e 00 62 00 36 00 34 00}  //weight: 3, accuracy: Low
+        $x_3_7 = ".reunionstream.cc/cinstall.ps1" wide //weight: 3
+        $x_3_8 = ".fasterflogging.cc/install.ps1" wide //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (
+            ((3 of ($x_10_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_3_*))) or
+            (all of ($x*))
+        )
+}
+
+rule Trojan_Win32_SalatStealer_2147982759_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/SalatStealer!atmn"
+        threat_id = "2147982759"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "SalatStealer"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
         threshold = "100"
         strings_accuracy = "High"
     strings:

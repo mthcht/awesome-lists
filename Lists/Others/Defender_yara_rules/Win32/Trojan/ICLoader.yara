@@ -2881,7 +2881,7 @@ rule Trojan_Win32_ICLoader_GP_2147977769_1
         threshold = "4"
         strings_accuracy = "Low"
     strings:
-        $x_4_1 = {72 44 6c 50 74 53 cd e6 d7 7b 0b 2a 01 00 00 00 ?? ?? ?? 00 ?? ?? ?? 00 00 be 0a 00 48 0c 13 49 f9 19 6c}  //weight: 4, accuracy: Low
+        $x_4_1 = {72 44 6c 50 74 53 cd e6 d7 7b 0b 2a 01 00 00 00 ?? ?? ?? 00 ?? ?? ?? 00 00 be 0a 00 0a c4 7a 0c ba 93 6c}  //weight: 4, accuracy: Low
     condition:
         (filesize < 20MB) and
         (all of ($x*))
@@ -2902,7 +2902,7 @@ rule Trojan_Win32_ICLoader_GP_2147977769_2
         threshold = "4"
         strings_accuracy = "Low"
     strings:
-        $x_4_1 = {72 44 6c 50 74 53 cd e6 d7 7b 0b 2a 01 00 00 00 ?? ?? ?? 00 ?? ?? ?? 00 00 be 0a 00 4a 61 f0 30 95 da 6c}  //weight: 4, accuracy: Low
+        $x_4_1 = {72 44 6c 50 74 53 cd e6 d7 7b 0b 2a 01 00 00 00 ?? ?? ?? 00 ?? ?? ?? 00 00 be 0a 00 48 0c 13 49 f9 19 6c}  //weight: 4, accuracy: Low
     condition:
         (filesize < 20MB) and
         (all of ($x*))
@@ -2923,7 +2923,7 @@ rule Trojan_Win32_ICLoader_GP_2147977769_3
         threshold = "4"
         strings_accuracy = "Low"
     strings:
-        $x_4_1 = {72 44 6c 50 74 53 cd e6 d7 7b 0b 2a 01 00 00 00 ?? ?? ?? 00 ?? ?? ?? 00 00 be 0a 00 5f 84 1b bd d3 6b 6c}  //weight: 4, accuracy: Low
+        $x_4_1 = {72 44 6c 50 74 53 cd e6 d7 7b 0b 2a 01 00 00 00 ?? ?? ?? 00 ?? ?? ?? 00 00 be 0a 00 4a 61 f0 30 95 da 6c}  //weight: 4, accuracy: Low
     condition:
         (filesize < 20MB) and
         (all of ($x*))
@@ -2944,7 +2944,7 @@ rule Trojan_Win32_ICLoader_GP_2147977769_4
         threshold = "4"
         strings_accuracy = "Low"
     strings:
-        $x_4_1 = {72 44 6c 50 74 53 cd e6 d7 7b 0b 2a 01 00 00 00 ?? ?? ?? 00 ?? ?? ?? 00 00 be 0a 00 aa 6f 67 4c ae cd 6c}  //weight: 4, accuracy: Low
+        $x_4_1 = {72 44 6c 50 74 53 cd e6 d7 7b 0b 2a 01 00 00 00 ?? ?? ?? 00 ?? ?? ?? 00 00 be 0a 00 5f 84 1b bd d3 6b 6c}  //weight: 4, accuracy: Low
     condition:
         (filesize < 20MB) and
         (all of ($x*))
@@ -2965,7 +2965,7 @@ rule Trojan_Win32_ICLoader_GP_2147977769_5
         threshold = "4"
         strings_accuracy = "Low"
     strings:
-        $x_4_1 = {72 44 6c 50 74 53 cd e6 d7 7b 0b 2a 01 00 00 00 ?? ?? ?? 00 ?? ?? ?? 00 00 be 0a 00 c7 14 e4 06 5b 9f 6c}  //weight: 4, accuracy: Low
+        $x_4_1 = {72 44 6c 50 74 53 cd e6 d7 7b 0b 2a 01 00 00 00 ?? ?? ?? 00 ?? ?? ?? 00 00 be 0a 00 aa 6f 67 4c ae cd 6c}  //weight: 4, accuracy: Low
     condition:
         (filesize < 20MB) and
         (all of ($x*))
@@ -2986,13 +2986,34 @@ rule Trojan_Win32_ICLoader_GP_2147977769_6
         threshold = "4"
         strings_accuracy = "Low"
     strings:
-        $x_4_1 = {72 44 6c 50 74 53 cd e6 d7 7b 0b 2a 01 00 00 00 ?? ?? ?? 00 ?? ?? ?? 00 00 be 0a 00 fb b6 ae 02 12 9a 6c}  //weight: 4, accuracy: Low
+        $x_4_1 = {72 44 6c 50 74 53 cd e6 d7 7b 0b 2a 01 00 00 00 ?? ?? ?? 00 ?? ?? ?? 00 00 be 0a 00 c7 14 e4 06 5b 9f 6c}  //weight: 4, accuracy: Low
     condition:
         (filesize < 20MB) and
         (all of ($x*))
 }
 
 rule Trojan_Win32_ICLoader_GP_2147977769_7
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ICLoader.GP!MTB"
+        threat_id = "2147977769"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ICLoader"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "4"
+        strings_accuracy = "Low"
+    strings:
+        $x_4_1 = {72 44 6c 50 74 53 cd e6 d7 7b 0b 2a 01 00 00 00 ?? ?? ?? 00 ?? ?? ?? 00 00 be 0a 00 fb b6 ae 02 12 9a 6c}  //weight: 4, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_ICLoader_GP_2147977769_8
 {
     meta:
         author = "defender2yara"
@@ -3014,7 +3035,7 @@ rule Trojan_Win32_ICLoader_GP_2147977769_7
         (1 of ($x*))
 }
 
-rule Trojan_Win32_ICLoader_GP_2147977769_8
+rule Trojan_Win32_ICLoader_GP_2147977769_9
 {
     meta:
         author = "defender2yara"
@@ -3036,7 +3057,7 @@ rule Trojan_Win32_ICLoader_GP_2147977769_8
         (1 of ($x*))
 }
 
-rule Trojan_Win32_ICLoader_GP_2147977769_9
+rule Trojan_Win32_ICLoader_GP_2147977769_10
 {
     meta:
         author = "defender2yara"
@@ -3058,7 +3079,7 @@ rule Trojan_Win32_ICLoader_GP_2147977769_9
         (1 of ($x*))
 }
 
-rule Trojan_Win32_ICLoader_GP_2147977769_10
+rule Trojan_Win32_ICLoader_GP_2147977769_11
 {
     meta:
         author = "defender2yara"

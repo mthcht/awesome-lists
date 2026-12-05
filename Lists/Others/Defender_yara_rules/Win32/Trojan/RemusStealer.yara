@@ -58,6 +58,31 @@ rule Trojan_Win32_RemusStealer_2147978811_0
         family = "RemusStealer"
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "C:\\Program Files\\" wide //weight: 10
+        $x_10_2 = ".exe" wide //weight: 10
+        $x_10_3 = "/installed" wide //weight: 10
+        $x_10_4 = "/no-decoy" wide //weight: 10
+        $x_10_5 = "/silent" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_RemusStealer_2147978811_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/RemusStealer!atmn"
+        threat_id = "2147978811"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "RemusStealer"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_PEHSTR"
         threshold = "4"
         strings_accuracy = "High"
@@ -71,7 +96,7 @@ rule Trojan_Win32_RemusStealer_2147978811_0
         (all of ($x*))
 }
 
-rule Trojan_Win32_RemusStealer_2147978811_1
+rule Trojan_Win32_RemusStealer_2147978811_2
 {
     meta:
         author = "defender2yara"

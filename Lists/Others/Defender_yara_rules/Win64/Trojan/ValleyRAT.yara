@@ -1209,3 +1209,70 @@ rule Trojan_Win64_ValleyRAT_DG_2147983079_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_ValleyRAT_EG_2147983595_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ValleyRAT.EG!MTB"
+        threat_id = "2147983595"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ValleyRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = {63 00 75 00 72 00 6c 00 2e 00 65 00 78 00 65 00 00 00 2d 00 4c 00 20 00 2d 00 73 00 20 00 2d 00 6f 00 00 00 00 00 22 00 25 00 73 00 5c 00 63 00 75 00 72 00 6c 00 2e 00 65 00 78 00 65 00 22 00 20 00 25 00 73 00 20 00 22 00 25 00 73 00 22 00 20 00 22 00 25 00 73 00 22 00 00 00 00 00 5c 00 62 00 69 00 74 00 73 00 61 00 64 00 6d 00 69 00 6e 00 2e 00 65 00 78 00 65}  //weight: 3, accuracy: High
+        $x_2_2 = {22 00 25 00 73 00 5c 00 63 00 65 00 72 00 74 00 75 00 74 00 69 00 6c 00 2e 00 65 00 78 00 65 00 22 00 20 00 2d 00 75 00 72 00 6c 00 63 00 61 00 63 00 68 00 65 00 20 00 2d 00 73 00 70 00 6c 00 69 00 74 00 20 00 2d 00 66}  //weight: 2, accuracy: High
+        $x_1_3 = {2f 00 6e 00 6f 00 72 00 65 00 73 00 74 00 61 00 72 00 74 00 00 00 00 00 25 00 73 00 25 00 75 00 2e 00 63 00 6d 00 64 00 00 00 00 00 25 00 73 00 5c 00 63 00 6d 00 64 00 2e 00 65 00 78 00 65}  //weight: 1, accuracy: High
+        $x_1_4 = "Microsoft.VC80.ATL.manifest\\Release\\Microsoft.VC80.ATL.manifest.pdb" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_ValleyRAT_FG_2147983596_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ValleyRAT.FG!MTB"
+        threat_id = "2147983596"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ValleyRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = {49 6e 76 6f 6b 65 4d 61 69 6e 56 69 61 43 52 54 00 22 4d 61 69 6e 20 49 6e 76 6f 6b 65 64 2e 22 00 02 46 69 6c 65 4e 61 6d 65}  //weight: 5, accuracy: High
+        $x_2_2 = "Microsoft.VC80.ATL.manifest\\Release\\Microsoft.VC80.ATL.manifest.pdb" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_ValleyRAT_HG_2147983597_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ValleyRAT.HG!MTB"
+        threat_id = "2147983597"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ValleyRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_7_1 = "F:\\dd\\vctools\\vc7libs\\ship\\atlmfc\\src\\mfc\\Microsoft.VC80.ATL.manifest\\Release\\Microsoft.VC80.ATL.manifest.pdb" ascii //weight: 7
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

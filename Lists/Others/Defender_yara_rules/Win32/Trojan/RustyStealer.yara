@@ -76,6 +76,32 @@ rule Trojan_Win32_RustyStealer_2147978812_1
         family = "RustyStealer"
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "60"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "powershell.exe" wide //weight: 10
+        $x_10_2 = "-NoProfile" wide //weight: 10
+        $x_10_3 = "-NonInteractive" wide //weight: 10
+        $x_10_4 = "-ExecutionPolicy Bypass" wide //weight: 10
+        $x_10_5 = "-WindowStyle Hidden" wide //weight: 10
+        $x_10_6 = {2d 00 46 00 69 00 6c 00 65 00 20 00 [0-29] 5c 00 41 00 70 00 70 00 44 00 61 00 74 00 61 00 5c 00 4c 00 6f 00 63 00 61 00 6c 00 5c 00 [0-5] 5c 00 61 00 64 00 64 00 5f 00 65 00 78 00 63 00 6c 00 2e 00 70 00 73 00 31 00}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_RustyStealer_2147978812_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/RustyStealer!atmn"
+        threat_id = "2147978812"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "RustyStealer"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_PEHSTR"
         threshold = "2"
         strings_accuracy = "High"
@@ -87,7 +113,7 @@ rule Trojan_Win32_RustyStealer_2147978812_1
         (all of ($x*))
 }
 
-rule Trojan_Win32_RustyStealer_2147978812_2
+rule Trojan_Win32_RustyStealer_2147978812_3
 {
     meta:
         author = "defender2yara"

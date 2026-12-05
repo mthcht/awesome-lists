@@ -595,6 +595,40 @@ rule Trojan_Win32_RiseProStealer_2147983007_1
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "22"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "/c copy" wide //weight: 10
+        $x_10_2 = "369580\\Z" wide //weight: 10
+        $x_2_3 = "/b Massachusetts" wide //weight: 2
+        $x_2_4 = "Radius" wide //weight: 2
+        $x_2_5 = "Dental" wide //weight: 2
+        $x_2_6 = "Vendor" wide //weight: 2
+        $x_2_7 = "Fighting" wide //weight: 2
+        $x_2_8 = "Stockings" wide //weight: 2
+        $x_2_9 = "Convenience" wide //weight: 2
+        $x_2_10 = "Outreach" wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_10_*) and 6 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_2_*))) or
+            (all of ($x*))
+        )
+}
+
+rule Trojan_Win32_RiseProStealer_2147983007_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/RiseProStealer!atmn"
+        threat_id = "2147983007"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "RiseProStealer"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
         threshold = "60"
         strings_accuracy = "Low"
     strings:

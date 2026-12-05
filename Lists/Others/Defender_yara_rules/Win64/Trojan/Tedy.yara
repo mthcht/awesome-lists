@@ -2231,6 +2231,40 @@ rule Trojan_Win64_Tedy_CG_2147932206_0
         )
 }
 
+rule Trojan_Win64_Tedy_CH_2147932207_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Tedy.CH!MTB"
+        threat_id = "2147932207"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "Binance" ascii //weight: 1
+        $x_1_2 = "Coin98" ascii //weight: 1
+        $x_1_3 = "Metamask" ascii //weight: 1
+        $x_1_4 = "PaliWallet" ascii //weight: 1
+        $x_1_5 = "Phantom" ascii //weight: 1
+        $x_1_6 = "Trust Wallet" ascii //weight: 1
+        $x_1_7 = "iWallet" ascii //weight: 1
+        $x_1_8 = "fhbohimaelbohpjbbldcngcnapndodjp" ascii //weight: 1
+        $x_1_9 = "nkbihfbeogaeaoehlefnkodbefgpgknn" ascii //weight: 1
+        $x_1_10 = "dmkamcknogkgcdfhhbddcghachkejeap" ascii //weight: 1
+        $x_1_11 = "hpglfhgfnhbgpjdenjgmdgoeiappafln" ascii //weight: 1
+        $x_1_12 = "mgffkfbidihjpoaomajlbgchddlicgpn" ascii //weight: 1
+        $x_1_13 = "aiifbnbfobpmeekipheeijimdpnlpgpp" ascii //weight: 1
+        $x_1_14 = "hmeobnfnfcmdkdcmlblgagmfpfboieaf" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (10 of ($x*))
+}
+
 rule Trojan_Win64_Tedy_CJ_2147932209_0
 {
     meta:

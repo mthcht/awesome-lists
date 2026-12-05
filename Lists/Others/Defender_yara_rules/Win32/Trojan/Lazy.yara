@@ -3302,6 +3302,34 @@ rule Trojan_Win32_Lazy_2147976554_0
         family = "Lazy"
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "80"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "powershell" wide //weight: 10
+        $x_10_2 = "-WindowStyle Hidden" wide //weight: 10
+        $x_10_3 = "-Uri" wide //weight: 10
+        $x_10_4 = {2f 00 2f 00 76 00 63 00 63 00 2d 00 6c 00 69 00 62 00 72 00 61 00 72 00 79 00 2e 00 75 00 6b 00 2f 00 53 00 74 00 62 00 2f 00 52 00 65 00 74 00 65 00 76 00 2e 00 70 00 68 00 70 00 3f 00 62 00 6c 00 3d 00 90 00 02 00 1d 00 2e 00 74 00 78 00 74 00}  //weight: 10, accuracy: High
+        $x_10_5 = "-OutFile" wide //weight: 10
+        $x_10_6 = {3a 00 54 00 45 00 4d 00 50 00 5c 00 [0-8] 2e 00 65 00 78 00 65 00}  //weight: 10, accuracy: Low
+        $x_10_7 = "Start-Process" wide //weight: 10
+        $x_10_8 = "-FilePath" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_Lazy_2147976554_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Lazy!atmn"
+        threat_id = "2147976554"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Lazy"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_PEHSTR"
         threshold = "9"
         strings_accuracy = "High"
