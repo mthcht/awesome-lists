@@ -328,6 +328,7 @@ I regularly update most of these lists after each tool i analyze in my [detectio
   - [cybergordon (URL reputation check)](https://cybergordon.com/)
   - [threatminer](https://www.threatminer.org/)
   - [urlscan](https://urlscan.io/)
+  - [AWS IP Ranges Cloud Security MCP](https://github.com/theluckystrike/aws-ip-ranges-cloud-security-mcp)
   - [Apptotal (apps and extensions analysis)](https://apptotal.io/)
   - [urlquery](http://urlquery.net/)
   - [cloudfare scanner](https://radar.cloudflare.com/)
