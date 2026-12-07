@@ -327,6 +327,29 @@ rule Trojan_MSIL_Xworm_EM_2147953695_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Xworm_EM_2147953695_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Xworm.EM!MTB"
+        threat_id = "2147953695"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Xworm"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "Low"
+    strings:
+        $x_4_1 = {0a 13 0f 11 0f 17 6f ?? 00 00 0a 11 0f 18 6f ?? 00 00 0a 11 0f 11 09 6f ?? 00 00 0a 11 0f 11 04 6f ?? 00 00 0a 11 0f 6f ?? 00 00 0a 13 10 11 10 11 07 16 11 07 8e 69 6f ?? 00 00 0a 13 0e de 0c}  //weight: 4, accuracy: Low
+        $x_2_2 = {11 13 11 14 16 11 15 6f ?? 00 00 0a 11 12 11 14 16 11 14 8e 69 6f ?? 00 00 0a 25 13 15 16 30 e0 11 17 11 13 6f ?? 00 00 0a 7d ?? 00 00 04 de 0c}  //weight: 2, accuracy: Low
+        $x_1_3 = "CreateDecryptor" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_Xworm_PGXW_2147954424_0
 {
     meta:

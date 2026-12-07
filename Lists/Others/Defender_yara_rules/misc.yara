@@ -597,12 +597,12 @@ rule _PseudoThreat_c000085d_0
         )
 }
 
-rule _PseudoThreat_c00008ff_0
+rule _PseudoThreat_c0000900_0
 {
     meta:
         author = "defender2yara"
-        detection_name = "!PseudoThreat_c00008ff"
-        threat_id = "3221227775"
+        detection_name = "!PseudoThreat_c0000900"
+        threat_id = "3221227776"
         severity = "Critical"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "1"
@@ -614,12 +614,12 @@ rule _PseudoThreat_c00008ff_0
         (all of ($x*))
 }
 
-rule _PseudoThreat_c000091c_0
+rule _PseudoThreat_c000091e_0
 {
     meta:
         author = "defender2yara"
-        detection_name = "!PseudoThreat_c000091c"
-        threat_id = "3221227804"
+        detection_name = "!PseudoThreat_c000091e"
+        threat_id = "3221227806"
         severity = "Critical"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "1"
@@ -631,12 +631,12 @@ rule _PseudoThreat_c000091c_0
         (all of ($x*))
 }
 
-rule _PseudoThreat_c000099a_0
+rule _PseudoThreat_c000099d_0
 {
     meta:
         author = "defender2yara"
-        detection_name = "!PseudoThreat_c000099a"
-        threat_id = "3221227930"
+        detection_name = "!PseudoThreat_c000099d"
+        threat_id = "3221227933"
         severity = "6"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "1"
@@ -648,12 +648,12 @@ rule _PseudoThreat_c000099a_0
         (all of ($x*))
 }
 
-rule _PseudoThreat_c00009b3_0
+rule _PseudoThreat_c00009b6_0
 {
     meta:
         author = "defender2yara"
-        detection_name = "!PseudoThreat_c00009b3"
-        threat_id = "3221227955"
+        detection_name = "!PseudoThreat_c00009b6"
+        threat_id = "3221227958"
         severity = "6"
         signature_type = "SIGNATURE_TYPE_MACHOHSTR_EXT"
         threshold = "9"
@@ -675,12 +675,12 @@ rule _PseudoThreat_c00009b3_0
         (9 of ($x*))
 }
 
-rule _PseudoThreat_c00009b7_0
+rule _PseudoThreat_c00009ba_0
 {
     meta:
         author = "defender2yara"
-        detection_name = "!PseudoThreat_c00009b7"
-        threat_id = "3221227959"
+        detection_name = "!PseudoThreat_c00009ba"
+        threat_id = "3221227962"
         severity = "6"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "2"
@@ -694,12 +694,12 @@ rule _PseudoThreat_c00009b7_0
         (2 of ($x*))
 }
 
-rule _PseudoThreat_c0000aa4_0
+rule _PseudoThreat_c0000aaa_0
 {
     meta:
         author = "defender2yara"
-        detection_name = "!PseudoThreat_c0000aa4"
-        threat_id = "3221228196"
+        detection_name = "!PseudoThreat_c0000aaa"
+        threat_id = "3221228202"
         severity = "7"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "3"

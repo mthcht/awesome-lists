@@ -1647,6 +1647,28 @@ rule Trojan_Win64_CryptInject_AC_2147900335_1
         (all of ($x*))
 }
 
+rule Trojan_Win64_CryptInject_AC_2147900335_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/CryptInject.AC!MTB"
+        threat_id = "2147900335"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "CryptInject"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "3"
+        strings_accuracy = "Low"
+    strings:
+        $x_2_1 = {41 b5 09 44 8d 73 01 4c 63 d8 85 c0 74 14 8b c3 45 85 db 7e 0d 44 30 6c 05 b0 49 03 c6 49 3b c3 7c f3}  //weight: 2, accuracy: High
+        $x_1_2 = {4c 63 d8 85 c0 74 18 48 8b c3 45 85 db 7e 10 44 30 ac 05 ?? ?? ?? ?? 49 03 c6 49 3b c3}  //weight: 1, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_CryptInject_ZT_2147900339_0
 {
     meta:
