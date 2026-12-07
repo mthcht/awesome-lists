@@ -413,3 +413,28 @@ rule Trojan_MSIL_LockScreen_MKA_2147976907_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_LockScreen_A_2147983622_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/LockScreen.A!MTB"
+        threat_id = "2147983622"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "LockScreen"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "14"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {00 1f 0d 02 07 6f 14 00 00 0a 28 04 00 00 06 16 28 01 00 00 06 0c de 20}  //weight: 10, accuracy: High
+        $x_1_2 = "Locker.exe" ascii //weight: 1
+        $x_1_3 = "SetCtrlAltDelButtons" ascii //weight: 1
+        $x_1_4 = "NoLogoff" wide //weight: 1
+        $x_1_5 = "DisableChangePassword" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

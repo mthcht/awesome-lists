@@ -1627,3 +1627,26 @@ rule Trojan_Win64_Midie_C_2147982421_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Midie_E_2147983623_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Midie.E!MTB"
+        threat_id = "2147983623"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Midie"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "25"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {b9 13 00 00 00 be ?? ?? ?? ?? 8d 7d 94 f3 a5 a4 8d 8d ec fc ff ff 51 68 02 01 00 00 6a 00 68 ?? ?? ?? ?? 68 02 00 00 80 ff 15}  //weight: 10, accuracy: Low
+        $x_5_2 = {c7 85 a4 fc ff ff 44 00 00 00 c7 85 d0 fc ff ff 01 01 00 00 8b 8d f0 fc ff ff 89 8d e4 fc ff ff 8b 95 e4 fc ff ff 89 95 e0 fc ff ff 8b 85 e0 fc ff ff 89 85 dc fc ff ff}  //weight: 5, accuracy: High
+        $x_10_3 = "Rundll32.exe SHELL32.DLL,ShellExec_RunDLL \"C:\\Windows\\SysWOW64\\iscsicpl.exe" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
