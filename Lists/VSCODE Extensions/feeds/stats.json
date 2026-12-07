@@ -1,13 +1,13 @@
 {
-  "generated_utc": "2026-12-07T16:21:09+00:00",
-  "total_records": 2836,
-  "total_malicious": 2764,
+  "generated_utc": "2026-12-07T17:19:50+00:00",
+  "total_records": 2854,
+  "total_malicious": 2782,
   "total_risky": 72,
   "severity_counts": {
-    "critical": 984,
+    "critical": 989,
     "high": 1252,
     "low": 22,
-    "medium": 578
+    "medium": 591
   },
   "category_counts": {
     "copyright-violation": 15,
@@ -15,7 +15,7 @@
     "expired-domain": 1,
     "impersonation": 1233,
     "impersonation-malware": 5,
-    "malware": 984,
+    "malware": 989,
     "owner-request": 8,
     "potentially-malicious": 4,
     "publisher-requested": 3,
@@ -31,7 +31,7 @@
     "risky-infrastructure": 4,
     "risky-remote-access": 15,
     "risky-tunnel": 5,
-    "spam": 157,
+    "spam": 170,
     "spam-malware": 5,
     "typo-squatting": 1,
     "untrustworthy": 346
@@ -42,11 +42,11 @@
     "expired-domain": 1,
     "impersonation": 1233,
     "impersonation-malware": 5,
-    "malware": 984,
+    "malware": 989,
     "owner-request": 8,
     "potentially-malicious": 4,
     "publisher-requested": 3,
-    "spam": 157,
+    "spam": 170,
     "spam-malware": 5,
     "typo-squatting": 1,
     "untrustworthy": 346
@@ -65,7 +65,7 @@
     "risky-remote-access": 15,
     "risky-tunnel": 5
   },
-  "total_publishers": 2196,
+  "total_publishers": 2203,
   "top_publishers": [
     [
       "pit00",
@@ -102,6 +102,10 @@
     [
       "Zubair",
       13
+    ],
+    [
+      "CobaltVSExtensions",
+      11
     ],
     [
       "Puglight",
@@ -161,10 +165,6 @@
     ],
     [
       "LaunchAppsLLC",
-      6
-    ],
-    [
-      "SadiqShuaibu",
       6
     ]
   ]
