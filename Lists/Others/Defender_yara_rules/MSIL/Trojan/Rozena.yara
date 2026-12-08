@@ -3356,3 +3356,26 @@ rule Trojan_MSIL_Rozena_SWQ_2147981586_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Rozena_LV_2147983711_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Rozena.LV!MTB"
+        threat_id = "2147983711"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Rozena"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {06 02 07 6f ?? 00 00 0a 03 07 03 6f ?? 00 00 0a 5d 6f ?? 00 00 0a 61 d1 6f ?? 00 00 0a 26 07 17 58 0b 07 02 6f ?? 00 00 0a 3f}  //weight: 5, accuracy: Low
+        $x_2_2 = "PinkKittyClient" ascii //weight: 2
+        $x_2_3 = "VirtualProtect" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

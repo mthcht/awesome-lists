@@ -558,6 +558,30 @@ rule Trojan_MSIL_Disco_A_2147982627_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "13"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {26 06 02 72 ?? ?? ?? ?? 28 23 00 00 0a 07 6f 17 00 00 0a 6f 24 00 00 0a 6f 25 00 00 0a}  //weight: 10, accuracy: Low
+        $x_1_2 = "IP PULLER" wide //weight: 1
+        $x_1_3 = "[ NETWORK INFO ]" wide //weight: 1
+        $x_1_4 = "SendToDiscord" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Disco_A_2147982627_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Disco.A!MTB"
+        threat_id = "2147982627"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Disco"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "100"
         strings_accuracy = "High"
     strings:

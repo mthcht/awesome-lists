@@ -767,3 +767,24 @@ rule Trojan_MSIL_Convagent_PLA_2147976393_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Convagent_AV_2147983710_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Convagent.AV!MTB"
+        threat_id = "2147983710"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Convagent"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {12 05 7f a5 00 00 04 28 ?? 00 00 0a 7d 7e 00 00 04 12 05 11 05 7b 83 00 00 04 ?? ?? ?? ?? 16 6a 28 ?? 00 00 06 16 17 17 6a}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

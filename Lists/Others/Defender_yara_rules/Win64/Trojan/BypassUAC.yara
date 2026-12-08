@@ -91,6 +91,30 @@ rule Trojan_Win64_BypassUAC_MK_2147961849_0
         family = "BypassUAC"
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "20"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "cmd.exe /c schtasks /Create /TN SideLoadWatch /SC MINUTE /MO 5 /RU SYSTEM /RL HIGHEST /F /TR \"%s\" >nul 2>&1" wide //weight: 10
+        $x_5_2 = "cmd.exe /c schtasks /Create /TN SideLoadSvc /SC ONSTART /RU SYSTEM /RL HIGHEST /F /TR \"%s\" >nul 2>&1" wide //weight: 5
+        $x_3_3 = "cmd.exe /c schtasks /Create /TN SideLoadWake /SC DAILY /ST 07:00 /WAKE /RU SYSTEM /RL HIGHEST /F /TR \"%s\" >nul 2>&1" wide //weight: 3
+        $x_2_4 = "cmd.exe /c sc create %s binPath= \"%s --run\" start= auto obj= LocalSystem >nul 2>&1" wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_BypassUAC_MK_2147961849_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/BypassUAC.MK!MTB"
+        threat_id = "2147961849"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "BypassUAC"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "35"
         strings_accuracy = "High"
@@ -102,7 +126,7 @@ rule Trojan_Win64_BypassUAC_MK_2147961849_0
         (all of ($x*))
 }
 
-rule Trojan_Win64_BypassUAC_MK_2147961849_1
+rule Trojan_Win64_BypassUAC_MK_2147961849_2
 {
     meta:
         author = "defender2yara"

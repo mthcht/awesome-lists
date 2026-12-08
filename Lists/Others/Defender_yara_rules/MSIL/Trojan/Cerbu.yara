@@ -655,3 +655,24 @@ rule Trojan_MSIL_Cerbu_A_2147981360_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Cerbu_AV_2147983709_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Cerbu.AV!MTB"
+        threat_id = "2147983709"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Cerbu"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = {06 07 02 07 91 7e 03 00 00 04 61 d2 9c 07 17 58 0b 07 02 8e 69 32 e9}  //weight: 5, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

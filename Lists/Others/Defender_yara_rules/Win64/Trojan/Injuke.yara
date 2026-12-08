@@ -325,3 +325,27 @@ rule Trojan_Win64_Injuke_AB_2147978343_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Injuke_AR_2147983727_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Injuke.AR!MTB"
+        threat_id = "2147983727"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Injuke"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = "{XVS{^UEVENv" ascii //weight: 5
+        $x_2_2 = "rO^CgEXTRDD" ascii //weight: 2
+        $x_4_3 = "pRCzXSB[Rq^[RyVZRv" ascii //weight: 4
+        $x_1_4 = "pRC{VDCrEEXE" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

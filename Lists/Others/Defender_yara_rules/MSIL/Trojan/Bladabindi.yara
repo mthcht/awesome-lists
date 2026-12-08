@@ -1804,6 +1804,28 @@ rule Trojan_MSIL_Bladabindi_NV_2147820300_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = "DoNotTry_" ascii //weight: 5
+        $x_2_2 = "VBoxMouse.sys" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Bladabindi_NV_2147820300_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Bladabindi.NV!MTB"
+        threat_id = "2147820300"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Bladabindi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "10"
         strings_accuracy = "High"
     strings:
@@ -1815,7 +1837,7 @@ rule Trojan_MSIL_Bladabindi_NV_2147820300_0
         (all of ($x*))
 }
 
-rule Trojan_MSIL_Bladabindi_NV_2147820300_1
+rule Trojan_MSIL_Bladabindi_NV_2147820300_2
 {
     meta:
         author = "defender2yara"
@@ -5159,6 +5181,27 @@ rule Trojan_MSIL_Bladabindi_F_2147983321_0
         strings_accuracy = "Low"
     strings:
         $x_10_1 = {59 66 25 20 ?? 00 00 00 64 61 58 61 8d 03 00 00 01 28 ?? 00 00 06 26 de 02}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Bladabindi_LV_2147983712_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Bladabindi.LV!MTB"
+        threat_id = "2147983712"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Bladabindi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {fe 0c 01 00 fe 0c 02 00 fe 0c 01 00 fe 0c 02 00 91 ?? ?? 00 00 00 fe 0c 02 00 58 61 d2 9c fe 0c 02 00 17 58 fe 0e 02 00 fe 0c 02 00 fe 0c 03 00 3f cb ff ff ff}  //weight: 5, accuracy: Low
     condition:
         (filesize < 20MB) and
         (all of ($x*))

@@ -1787,6 +1787,30 @@ rule Trojan_Win32_Tedy_BV_2147978320_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "13"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = "TEST TEST EVENT TEST %d %ws %d %d %d" ascii //weight: 5
+        $x_3_2 = "0$0)0/070J0V0f0s0" ascii //weight: 3
+        $x_3_3 = "TERMINATE PROCESS: %ws, %d, %d" ascii //weight: 3
+        $x_2_4 = ".text$s" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_Tedy_BV_2147978320_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Tedy.BV!MTB"
+        threat_id = "2147978320"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "7"
         strings_accuracy = "High"
     strings:

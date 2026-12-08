@@ -926,3 +926,30 @@ rule Trojan_MSIL_Tiny_AD_2147959781_0
         )
 }
 
+rule Trojan_MSIL_Tiny_AV_2147983707_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Tiny.AV!MTB"
+        threat_id = "2147983707"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Tiny"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "13"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = "Mercury was here" ascii //weight: 5
+        $x_4_2 = "STATUS|Received message -" ascii //weight: 4
+        $x_4_3 = "STATUS|Invalid link!" ascii //weight: 4
+        $x_4_4 = "STATUS|URL opened -" ascii //weight: 4
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_5_*) and 2 of ($x_4_*))) or
+            (all of ($x*))
+        )
+}
+

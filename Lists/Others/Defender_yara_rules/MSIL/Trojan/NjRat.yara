@@ -4222,3 +4222,98 @@ rule Trojan_MSIL_NjRat_QM_2147982319_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_NjRat_BM_2147983701_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/NjRat.BM!MTB"
+        threat_id = "2147983701"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "NjRat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "server.Rummage.exe" ascii //weight: 3
+        $x_2_2 = "capGetDriverDescriptionA" ascii //weight: 2
+        $x_2_3 = "NtsetInformationProcess" ascii //weight: 2
+        $x_2_4 = "lpVolumeserialTber" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_NjRat_CM_2147983702_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/NjRat.CM!MTB"
+        threat_id = "2147983702"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "NjRat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "$60e0acec-1872-4d56-9b7c-29b34389dd18" ascii //weight: 3
+        $x_2_2 = "TVqQAAM" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_NjRat_DM_2147983704_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/NjRat.DM!MTB"
+        threat_id = "2147983704"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "NjRat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "19"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = "UDecryptU" ascii //weight: 5
+        $x_5_2 = "omar_iraq" ascii //weight: 5
+        $x_3_3 = "Rfc2898DeriveBytes" ascii //weight: 3
+        $x_3_4 = "ICryptoTransform" ascii //weight: 3
+        $x_3_5 = "FromBase64String" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_NjRat_FM_2147983705_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/NjRat.FM!MTB"
+        threat_id = "2147983705"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "NjRat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "16"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = "$a3f5c7ab-45d7-467a-92cc-3848a260e8ce" ascii //weight: 5
+        $x_5_2 = "Microsoft | Bowtzer" ascii //weight: 5
+        $x_3_3 = "1337 | 2026" ascii //weight: 3
+        $x_3_4 = "LoginResponse" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

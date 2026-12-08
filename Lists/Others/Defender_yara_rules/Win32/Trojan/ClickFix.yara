@@ -17380,3 +17380,29 @@ rule Trojan_Win32_ClickFix_PO_2147983484_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_ClickFix_PP_2147983728_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ClickFix.PP!MTB"
+        threat_id = "2147983728"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ClickFix"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "11"
+        strings_accuracy = "Low"
+    strings:
+        $x_6_1 = "powershell" wide //weight: 6
+        $x_1_2 = "=irm" wide //weight: 1
+        $x_1_3 = "/admin-ajax.php" wide //weight: 1
+        $x_1_4 = {24 00 65 00 6e 00 76 00 3a 00 54 00 45 00 4d 00 50 00 2c 00 20 00 27 00 [0-16] 2e 00 70 00 73 00 31 00 27 00}  //weight: 1, accuracy: Low
+        $x_1_5 = "WriteAllText(" wide //weight: 1
+        $x_1_6 = "Invoke-Expression" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

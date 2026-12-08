@@ -354,3 +354,27 @@ rule Trojan_Linux_CoinMiner_A_2147973830_0
         )
 }
 
+rule Trojan_Linux_CoinMiner_MK_2147983715_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Linux/CoinMiner.MK!MTB"
+        threat_id = "2147983715"
+        type = "Trojan"
+        platform = "Linux: Linux platform"
+        family = "CoinMiner"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_ELFHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = ".onion" ascii //weight: 10
+        $x_5_2 = ".i2p" ascii //weight: 5
+        $x_3_3 = "start_mining" ascii //weight: 3
+        $x_2_4 = "stop_mining" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

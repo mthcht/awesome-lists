@@ -125,3 +125,34 @@ rule Ransom_MSIL_LockFile_A_2147982404_0
         (all of ($x*))
 }
 
+rule Ransom_MSIL_LockFile_B_2147983713_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Ransom:MSIL/LockFile.B!MTB"
+        threat_id = "2147983713"
+        type = "Ransom"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "LockFile"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "23"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "/grant *S-1-1-0:(OI)(CI)F /t /c /q" wide //weight: 10
+        $x_5_2 = "vssadmin delete shadows /all /quiet" wide //weight: 5
+        $x_5_3 = "wbadmin delete catalog -quiet" wide //weight: 5
+        $x_1_4 = "bcdedit /set {default} recoveryenabled No" wide //weight: 1
+        $x_1_5 = "bcdedit /set {default} bootstatuspolicy ignoreallfailures" wide //weight: 1
+        $x_1_6 = "bcdedit /set {bootmgr} displaybootmenu No" wide //weight: 1
+        $x_1_7 = "reagentc /disable" wide //weight: 1
+        $x_1_8 = "start \"\" /b cmd /c \"timeout /t 6 /nobreak >nul & del /f /q" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_10_*) and 2 of ($x_5_*) and 3 of ($x_1_*))) or
+            (all of ($x*))
+        )
+}
+

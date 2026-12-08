@@ -108,3 +108,24 @@ rule Trojan_Win64_NjRat_AR_2147981152_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_NjRat_DV_2147983703_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/NjRat.DV!MTB"
+        threat_id = "2147983703"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "NjRat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {8b c7 48 8d 94 24 ?? ?? 00 00 48 03 d0 40 0f be c7 6b c8 ?? 80 e9 ?? 30 0a ff c7 81 ff ?? ?? ?? ?? 72}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

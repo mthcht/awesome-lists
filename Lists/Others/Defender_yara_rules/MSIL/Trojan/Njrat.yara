@@ -1008,3 +1008,26 @@ rule Trojan_MSIL_Njrat_ZIH_2147963983_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Njrat_AV_2147983706_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Njrat.AV!MTB"
+        threat_id = "2147983706"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Njrat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "13"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {04 03 61 1f ?? 59 45 01}  //weight: 5, accuracy: Low
+        $x_7_2 = "BabelAttribute" ascii //weight: 7
+        $x_1_3 = {5f d2 61 d2 81}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

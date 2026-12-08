@@ -704,6 +704,35 @@ rule Trojan_MSIL_ClipBanker_AV_2147786314_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_ClipBanker_AV_2147786314_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/ClipBanker.AV!MTB"
+        threat_id = "2147786314"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "ClipBanker"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = "^(ltc1[a-z0-9]{25,62}|[LM3][a-km-zA-HJ-NP-Z1-9]{25,39})$" ascii //weight: 5
+        $x_5_2 = "^(bc1[a-z0-9]{25,62}|[13][a-km-zA-HJ-NP-Z1-9]{25,39})$" ascii //weight: 5
+        $x_5_3 = "^cosmos1[a-z0-9]{38}$" ascii //weight: 5
+        $x_5_4 = "^addr1[a-z0-9]{50,120}$" ascii //weight: 5
+        $x_4_5 = "^0x[a-fA-F0-9]{40}$" ascii //weight: 4
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_5_*) and 1 of ($x_4_*))) or
+            ((2 of ($x_5_*))) or
+            (all of ($x*))
+        )
+}
+
 rule Trojan_MSIL_ClipBanker_VE_2147789434_0
 {
     meta:

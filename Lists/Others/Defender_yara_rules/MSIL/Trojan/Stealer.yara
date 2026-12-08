@@ -101,6 +101,50 @@ rule Trojan_MSIL_Stealer_SM_2147764523_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Stealer_AV_2147765094_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Stealer.AV!MTB"
+        threat_id = "2147765094"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Stealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {04 8e 69 5d 91 61 d2 81 ?? 00 00 01 09 17 58 0d 09 06 32 d5}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Stealer_AV_2147765094_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Stealer.AV!MTB"
+        threat_id = "2147765094"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Stealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = "\"encrypted_key\"\\s*:\\s*\"([^\"]+)\"" ascii //weight: 5
+        $x_5_2 = "discordcanary\\Local Storage\\leveldb" ascii //weight: 5
+        $x_2_3 = "Stealer" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_Stealer_ZA_2147765244_0
 {
     meta:
