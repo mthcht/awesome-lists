@@ -114,3 +114,37 @@ rule Trojan_Win64_Xegumumune_MX_2147978909_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Xegumumune_NM_2147983651_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Xegumumune.NM!MTB"
+        threat_id = "2147983651"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Xegumumune"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = "exec(compile(_z.decompress(_b.b85decode(_BLOB)).decode('utf-8')" ascii //weight: 2
+        $x_2_2 = "startKeylog" ascii //weight: 2
+        $x_2_3 = "clipRead" ascii //weight: 2
+        $x_1_4 = "enablePriv" ascii //weight: 1
+        $x_1_5 = "stopSvcQuiet" ascii //weight: 1
+        $x_1_6 = "postJSONKey" ascii //weight: 1
+        $x_1_7 = "python" ascii //weight: 1
+        $x_1_8 = "powershell-NoProfile--watchdog" ascii //weight: 1
+        $x_2_9 = "Add-MpPreference -ExclusionPath" ascii //weight: 2
+        $x_1_10 = "SilentlyContinue" ascii //weight: 1
+        $x_2_11 = "CommandschtasksdefenderPrograms" ascii //weight: 2
+        $x_1_12 = "LOCALAPPDATA\\Environment" ascii //weight: 1
+        $x_1_13 = "System32tasklisttaskkillRDp" ascii //weight: 1
+        $x_2_14 = "schtasksdefenderPrograms" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

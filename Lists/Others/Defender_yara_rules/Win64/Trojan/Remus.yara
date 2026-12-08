@@ -392,6 +392,28 @@ rule Trojan_Win64_Remus_KK_2147977266_1
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {48 ba 23 23 2e 23 23 23 2e 23 48 89 94 24 ?? ?? 00 00 48 ba 23 2e 23 23 23 23 23 2e 48 89 94 24 ?? ?? 00 00 48 ba 2e 23 23 23 23 23 2e 23 48 89 94 24 ?? ?? 00 00 48 ba 23 2e 23 23 23 2e 23 23 48 89 94 24}  //weight: 20, accuracy: Low
+        $x_10_2 = {48 8b 02 8b 5a 08 b9 00 30 00 00 bf 40 00 00 00 31 f6 45 31 c0 45 31 c9 49 89 f2}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Remus_KK_2147977266_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Remus.KK!MTB"
+        threat_id = "2147977266"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Remus"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "35"
         strings_accuracy = "High"
     strings:
@@ -403,7 +425,29 @@ rule Trojan_Win64_Remus_KK_2147977266_1
         (all of ($x*))
 }
 
-rule Trojan_Win64_Remus_KK_2147977266_2
+rule Trojan_Win64_Remus_KK_2147977266_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Remus.KK!MTB"
+        threat_id = "2147977266"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Remus"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {48 8b 34 ca 48 89 c3 48 b8 89 88 88 88 88 88 88 88 48 89 d7 48 f7 ee 4c 8d 04 32 49 c1 f8 03 48 c1 fe 3f 49 29 f0 4a 8d 34 01 4e 8d 04 01 4d 8d 40 01 48 b8 cd cc cc cc cc cc cc cc 49 f7 e8 4c 8d 0c 16 4d 8d 49 01 49 c1 f9 04 49 c1 f8 3f 4d 29 c1 4f 8d 04 89 49 c1 e0 02 4c 29 c6 48 ff c6 48 89 34 cb 48 ff c1 48 89 d8 48 89 fa}  //weight: 20, accuracy: High
+        $x_10_2 = {49 8b 1c c8 49 89 c1 48 b8 0b d7 a3 70 3d 0a d7 a3 49 89 d2 48 f7 eb 48 01 da 48 c1 fa 05 49 89 db 48 c1 fb 3f 48 29 da 90 48 83 fa 05 7c}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Remus_KK_2147977266_4
 {
     meta:
         author = "defender2yara"
@@ -687,6 +731,27 @@ rule Trojan_Win64_Remus_DC_2147980459_0
     condition:
         (filesize < 20MB) and
         (1 of ($x*))
+}
+
+rule Trojan_Win64_Remus_AT_2147980853_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Remus.AT!MTB"
+        threat_id = "2147980853"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Remus"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "1"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = {44 0f b6 04 10 41 c0 c0 ?? 44 88 04 02 48 ff c0 48}  //weight: 1, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
 }
 
 rule Trojan_Win64_Remus_RMX_2147981145_0
@@ -1036,5 +1101,29 @@ rule Trojan_Win64_Remus_B_2147983437_0
             ((1 of ($x_30_*) and 1 of ($x_20_*))) or
             (all of ($x*))
         )
+}
+
+rule Trojan_Win64_Remus_DN_2147983667_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Remus.DN!MTB"
+        threat_id = "2147983667"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Remus"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = "IsDebuggerPresent" ascii //weight: 1
+        $x_1_2 = "IsProcessorFeaturePresent" ascii //weight: 1
+        $x_1_3 = {41 f6 d1 44 32 0a 41 f6 d1}  //weight: 1, accuracy: High
+        $x_2_4 = {83 e2 07 8a 94 14 ?? ?? ?? ?? 30 11 48 ff c1 31 d2 48 3b c8 0f}  //weight: 2, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
 }
 

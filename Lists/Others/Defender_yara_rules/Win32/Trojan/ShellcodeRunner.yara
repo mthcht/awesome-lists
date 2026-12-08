@@ -1197,3 +1197,25 @@ rule Trojan_Win32_ShellcodeRunner_A_2147978465_0
         )
 }
 
+rule Trojan_Win32_ShellcodeRunner_AR_2147983676_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ShellcodeRunner.AR!MTB"
+        threat_id = "2147983676"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ShellcodeRunner"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "15"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {ff d0 83 ec 08 89 45 c4 c7 85 ?? ?? ff ff 73 73 65 63 c7 85 ?? ?? ff ff 6f 72 50 74 c7 85 ?? ?? ff ff 6e 65 72 72 c7 85 ?? ?? ff ff 75 43 74 65 66 c7 85 ?? ?? ff ff 47 00 8d 85 ?? ?? ff ff 89 04 24}  //weight: 10, accuracy: Low
+        $x_5_2 = {ff ff 6c 00 66 c7 85 ?? ff ff ff 6c 00 66 c7 85 ?? ff ff ff 64 00 66 c7 85 ?? ff ff ff 2e 00 66 c7 85 ?? ff ff ff 32 00 66 c7 85 ?? ff ff ff 33 00 66 c7 85 ?? ff ff ff 6c 00 66 c7 85 ?? ff ff ff 65 00 66 c7 85 ?? ff ff ff 6e 00 66 c7 85 ?? ff ff ff 72 00 66 c7 85 ?? ff ff ff 65 00 66 c7 85 ?? ff ff ff 4b 00}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

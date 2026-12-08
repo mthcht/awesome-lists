@@ -405,3 +405,26 @@ rule Trojan_MSIL_Dapato_SES_2147977544_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Dapato_AZ_2147983669_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Dapato.AZ!MTB"
+        threat_id = "2147983669"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Dapato"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_3_1 = {0a 06 16 02 71 b2 00 00 02 8c b2 00 00 02 a2 06 17 03 a2 28}  //weight: 3, accuracy: High
+        $x_15_2 = "$a13b191c-5138-41b1-b1cd-69dbce909e42" ascii //weight: 15
+        $x_2_3 = {07 08 72 0b 04 00 70 06 28 ?? ?? ?? ?? de 18 02 06 16}  //weight: 2, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

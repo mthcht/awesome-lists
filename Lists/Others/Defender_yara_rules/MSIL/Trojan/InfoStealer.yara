@@ -246,3 +246,28 @@ rule Trojan_MSIL_InfoStealer_UT_2147977858_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_InfoStealer_A_2147983646_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/InfoStealer.A!AMTB"
+        threat_id = "2147983646"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "InfoStealer"
+        severity = "Critical"
+        info = "AMTB: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "RavenStub" ascii //weight: 1
+        $x_1_2 = "_Raven_part" ascii //weight: 1
+        $x_1_3 = "url_uniq_passwords.log" ascii //weight: 1
+        $x_1_4 = "rs_api_resp.txt" ascii //weight: 1
+        $x_1_5 = "RunTarget" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

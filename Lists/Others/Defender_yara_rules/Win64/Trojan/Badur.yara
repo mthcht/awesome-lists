@@ -45,3 +45,27 @@ rule Trojan_Win64_Badur_MK_2147982916_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Badur_NM_2147983648_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Badur.NM!MTB"
+        threat_id = "2147983648"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Badur"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = {49 0f af cc 48 d3 e8 4d 8d 24 19 4d 31 d4 49 c1 e0 0a 4c 09 c0 48 31 d0 48 03 44 24 30}  //weight: 2, accuracy: High
+        $x_2_2 = {4c 01 c9 49 89 d1 49 d3 e1 48 c1 ea 29 4c 09 ca 4c 31 da 49 29 d2}  //weight: 2, accuracy: High
+        $x_1_3 = "ProgramData" ascii //weight: 1
+        $x_1_4 = "spell make on be us long say" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

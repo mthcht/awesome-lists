@@ -130,3 +130,25 @@ rule Trojan_Win64_Vimditator_KK_2147979924_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Vimditator_NM_2147983652_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Vimditator.NM!MTB"
+        threat_id = "2147983652"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Vimditator"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "4"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = {b0 01 48 8d 51 06 33 c9 49 89 d0 4c 0f b6 c9 4c 0f b6 d0 45 03 ca 41 83 e1 03 45 8b c9 4d 0f b6 10 45 88 54 29 2c 80 c1 01 49 83 c0 01 80 f9 04 75 d9}  //weight: 2, accuracy: High
+        $x_2_2 = {48 8d 4d 2c 49 89 d0 4c 0f b6 11 45 88 10 49 83 c0 01 48 83 c1 01 41 80 e9 01 45 84 c9}  //weight: 2, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

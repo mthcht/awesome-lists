@@ -2784,6 +2784,27 @@ rule Trojan_Win64_ShellcodeRunner_KK_2147960411_1
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {48 8d 95 cd 08 c6 2d 48 39 d0 41 b8 80 01 00 00 b9 45 00 00 00 44 0f 4c c1 46 8b 0c 87 41 f7 d1 41 ff c9 b9 6e 92 e1 7b 44 29 c1 41 d3 c1 41 81 f1 91 6d 1e 84 41 f7 d9 41 d3 c1 49 63 c9}  //weight: 20, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_ShellcodeRunner_KK_2147960411_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ShellcodeRunner.KK!MTB"
+        threat_id = "2147960411"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ShellcodeRunner"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "30"
         strings_accuracy = "High"
     strings:
@@ -2794,7 +2815,7 @@ rule Trojan_Win64_ShellcodeRunner_KK_2147960411_1
         (all of ($x*))
 }
 
-rule Trojan_Win64_ShellcodeRunner_KK_2147960411_2
+rule Trojan_Win64_ShellcodeRunner_KK_2147960411_3
 {
     meta:
         author = "defender2yara"
@@ -2817,7 +2838,7 @@ rule Trojan_Win64_ShellcodeRunner_KK_2147960411_2
         (all of ($x*))
 }
 
-rule Trojan_Win64_ShellcodeRunner_KK_2147960411_3
+rule Trojan_Win64_ShellcodeRunner_KK_2147960411_4
 {
     meta:
         author = "defender2yara"
@@ -2839,7 +2860,7 @@ rule Trojan_Win64_ShellcodeRunner_KK_2147960411_3
         (all of ($x*))
 }
 
-rule Trojan_Win64_ShellcodeRunner_KK_2147960411_4
+rule Trojan_Win64_ShellcodeRunner_KK_2147960411_5
 {
     meta:
         author = "defender2yara"
@@ -2862,7 +2883,7 @@ rule Trojan_Win64_ShellcodeRunner_KK_2147960411_4
         (all of ($x*))
 }
 
-rule Trojan_Win64_ShellcodeRunner_KK_2147960411_5
+rule Trojan_Win64_ShellcodeRunner_KK_2147960411_6
 {
     meta:
         author = "defender2yara"
@@ -2884,7 +2905,7 @@ rule Trojan_Win64_ShellcodeRunner_KK_2147960411_5
         (all of ($x*))
 }
 
-rule Trojan_Win64_ShellcodeRunner_KK_2147960411_6
+rule Trojan_Win64_ShellcodeRunner_KK_2147960411_7
 {
     meta:
         author = "defender2yara"

@@ -40,3 +40,29 @@ rule Trojan_Win64_Solarisloader_BB_2147983626_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Solarisloader_NM_2147983650_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Solarisloader.NM!MTB"
+        threat_id = "2147983650"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Solarisloader"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "4"
+        strings_accuracy = "Low"
+    strings:
+        $x_2_1 = {74 1d 48 8d 05 ?? ?? 00 00 41 8a 04 00 41 88 04 18 41 ff c0 8b 15 ?? ?? 00 00 44 3b c2 72 e3 41 b9 10 00 00 00}  //weight: 2, accuracy: Low
+        $x_2_2 = {41 8a 02 41 0f b7 12 04 20 0f b6 c8 66 83 ea 41 41 0f b6 02 66 83 fa 19 4d 8d 52 02 0f 47 c8 41 6b c3 21 0f b6 c9 03 c8 44 8b d9 48 83 eb 01}  //weight: 2, accuracy: High
+        $x_1_3 = "%USERPROFILE%" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((2 of ($x_2_*))) or
+            (all of ($x*))
+        )
+}
+

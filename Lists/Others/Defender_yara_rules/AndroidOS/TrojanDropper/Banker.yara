@@ -803,3 +803,24 @@ rule TrojanDropper_AndroidOS_Banker_AR_2147838434_0
         (all of ($x*))
 }
 
+rule TrojanDropper_AndroidOS_Banker_KK_2147983668_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "TrojanDropper:AndroidOS/Banker.KK!MTB"
+        threat_id = "2147983668"
+        type = "TrojanDropper"
+        platform = "AndroidOS: Android operating system"
+        family = "Banker"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_DEXHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {d8 06 01 10 91 03 03 06 23 34 ?? 00 12 07 71 53 ?? ?? 60 74 1a 00 ?? 00 71 10 ?? ?? 00 00 0c 00 22 06 ?? 00 62 08 ?? 00 1a 09 ?? 00 70 30 ?? ?? 86 09 22 08 ?? 00 70 20 ?? ?? 58 00 12 29 6e 40 ?? ?? 90 86 6e 20 ?? ?? 40 00 0c 00 11 00}  //weight: 20, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

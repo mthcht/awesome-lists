@@ -11267,6 +11267,27 @@ rule Trojan_MSIL_AgentTesla_UG_2147776156_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_AgentTesla_UG_2147776156_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/AgentTesla.UG!MTB"
+        threat_id = "2147776156"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "AgentTesla"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {5b 06 02 7b ?? 00 00 04 5d 6f ?? ?? 00 0a 7d ?? 00 00 04 02 06 7d ?? 00 00 04 00 07 2c 1e 07 17 2e 0d 02 7c ?? 00 00 04 28 ?? ?? 00 0a 2b 0b 02 7c ?? 00 00 04 28 ?? ?? 00 0a 2b 0b 02}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_AgentTesla_NN_2147776207_0
 {
     meta:
@@ -112130,6 +112151,28 @@ rule Trojan_MSIL_AgentTesla_MDC_2147983571_0
     strings:
         $x_1_1 = "69 74 27 6C 6C 20 63 75 72 65 20 79 6F 75 72 20 62 72 61 69 6E 20 72 6F 74 20 66 6F 72 65 76 65 72" wide //weight: 1
         $x_1_2 = {46 00 6f 00 67 00 43 00 61 00 74 00 63 00 68 00 65 00 72}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_AgentTesla_UE_2147983661_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/AgentTesla.UE!MTB"
+        threat_id = "2147983661"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "AgentTesla"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_6_1 = {02 11 00 11 01 6f ?? ?? 00 0a 13 02 38 e5 ff ff ff 04 03 5d 13 01 38 e5 ff ff ff 11 02 2a 00 04 03 5b 13 00}  //weight: 6, accuracy: Low
+        $x_4_2 = {03 17 3b 23 00 00 00 38 00 00 00 00 0f 00 28 ?? ?? 00 0a 38 19 00 00 00 38 0d 00 00 00 11 00 2a 38 f8 ff ff ff 38 f3 ff ff ff 0f 00 28 ?? ?? 00 0a 38 0c 00 00 00 38 00 00 00 00 0f 00 28 ?? ?? 00 0a 13 00}  //weight: 4, accuracy: Low
     condition:
         (filesize < 20MB) and
         (all of ($x*))

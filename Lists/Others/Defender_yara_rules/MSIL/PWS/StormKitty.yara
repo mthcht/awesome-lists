@@ -10,6 +10,27 @@ rule PWS_MSIL_StormKitty_GA_2147777409_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "https://github.com/LimerBoy/StormKitty" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule PWS_MSIL_StormKitty_GA_2147777409_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "PWS:MSIL/StormKitty.GA!MTB"
+        threat_id = "2147777409"
+        type = "PWS"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "StormKitty"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "16"
         strings_accuracy = "High"
     strings:
