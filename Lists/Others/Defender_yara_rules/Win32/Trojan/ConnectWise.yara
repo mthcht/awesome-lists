@@ -60,6 +60,29 @@ rule Trojan_Win32_ConnectWise_2147982569_2
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "msiexec.exe" wide //weight: 10
+        $x_10_2 = {5c 00 41 00 70 00 70 00 44 00 61 00 74 00 61 00 5c 00 4c 00 6f 00 63 00 61 00 6c 00 5c 00 54 00 65 00 6d 00 70 00 5c 00 53 00 74 00 75 00 62 00 4c 00 61 00 75 00 6e 00 63 00 68 00 65 00 72 00 5f 00 90 00 02 00 25 00 5c 00 42 00 61 00 63 00 6b 00 67 00 72 00 6f 00 75 00 6e 00 64 00 41 00 70 00 70 00 2e 00 6d 00 73 00 69 00}  //weight: 10, accuracy: High
+        $x_10_3 = "/norestart" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_ConnectWise_2147982569_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ConnectWise!atmn"
+        threat_id = "2147982569"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ConnectWise"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
         threshold = "50"
         strings_accuracy = "High"
     strings:
@@ -73,7 +96,7 @@ rule Trojan_Win32_ConnectWise_2147982569_2
         (all of ($x*))
 }
 
-rule Trojan_Win32_ConnectWise_2147982569_3
+rule Trojan_Win32_ConnectWise_2147982569_4
 {
     meta:
         author = "defender2yara"
@@ -102,7 +125,7 @@ rule Trojan_Win32_ConnectWise_2147982569_3
         )
 }
 
-rule Trojan_Win32_ConnectWise_2147982569_4
+rule Trojan_Win32_ConnectWise_2147982569_5
 {
     meta:
         author = "defender2yara"

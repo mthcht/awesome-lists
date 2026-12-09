@@ -10,6 +10,30 @@ rule Trojan_Win32_remus_2147983009_0
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "40"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "/delayed" wide //weight: 10
+        $x_10_2 = "/elevated" wide //weight: 10
+        $x_10_3 = "/force" wide //weight: 10
+        $x_10_4 = {5c 00 41 00 70 00 70 00 44 00 61 00 74 00 61 00 5c 00 4c 00 6f 00 63 00 61 00 6c 00 5c 00 54 00 65 00 6d 00 70 00 5c 00 78 00 39 00 30 00 01 00 08 00 2e 00 65 00 78 00 65 00}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_remus_2147983009_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/remus!atmn"
+        threat_id = "2147983009"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "remus"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
         threshold = "60"
         strings_accuracy = "Low"
     strings:

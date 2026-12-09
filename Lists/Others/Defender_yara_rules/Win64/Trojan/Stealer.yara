@@ -1703,3 +1703,29 @@ rule Trojan_Win64_Stealer_D_2147983542_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Stealer_BF_2147983858_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Stealer.BF!MTB"
+        threat_id = "2147983858"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Stealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "23"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = "encryptedUsername" ascii //weight: 5
+        $x_5_2 = "encryptedPassword" ascii //weight: 5
+        $x_10_3 = "Content-Disposition: form-data; name=\"payload_json" ascii //weight: 10
+        $x_1_4 = "upload.bin" ascii //weight: 1
+        $x_1_5 = "screenshot failed" ascii //weight: 1
+        $x_1_6 = "persisted" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
