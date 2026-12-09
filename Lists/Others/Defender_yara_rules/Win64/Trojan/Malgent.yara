@@ -94,3 +94,29 @@ rule Trojan_Win64_Malgent_DE_2147966661_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Malgent_2147983769_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Malgent!atmn"
+        threat_id = "2147983769"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Malgent"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "11"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "HarmonyOutdated" ascii //weight: 3
+        $x_2_2 = "Metamask2" ascii //weight: 2
+        $x_2_3 = "fnnegphlobjdpkhecapkijjdkgcjhkib" ascii //weight: 2
+        $x_2_4 = "ejbalbakoplchlghecdalmeeeajnimhm" ascii //weight: 2
+        $x_1_5 = "Windows Software Update Service" wide //weight: 1
+        $x_1_6 = "WindowsUpdate.exe" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

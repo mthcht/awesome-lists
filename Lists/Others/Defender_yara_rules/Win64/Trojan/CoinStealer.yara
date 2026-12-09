@@ -63,3 +63,27 @@ rule Trojan_Win64_CoinStealer_MDB_2147983023_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_CoinStealer_2147983770_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/CoinStealer!atmn"
+        threat_id = "2147983770"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "CoinStealer"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "11"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "Global\\kit_native_" wide //weight: 3
+        $x_3_2 = "uploaded: logins=%d cookies=%d history=%d extras=%d profiles=%d" ascii //weight: 3
+        $x_3_3 = "clipper: started from build options" ascii //weight: 3
+        $x_2_4 = "wallet_spoof failed:" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -64,3 +64,24 @@ rule Trojan_Win64_Yephiler_MK_2147979420_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Yephiler_AY_2147983792_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Yephiler.AY!MTB"
+        threat_id = "2147983792"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Yephiler"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {48 8b c2 48 ff c2 83 e0 0f 8a 84 05 ?? ?? ?? ?? 30 01 48 ff c1 49 83 e8 01 75}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

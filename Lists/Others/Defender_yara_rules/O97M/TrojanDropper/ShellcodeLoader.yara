@@ -24,3 +24,30 @@ rule TrojanDropper_O97M_ShellcodeLoader_GV_2147983351_0
         (all of ($x*))
 }
 
+rule TrojanDropper_O97M_ShellcodeLoader_RHA_2147983803_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "TrojanDropper:O97M/ShellcodeLoader.RHA!MTB"
+        threat_id = "2147983803"
+        type = "TrojanDropper"
+        platform = "O97M: Office 97, 2000, XP, 2003, 2007, and 2010 macros - those that affect Word, Excel, and PowerPoint"
+        family = "ShellcodeLoader"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_MACROHSTR_EXT"
+        threshold = "80"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = "fuckindustry" ascii //weight: 20
+        $x_10_2 = "virtualalloc" ascii //weight: 10
+        $x_10_3 = "ecx (eax" ascii //weight: 10
+        $x_10_4 = "kernel32" ascii //weight: 10
+        $x_10_5 = "bin.base64" ascii //weight: 10
+        $x_10_6 = "virtualprotect" ascii //weight: 10
+        $x_10_7 = "createthread(0" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

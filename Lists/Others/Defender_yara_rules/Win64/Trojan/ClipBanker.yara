@@ -2204,3 +2204,24 @@ rule Trojan_Win64_ClipBanker_SG_2147979630_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_ClipBanker_PAHZ_2147983785_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ClipBanker.PAHZ!MTB"
+        threat_id = "2147983785"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ClipBanker"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = {0f b6 c2 03 d6 6b c8 07 43 32 8c 38 b8 d8 04 00 41 32 ce 42 88 4c 05 c0 4c 03 c6 83 fa 0d 72}  //weight: 5, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

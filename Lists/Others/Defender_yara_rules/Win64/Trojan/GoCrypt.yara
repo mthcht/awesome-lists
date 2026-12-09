@@ -376,3 +376,24 @@ rule Trojan_Win64_GoCrypt_H_2147983578_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_GoCrypt_I_2147983804_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/GoCrypt.I!MTB"
+        threat_id = "2147983804"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "GoCrypt"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {46 88 14 0a 48 ff c0 48 3d ?? ?? ?? ?? 7d ?? 4d 8b 0c c0 44 0f b6 14 30 66 0f 1f 44 00 00 49 81 f9 ?? ?? ?? ?? 72}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

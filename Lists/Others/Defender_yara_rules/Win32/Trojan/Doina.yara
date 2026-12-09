@@ -396,6 +396,29 @@ rule Trojan_Win32_Doina_AD_2147890366_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Doina_AD_2147890366_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Doina.AD!MTB"
+        threat_id = "2147890366"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Doina"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = {33 d2 2b fe 8a 44 24 10 8d 0c 32 02 c2 32 04 0f 42 88 01 3b d3}  //weight: 1, accuracy: High
+        $x_2_2 = {8d 45 8c 50 ff 15 ?? ?? ?? ?? 53 68 10 b4 00 10 8d 45 54 56 50}  //weight: 2, accuracy: Low
+        $x_3_3 = {6a 0c 8b d9 59 be ?? b3 00 10 8d bd ?? 01 00 00 f3 a5 66 a5 6a 0b 59 be ?? b3 00 10 8d bd ?? 01 00 00 f3 a5 66 a5}  //weight: 3, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win32_Doina_RPY_2147892701_0
 {
     meta:

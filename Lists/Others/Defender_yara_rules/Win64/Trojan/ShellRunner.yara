@@ -64,3 +64,25 @@ rule Trojan_Win64_ShellRunner_DB_2147980999_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_ShellRunner_DC_2147983761_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ShellRunner.DC!MTB"
+        threat_id = "2147983761"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ShellRunner"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {53 48 89 e3 48 83 ec 20 48 83 e4 f0 48 8d 0d ?? ?? ?? ?? 48 89 c8 48 83 c0 14 48 31 d2 8b 10 48 89 c8 48 01 d0 ff d0 48 89 dc 5b c3}  //weight: 10, accuracy: Low
+        $x_10_2 = {32 0c 13 88 0c 10 8d 56 04 48 39 fa 0f 84 ?? ?? ?? ?? 41 0f b6 48 20 32 0c 13 88 0c 10}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

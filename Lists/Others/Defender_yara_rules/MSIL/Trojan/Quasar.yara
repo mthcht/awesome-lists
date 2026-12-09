@@ -2236,3 +2236,24 @@ rule Trojan_MSIL_Quasar_DN_2147981627_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Quasar_UG_2147983787_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Quasar.UG!MTB"
+        threat_id = "2147983787"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Quasar"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {11 08 11 09 11 07 11 0a 25 17 58 13 0a 91 08 61 d2 9c 09 17 5f 17 33 07 11 0a 11 04 58 13 0a 08 19 64 08 1f 1d 62 60 1f 0b 5a 0c 09 17 64 09 1f 1f 62 60 0d 11 09 17 58 13 09}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

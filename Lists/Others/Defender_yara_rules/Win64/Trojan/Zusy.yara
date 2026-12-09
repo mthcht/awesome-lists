@@ -785,6 +785,29 @@ rule Trojan_Win64_Zusy_AR_2147913081_0
         threshold = "20"
         strings_accuracy = "Low"
     strings:
+        $x_8_1 = {40 80 f6 75 31 ff 43 38 34 18 40 0f 9f c7 48 f7 df 48 29 f8 49 ff c3 49 3b cb}  //weight: 8, accuracy: High
+        $x_9_2 = {31 f6 49 33 f1 b9 ?? ?? ?? ?? 48 f7 d6 80 f1 ?? 48 d3 ee 49 c1 e9 ?? 49 09 f1 4d 21 f1 49 03 e9}  //weight: 9, accuracy: Low
+        $x_3_3 = {30 11 48 ff c1 48 c1 c2 ?? 48 3b c1 75}  //weight: 3, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Zusy_AR_2147913081_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Zusy.AR!MTB"
+        threat_id = "2147913081"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Zusy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
         $x_10_1 = {74 00 70 00 3a 00 2f 00 2f 00 35 00 32 00 2e 00 37 00 34 00 2e 00 [0-10] 2f 00 73 00 74 00 6f 00 72 00 61 00 67 00 65 00 2f 00 69 00 6e 00 73 00 74 00 61 00 6c 00 6c 00 2e 00 65 00 78 00 65 00}  //weight: 10, accuracy: Low
         $x_10_2 = {74 70 3a 2f 2f 35 32 2e 37 34 2e [0-10] 2f 73 74 6f 72 61 67 65 2f 69 6e 73 74 61 6c 6c 2e 65 78 65}  //weight: 10, accuracy: Low
         $x_5_3 = "amvrtilib_host.exe" ascii //weight: 5
@@ -799,7 +822,7 @@ rule Trojan_Win64_Zusy_AR_2147913081_0
         )
 }
 
-rule Trojan_Win64_Zusy_AR_2147913081_1
+rule Trojan_Win64_Zusy_AR_2147913081_2
 {
     meta:
         author = "defender2yara"

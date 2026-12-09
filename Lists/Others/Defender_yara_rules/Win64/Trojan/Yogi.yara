@@ -795,6 +795,28 @@ rule Trojan_Win64_Yogi_F_2147982099_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "Low"
+    strings:
+        $x_30_1 = {33 4a fc 33 c1 33 c7 81 c7 ?? ?? ?? ?? 89 84 24 90 02 00 00 49 83 e8 ?? 75}  //weight: 30, accuracy: Low
+        $x_20_2 = {48 8d 40 04 69 d1 ?? ?? ?? ?? 81 c2 ?? ?? ?? ?? 33 50 fc 89 94 24 90 02 00 00 49 83 e8 ?? 75}  //weight: 20, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Yogi_F_2147982099_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Yogi.F!MTB"
+        threat_id = "2147982099"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Yogi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "15"
         strings_accuracy = "Low"
     strings:

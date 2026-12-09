@@ -285,3 +285,24 @@ rule Trojan_Win64_VidarStealer_ARA_2147976234_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_VidarStealer_ULS_2147983796_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/VidarStealer.ULS!MTB"
+        threat_id = "2147983796"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "VidarStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "1"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = {c7 45 27 bb 27 ee 29 c7 45 2b ff cb 34 4e c7 45 2f c3 ac 66 22 c7 45 33 dd 88 0a b5}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

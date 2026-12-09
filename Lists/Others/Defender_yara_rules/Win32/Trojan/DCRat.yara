@@ -508,3 +508,25 @@ rule Trojan_Win32_DCRat_2147983236_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_DCRat_AB_2147983788_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/DCRat.AB!MTB"
+        threat_id = "2147983788"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "DCRat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_6_1 = {0f 10 41 e0 83 c0 40 8d 52 40 8d 49 40 0f 10 4a a0 0f 57 c8 0f 11 49 a0 0f 10 41 b0 0f 10 4a b0 0f 57 c8 0f 11 49 b0 0f 10 42 c0 0f 10 49 c0 0f 57 c8 0f 11 49 c0 0f 10 4a d0 0f 10 41 d0 0f 57 c8 0f 11 49 d0 3b 44 24 20 72 b5}  //weight: 6, accuracy: High
+        $x_6_2 = "http://47.98.135.22/diretxx.bin" ascii //weight: 6
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

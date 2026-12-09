@@ -4413,3 +4413,30 @@ rule Trojan_MSIL_Jalapeno_AA_2147982918_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Jalapeno_AR_2147983806_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Jalapeno.AR!MTB"
+        threat_id = "2147983806"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Jalapeno"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = "payload.ps1" ascii //weight: 1
+        $x_6_2 = "app.ps1" ascii //weight: 6
+        $x_4_3 = "try{ $sp=[IO.Path]::Combine($bin,'wvwin.ps1')" ascii //weight: 4
+        $x_2_4 = "try{navigator.clipboard.writeText(d.pix).then(done,fb)}catch(e){fb()}function fb()" ascii //weight: 2
+        $x_5_5 = "StartInfo k = new ProcessStartInfo(\"taskkill\", \"/PID \" + ps.Id + \" /T /F\")" ascii //weight: 5
+        $x_8_6 = {11 04 2d 02 de 42 11 04 72 ?? 06 00 70 6f ?? 00 00 0a 75 ?? ?? ?? ?? 13 05 11 05}  //weight: 8, accuracy: Low
+        $x_4_7 = {2c 01 2a 20 ?? 00 00 00 28 ?? ?? ?? ?? 07 17 58 0b 07 1f 50 2f 03 06 2c 9f}  //weight: 4, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

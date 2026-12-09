@@ -136,3 +136,30 @@ rule Trojan_Win32_RustyStealer_2147978812_3
         (all of ($x*))
 }
 
+rule Trojan_Win32_RustyStealer_2147978812_4
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/RustyStealer!atmn"
+        threat_id = "2147978812"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "RustyStealer"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "21"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "run the cookie grab on this machine, write report+json, exit" ascii //weight: 3
+        $x_3_2 = "grab: firefox passwords:" ascii //weight: 3
+        $x_3_3 = "SELECT origin_url, username_value, password_value FROM logins" ascii //weight: 3
+        $x_3_4 = "COR_ENABLE_PROFILINGCOR_PROFILERCOR_PROFILER_PATH--dpapi-unwrap--abe-childphase 1: autorun registered" ascii //weight: 3
+        $x_3_5 = "schtasks /create /tn $task /tr (\"'\" + $volpath + \"'\") /sc onlogon /rl highest /f | Out-Null" ascii //weight: 3
+        $x_3_6 = "first run downloads the miner into the persistence folder" ascii //weight: 3
+        $x_3_7 = "relaunched at logonxmr + rvn armed" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

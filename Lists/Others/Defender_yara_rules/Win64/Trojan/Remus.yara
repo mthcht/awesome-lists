@@ -293,6 +293,27 @@ rule Trojan_Win64_Remus_DB_2147975369_0
         (1 of ($x*))
 }
 
+rule Trojan_Win64_Remus_ULS_2147976702_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Remus.ULS!MTB"
+        threat_id = "2147976702"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Remus"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "1"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = {48 8b 0c 25 08 00 fe 7f 49 8b c2 48 f7 e1 48 c1 ea 0b 49 2b d0 48 81 fa e8 03 00 00 72 e2}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Remus_NZ_2147976949_0
 {
     meta:

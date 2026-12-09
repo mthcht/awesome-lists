@@ -39,12 +39,16 @@ rule VirTool_Win32_SuspLolbinLaunch_H_2147983143_0
     strings:
         $x_5_1 = {5c 00 53 00 79 00 73 00 74 00 65 00 6d 00 33 00 32 00 5c 00 63 00 6d 00 64 00 2e 00 65 00 78 00 65 00 00 00}  //weight: 5, accuracy: High
         $x_1_2 = "delims=" wide //weight: 1
-        $x_1_3 = "for " wide //weight: 1
-        $x_1_4 = "/f " wide //weight: 1
-        $x_1_5 = " in (" wide //weight: 1
-        $x_1_6 = "') do " wide //weight: 1
+        $x_1_3 = "tokens=" wide //weight: 1
+        $x_1_4 = "for " wide //weight: 1
+        $x_1_5 = "/f " wide //weight: 1
+        $x_1_6 = " in (" wide //weight: 1
+        $x_1_7 = "') do " wide //weight: 1
     condition:
         (filesize < 20MB) and
-        (all of ($x*))
+        (
+            ((1 of ($x_5_*) and 5 of ($x_1_*))) or
+            (all of ($x*))
+        )
 }
 

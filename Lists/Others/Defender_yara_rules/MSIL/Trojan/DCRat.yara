@@ -1617,7 +1617,7 @@ rule Trojan_MSIL_DCRat_K_2147900186_1
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
-        threshold = "14"
+        threshold = "12"
         strings_accuracy = "High"
     strings:
         $x_1_1 = "PCRT" ascii //weight: 1
@@ -1627,12 +1627,11 @@ rule Trojan_MSIL_DCRat_K_2147900186_1
         $x_1_5 = "SteamPath" ascii //weight: 1
         $x_1_6 = "TelegramPath" ascii //weight: 1
         $x_1_7 = "DiscordPath" ascii //weight: 1
-        $x_1_8 = "PLUGINCONFIGS" ascii //weight: 1
-        $x_2_9 = "DCRat-Log#" ascii //weight: 2
-        $x_1_10 = "usermaindata" ascii //weight: 1
-        $x_1_11 = "ConfigPluginName" ascii //weight: 1
-        $x_1_12 = "CommandName" ascii //weight: 1
-        $x_1_13 = "aHR0cHM6Ly9pcGluZm8uaW8vanNvbg==" ascii //weight: 1
+        $x_1_8 = "DCRat-Log#" ascii //weight: 1
+        $x_1_9 = "usermaindata" ascii //weight: 1
+        $x_1_10 = "ConfigPluginName" ascii //weight: 1
+        $x_1_11 = "CommandName" ascii //weight: 1
+        $x_1_12 = "aHR0cHM6Ly9pcGluZm8uaW8vanNvbg==" ascii //weight: 1
     condition:
         (filesize < 20MB) and
         (all of ($x*))

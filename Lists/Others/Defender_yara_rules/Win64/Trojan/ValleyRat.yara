@@ -2173,6 +2173,36 @@ rule Trojan_Win64_ValleyRat_GB_2147982960_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_ValleyRat_KX_2147983547_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ValleyRat.KX!MTB"
+        threat_id = "2147983547"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ValleyRat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "IpDate" ascii //weight: 1
+        $x_1_2 = "REMARK" ascii //weight: 1
+        $x_1_3 = "\\Crown\\KeyLogs" ascii //weight: 1
+        $x_1_4 = "TgDownloadTdata" ascii //weight: 1
+        $x_1_5 = "inject+proxy apply" ascii //weight: 1
+        $x_1_6 = "PoisonX persistent" ascii //weight: 1
+        $x_1_7 = "sendLoginInfo:sent" ascii //weight: 1
+        $x_1_8 = "MainThread:after-sleep" ascii //weight: 1
+        $x_1_9 = "\\pipe\\CrownLoginKeyboardCommand-%lu" ascii //weight: 1
+        $x_1_10 = "\\pipe\\CrownLoginKeyboardData-%lu" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_ValleyRat_EN_2147983639_0
 {
     meta:

@@ -1723,6 +1723,30 @@ rule Trojan_Win32_Tedy_2147976553_0
         )
 }
 
+rule Trojan_Win32_Tedy_2147976553_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Tedy!atmn"
+        threat_id = "2147976553"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "select username_value, password_value, origin_url from logins order by date_created" ascii //weight: 3
+        $x_3_2 = "/.n3/pwd" ascii //weight: 3
+        $x_3_3 = "http://185.235.241.208:1224" ascii //weight: 3
+        $x_1_4 = "/uploads" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win32_Tedy_FVN_2147976618_0
 {
     meta:

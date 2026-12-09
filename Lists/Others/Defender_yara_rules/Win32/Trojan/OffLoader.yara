@@ -7578,3 +7578,26 @@ rule Trojan_Win32_OffLoader_VN_2147983024_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_OffLoader_AE_2147983765_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/OffLoader.AE!MTB"
+        threat_id = "2147983765"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "OffLoader"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "15"
+        strings_accuracy = "High"
+    strings:
+        $x_6_1 = {68 00 74 00 74 00 70 00 73 00 3a 00 2f 00 2f 00 66 00 6f 00 6c 00 64 00 68 00 6f 00 75 00 73 00 65 00 2e 00 63 00 66 00 64}  //weight: 6, accuracy: High
+        $x_4_2 = {68 00 74 00 74 00 70 00 73 00 3a 00 2f 00 2f 00 63 00 75 00 73 00 68 00 69 00 6f 00 6e 00 68 00 6f 00 75 00 73 00 65 00 2e 00 69 00 6e 00 66 00 6f 00 2f}  //weight: 4, accuracy: High
+        $x_5_3 = "Do you want to reboot now?" ascii //weight: 5
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -593,3 +593,32 @@ rule Trojan_Win32_RemcosRAT_2147982336_2
         (all of ($x*))
 }
 
+rule Trojan_Win32_RemcosRAT_2147982336_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/RemcosRAT!atmn"
+        threat_id = "2147982336"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "RemcosRAT"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "unknowndll.pdb" ascii //weight: 3
+        $x_3_2 = "slevs.dll" wide //weight: 3
+        $x_3_3 = "aminoquinoline.exe" wide //weight: 3
+        $x_1_4 = "DllRegisterServer" ascii //weight: 1
+        $x_1_5 = "Kartoteksprogram131.ini" wide //weight: 1
+        $x_1_6 = "\\Testimonializers\\freudismens.zip" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((3 of ($x_3_*) and 1 of ($x_1_*))) or
+            (all of ($x*))
+        )
+}
+
