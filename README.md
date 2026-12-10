@@ -4,6 +4,7 @@
 
 
 ## 🐾 Threat Hunting:
+- [OLEG x402 Security & Verification APIs](https://x402.fored.id/) - Live x402 v2 & MCP server with 159 deterministic security, DNS/TLS, RDAP, OSV CVE, HTTP header, and supply-chain audit endpoints.
 - [ThreatHunting keywords Site](https://mthcht.github.io/ThreatHunting-Keywords/)
 - [ThreatHunting keywords Lists](https://github.com/mthcht/ThreatHunting-Keywords)
 - [ThreatHunting Yara rules](https://github.com/mthcht/ThreatHunting-Keywords-yara-rules)
