@@ -30,3 +30,28 @@ rule Trojan_Win64_CookieMorpher_AD_2147983859_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_CookieMorpher_AMTB_2147983917_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/CookieMorpher!AMTB"
+        threat_id = "2147983917"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "CookieMorpher"
+        severity = "Critical"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "cookie_staging" ascii //weight: 1
+        $x_1_2 = "test.staticvpn.us" ascii //weight: 1
+        $x_1_3 = "Global\\PSAG-%s" ascii //weight: 1
+        $x_1_4 = "\\Temp\\_DF%.6s%c.flg" ascii //weight: 1
+        $x_1_5 = "%lspsag-script-%lu.ps1" ascii //weight: 1
+        $x_1_6 = "psag-agent %s starting instance" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -21,6 +21,31 @@ rule Trojan_MSIL_XWorm_GCD_2147838082_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_XWorm_C_2147842659_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/XWorm.C!MTB"
+        threat_id = "2147842659"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "XWorm"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "14"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {6f 1b 00 00 0a 00 06 72 ?? ?? ?? ?? 28 18 00 00 0a 0b 07 11 04 28 1c 00 00 0a 00}  //weight: 10, accuracy: Low
+        $x_1_2 = "sys_run.bat" wide //weight: 1
+        $x_1_3 = "antivirus isn't blocking the script execution" wide //weight: 1
+        $x_1_4 = "cipherText" ascii //weight: 1
+        $x_1_5 = "password" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_XWorm_CXR_2147843453_0
 {
     meta:

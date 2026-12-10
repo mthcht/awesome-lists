@@ -2510,6 +2510,27 @@ rule Trojan_Win32_GCleaner_PP_2147983662_0
         threshold = "5"
         strings_accuracy = "Low"
     strings:
+        $x_5_1 = {bf 12 16 05 00 6a 00 e8 ?? ?? ?? ?? 01 03 6a 00 e8 ?? ?? ?? ?? 8b 13 03 d6 03 c2 89 03 6a 00 e8 ?? ?? ?? ?? 8b 55 cc 81 c2 8a a5 08 00 03 d6 03 fa 81 ef 12 16 05 00 03 c7 8b f8 6a 00 e8 [0-79] 03 f8 31 3b 83 c6 04 83 c3 04 3b 75 d0}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_GCleaner_PP_2147983662_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/GCleaner.PP!MTB"
+        threat_id = "2147983662"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "GCleaner"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
         $x_5_1 = {bf 12 16 05 00 6a 00 e8 ?? ?? ?? ?? 01 03 6a 00 e8 ?? ?? ?? ?? 8b 13 03 d6 03 c2 89 03 6a 00 e8 ?? ?? ?? ?? 8b 55 cc 81 c2 8a a5 08 00 03 d6 03 fa 81 ef 12 16 05 00 03 c7 8b f8 6a 00 e8 [0-47] 03 f8 31 3b 83 c6 04 83 c3 04 3b 75 d0 72 86}  //weight: 5, accuracy: Low
     condition:
         (filesize < 20MB) and

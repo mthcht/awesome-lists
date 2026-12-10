@@ -99,6 +99,30 @@ rule Trojan_Win64_Keylogger_MK_2147959700_0
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "35"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {bb 08 00 00 00 66 c1 ee 0f 8b cb ff 15 ?? ?? ?? ?? 0f b7 f8 66 c1 ef 0f 40 84 ff 0f 84 ?? ?? ?? ?? 8b cb 42 80 3c 29}  //weight: 20, accuracy: Low
+        $x_10_2 = {41 ff c7 b8 89 88 88 88 41 f7 ef 41 03 d7 c1 fa 05 8b c2 c1 e8 1f 03 d0 6b c2 3c 44 3b f8}  //weight: 10, accuracy: High
+        $x_3_3 = "/bot%s/sendMessage" wide //weight: 3
+        $x_2_4 = "GetClipboardData" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Keylogger_MK_2147959700_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Keylogger.MK!MTB"
+        threat_id = "2147959700"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Keylogger"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
         strings_accuracy = "High"
     strings:
         $x_25_1 = {48 8b 85 e8 14 00 00 8b 40 04 c1 e0 10 89 85 e4 14 00 00 48 8b 85 e8 14 00 00 8b 40 08 c1 e0 18 01 85 e4 14}  //weight: 25, accuracy: High

@@ -1722,3 +1722,31 @@ rule Trojan_Win64_CoinMiner_AS_2147982837_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_CoinMiner_YBR_2147983992_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/CoinMiner.YBR!MTB"
+        threat_id = "2147983992"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "CoinMiner"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "17"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "EXECLISTUPLOADDELETELISTENUNLISTENHTTPDUNHTTPDDUP" ascii //weight: 1
+        $x_1_2 = "gulf.moneroocean.stream:443" ascii //weight: 1
+        $x_10_3 = "888317.xyz" ascii //weight: 10
+        $x_1_4 = "SHCLOSED/Q1fc8a9OCb7AsC6f/wsGate" ascii //weight: 1
+        $x_1_5 = "Q1fc8a9OCb7AsC6f/wsTunnelunknown" ascii //weight: 1
+        $x_1_6 = "Q1fc8a9OCb7AsC6f/httpsGate?op=poll&id=" ascii //weight: 1
+        $x_1_7 = "Q1fc8a9OCb7AsC6f/httpsGate?op=stream&id=" ascii //weight: 1
+        $x_1_8 = "Q1fc8a9OCb7AsC6f/poolGate" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

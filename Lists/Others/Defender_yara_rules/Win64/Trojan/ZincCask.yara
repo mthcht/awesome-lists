@@ -167,3 +167,29 @@ rule Trojan_Win64_ZincCask_NH_2147983855_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_ZincCask_GN_2147983928_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ZincCask.GN!MTB"
+        threat_id = "2147983928"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ZincCask"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = "LLD PDB" ascii //weight: 1
+        $x_1_2 = "IsDebuggerPresent" ascii //weight: 1
+        $x_1_3 = "IsProcessorFeaturePresent" ascii //weight: 1
+        $x_1_4 = {8b c8 48 c1 e1 20 48 33 c8 48 8d 44 24 20 48 33 4c 24 20 48 33 c8}  //weight: 1, accuracy: High
+        $x_1_5 = {4c 4c 44 20 50 44 42 2e 01 00 00 00 [0-31] 2e 70 64 62 00}  //weight: 1, accuracy: Low
+        $x_5_6 = {30 d1 48 0f 44 f3 41 3b c2 0f 92 c0 30 d0}  //weight: 5, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -83,6 +83,28 @@ rule Trojan_Win64_Valley_MK_2147979421_3
         (all of ($x*))
 }
 
+rule Trojan_Win64_Valley_MK_2147979421_4
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Valley.MK!MTB"
+        threat_id = "2147979421"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Valley"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {47 8a 1c 51 43 8a 3c 16 49 ff c2 8d 5f bf 80 fb 1a 0f 92 c3 c0 e3 05 40 08 fb 41 8d 7b bf 40 80 ff 1a 40 0f 92 c7 40 c0 e7 05 44 08 df 40 38 fb}  //weight: 20, accuracy: High
+        $x_15_2 = {41 0f b6 1c 7b 8d 6b bf 44 8d 73 20 40 80 fd 1a 41 0f b6 ee 0f 43 eb 69 ?? ?? ?? ?? ?? 40 0f b6 f5 31 de 48 ff c7}  //weight: 15, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Valley_AB_2147979514_0
 {
     meta:

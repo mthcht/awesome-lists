@@ -137,3 +137,25 @@ rule Trojan_MSIL_Mikey_B_2147981285_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Mikey_C_2147983842_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Mikey.C!MTB"
+        threat_id = "2147983842"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Mikey"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {07 1f 20 6f 30 00 00 0a 06 28 31 00 00 0a 28 32 00 00 0a 13 04}  //weight: 20, accuracy: High
+        $x_10_2 = {28 37 00 00 0a 08 17 6f 2d 00 00 0a 08 1b 20 ?? ?? ?? ?? 9c 07 08 8e 69 d3 1f 40 12 03 28}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

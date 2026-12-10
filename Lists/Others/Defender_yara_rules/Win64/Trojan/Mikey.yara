@@ -899,6 +899,28 @@ rule Trojan_Win64_Mikey_AR_2147951148_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_14_1 = {48 8d 4c 24 30 48 03 c8 41 0f b6 54 08 ?? 32 11 88 54 04 20 48 ff c0 48 83 f8}  //weight: 14, accuracy: Low
+        $x_6_2 = {d3 ea 49 ff c2 66 43 33 54 0b fe 6b c8 ?? 66 03 cb 66 33 d1 66 41 89 51 fe 4d 3b d0 72}  //weight: 6, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Mikey_AR_2147951148_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Mikey.AR!MTB"
+        threat_id = "2147951148"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Mikey"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "40"
         strings_accuracy = "Low"
     strings:

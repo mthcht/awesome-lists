@@ -5974,3 +5974,25 @@ rule Trojan_MSIL_Zusy_MK_2147983821_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Zusy_F_2147983942_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Zusy.F!MTB"
+        threat_id = "2147983942"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Zusy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "25"
+        strings_accuracy = "Low"
+    strings:
+        $x_15_1 = {6f 04 00 00 0a 0b 07 6f 05 00 00 0a ?? ?? ?? ?? ?? 6f 06 00 00 0a 0d}  //weight: 15, accuracy: Low
+        $x_10_2 = {02 28 09 00 00 0a 0a 02 06 18 60 1a 60 28 0a 00 00 0a}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

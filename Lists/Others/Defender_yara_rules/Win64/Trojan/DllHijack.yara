@@ -1751,3 +1751,26 @@ rule Trojan_Win64_DllHijack_G_2147983791_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_DllHijack_AR_2147983995_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/DllHijack.AR!MTB"
+        threat_id = "2147983995"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "DllHijack"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {48 33 c8 48 8b e9 48 c1 ed ?? 48 33 e9 48 8b c5 49 0f af c1 48 c1 e8 ?? 42 30 04 02 48 ff c2 48 3b d3 72}  //weight: 10, accuracy: Low
+        $x_6_2 = "%04u-%02u-%02uT%02u:%02u:%02u.%03uZ [%lu:%lu] %s" ascii //weight: 6
+        $x_4_3 = "\\Microsoft\\Windows\\DiskCleanup\\SilentCleanup\" /I" ascii //weight: 4
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

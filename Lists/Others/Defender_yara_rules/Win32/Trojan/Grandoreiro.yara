@@ -822,3 +822,26 @@ rule Trojan_Win32_Grandoreiro_GO_2147983015_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Grandoreiro_GS_2147983930_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Grandoreiro.GS!MTB"
+        threat_id = "2147983930"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Grandoreiro"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "11"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {83 c4 10 89 45 e8 89 65 e4 68 00 00 00 00 ff 75 f8 8b 45 e8 85 c0 74 03 83 c0 08 50 ff 75 f4 ff 75 fc ff 15}  //weight: 5, accuracy: High
+        $x_5_2 = {68 d2 24 42 00 68 79 24 42 00 68 eb 23 42 00 e8 ?? ?? ?? ?? ff e0 68 d6 24 42 00 68 ae 24 42 00 68 eb 23 42 00 e8 ?? ?? ?? ?? ff e0 cc cc}  //weight: 5, accuracy: Low
+        $x_1_3 = "\\windows\\friendl.dll" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -2918,3 +2918,26 @@ rule Trojan_MSIL_Spynoon_DV_2147982475_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Spynoon_ES_2147983993_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Spynoon.ES!MTB"
+        threat_id = "2147983993"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Spynoon"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {70 20 00 01 00 00 14 14 17 8d ?? 00 00 01 25 16 07 28 ?? 00 00 2b a2 28 ?? 00 00 0a 75 ?? 00 00 01 0c 08 6f ?? 00 00 0a 17 9a 0d 7e ?? 00 00 04 72 ?? ?? 00 70 28 ?? 00 00 0a 13 04 19 8d ?? 00 00 01 25 16 11 04 16 9a a2 25 17 11 04 17 9a a2 25 18 72 ?? ?? 00 70 a2 13 05}  //weight: 5, accuracy: Low
+        $x_3_2 = {11 4c 11 07 11 4a 11 4d 28 ?? 00 00 0a 11 07 11 4b 11 4d 28 ?? 00 00 0a 5a 58 13 4c 11 4d 17 58 13 4d 11 4d 19 fe 04 13 4e 11 4e 2d d3}  //weight: 3, accuracy: Low
+        $x_2_3 = {11 51 6c 11 27 5a 23 00 00 00 00 00 00 33 40 5b 13 52 11 52 11 27 5b 13 53 11 28 11 51 11 25 11 26 11 25 59 23 00 00 00 00 00 00 08 40 11 53 5a 11 53 5a 23 00 00 00 00 00 00 00 40 11 53 5a 11 53 5a 11 53 5a 59 5a 58 a1}  //weight: 2, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

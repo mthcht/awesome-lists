@@ -328,3 +328,24 @@ rule Trojan_Win64_VidarStealer_MKL_2147983873_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_VidarStealer_XR_2147983953_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/VidarStealer.XR!MTB"
+        threat_id = "2147983953"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "VidarStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "1"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = {33 c1 0f b6 4c 24 ?? 33 c1 8b 4c 24 ?? 48 8b 94 24 ?? ?? ?? ?? 88 04 0a 8b 44 24 ?? 48 8b 8c 24 ?? ?? ?? ?? 8a 04 01 88}  //weight: 1, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
