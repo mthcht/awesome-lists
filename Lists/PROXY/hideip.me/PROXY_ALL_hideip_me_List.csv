@@ -39,6 +39,8 @@ dest_ip,dest_port,dest_country,metadata_file
 47.88.35.91,3128,United States,https.txt
 154.26.139.232,443,Singapore,https.txt
 23.106.249.34,21125,Singapore,https.txt
+84.17.50.157,9443,United Kingdom,https.txt
+188.226.195.20,8881,The Netherlands,https.txt
 23.106.249.54,6550,Singapore,https.txt
 51.159.225.196,23856,The Netherlands,https.txt
 107.152.33.202,8888,United States,https.txt
@@ -46,6 +48,9 @@ dest_ip,dest_port,dest_country,metadata_file
 51.159.225.197,19362,The Netherlands,https.txt
 23.106.56.54,6157,United Kingdom,https.txt
 23.106.249.52,2569,Singapore,https.txt
+84.17.50.129,9443,United Kingdom,https.txt
+37.120.210.146,9443,Japan,https.txt
+37.120.210.66,9443,Japan,https.txt
 89.111.30.89,443,Latvia,https.txt
 89.111.30.182,443,Latvia,https.txt
 89.111.31.249,443,Latvia,https.txt
@@ -101,6 +106,7 @@ dest_ip,dest_port,dest_country,metadata_file
 34.93.103.38,443,India,https.txt
 79.188.239.45,8443,Poland,https.txt
 79.188.239.42,8443,Poland,https.txt
+130.52.199.50,443,United States,https.txt
 133.242.152.27,443,Japan,https.txt
 3.92.137.124,443,United States,https.txt
 93.115.26.111,443,Lithuania,https.txt
@@ -114,10 +120,12 @@ dest_ip,dest_port,dest_country,metadata_file
 165.22.60.108,443,Singapore,https.txt
 210.48.154.99,443,Malaysia,https.txt
 3.109.65.43,443,India,https.txt
+210.19.96.163,443,Malaysia,https.txt
 213.241.124.228,443,Poland,https.txt
 161.35.159.29,443,The Netherlands,https.txt
 79.188.239.46,8443,Poland,https.txt
 103.104.73.130,443,India,https.txt
+92.242.41.77,443,Russia,https.txt
 104.236.205.59,443,United States,https.txt
 129.151.38.112,443,Brazil,https.txt
 66.70.143.16,443,Canada,https.txt
@@ -138,13 +146,13 @@ dest_ip,dest_port,dest_country,metadata_file
 79.188.239.44,8443,Poland,https.txt
 46.229.114.132,40000,Czechia,https.txt
 45.9.61.18,443,Germany,https.txt
+196.21.61.67,443,South Africa,https.txt
 88.135.143.159,443,Latvia,https.txt
 104.236.195.215,443,United States,https.txt
 196.21.109.82,443,South Africa,https.txt
 5.178.98.214,443,India,https.txt
 192.95.37.111,443,Canada,https.txt
 159.203.22.247,443,Canada,https.txt
-41.205.129.179,443,Namibia,https.txt
 74.208.228.10,443,United States,https.txt
 20.94.247.224,443,United States,https.txt
 89.124.11.7,443,Lithuania,https.txt
@@ -167,7 +175,6 @@ dest_ip,dest_port,dest_country,metadata_file
 196.21.187.115,443,South Africa,https.txt
 210.89.42.108,443,India,https.txt
 209.148.53.153,8090,United States,https.txt
-50.76.211.251,8090,United States,https.txt
 15.235.104.61,443,Canada,https.txt
 193.201.185.68,443,Hungary,https.txt
 173.42.49.102,8090,United States,https.txt
@@ -187,13 +194,13 @@ dest_ip,dest_port,dest_country,metadata_file
 195.22.25.125,443,Portugal,https.txt
 83.206.1.225,8090,France,https.txt
 66.70.170.84,443,Canada,https.txt
+173.13.157.60,443,United States,https.txt
 184.188.139.2,8090,United States,https.txt
 13.65.27.74,443,United States,https.txt
 200.75.11.94,443,Chile,https.txt
 4.240.88.77,443,India,https.txt
 24.225.10.211,443,United States,https.txt
 185.206.32.72,443,Kazakhstan,https.txt
-31.172.173.58,443,France,https.txt
 40.71.58.75,443,United States,https.txt
 45.131.254.246,443,Switzerland,https.txt
 163.223.186.141,443,India,https.txt
@@ -213,7 +220,6 @@ dest_ip,dest_port,dest_country,metadata_file
 130.131.9.141,443,United States,https.txt
 143.198.192.178,443,Singapore,https.txt
 54.144.96.169,443,United States,https.txt
-130.180.211.56,443,France,https.txt
 98.101.229.212,8090,United States,https.txt
 193.122.51.186,443,Germany,https.txt
 45.33.29.181,443,United States,https.txt
@@ -273,7 +279,6 @@ dest_ip,dest_port,dest_country,metadata_file
 38.28.193.47,443,United States,https.txt
 38.28.193.71,443,United States,https.txt
 38.28.193.42,443,United States,https.txt
-23.189.168.146,443,United States,https.txt
 38.28.193.6,443,United States,https.txt
 38.28.193.188,443,United States,https.txt
 38.28.193.215,443,United States,https.txt
@@ -287,6 +292,7 @@ dest_ip,dest_port,dest_country,metadata_file
 89.124.8.76,443,Lithuania,https.txt
 64.176.51.83,8443,Japan,https.txt
 217.15.160.234,443,Singapore,https.txt
+178.175.142.7,443,Moldova,https.txt
 110.38.225.213,443,Pakistan,https.txt
 34.148.25.49,8443,United States,https.txt
 8.216.57.38,443,Japan,https.txt
@@ -303,7 +309,7 @@ dest_ip,dest_port,dest_country,metadata_file
 38.247.141.135,443,United States,https.txt
 84.235.228.156,443,France,https.txt
 5.22.212.106,443,Germany,https.txt
-80.24.34.107,8090,Spain,https.txt
+38.95.111.130,9443,United States,https.txt
 138.118.81.189,443,Costa Rica,https.txt
 138.199.35.196,9002,United States,https.txt
 38.28.193.39,443,United States,https.txt
@@ -316,16 +322,17 @@ dest_ip,dest_port,dest_country,metadata_file
 154.26.137.244,443,Singapore,https.txt
 91.92.250.33,443,Albania,https.txt
 150.230.14.159,443,Australia,https.txt
+35.154.0.137,443,India,https.txt
 107.91.88.70,8443,United States,https.txt
 107.91.88.6,8443,United States,https.txt
 103.149.200.42,443,Hong Kong,https.txt
+3.110.20.129,443,India,https.txt
 89.150.35.94,443,The Netherlands,https.txt
 162.191.87.112,8443,United States,https.txt
 98.70.81.29,443,India,https.txt
 193.201.185.155,443,Hungary,https.txt
 45.91.211.14,443,Seychelles,https.txt
 46.229.243.232,443,Romania,https.txt
-193.203.16.6,443,Germany,https.txt
 34.132.37.9,443,United States,https.txt
 198.200.57.155,443,United States,https.txt
 198.200.57.156,443,United States,https.txt
@@ -345,6 +352,7 @@ dest_ip,dest_port,dest_country,metadata_file
 14.225.71.128,443,Vietnam,https.txt
 193.32.2.11,443,The Netherlands,https.txt
 13.232.233.63,443,India,https.txt
+178.219.43.226,443,Russia,https.txt
 198.200.57.153,443,United States,https.txt
 13.235.75.49,443,India,https.txt
 45.128.27.169,443,The Netherlands,https.txt
@@ -365,7 +373,6 @@ dest_ip,dest_port,dest_country,metadata_file
 38.28.185.208,443,United States,https.txt
 38.28.185.143,443,United States,https.txt
 38.28.185.205,443,United States,https.txt
-87.251.79.113,443,United States,https.txt
 87.251.79.232,443,United States,https.txt
 3.10.161.152,443,United Kingdom,https.txt
 66.42.49.247,8443,Singapore,https.txt
@@ -383,8 +390,8 @@ dest_ip,dest_port,dest_country,metadata_file
 3.91.112.102,443,United States,https.txt
 193.49.168.97,443,France,https.txt
 129.151.121.143,443,Chile,https.txt
+34.248.251.170,443,Ireland,https.txt
 193.49.168.100,443,France,https.txt
-146.70.221.34,9443,Serbia,https.txt
 159.69.94.125,443,Germany,https.txt
 194.243.172.243,443,Italy,https.txt
 137.175.22.84,443,United States,https.txt
@@ -408,12 +415,11 @@ dest_ip,dest_port,dest_country,metadata_file
 193.226.205.54,443,Hungary,https.txt
 92.119.176.4,443,United Kingdom,https.txt
 86.107.178.104,443,The Netherlands,https.txt
+79.127.149.1,9443,Nigeria,https.txt
 92.119.176.5,443,United Kingdom,https.txt
 172.201.221.190,443,The Netherlands,https.txt
 92.119.176.6,443,United Kingdom,https.txt
 92.119.176.3,443,United Kingdom,https.txt
-150.136.227.155,443,United States,https.txt
-23.189.168.146,9443,United States,https.txt
 2.228.224.4,443,Italy,https.txt
 207.5.30.9,443,United States,https.txt
 103.86.117.202,443,Indonesia,https.txt
@@ -438,14 +444,20 @@ dest_ip,dest_port,dest_country,metadata_file
 137.175.22.40,443,United States,https.txt
 137.175.22.87,443,United States,https.txt
 137.175.22.16,443,United States,https.txt
+140.238.205.29,443,Australia,https.txt
 45.128.27.169,1443,The Netherlands,https.txt
 46.17.91.18,3000,United Kingdom,https.txt
 46.17.91.114,3000,United Kingdom,https.txt
 154.26.139.29,443,Singapore,https.txt
-198.44.135.19,9443,United States,https.txt
+198.44.142.27,9443,Canada,https.txt
+198.44.137.35,9443,United States,https.txt
 193.32.2.11,1443,The Netherlands,https.txt
 3.72.183.91,443,Germany,https.txt
+82.102.22.178,9443,Norway,https.txt
 45.91.211.14,1443,Seychelles,https.txt
+76.164.193.18,443,United States,https.txt
+76.164.193.18,9443,United States,https.txt
+138.199.39.130,9443,Japan,https.txt
 162.191.226.246,9443,United States,https.txt
 43.251.18.20,443,Malaysia,https.txt
 5.2.73.112,443,The Netherlands,https.txt
@@ -464,66 +476,62 @@ dest_ip,dest_port,dest_country,metadata_file
 45.152.209.206,443,Germany,https.txt
 103.142.225.37,443,India,https.txt
 45.152.211.206,443,Germany,https.txt
-195.54.178.210,443,Georgia,https.txt
 52.38.127.109,443,United States,https.txt
-195.54.178.210,9443,Georgia,https.txt
 35.184.225.44,443,United States,https.txt
 47.81.15.95,8800,Thailand,https.txt
 104.36.250.48,443,United States,https.txt
-207.180.228.55,443,France,https.txt
 107.167.191.95,8443,Taiwan,https.txt
 110.173.188.221,443,India,https.txt
 157.180.98.233,443,Finland,https.txt
 157.180.98.232,443,Finland,https.txt
 45.145.73.240,8443,United States,https.txt
-84.237.50.68,8444,Russia,https.txt
 170.210.44.231,443,Argentina,https.txt
-46.170.93.122,443,Poland,https.txt
 89.207.188.137,443,Belgium,https.txt
 221.120.177.43,443,Hong Kong,https.txt
 134.122.129.254,8443,Hong Kong,https.txt
 31.32.19.111,8081,France,https.txt
 49.51.180.61,8888,United States,https.txt
+104.36.251.30,443,United States,https.txt
 213.109.163.119,443,Germany,https.txt
 107.91.88.78,8443,United States,https.txt
 74.208.250.147,8443,United States,https.txt
 217.237.171.227,443,Germany,https.txt
 196.43.240.49,9443,Congo Republic,https.txt
-162.251.237.199,443,United States,https.txt
 129.205.246.123,443,Botswana,https.txt
 190.213.55.167,443,Trinidad and Tobago,https.txt
 195.80.165.154,443,Slovakia,https.txt
 43.131.41.96,8081,Germany,https.txt
-199.217.104.226,443,United States,https.txt
 144.168.63.34,9443,United States,https.txt
+149.88.111.14,443,Colombia,https.txt
 89.188.125.42,443,Russia,https.txt
 119.28.65.31,3128,Hong Kong,https.txt
 94.229.79.82,443,United Kingdom,https.txt
 23.106.56.19,7579,United Kingdom,https.txt
-185.53.129.141,9090,The Netherlands,https.txt
 162.210.194.10,443,United States,https.txt
 81.180.222.73,443,Romania,https.txt
 156.232.13.24,8088,Seychelles,https.txt
 212.38.166.169,443,United Kingdom,https.txt
 18.102.167.172,443,Italy,https.txt
-188.77.69.184,443,Spain,https.txt
-199.217.104.226,9443,United States,https.txt
 147.224.43.246,443,United States,https.txt
 43.153.104.3,443,United States,https.txt
 170.168.1.39,443,Russia,https.txt
 208.72.4.50,443,Canada,https.txt
+207.204.54.27,8443,United States,https.txt
 148.153.56.51,443,United States,https.txt
 193.25.2.239,443,Poland,https.txt
 135.106.161.7,443,Russia,https.txt
-205.178.144.96,8443,United States,https.txt
+199.217.105.226,9443,United States,https.txt
 172.191.23.249,443,United States,https.txt
 183.179.162.50,443,Hong Kong,https.txt
 123.108.164.103,443,South Korea,https.txt
-147.90.45.2,9443,Canada,https.txt
-206.223.183.21,9443,Canada,https.txt
+147.90.45.48,9443,United States,https.txt
+147.90.45.166,9443,United States,https.txt
+147.90.45.218,9443,United States,https.txt
 20.244.49.196,443,India,https.txt
 64.31.39.228,443,Germany,https.txt
 85.209.157.181,8443,United States,https.txt
+23.161.192.2,9443,United States,https.txt
+23.161.192.16,9443,United States,https.txt
 35.154.191.236,443,India,https.txt
 64.31.39.226,443,Germany,https.txt
 46.224.17.220,8443,Germany,https.txt
@@ -543,24 +551,31 @@ dest_ip,dest_port,dest_country,metadata_file
 38.28.185.157,443,United States,https.txt
 66.163.119.84,443,Italy,https.txt
 18.139.84.28,443,Singapore,https.txt
+196.196.98.26,443,India,https.txt
 63.181.33.254,443,Germany,https.txt
 84.234.96.165,443,Romania,https.txt
 84.234.96.28,443,Romania,https.txt
 84.234.96.164,443,Romania,https.txt
 84.234.98.120,443,Romania,https.txt
+167.88.50.34,9443,Canada,https.txt
+167.88.50.2,9443,Canada,https.txt
 184.168.123.21,443,Singapore,https.txt
 202.85.53.25,443,Hong Kong,https.txt
 193.233.75.115,443,Germany,https.txt
+4.227.178.164,443,United States,https.txt
 151.242.183.28,443,Hong Kong,https.txt
 66.163.119.93,443,Italy,https.txt
 66.163.119.33,443,Italy,https.txt
 70.91.247.164,8443,United States,https.txt
-206.223.183.21,443,Canada,https.txt
 147.210.214.62,443,France,https.txt
 205.185.125.136,8888,United States,https.txt
+201.55.8.55,443,Brazil,https.txt
 79.76.126.155,49666,Germany,https.txt
+193.137.38.135,443,Portugal,https.txt
 147.210.214.60,443,France,https.txt
 4.188.2.252,443,India,https.txt
+3.21.247.154,50430,The Netherlands,https.txt
+206.188.212.68,8447,United States,https.txt
 38.28.185.144,443,United States,https.txt
 172.184.160.15,8443,United States,https.txt
 73.97.247.195,443,United States,https.txt
@@ -571,6 +586,7 @@ dest_ip,dest_port,dest_country,metadata_file
 185.103.17.169,443,The Netherlands,https.txt
 185.103.17.227,443,The Netherlands,https.txt
 199.247.9.224,443,France,https.txt
+88.12.29.14,443,Spain,https.txt
 18.182.219.42,443,Japan,https.txt
 34.101.186.84,443,Indonesia,https.txt
 38.28.185.244,443,United States,https.txt
@@ -582,7 +598,6 @@ dest_ip,dest_port,dest_country,metadata_file
 155.138.145.11,443,Canada,https.txt
 94.23.84.132,443,France,https.txt
 199.247.19.192,443,Germany,https.txt
-205.178.136.40,8447,United States,https.txt
 137.175.22.49,443,United States,https.txt
 137.175.22.44,443,United States,https.txt
 137.175.22.46,443,United States,https.txt
@@ -600,11 +615,11 @@ dest_ip,dest_port,dest_country,metadata_file
 149.28.114.68,443,United States,https.txt
 149.28.143.99,443,Singapore,https.txt
 54.157.89.139,443,United States,https.txt
-69.161.222.228,8443,United States,https.txt
 94.183.162.84,443,Germany,https.txt
 20.78.34.79,443,Japan,https.txt
 5.255.125.187,443,The Netherlands,https.txt
 137.175.22.65,443,United States,https.txt
+43.216.197.62,1666,The Netherlands,https.txt
 193.176.84.3,9002,Romania,https.txt
 193.176.84.14,9002,Romania,https.txt
 193.176.84.5,9002,Romania,https.txt
@@ -623,7 +638,6 @@ dest_ip,dest_port,dest_country,metadata_file
 136.243.40.184,443,Germany,https.txt
 136.243.255.55,443,Germany,https.txt
 37.16.74.237,8443,The Netherlands,https.txt
-194.122.87.163,9443,Hong Kong,https.txt
 178.254.18.189,443,Germany,https.txt
 166.157.172.235,8443,United States,https.txt
 3.228.208.252,443,United States,https.txt
@@ -640,447 +654,594 @@ dest_ip,dest_port,dest_country,metadata_file
 157.180.98.223,443,Finland,https.txt
 82.202.156.180,443,Finland,https.txt
 45.13.104.49,443,France,https.txt
-3.96.141.200,31209,The Netherlands,https.txt
+157.180.98.225,443,Finland,https.txt
 100.20.117.16,443,United States,https.txt
-16.26.208.68,52448,The Netherlands,https.txt
+47.129.130.0,31736,The Netherlands,https.txt
 156.240.1.131,443,Seychelles,https.txt
+15.217.214.40,9682,The Netherlands,https.txt
+47.149.9.211,443,United States,https.txt
+69.161.222.117,8447,United States,https.txt
 45.91.210.78,1443,The Netherlands,https.txt
-45.142.141.5,8443,The Netherlands,https.txt
+18.217.248.118,9635,The Netherlands,https.txt
+45.142.141.5,8443,Germany,https.txt
 51.158.243.91,443,The Netherlands,https.txt
-205.178.136.24,8447,United States,https.txt
+18.231.214.206,41488,The Netherlands,https.txt
+47.129.130.0,12726,The Netherlands,https.txt
+18.231.214.206,8443,The Netherlands,https.txt
 63.180.250.201,443,Germany,https.txt
-13.215.184.250,13497,United States,https.txt
 88.198.122.50,8443,Germany,https.txt
 31.77.174.111,443,United States,https.txt
+40.192.70.191,57473,Germany,https.txt
 144.126.241.24,443,Singapore,https.txt
+16.176.232.186,23269,The Netherlands,https.txt
 206.81.29.40,443,Germany,https.txt
 38.28.185.194,443,United States,https.txt
 38.28.185.202,443,United States,https.txt
 38.28.185.221,443,United States,https.txt
 38.28.185.220,443,United States,https.txt
+47.129.130.0,54995,The Netherlands,https.txt
 185.254.199.113,443,The Netherlands,https.txt
 191.101.179.131,2443,South Africa,https.txt
 82.147.71.46,443,Russia,https.txt
 88.210.11.158,9443,The Netherlands,https.txt
+47.243.181.85,42528,Taiwan,https.txt
+56.112.92.32,25837,The Netherlands,https.txt
 50.184.176.222,8090,United States,https.txt
-191.101.179.131,4443,China,https.txt
 154.26.139.24,443,Singapore,https.txt
 3.113.38.132,443,Japan,https.txt
-35.183.78.223,53426,Germany,https.txt
-18.166.56.240,55641,The Netherlands,https.txt
+16.18.22.211,54874,The Netherlands,https.txt
 129.146.163.237,8443,United States,https.txt
 31.77.157.210,443,The Netherlands,https.txt
+62.93.176.65,9443,United States,https.txt
 185.219.159.110,443,Latvia,https.txt
 185.219.159.107,443,Latvia,https.txt
 185.219.159.133,443,Latvia,https.txt
 185.219.159.109,443,Latvia,https.txt
+16.51.5.77,49183,The Netherlands,https.txt
+198.44.137.19,443,United States,https.txt
 23.236.67.191,9000,United States,https.txt
-18.175.170.244,43368,Germany,https.txt
+18.175.170.244,43368,The Netherlands,https.txt
 185.219.159.102,443,Latvia,https.txt
 166.141.204.129,9443,United States,https.txt
-52.214.92.206,33604,Germany,https.txt
 3.97.6.83,443,Canada,https.txt
-47.129.130.0,888,The Netherlands,https.txt
 74.241.130.174,443,Sweden,https.txt
-16.28.101.55,10562,The Netherlands,https.txt
 188.214.107.108,9443,Germany,https.txt
 45.91.210.78,443,The Netherlands,https.txt
-130.61.177.252,443,Germany,https.txt
-205.178.137.228,8443,United States,https.txt
-205.178.136.167,8443,United States,https.txt
+206.188.209.161,8447,United States,https.txt
+2.27.116.2,9443,Indonesia,https.txt
+69.161.222.237,8443,United States,https.txt
 5.255.120.238,443,The Netherlands,https.txt
-3.21.156.147,10056,The Netherlands,https.txt
-18.61.230.250,9898,Germany,https.txt
+98.94.14.234,40606,The Netherlands,https.txt
 161.248.65.133,443,India,https.txt
 140.238.207.23,443,Australia,https.txt
 154.26.137.225,443,Singapore,https.txt
 161.248.64.25,443,India,https.txt
 47.254.229.162,443,Malaysia,https.txt
-138.66.66.136,443,Italy,https.txt
+138.108.28.48,443,United States,https.txt
+138.66.66.225,443,Italy,https.txt
+138.66.65.52,443,Italy,https.txt
 82.64.46.151,8017,France,https.txt
+82.64.46.151,8013,France,https.txt
+82.64.46.151,8012,France,https.txt
+82.64.46.151,8030,France,https.txt
 5.255.120.245,443,The Netherlands,https.txt
+44.200.234.67,8086,The Netherlands,https.txt
+15.152.38.117,4238,The Netherlands,https.txt
 77.90.188.177,443,Poland,https.txt
-205.178.186.134,8443,United States,https.txt
-18.222.231.188,8668,The Netherlands,https.txt
+205.178.137.212,8447,United States,https.txt
+205.178.137.185,8447,United States,https.txt
+13.245.161.189,2080,The Netherlands,https.txt
+51.16.4.39,8595,The Netherlands,https.txt
+69.161.223.64,8443,United States,https.txt
 18.61.230.250,20644,The Netherlands,https.txt
-63.180.203.233,4149,The Netherlands,https.txt
+56.112.93.245,6867,The Netherlands,https.txt
 212.227.236.57,32768,United States,https.txt
 195.231.110.164,8448,Italy,https.txt
-18.170.45.5,11567,The Netherlands,https.txt
-18.222.28.236,8354,The Netherlands,https.txt
+18.175.170.244,45267,The Netherlands,https.txt
+78.14.19.3,10808,The Netherlands,https.txt
+16.28.101.55,47404,The Netherlands,https.txt
+205.178.137.201,8447,United States,https.txt
+206.188.208.148,8443,United States,https.txt
+3.21.156.147,31491,The Netherlands,https.txt
+205.178.136.227,8447,United States,https.txt
+18.222.28.236,8354,Germany,https.txt
 100.21.71.191,443,United States,https.txt
 45.33.55.200,443,United States,https.txt
-69.161.223.129,8443,United States,https.txt
-18.224.94.46,10766,The Netherlands,https.txt
-16.26.208.68,8181,The Netherlands,https.txt
+35.43.85.195,13854,The Netherlands,https.txt
+206.188.209.77,8443,United States,https.txt
+98.94.14.234,18942,The Netherlands,https.txt
 64.31.39.248,443,Germany,https.txt
+35.43.246.3,3129,The Netherlands,https.txt
 35.78.47.215,443,Japan,https.txt
+13.208.246.143,10649,The Netherlands,https.txt
+52.214.92.206,13108,The Netherlands,https.txt
+47.129.105.10,29017,United States,https.txt
 195.151.12.102,30000,Russia,https.txt
-43.198.78.37,11108,The Netherlands,https.txt
+16.51.5.77,4314,The Netherlands,https.txt
 18.230.23.72,9292,The Netherlands,https.txt
 51.15.185.53,443,France,https.txt
-18.175.170.244,13267,Germany,https.txt
-56.112.93.245,17089,The Netherlands,https.txt
-205.178.144.104,8443,United States,https.txt
+18.175.170.244,13267,The Netherlands,https.txt
 51.15.24.45,443,The Netherlands,https.txt
 195.231.110.164,443,Italy,https.txt
-195.151.12.102,40000,Russia,https.txt
-206.188.206.44,8443,United States,https.txt
-47.129.130.0,43042,The Netherlands,https.txt
-43.198.78.37,51964,The Netherlands,https.txt
-13.245.161.189,34534,The Netherlands,https.txt
-35.183.78.223,41617,Poland,https.txt
-44.200.234.67,48927,The Netherlands,https.txt
+78.12.136.220,15753,The Netherlands,https.txt
+13.245.161.189,19110,The Netherlands,https.txt
 108.165.176.110,8443,United States,https.txt
+98.81.204.137,9999,The Netherlands,https.txt
 129.146.187.26,8443,United States,https.txt
-13.239.253.213,16377,The Netherlands,https.txt
-56.112.92.32,8800,United States,https.txt
+13.239.253.213,16377,United States,https.txt
+35.183.78.223,11239,The Netherlands,https.txt
+18.175.170.244,7285,Germany,https.txt
 151.115.101.188,443,Poland,https.txt
+108.137.124.195,49300,The Netherlands,https.txt
+15.232.45.244,15328,The Netherlands,https.txt
 194.87.243.34,8443,Czechia,https.txt
+15.217.214.40,43403,The Netherlands,https.txt
 192.236.244.199,8443,United States,https.txt
-51.17.99.135,46020,The Netherlands,https.txt
 54.190.171.30,443,United States,https.txt
-194.122.87.185,9443,Brazil,https.txt
 44.212.153.203,443,United States,https.txt
+13.215.184.250,50736,The Netherlands,https.txt
 185.219.159.94,443,Latvia,https.txt
-52.214.92.206,25961,The Netherlands,https.txt
+13.245.161.189,48571,The Netherlands,https.txt
+15.223.187.219,4443,Germany,https.txt
 151.115.97.100,443,Poland,https.txt
 185.219.159.149,443,Latvia,https.txt
-16.18.22.211,30765,The Netherlands,https.txt
+15.232.45.244,14038,Germany,https.txt
 35.233.232.48,443,United States,https.txt
 64.31.39.227,443,Germany,https.txt
+63.180.203.233,41404,The Netherlands,https.txt
 166.142.1.114,9443,United States,https.txt
+16.51.5.77,48075,The Netherlands,https.txt
 5.255.97.220,443,The Netherlands,https.txt
-104.36.250.218,443,United States,https.txt
 64.31.39.232,443,Germany,https.txt
 5.255.97.222,443,The Netherlands,https.txt
+206.188.209.129,8443,United States,https.txt
 82.64.255.151,443,France,https.txt
-82.64.46.151,443,France,https.txt
-34.229.190.39,58080,The Netherlands,https.txt
+18.230.23.72,52756,The Netherlands,https.txt
+18.224.94.46,15526,The Netherlands,https.txt
 166.142.53.211,9443,United States,https.txt
-47.129.130.0,9288,The Netherlands,https.txt
 217.145.69.109,443,India,https.txt
-18.144.86.139,18609,Germany,https.txt
-40.192.70.191,8585,The Netherlands,https.txt
+205.178.186.67,8443,United States,https.txt
+34.229.190.39,18587,The Netherlands,https.txt
+18.144.86.139,18609,The Netherlands,https.txt
+47.129.105.10,7049,The Netherlands,https.txt
 103.146.158.174,443,Hong Kong,https.txt
 54.198.140.56,29500,Denmark,https.txt
-98.81.204.137,8091,The Netherlands,https.txt
-150.136.153.231,443,United States,https.txt
+47.129.105.10,49049,Luxembourg,https.txt
+205.178.186.186,8447,United States,https.txt
+16.28.101.55,55321,The Netherlands,https.txt
 162.141.78.80,8443,United States,https.txt
+78.14.19.3,1035,The Netherlands,https.txt
 166.139.93.205,9443,United States,https.txt
-56.112.92.32,19955,The Netherlands,https.txt
+13.245.161.189,7554,The Netherlands,https.txt
+3.21.247.154,42514,The Netherlands,https.txt
 91.107.167.248,2053,Germany,https.txt
 8.210.172.171,443,Hong Kong,https.txt
 18.163.182.106,44775,The Netherlands,https.txt
+206.188.212.229,8447,United States,https.txt
 128.84.46.176,443,United States,https.txt
-69.161.222.112,8443,United States,https.txt
+205.178.186.37,8447,United States,https.txt
 180.149.45.237,9443,Azerbaijan,https.txt
 43.132.188.221,8443,United States,https.txt
 204.168.146.56,443,Germany,https.txt
 208.115.248.183,443,Germany,https.txt
+34.207.102.197,58171,The Netherlands,https.txt
 45.11.56.133,443,The Netherlands,https.txt
 84.205.229.213,443,Greece,https.txt
-104.36.250.218,4343,United States,https.txt
-15.223.187.219,16253,The Netherlands,https.txt
+205.178.186.88,8443,United States,https.txt
+16.26.208.68,24062,Germany,https.txt
 206.188.206.34,8443,United States,https.txt
-3.231.160.150,57925,The Netherlands,https.txt
-47.243.181.85,42535,Taiwan,https.txt
+205.178.137.137,8447,United States,https.txt
+35.183.78.223,18236,The Netherlands,https.txt
+16.51.53.116,8732,The Netherlands,https.txt
 103.7.139.158,8088,United States,https.txt
 103.1.100.17,443,India,https.txt
 151.115.54.133,443,Poland,https.txt
 193.35.104.196,443,Czechia,https.txt
 166.143.240.79,9443,United States,https.txt
-34.220.80.147,21387,The Netherlands,https.txt
+47.243.181.85,42529,Taiwan,https.txt
+40.177.104.199,38616,Germany,https.txt
+13.245.183.150,202,The Netherlands,https.txt
+43.216.197.62,24196,The Netherlands,https.txt
 132.145.147.233,443,United States,https.txt
+51.17.99.116,5659,The Netherlands,https.txt
+56.112.93.245,19050,The Netherlands,https.txt
+18.144.86.139,3212,The Netherlands,https.txt
 45.11.56.6,443,The Netherlands,https.txt
 165.154.225.153,8443,Hong Kong,https.txt
-18.166.56.240,37152,The Netherlands,https.txt
-49.50.72.246,443,India,https.txt
+200.52.72.14,443,Mexico,https.txt
 45.220.173.35,443,South Africa,https.txt
 102.217.69.75,10443,Egypt,https.txt
 41.77.155.164,443,South Africa,https.txt
 213.35.107.110,443,Singapore,https.txt
-205.178.137.75,8443,United States,https.txt
-18.231.214.206,3701,United States,https.txt
-18.170.45.5,43695,Germany,https.txt
-18.166.56.240,43679,United States,https.txt
-52.214.92.206,52247,Sweden,https.txt
+207.204.52.160,8443,United States,https.txt
+95.31.224.175,443,Russia,https.txt
+205.178.144.156,8447,United States,https.txt
+18.61.230.250,42118,The Netherlands,https.txt
+205.178.144.173,8443,United States,https.txt
+16.28.101.55,27113,The Netherlands,https.txt
+18.170.45.5,3125,The Netherlands,https.txt
+205.178.137.174,8443,United States,https.txt
+18.163.182.106,43678,The Netherlands,https.txt
+44.200.234.67,11626,The Netherlands,https.txt
 45.155.68.139,443,Seychelles,https.txt
+69.161.223.15,8443,United States,https.txt
+34.229.190.39,6117,United States,https.txt
+44.200.234.67,22885,The Netherlands,https.txt
+51.17.99.135,35551,The Netherlands,https.txt
 23.106.56.35,16927,United Kingdom,https.txt
+206.188.212.165,8443,United States,https.txt
 94.126.171.252,443,Portugal,https.txt
 47.240.174.176,8999,Hong Kong,https.txt
-206.188.208.12,8447,United States,https.txt
-52.195.147.51,37472,Switzerland,https.txt
+35.183.29.62,56797,Romania,https.txt
+52.195.147.51,37472,The Netherlands,https.txt
 54.117.6.131,39318,The Netherlands,https.txt
-43.198.78.37,46856,The Netherlands,https.txt
-18.144.86.139,13980,Germany,https.txt
+18.170.45.5,46872,The Netherlands,https.txt
+18.144.86.139,13980,The Netherlands,https.txt
 66.175.217.189,6666,United States,https.txt
-63.180.203.233,13987,Germany,https.txt
-52.214.92.206,44775,The Netherlands,https.txt
-69.161.223.43,8443,United States,https.txt
+18.157.159.247,7284,The Netherlands,https.txt
+51.17.99.135,7357,The Netherlands,https.txt
+35.43.246.3,31892,France,https.txt
+18.217.248.118,29230,The Netherlands,https.txt
+13.215.184.250,44735,The Netherlands,https.txt
+18.222.231.188,50523,The Netherlands,https.txt
+44.251.163.66,10926,The Netherlands,https.txt
+40.192.70.191,43724,The Netherlands,https.txt
 43.136.120.141,7777,Hong Kong,https.txt
 35.180.158.167,443,France,https.txt
 35.180.99.60,443,France,https.txt
+205.178.136.29,8443,United States,https.txt
 15.224.13.114,443,France,https.txt
 15.224.209.201,443,France,https.txt
 15.224.14.162,443,France,https.txt
 15.224.204.175,443,France,https.txt
 87.98.174.157,6103,France,https.txt
 13.38.23.79,443,France,https.txt
-40.177.104.199,8181,The Netherlands,https.txt
-59.23.73.141,4343,South Korea,https.txt
 166.141.149.232,9443,United States,https.txt
-16.174.124.173,8118,The Netherlands,https.txt
-18.61.230.250,29932,Germany,https.txt
+13.215.184.250,12662,The Netherlands,https.txt
 47.243.181.85,42536,Taiwan,https.txt
 18.144.86.139,10951,The Netherlands,https.txt
+18.163.182.106,39385,The Netherlands,https.txt
 18.61.230.250,51123,The Netherlands,https.txt
-15.152.38.117,29833,Germany,https.txt
-34.207.102.197,34746,The Netherlands,https.txt
-13.208.246.143,42501,The Netherlands,https.txt
-205.178.186.225,8443,United States,https.txt
+56.228.13.15,42552,Germany,https.txt
+15.232.45.244,8416,The Netherlands,https.txt
+206.188.205.4,8443,United States,https.txt
+205.178.137.238,8443,United States,https.txt
 23.236.66.34,9000,United States,https.txt
-69.161.222.182,8443,United States,https.txt
-205.178.186.84,8447,United States,https.txt
+205.178.137.205,8447,United States,https.txt
+205.178.137.140,8443,United States,https.txt
+206.188.209.192,8443,United States,https.txt
+206.188.212.101,8447,United States,https.txt
+205.178.186.79,8443,United States,https.txt
+69.161.223.124,8443,United States,https.txt
+69.161.222.207,8443,United States,https.txt
 64.98.50.100,443,United States,https.txt
-44.251.163.66,8999,The Netherlands,https.txt
-54.117.6.131,14562,The Netherlands,https.txt
-18.222.28.236,53135,The Netherlands,https.txt
-78.12.136.220,11368,The Netherlands,https.txt
-40.177.104.199,51576,The Netherlands,https.txt
+98.81.204.137,56187,The Netherlands,https.txt
+206.188.207.22,8447,United States,https.txt
+13.245.161.189,31287,The Netherlands,https.txt
+18.230.23.72,3262,The Netherlands,https.txt
+52.214.92.206,51195,The Netherlands,https.txt
+13.208.246.143,10048,The Netherlands,https.txt
+18.175.170.244,9050,The Netherlands,https.txt
+56.112.92.32,57844,The Netherlands,https.txt
+13.215.184.250,22385,The Netherlands,https.txt
+3.26.199.107,52772,The Netherlands,https.txt
+13.239.253.213,3463,United States,https.txt
+35.183.29.62,2011,The Netherlands,https.txt
 45.11.56.188,443,The Netherlands,https.txt
 161.153.32.63,30000,United States,https.txt
 45.11.56.162,443,The Netherlands,https.txt
-15.232.45.244,23333,The Netherlands,https.txt
-15.217.214.40,41371,The Netherlands,https.txt
-13.245.161.189,9936,The Netherlands,https.txt
-16.26.208.68,5398,The Netherlands,https.txt
-18.166.56.240,58720,The Netherlands,https.txt
-78.12.136.220,39593,The Netherlands,https.txt
+18.142.95.213,35961,Germany,https.txt
+16.26.208.68,23422,The Netherlands,https.txt
+181.126.49.38,443,Paraguay,https.txt
+108.131.152.118,1088,The Netherlands,https.txt
+34.207.102.197,10000,The Netherlands,https.txt
+206.188.209.65,8447,United States,https.txt
+34.207.102.197,13520,The Netherlands,https.txt
+51.94.221.175,13818,United States,https.txt
+18.157.159.247,46190,Germany,https.txt
+78.12.246.160,46212,The Netherlands,https.txt
+205.178.186.3,8447,United States,https.txt
 78.12.246.160,18202,The Netherlands,https.txt
-69.161.223.151,8447,United States,https.txt
-205.178.137.246,8447,United States,https.txt
-47.129.105.10,8282,The Netherlands,https.txt
-69.161.222.25,8443,United States,https.txt
-205.178.144.208,8443,United States,https.txt
-18.217.248.118,8082,The Netherlands,https.txt
-56.112.93.245,31398,The Netherlands,https.txt
+47.129.105.10,53219,Germany,https.txt
+3.134.245.77,31816,The Netherlands,https.txt
+40.192.70.191,41184,The Netherlands,https.txt
+205.178.137.142,8443,United States,https.txt
+205.178.186.25,8447,United States,https.txt
+205.178.144.226,8447,United States,https.txt
+18.230.23.72,22321,The Netherlands,https.txt
 40.177.104.199,31385,The Netherlands,https.txt
-15.152.38.117,9002,The Netherlands,https.txt
-54.198.140.56,25369,The Netherlands,https.txt
-56.228.13.15,58642,United States,https.txt
-51.16.4.39,1410,Italy,https.txt
-40.192.70.191,12071,The Netherlands,https.txt
-13.239.253.213,8402,Finland,https.txt
-18.170.45.5,37172,Germany,https.txt
-78.12.136.220,43214,The Netherlands,https.txt
+18.163.182.106,6974,The Netherlands,https.txt
+43.202.114.177,6960,The Netherlands,https.txt
+3.21.156.147,23862,Germany,https.txt
+16.51.5.77,42933,The Netherlands,https.txt
+18.230.23.72,18304,The Netherlands,https.txt
+18.217.248.118,33214,The Netherlands,https.txt
+51.17.99.135,22454,The Netherlands,https.txt
+78.12.136.220,43214,France,https.txt
 14.128.54.6,8443,Singapore,https.txt
-52.195.147.51,42887,Germany,https.txt
-52.195.147.51,5837,The Netherlands,https.txt
-56.112.92.32,21,The Netherlands,https.txt
+18.222.28.236,24267,The Netherlands,https.txt
+3.26.98.202,3310,Germany,https.txt
+13.208.246.143,27161,The Netherlands,https.txt
 208.102.51.6,58208,United States,socks5.txt
 69.61.200.104,36181,United States,socks5.txt
 66.42.224.229,41679,United States,socks5.txt
-72.195.114.184,4145,United States,socks5.txt
+174.77.111.196,4145,United States,socks5.txt
 174.77.111.197,4145,United States,socks5.txt
 98.170.57.231,4145,United States,socks5.txt
-72.195.34.59,4145,United States,socks5.txt
+184.181.217.206,4145,United States,socks5.txt
 184.181.217.194,4145,United States,socks5.txt
 184.181.217.220,4145,United States,socks5.txt
+192.111.137.37,18762,United States,socks5.txt
 192.111.130.5,17002,United States,socks5.txt
-192.252.209.155,14455,United States,socks5.txt
-192.252.208.67,14287,United States,socks5.txt
+192.252.208.70,14282,United States,socks5.txt
+192.252.211.197,14921,United States,socks5.txt
+192.111.129.145,16894,United States,socks5.txt
 192.252.214.20,15864,United States,socks5.txt
-192.111.139.163,19404,United States,socks5.txt
 98.178.72.21,10919,United States,socks5.txt
-72.195.34.60,27391,United States,socks5.txt
 184.178.172.28,15294,United States,socks5.txt
 70.166.167.55,57745,United States,socks5.txt
 184.178.172.5,15303,United States,socks5.txt
 184.178.172.26,4145,United States,socks5.txt
 68.1.210.163,4145,United States,socks5.txt
-199.58.184.97,4145,United States,socks5.txt
 70.166.167.38,57728,United States,socks5.txt
 184.178.172.13,15311,United States,socks5.txt
+192.252.215.5,16137,United States,socks5.txt
 98.191.0.37,4145,United States,socks5.txt
-192.252.216.86,4145,United States,socks5.txt
+98.175.31.222,4145,United States,socks5.txt
 174.75.211.193,4145,United States,socks5.txt
+103.163.244.106,1080,India,socks5.txt
+199.102.106.94,4145,United States,socks5.txt
 142.54.231.38,4145,United States,socks5.txt
 98.191.0.47,4145,United States,socks5.txt
 103.76.149.140,1080,Indonesia,socks5.txt
 5.255.117.127,1080,The Netherlands,socks5.txt
-202.62.55.95,1080,Cambodia,socks5.txt
+119.148.7.10,22122,Bangladesh,socks5.txt
 85.117.248.36,1080,Spain,socks5.txt
 220.158.232.118,1080,Cambodia,socks5.txt
+141.147.109.224,1080,United Kingdom,socks5.txt
 15.204.235.27,1080,United States,socks5.txt
 101.36.104.239,10808,Japan,socks5.txt
+123.58.219.171,10808,Hong Kong,socks5.txt
 101.36.104.46,10808,Japan,socks5.txt
-72.205.0.67,4145,United States,socks5.txt
-78.109.137.53,1080,Russia,socks5.txt
-47.245.165.201,1080,Germany,socks5.txt
+45.179.145.12,6080,Brazil,socks5.txt
 203.189.155.68,1080,Cambodia,socks5.txt
-65.21.252.66,10808,United States,socks5.txt
-123.0.24.154,9090,Bangladesh,socks5.txt
-5.255.103.55,1080,The Netherlands,socks5.txt
+103.9.185.33,1080,Bangladesh,socks5.txt
+103.239.201.50,58765,Philippines,socks5.txt
+65.21.252.66,10811,South Korea,socks5.txt
 5.255.123.162,1080,The Netherlands,socks5.txt
-5.255.117.250,1080,The Netherlands,socks5.txt
 5.255.113.177,1080,The Netherlands,socks5.txt
-103.176.187.228,9090,India,socks5.txt
 45.61.188.134,44499,United States,socks5.txt
-130.255.94.32,5080,Iraq,socks5.txt
-103.174.122.197,8199,Indonesia,socks5.txt
+115.127.53.114,1080,Bangladesh,socks5.txt
+31.211.142.115,8192,Bulgaria,socks5.txt
+80.72.180.122,1080,Kyrgyzstan,socks5.txt
+103.118.85.144,1080,Bangladesh,socks5.txt
+203.76.123.6,1080,Bangladesh,socks5.txt
 163.176.179.226,1080,Brazil,socks5.txt
-158.101.8.92,1080,The Netherlands,socks5.txt
-103.191.218.119,69,Indonesia,socks5.txt
-65.21.252.66,10802,United Kingdom,socks5.txt
+91.107.179.68,10809,Germany,socks5.txt
+65.21.252.66,10813,Russia,socks5.txt
+65.21.252.66,10814,Bosnia and Herzegovina,socks5.txt
+188.134.95.74,1080,Russia,socks5.txt
 65.21.252.66,10806,United States,socks5.txt
+178.92.72.205,1080,India,socks5.txt
+91.215.189.234,1080,Russia,socks5.txt
 118.179.93.24,9090,Bangladesh,socks5.txt
-101.2.166.41,1080,Bangladesh,socks5.txt
-89.208.34.183,1080,Russia,socks5.txt
-182.184.30.96,1080,Pakistan,socks5.txt
-119.63.130.153,1080,Pakistan,socks5.txt
+103.36.11.18,8199,Indonesia,socks5.txt
+103.18.78.156,1080,Indonesia,socks5.txt
+203.99.54.238,1080,Pakistan,socks5.txt
 103.18.78.157,1080,Indonesia,socks5.txt
+118.179.136.122,9090,Bangladesh,socks5.txt
 107.174.30.92,1080,United States,socks5.txt
-95.31.52.151,1080,Russia,socks5.txt
-119.73.109.210,1080,Pakistan,socks5.txt
-175.107.30.110,1080,Pakistan,socks5.txt
-37.18.73.60,5566,United States,socks5.txt
-163.47.37.190,1080,Bangladesh,socks5.txt
+37.18.73.60,5566,Austria,socks5.txt
+110.76.144.112,1080,Indonesia,socks5.txt
 103.155.185.26,1088,Bangladesh,socks5.txt
-216.51.177.106,1080,United States,socks5.txt
+110.93.218.62,1080,Pakistan,socks5.txt
+202.4.101.249,9090,Bangladesh,socks5.txt
+110.93.205.254,1080,Pakistan,socks5.txt
+170.233.72.43,1080,French Guiana,socks5.txt
+89.175.193.86,1080,Russia,socks5.txt
 144.24.171.189,555,Germany,socks5.txt
-74.205.206.13,1080,United States,socks5.txt
+152.69.202.88,1080,Japan,socks5.txt
+86.110.194.159,1080,The Netherlands,socks5.txt
+38.172.125.42,1080,United States,socks5.txt
+103.240.68.154,1080,Indonesia,socks5.txt
+31.44.5.192,1081,United States,socks5.txt
 82.180.146.251,10800,India,socks5.txt
-186.219.210.133,7080,Brazil,socks5.txt
+61.247.178.146,1080,Bangladesh,socks5.txt
+162.254.178.133,1080,Canada,socks5.txt
+1.53.40.240,1080,Vietnam,socks5.txt
+129.222.108.201,1080,Madagascar,socks5.txt
 8.40.19.133,1080,United States,socks5.txt
-188.226.27.24,1080,The Netherlands,socks5.txt
-163.172.80.153,1080,The Netherlands,socks5.txt
+167.99.3.26,7071,South Korea,socks5.txt
+203.189.153.170,1080,Cambodia,socks5.txt
+94.45.84.250,1080,Ukraine,socks5.txt
 107.174.30.93,1080,United States,socks5.txt
 107.174.30.94,1080,United States,socks5.txt
+91.144.9.131,1080,Syria,socks5.txt
 38.10.71.218,1080,Türkiye,socks5.txt
-46.174.120.163,8090,Ukraine,socks5.txt
-71.44.207.66,1080,United States,socks5.txt
-103.151.74.5,2025,Bangladesh,socks5.txt
-45.198.11.115,1082,Indonesia,socks5.txt
+132.145.125.61,1080,Japan,socks5.txt
+103.82.246.255,1080,Indonesia,socks5.txt
+134.19.149.8,1080,Russia,socks5.txt
 142.190.83.132,1080,United States,socks5.txt
-216.234.216.39,1080,Malawi,socks5.txt
-115.127.69.169,12332,Bangladesh,socks5.txt
+8.218.41.24,8099,Hong Kong,socks5.txt
+81.168.83.208,1080,United Kingdom,socks5.txt
+117.20.17.210,1080,Pakistan,socks5.txt
+84.42.63.113,1080,Russia,socks5.txt
 149.88.72.174,5555,Hong Kong,socks5.txt
-43.108.34.208,1080,South Korea,socks5.txt
-103.158.96.82,1080,Indonesia,socks5.txt
+177.68.149.141,1080,Brazil,socks5.txt
 81.168.83.246,1080,United Kingdom,socks5.txt
-111.119.162.248,10991,United States,socks5.txt
+117.20.17.201,1080,Pakistan,socks5.txt
+103.17.215.9,20021,Cambodia,socks5.txt
 5.255.97.22,1080,The Netherlands,socks5.txt
-104.222.242.132,20000,United States,socks5.txt
 141.148.8.171,1080,United States,socks5.txt
 113.249.111.67,1080,China,socks5.txt
 183.60.148.6,20000,Hong Kong,socks5.txt
-46.160.90.7,1080,Ukraine,socks5.txt
+38.188.49.154,1080,United States,socks5.txt
+212.154.248.46,1080,Kazakhstan,socks5.txt
+70.190.151.206,1080,United States,socks5.txt
 70.116.217.242,1080,United States,socks5.txt
-91.192.68.117,31797,Russia,socks5.txt
+69.87.200.101,20167,United States,socks5.txt
+110.38.233.122,1080,Pakistan,socks5.txt
+217.145.72.99,1080,France,socks5.txt
 137.74.12.203,1080,France,socks5.txt
-91.199.137.21,10000,Czechia,socks5.txt
+69.87.200.101,20000,United States,socks5.txt
+72.201.182.119,1080,United States,socks5.txt
 69.87.200.101,20202,United States,socks5.txt
-69.87.200.101,20147,United States,socks5.txt
-103.252.171.251,1080,India,socks5.txt
+101.42.108.34,1080,Hong Kong,socks5.txt
+104.222.245.104,20167,United States,socks5.txt
+81.196.115.184,1080,Romania,socks5.txt
 104.222.245.104,20036,United States,socks5.txt
-190.94.212.255,1080,Venezuela,socks5.txt
-103.105.55.68,1080,Indonesia,socks5.txt
+82.144.219.59,1080,Ukraine,socks5.txt
 69.87.200.101,20118,United States,socks5.txt
-69.87.200.101,20183,United States,socks5.txt
+104.222.245.104,20147,United States,socks5.txt
+43.250.173.32,1080,Hong Kong,socks5.txt
+154.72.202.230,1080,Uganda,socks5.txt
+104.222.245.104,20202,United States,socks5.txt
+46.33.34.225,1080,Ukraine,socks5.txt
+104.222.245.104,20119,United States,socks5.txt
 195.88.119.218,1080,Türkiye,socks5.txt
-31.13.239.6,1080,Bulgaria,socks5.txt
 14.0.16.231,1080,Vietnam,socks5.txt
-104.222.242.132,20183,United States,socks5.txt
+31.59.120.206,40000,France,socks5.txt
 69.87.200.101,20036,United States,socks5.txt
+187.87.196.166,1080,Brazil,socks5.txt
 187.221.128.217,1080,Mexico,socks5.txt
-111.119.162.248,10911,Malaysia,socks5.txt
-111.119.162.248,10993,Switzerland,socks5.txt
-223.25.109.163,8199,Indonesia,socks5.txt
-69.87.200.101,20106,United States,socks5.txt
-92.62.65.136,1080,Kyrgyzstan,socks5.txt
-111.119.162.248,10966,United States,socks5.txt
-69.87.200.101,20040,United States,socks5.txt
+177.47.137.102,1080,Brazil,socks5.txt
+104.222.242.132,20014,United States,socks5.txt
+104.222.242.132,20119,United States,socks5.txt
+104.222.245.104,20003,United States,socks5.txt
+43.156.152.110,1080,Singapore,socks5.txt
+95.170.122.80,2080,Russia,socks5.txt
+177.20.176.77,1080,Brazil,socks5.txt
+177.20.215.164,1080,Brazil,socks5.txt
+5.133.99.199,1080,Italy,socks5.txt
+170.150.238.163,1080,Brazil,socks5.txt
+138.255.231.124,1080,Brazil,socks5.txt
+14.195.220.126,1080,India,socks5.txt
+14.195.126.126,1080,India,socks5.txt
+14.195.173.181,1080,India,socks5.txt
 104.222.242.132,20202,United States,socks5.txt
-104.222.242.132,20003,United States,socks5.txt
 212.112.98.72,1080,Kyrgyzstan,socks5.txt
 212.112.115.211,1080,Kyrgyzstan,socks5.txt
+212.112.113.67,1080,Kyrgyzstan,socks5.txt
+69.87.200.101,20003,United States,socks5.txt
 104.222.245.104,20083,United States,socks5.txt
-178.253.99.241,1080,Syria,socks5.txt
-178.253.99.32,1080,Syria,socks5.txt
+178.253.103.92,1080,Syria,socks5.txt
+104.222.245.104,20171,United States,socks5.txt
+69.87.200.101,20152,United States,socks5.txt
 109.248.20.112,1080,Czechia,socks5.txt
+186.233.3.240,1080,Brazil,socks5.txt
 104.222.242.132,20124,United States,socks5.txt
+77.76.158.243,1080,Bulgaria,socks5.txt
 46.8.98.68,1080,Czechia,socks5.txt
-37.208.45.30,1080,Kazakhstan,socks5.txt
-47.247.131.102,1080,India,socks5.txt
-47.247.131.106,1080,India,socks5.txt
+47.247.131.66,1080,India,socks5.txt
+47.247.131.82,1080,India,socks5.txt
+187.87.196.70,1080,Brazil,socks5.txt
 47.247.131.126,1080,India,socks5.txt
-38.188.49.116,1080,United States,socks5.txt
-38.188.49.120,1080,United States,socks5.txt
-38.188.49.121,1080,United States,socks5.txt
+38.188.49.117,1080,United States,socks5.txt
+38.188.49.118,1080,United States,socks5.txt
+38.188.49.119,1080,United States,socks5.txt
 38.188.49.124,1080,United States,socks5.txt
-38.188.49.126,1080,United States,socks5.txt
-102.0.42.116,1080,Kenya,socks5.txt
 102.0.42.122,1080,Kenya,socks5.txt
-129.222.104.140,1080,Niger,socks5.txt
-38.188.49.185,1080,United States,socks5.txt
+38.188.49.182,1080,United States,socks5.txt
+87.76.138.212,1080,Germany,socks5.txt
+199.180.133.183,1080,Indonesia,socks5.txt
 212.112.113.99,1080,Kyrgyzstan,socks5.txt
+47.247.130.246,1080,India,socks5.txt
+47.247.130.238,1080,India,socks5.txt
+47.247.130.182,1080,India,socks5.txt
+47.247.130.174,1080,India,socks5.txt
 47.247.130.170,1080,India,socks5.txt
+47.247.130.90,1080,India,socks5.txt
+47.247.130.78,1080,India,socks5.txt
 47.247.130.62,1080,India,socks5.txt
+47.247.130.54,1080,India,socks5.txt
+47.247.130.6,1080,India,socks5.txt
 47.247.130.2,1080,India,socks5.txt
-47.247.129.182,1080,India,socks5.txt
-47.247.129.162,1080,India,socks5.txt
-111.119.162.248,10968,United States,socks5.txt
-176.9.107.170,1083,Austria,socks5.txt
-102.0.35.208,1080,Kenya,socks5.txt
+47.247.129.254,1080,India,socks5.txt
+47.247.129.230,1080,India,socks5.txt
+47.247.129.194,1080,India,socks5.txt
+47.247.129.190,1080,India,socks5.txt
+47.247.129.138,1080,India,socks5.txt
+104.222.245.104,20022,United States,socks5.txt
+91.139.81.211,1080,Czechia,socks5.txt
+102.0.38.8,1080,Kenya,socks5.txt
+66.154.112.131,1080,Hong Kong,socks5.txt
 177.253.252.44,1080,Colombia,socks5.txt
-104.222.245.104,20127,United States,socks5.txt
 104.222.242.132,20012,United States,socks5.txt
 43.199.209.73,1080,Hong Kong,socks5.txt
+171.248.252.228,1080,Vietnam,socks5.txt
+104.222.242.132,20152,United States,socks5.txt
+86.101.56.237,1080,Hungary,socks5.txt
 102.0.10.18,1080,Kenya,socks5.txt
-47.247.46.242,1080,India,socks5.txt
-104.222.245.104,20152,United States,socks5.txt
+104.222.242.132,20184,United States,socks5.txt
+192.232.48.24,1080,Indonesia,socks5.txt
 43.156.199.142,1080,Singapore,socks5.txt
-177.253.220.187,1080,Colombia,socks5.txt
-170.80.16.69,1080,Nicaragua,socks5.txt
+118.69.180.41,1080,Vietnam,socks5.txt
+104.222.242.132,20171,United States,socks5.txt
+103.180.255.130,1080,India,socks5.txt
 103.181.4.104,1080,India,socks5.txt
-103.172.121.57,1080,Indonesia,socks5.txt
+213.231.6.18,1080,Ukraine,socks5.txt
 2.56.179.30,1080,Finland,socks5.txt
-177.253.196.99,1080,Colombia,socks5.txt
-148.230.244.96,1080,Mexico,socks5.txt
+178.253.103.220,1080,Syria,socks5.txt
+203.189.151.98,1080,Cambodia,socks5.txt
 148.230.249.114,1080,Mexico,socks5.txt
 148.230.249.245,1080,Mexico,socks5.txt
-176.62.233.206,1080,Czechia,socks5.txt
-178.253.99.232,1080,Syria,socks5.txt
-150.107.245.61,1080,India,socks5.txt
-150.228.196.104,1080,Solomon Islands,socks5.txt
-184.183.151.89,1080,United States,socks5.txt
+45.145.12.217,1080,Seychelles,socks5.txt
+185.6.54.236,1080,Poland,socks5.txt
+176.74.140.141,1080,Czechia,socks5.txt
+178.253.99.48,1080,Syria,socks5.txt
+177.253.154.27,1080,Colombia,socks5.txt
+177.253.150.162,1080,Colombia,socks5.txt
+148.230.240.83,1080,Mexico,socks5.txt
+102.0.37.90,1080,Kenya,socks5.txt
+72.222.226.217,1080,United States,socks5.txt
+177.99.199.51,1080,Brazil,socks5.txt
 103.81.110.190,1080,Indonesia,socks5.txt
 220.118.15.243,1080,South Korea,socks5.txt
-104.223.81.195,1080,United States,socks5.txt
-189.237.5.88,1080,Mexico,socks5.txt
-3.107.78.51,1080,Australia,socks5.txt
+47.247.131.18,1080,India,socks5.txt
+177.21.4.239,1080,Brazil,socks5.txt
+45.234.16.129,1080,Brazil,socks5.txt
+104.223.81.222,1080,United States,socks5.txt
+104.223.81.198,1080,United States,socks5.txt
+104.223.81.197,1080,United States,socks5.txt
+104.223.81.196,1080,United States,socks5.txt
+104.223.81.194,1080,United States,socks5.txt
+103.161.151.242,1080,Bangladesh,socks5.txt
+95.105.7.249,1080,Russia,socks5.txt
+177.253.115.250,1080,Colombia,socks5.txt
 91.193.125.119,1080,Ukraine,socks5.txt
+158.173.216.86,1080,United States,socks5.txt
 102.211.145.29,1080,Kenya,socks5.txt
 102.211.145.65,1080,Kenya,socks5.txt
 102.211.146.176,1080,Kenya,socks5.txt
-102.211.146.178,1080,Kenya,socks5.txt
+102.211.146.177,1080,Kenya,socks5.txt
 102.211.146.179,1080,Kenya,socks5.txt
 177.253.103.74,1080,Colombia,socks5.txt
+69.87.200.101,20012,United States,socks5.txt
+178.158.197.164,1080,Ukraine,socks5.txt
+167.172.60.165,10000,United Kingdom,socks5.txt
+43.153.205.62,1090,Singapore,socks5.txt
+200.114.67.56,1080,Chile,socks5.txt
+8.213.157.143,1080,South Korea,socks5.txt
+213.174.1.182,1080,Ukraine,socks5.txt
+69.87.200.101,20022,United States,socks5.txt
+31.128.185.98,1080,Ukraine,socks5.txt
+31.128.187.20,1080,Ukraine,socks5.txt
+31.128.185.48,1080,Ukraine,socks5.txt
+37.26.86.206,4145,Albania,socks4.txt
 200.80.227.234,4145,Argentina,socks4.txt
 72.49.49.11,31034,United States,socks4.txt
 24.249.199.4,4145,United States,socks4.txt
 24.249.199.12,4145,United States,socks4.txt
-174.64.199.82,4145,United States,socks4.txt
-72.195.34.58,4145,United States,socks4.txt
+174.64.199.79,4145,United States,socks4.txt
 184.181.217.210,4145,United States,socks4.txt
 184.178.172.14,4145,United States,socks4.txt
+202.84.76.190,5678,Cambodia,socks4.txt
 98.188.47.132,4145,United States,socks4.txt
 98.188.47.150,4145,United States,socks4.txt
+72.195.34.42,4145,United States,socks4.txt
 184.178.172.3,4145,United States,socks4.txt
 184.178.172.11,4145,United States,socks4.txt
 184.178.172.17,4145,United States,socks4.txt
-184.181.217.213,4145,United States,socks4.txt
 184.181.217.201,4145,United States,socks4.txt
 192.111.138.29,4145,United States,socks4.txt
 192.111.137.35,4145,United States,socks4.txt
@@ -1090,226 +1251,424 @@ dest_ip,dest_port,dest_country,metadata_file
 184.178.172.25,15291,United States,socks4.txt
 184.178.172.18,15280,United States,socks4.txt
 184.178.172.23,4145,United States,socks4.txt
+198.8.94.170,4145,Canada,socks4.txt
 184.185.2.12,4145,United States,socks4.txt
-98.181.137.80,4145,United States,socks4.txt
-199.58.185.9,4145,United States,socks4.txt
+98.181.137.83,4145,United States,socks4.txt
+46.107.230.122,1080,Hungary,socks4.txt
+168.232.213.9,4153,Brazil,socks4.txt
+202.40.179.18,4145,Bangladesh,socks4.txt
 68.1.210.189,4145,United States,socks4.txt
-212.39.114.139,5678,Bosnia and Herzegovina,socks4.txt
+36.64.27.123,5678,Indonesia,socks4.txt
 67.206.213.202,55555,Puerto Rico,socks4.txt
 174.75.211.222,4145,United States,socks4.txt
 109.160.97.49,4145,Bulgaria,socks4.txt
+103.87.81.86,5678,Indonesia,socks4.txt
 72.195.101.99,4145,United States,socks4.txt
+200.215.160.210,5678,Brazil,socks4.txt
 98.170.57.241,4145,United States,socks4.txt
 14.241.182.44,5678,Vietnam,socks4.txt
-182.53.96.56,4145,Thailand,socks4.txt
-192.111.134.10,4145,United States,socks4.txt
+103.97.94.22,4153,India,socks4.txt
+199.116.112.6,4145,United States,socks4.txt
+192.252.209.158,4145,United States,socks4.txt
+124.109.44.126,4145,Pakistan,socks4.txt
+72.205.0.93,4145,United States,socks4.txt
+68.71.249.158,4145,United States,socks4.txt
+206.220.175.2,4145,United States,socks4.txt
 68.71.242.118,4145,United States,socks4.txt
-199.102.104.70,4145,United States,socks4.txt
-107.181.168.145,4145,United States,socks4.txt
+68.71.243.14,4145,United States,socks4.txt
+162.253.68.97,4145,United States,socks4.txt
+68.71.247.130,4145,United States,socks4.txt
+68.71.254.6,4145,United States,socks4.txt
+104.200.135.46,4145,United States,socks4.txt
+68.71.240.210,4145,United States,socks4.txt
+67.201.59.70,4145,United States,socks4.txt
 142.54.228.193,4145,United States,socks4.txt
-68.71.241.33,4145,United States,socks4.txt
-67.201.39.14,4145,United States,socks4.txt
-142.54.237.38,4145,United States,socks4.txt
-142.54.232.6,4145,United States,socks4.txt
+142.54.229.249,4145,United States,socks4.txt
+67.201.58.190,4145,United States,socks4.txt
+220.132.41.160,1088,Taiwan,socks4.txt
 181.129.182.138,5678,Colombia,socks4.txt
-91.192.25.158,4145,Italy,socks4.txt
-46.188.2.42,5678,Russia,socks4.txt
+195.140.226.32,5678,Ukraine,socks4.txt
 216.68.128.121,4145,United States,socks4.txt
+201.234.24.89,4153,Argentina,socks4.txt
 193.106.57.96,5678,Ukraine,socks4.txt
 72.207.109.5,4145,United States,socks4.txt
+109.68.189.22,54643,Russia,socks4.txt
 128.199.37.92,1080,The Netherlands,socks4.txt
 184.181.178.33,4145,United States,socks4.txt
+37.52.13.164,5678,Ukraine,socks4.txt
 98.190.239.3,4145,United States,socks4.txt
-179.189.219.98,4145,Paraguay,socks4.txt
 184.182.240.12,4145,United States,socks4.txt
 72.206.74.126,4145,United States,socks4.txt
 98.178.72.30,4145,United States,socks4.txt
 184.182.240.211,4145,United States,socks4.txt
-72.207.33.64,4145,United States,socks4.txt
+70.166.65.160,4145,United States,socks4.txt
+41.223.234.116,37259,Burkina Faso,socks4.txt
 123.253.124.28,5678,India,socks4.txt
+72.207.113.97,4145,United States,socks4.txt
+5.95.121.180,4153,Italy,socks4.txt
+83.218.186.22,5678,Austria,socks4.txt
 129.205.244.185,5678,Botswana,socks4.txt
-190.54.100.74,5678,Chile,socks4.txt
 112.78.138.164,5678,Indonesia,socks4.txt
 103.18.47.79,4145,Indonesia,socks4.txt
 177.85.65.177,4153,Brazil,socks4.txt
 36.95.189.165,5678,Indonesia,socks4.txt
-205.177.85.130,39593,Japan,socks4.txt
-103.157.116.179,10810,Indonesia,socks4.txt
+103.159.225.30,1080,Indonesia,socks4.txt
+43.252.238.238,4153,Indonesia,socks4.txt
 123.108.98.89,5678,Indonesia,socks4.txt
-123.200.6.58,5678,Bangladesh,socks4.txt
-103.159.224.90,1080,Indonesia,socks4.txt
-62.201.212.198,4673,Iraq,socks4.txt
+213.165.185.211,4153,Malta,socks4.txt
+170.81.108.153,4153,Brazil,socks4.txt
+125.25.82.207,5678,Thailand,socks4.txt
+1.179.172.45,31225,Thailand,socks4.txt
+91.147.235.162,4153,Hungary,socks4.txt
+36.37.203.215,4153,Cambodia,socks4.txt
+143.137.116.72,1080,Brazil,socks4.txt
+110.77.135.70,4145,Thailand,socks4.txt
+202.40.177.94,5678,Bangladesh,socks4.txt
+109.72.100.113,48293,Montenegro,socks4.txt
+152.70.237.238,3128,South Korea,socks4.txt
+60.54.19.44,1080,Malaysia,socks4.txt
+202.123.183.66,5678,Laos,socks4.txt
 186.1.182.194,4153,Colombia,socks4.txt
-103.102.141.39,4145,Indonesia,socks4.txt
-62.201.233.59,4145,Iraq,socks4.txt
+202.178.114.61,4145,Cambodia,socks4.txt
+103.143.8.126,51951,India,socks4.txt
+103.26.209.206,1080,Indonesia,socks4.txt
+103.53.110.45,10801,India,socks4.txt
 187.86.153.254,30660,Brazil,socks4.txt
+45.116.230.79,4673,India,socks4.txt
 201.131.214.1,5678,Brazil,socks4.txt
-167.250.137.129,1080,Brazil,socks4.txt
+103.40.122.194,1080,Indonesia,socks4.txt
+64.49.67.166,5678,United States,socks4.txt
+64.49.67.164,5678,United States,socks4.txt
+43.242.227.10,9051,Germany,socks4.txt
 199.66.183.226,4145,United States,socks4.txt
 47.85.37.60,1080,United States,socks4.txt
-185.157.111.3,5678,Estonia,socks4.txt
+85.117.32.166,4153,Georgia,socks4.txt
+177.152.106.74,1080,Brazil,socks4.txt
+200.70.56.84,1080,Argentina,socks4.txt
+87.228.228.101,4145,Cyprus,socks4.txt
 202.142.169.142,1080,Pakistan,socks4.txt
-1.20.254.32,4153,Thailand,socks4.txt
-116.97.117.27,4153,Vietnam,socks4.txt
-183.89.217.91,4153,Thailand,socks4.txt
-200.16.211.68,4153,Argentina,socks4.txt
-95.140.118.34,1080,Serbia,socks4.txt
+171.242.14.54,1080,Vietnam,socks4.txt
+36.88.242.103,1080,Indonesia,socks4.txt
+200.8.235.10,4145,Venezuela,socks4.txt
+192.252.215.2,4145,United States,socks4.txt
 199.66.183.251,4145,United States,socks4.txt
 199.66.182.243,4145,United States,socks4.txt
-213.149.156.87,5678,Bulgaria,socks4.txt
-31.43.33.56,4153,Ukraine,socks4.txt
+103.153.247.74,12,Indonesia,socks4.txt
 80.92.227.185,5678,Ukraine,socks4.txt
+102.164.251.242,4153,Equatorial Guinea,socks4.txt
 116.197.129.170,4145,Indonesia,socks4.txt
 49.207.177.65,5678,India,socks4.txt
-103.197.242.106,1080,Cambodia,socks4.txt
-36.37.189.64,5678,Cambodia,socks4.txt
-190.12.95.170,37209,Peru,socks4.txt
+159.255.164.163,1080,Iraq,socks4.txt
+94.253.95.241,3629,Russia,socks4.txt
 200.105.192.6,5678,Bolivia,socks4.txt
+103.216.50.210,1080,Cambodia,socks4.txt
+159.192.97.129,5678,Thailand,socks4.txt
+124.248.164.36,1080,Cambodia,socks4.txt
+190.18.170.230,5678,Argentina,socks4.txt
+76.26.114.253,39593,United States,socks4.txt
 108.175.23.49,13135,United States,socks4.txt
-103.197.32.205,5678,India,socks4.txt
-103.143.214.81,5678,India,socks4.txt
-103.118.127.222,4153,Indonesia,socks4.txt
-36.66.170.25,4153,Indonesia,socks4.txt
-103.156.15.129,12,Indonesia,socks4.txt
-179.189.246.165,5432,Brazil,socks4.txt
+177.66.43.189,4145,Brazil,socks4.txt
+103.102.141.40,4145,Indonesia,socks4.txt
+103.76.190.37,31756,India,socks4.txt
+45.117.228.97,4145,Malaysia,socks4.txt
+69.36.63.128,1080,United States,socks4.txt
+161.49.100.131,1080,Philippines,socks4.txt
+38.51.243.173,5678,Colombia,socks4.txt
 199.66.182.232,4145,United States,socks4.txt
-103.244.107.106,1080,Indonesia,socks4.txt
-103.88.204.70,1080,Indonesia,socks4.txt
-14.241.242.177,1080,Vietnam,socks4.txt
-117.4.26.246,1080,Vietnam,socks4.txt
+103.146.170.33,5678,India,socks4.txt
+83.143.24.66,1080,Botswana,socks4.txt
+103.146.170.244,5678,India,socks4.txt
+202.166.219.80,4153,Nepal,socks4.txt
+193.43.159.161,1080,Syria,socks4.txt
+45.163.207.18,1080,Ecuador,socks4.txt
+81.91.157.133,5678,Iran,socks4.txt
+187.157.30.202,4153,Mexico,socks4.txt
+103.86.116.193,1080,Indonesia,socks4.txt
+138.94.28.234,40658,Brazil,socks4.txt
+103.167.156.92,1080,Indonesia,socks4.txt
 88.247.31.164,4153,Türkiye,socks4.txt
-190.89.104.48,5432,Brazil,socks4.txt
+125.26.4.197,4145,Thailand,socks4.txt
 130.193.123.34,5678,Armenia,socks4.txt
-190.104.26.227,33638,Bolivia,socks4.txt
+50.238.47.86,32100,United States,socks4.txt
+119.93.123.229,4145,Philippines,socks4.txt
+187.85.150.54,5432,Brazil,socks4.txt
+103.83.252.61,1080,India,socks4.txt
+180.191.22.50,4153,Philippines,socks4.txt
+154.66.108.52,3629,Lesotho,socks4.txt
 181.115.207.115,1080,Bolivia,socks4.txt
+110.38.234.74,1080,Pakistan,socks4.txt
 115.85.86.114,5678,Indonesia,socks4.txt
+181.204.4.74,5678,Colombia,socks4.txt
+200.71.123.77,60606,Brazil,socks4.txt
+203.190.8.59,1088,Bangladesh,socks4.txt
+103.48.181.189,4145,India,socks4.txt
+195.78.100.186,3629,Ukraine,socks4.txt
+80.78.78.106,65530,Albania,socks4.txt
+83.143.29.225,1080,Botswana,socks4.txt
+178.189.56.158,4153,Austria,socks4.txt
+182.16.171.42,51459,Indonesia,socks4.txt
 203.170.146.146,4153,Thailand,socks4.txt
+193.158.12.141,4153,Germany,socks4.txt
 170.81.140.79,61437,Mexico,socks4.txt
-170.247.43.142,32812,Brazil,socks4.txt
+103.160.205.244,8080,Indonesia,socks4.txt
 154.79.251.168,1080,Kenya,socks4.txt
 24.37.245.42,51056,Canada,socks4.txt
-49.229.36.172,4153,Thailand,socks4.txt
-81.16.9.222,3629,Armenia,socks4.txt
-177.131.121.208,5432,Brazil,socks4.txt
-103.152.92.131,21080,Indonesia,socks4.txt
+103.37.82.134,39873,India,socks4.txt
+92.86.92.126,42740,Romania,socks4.txt
+45.116.114.37,5678,India,socks4.txt
+27.72.122.228,51067,Vietnam,socks4.txt
+49.229.36.171,4153,Thailand,socks4.txt
+190.111.243.150,1085,Argentina,socks4.txt
+103.146.185.83,1081,Indonesia,socks4.txt
+171.249.163.170,1080,Vietnam,socks4.txt
+123.25.116.228,1080,Vietnam,socks4.txt
 123.200.15.226,1080,Bangladesh,socks4.txt
-186.224.225.82,42648,Brazil,socks4.txt
 139.255.94.122,57853,Indonesia,socks4.txt
-185.40.80.143,4153,Czechia,socks4.txt
+186.224.225.30,42648,Brazil,socks4.txt
+202.87.210.20,57833,Samoa,socks4.txt
 79.110.118.15,1080,Bulgaria,socks4.txt
+103.111.22.65,58563,India,socks4.txt
 216.105.143.146,4145,United States,socks4.txt
 216.105.128.144,4145,United States,socks4.txt
 216.105.130.131,4145,United States,socks4.txt
 139.255.94.123,57853,Indonesia,socks4.txt
-154.113.172.58,5678,Nigeria,socks4.txt
-72.194.42.156,4145,United States,socks4.txt
-189.201.187.3,4145,Mexico,socks4.txt
+187.19.127.246,8011,Brazil,socks4.txt
+93.184.7.217,1080,Palestine,socks4.txt
+83.143.29.161,1080,Botswana,socks4.txt
+160.22.195.228,1088,Indonesia,socks4.txt
+178.18.147.109,9050,Germany,socks4.txt
+36.95.235.18,3629,Indonesia,socks4.txt
+103.206.105.193,3629,India,socks4.txt
+177.131.121.234,5432,Brazil,socks4.txt
+103.172.71.204,1080,Indonesia,socks4.txt
 109.72.100.118,60606,Montenegro,socks4.txt
-91.211.100.35,44744,Poland,socks4.txt
+103.161.62.153,1080,Indonesia,socks4.txt
+125.209.110.83,1981,Pakistan,socks4.txt
 196.0.111.194,48009,Uganda,socks4.txt
-60.217.64.237,35292,China,socks4.txt
+177.207.247.189,4153,Brazil,socks4.txt
+115.127.172.70,5678,Bangladesh,socks4.txt
 180.211.93.105,3108,Indonesia,socks4.txt
+36.64.40.173,5678,Indonesia,socks4.txt
 202.79.35.143,4153,Nepal,socks4.txt
-117.198.221.34,4153,India,socks4.txt
+111.68.31.134,40385,Indonesia,socks4.txt
+101.96.117.169,1080,Vietnam,socks4.txt
+203.156.190.5,5678,Thailand,socks4.txt
 182.253.144.20,4153,Indonesia,socks4.txt
+197.157.194.10,1080,Burundi,socks4.txt
+58.65.142.254,8125,Pakistan,socks4.txt
+185.43.189.253,3629,Azerbaijan,socks4.txt
 103.155.42.38,1080,Bangladesh,socks4.txt
-109.72.109.214,48293,Montenegro,socks4.txt
-118.179.135.69,9090,Bangladesh,socks4.txt
-31.170.19.1,4153,Latvia,socks4.txt
+103.177.20.27,1080,Indonesia,socks4.txt
+102.0.35.254,1080,Kenya,socks4.txt
 159.148.146.65,5678,Latvia,socks4.txt
 103.169.38.241,8080,Indonesia,socks4.txt
-202.175.221.171,4153,Philippines,socks4.txt
-162.255.108.249,5678,United States,socks4.txt
+203.77.239.219,50574,Indonesia,socks4.txt
+222.165.234.147,52667,Indonesia,socks4.txt
+103.154.76.52,8080,Indonesia,socks4.txt
 103.31.103.71,1080,Pakistan,socks4.txt
 182.93.75.162,1080,Nepal,socks4.txt
+181.205.207.66,1080,Colombia,socks4.txt
 31.57.178.174,1080,Indonesia,socks4.txt
-119.93.82.236,1080,Philippines,socks4.txt
+58.27.200.225,1080,Pakistan,socks4.txt
 181.209.98.106,1080,Argentina,socks4.txt
-202.142.176.130,1080,Pakistan,socks4.txt
+103.154.47.205,1080,Nepal,socks4.txt
 152.231.81.19,1080,Chile,socks4.txt
 111.125.154.22,1080,Afghanistan,socks4.txt
-103.158.13.191,100,Indonesia,socks4.txt
+103.151.226.12,12,Indonesia,socks4.txt
 103.225.221.18,5678,Pakistan,socks4.txt
-103.178.120.53,1080,Pakistan,socks4.txt
-103.146.185.112,1083,Indonesia,socks4.txt
-157.20.121.131,1080,Indonesia,socks4.txt
-190.248.145.114,4145,Colombia,socks4.txt
-115.187.50.40,5678,India,socks4.txt
+103.175.240.64,1080,Indonesia,socks4.txt
+46.8.48.143,1080,Russia,socks4.txt
+84.236.185.247,61710,Spain,socks4.txt
+23.141.116.9,9000,Vietnam,socks4.txt
+101.109.245.200,4153,Thailand,socks4.txt
+36.67.88.77,4153,Indonesia,socks4.txt
 185.196.178.238,60606,Austria,socks4.txt
+200.16.211.78,4153,Argentina,socks4.txt
+152.231.81.18,1080,Chile,socks4.txt
 163.223.37.71,1080,Indonesia,socks4.txt
+103.86.1.34,4145,India,socks4.txt
+103.224.54.233,31433,India,socks4.txt
+130.61.203.78,443,Germany,socks4.txt
 36.89.126.123,1080,Indonesia,socks4.txt
+124.41.196.3,1080,Nepal,socks4.txt
+103.162.225.59,1080,India,socks4.txt
+103.151.155.26,11080,Indonesia,socks4.txt
+103.105.40.21,4145,India,socks4.txt
 149.40.251.66,1080,United States,socks4.txt
 110.34.2.225,1080,Nepal,socks4.txt
-110.34.3.194,1080,Nepal,socks4.txt
 110.34.1.212,1080,Nepal,socks4.txt
-110.34.1.156,1080,Nepal,socks4.txt
 103.167.156.98,1080,Indonesia,socks4.txt
-36.66.203.163,5678,Indonesia,socks4.txt
+190.144.224.182,44550,Colombia,socks4.txt
+201.184.179.198,1080,Colombia,socks4.txt
+209.13.96.165,39921,Argentina,socks4.txt
 110.34.2.186,1080,Nepal,socks4.txt
 186.233.119.183,1080,Brazil,socks4.txt
 203.190.113.33,1080,Indonesia,socks4.txt
-211.22.151.163,60909,Taiwan,socks4.txt
-131.161.68.41,35944,Brazil,socks4.txt
+103.167.156.38,1080,Indonesia,socks4.txt
+223.25.109.86,1080,Indonesia,socks4.txt
+171.248.208.246,1080,Vietnam,socks4.txt
+190.119.41.162,1080,Peru,socks4.txt
+45.198.23.10,1080,Indonesia,socks4.txt
+160.22.205.70,1080,Indonesia,socks4.txt
+200.196.63.134,4145,Brazil,socks4.txt
+122.252.183.18,4153,Cambodia,socks4.txt
+118.70.212.110,60606,Vietnam,socks4.txt
+118.70.211.121,60606,Vietnam,socks4.txt
+181.143.31.242,1080,Colombia,socks4.txt
+113.161.185.160,1080,Vietnam,socks4.txt
+131.161.68.38,35944,Brazil,socks4.txt
+160.30.104.170,1080,Pakistan,socks4.txt
+198.50.21.40,4145,Argentina,socks4.txt
 46.100.44.35,1086,Iran,socks4.txt
-45.198.32.120,1080,Indonesia,socks4.txt
+103.136.250.154,1080,Taiwan,socks4.txt
+102.0.17.106,1080,Kenya,socks4.txt
+103.180.198.226,1080,Indonesia,socks4.txt
 190.93.226.235,1080,Peru,socks4.txt
-31.7.86.35,1080,Iraq,socks4.txt
-79.106.170.158,4145,Albania,socks4.txt
-103.105.78.171,1093,Indonesia,socks4.txt
+102.203.101.103,1080,Kenya,socks4.txt
+160.20.39.3,1080,Indonesia,socks4.txt
+115.85.84.90,1080,Indonesia,socks4.txt
+177.253.226.210,1080,Colombia,socks4.txt
+103.105.40.13,4145,India,socks4.txt
+187.210.136.88,4153,Mexico,socks4.txt
+103.173.100.213,1080,Bangladesh,socks4.txt
 136.228.163.150,5678,Myanmar,socks4.txt
 103.203.234.5,1083,Indonesia,socks4.txt
+103.86.135.34,5678,Pakistan,socks4.txt
 177.136.124.46,56113,Brazil,socks4.txt
-208.87.128.239,9150,United States,socks4.txt
+41.139.147.86,5678,Kenya,socks4.txt
+46.55.3.113,1080,Moldova,socks4.txt
+41.190.92.50,60606,Malawi,socks4.txt
+90.178.216.215,4153,Czechia,socks4.txt
 91.82.46.156,56665,Hungary,socks4.txt
 115.74.158.5,1080,Vietnam,socks4.txt
+14.0.17.29,1080,Vietnam,socks4.txt
+171.248.221.49,1080,Vietnam,socks4.txt
+171.247.245.28,1080,Vietnam,socks4.txt
 212.112.101.200,1080,Kyrgyzstan,socks4.txt
 47.90.252.54,8080,United States,socks4.txt
-212.50.19.150,4153,Bulgaria,socks4.txt
+196.250.225.146,60606,South Africa,socks4.txt
+180.190.80.200,1080,Philippines,socks4.txt
+177.92.78.138,1080,Brazil,socks4.txt
 103.143.214.77,5678,India,socks4.txt
+177.54.239.13,4145,Brazil,socks4.txt
 203.76.126.34,1052,Bangladesh,socks4.txt
+170.150.1.253,4145,Brazil,socks4.txt
+196.29.231.1,4145,Ghana,socks4.txt
+1.4.195.114,4145,Thailand,socks4.txt
+203.189.159.241,1080,Cambodia,socks4.txt
+105.214.99.109,5678,South Africa,socks4.txt
+119.73.125.55,1080,Pakistan,socks4.txt
 46.160.89.114,1080,Ukraine,socks4.txt
-102.0.31.252,1080,Kenya,socks4.txt
+138.252.181.109,1080,Bangladesh,socks4.txt
+37.193.125.68,1090,Russia,socks4.txt
 103.136.244.193,1080,Indonesia,socks4.txt
-115.74.155.76,1080,Vietnam,socks4.txt
-115.74.154.123,1080,Vietnam,socks4.txt
-160.22.24.194,1080,Indonesia,socks4.txt
+59.153.81.234,5678,Indonesia,socks4.txt
+45.237.45.4,4153,Paraguay,socks4.txt
+115.74.155.58,1080,Vietnam,socks4.txt
+115.74.152.118,1080,Vietnam,socks4.txt
+118.71.190.189,1080,Vietnam,socks4.txt
+102.0.17.216,1080,Kenya,socks4.txt
+102.0.17.202,1080,Kenya,socks4.txt
 103.180.241.252,1080,Nepal,socks4.txt
+103.136.161.57,1080,Indonesia,socks4.txt
 101.255.87.2,1080,Indonesia,socks4.txt
+202.178.125.219,1080,Cambodia,socks4.txt
+193.110.78.15,5678,Ukraine,socks4.txt
+94.26.195.30,1080,Yemen,socks4.txt
 165.16.192.6,1080,Tanzania,socks4.txt
-165.16.192.65,1080,Tanzania,socks4.txt
-177.253.178.210,1080,Colombia,socks4.txt
-148.230.247.156,1080,Mexico,socks4.txt
+165.16.192.85,1080,Tanzania,socks4.txt
+103.135.223.2,1080,Indonesia,socks4.txt
+185.143.176.180,1080,Georgia,socks4.txt
+103.167.53.10,1080,India,socks4.txt
 110.78.148.183,4145,Thailand,socks4.txt
+176.62.226.36,1080,Czechia,socks4.txt
+45.117.60.148,1080,Bangladesh,socks4.txt
+129.205.200.212,1080,Botswana,socks4.txt
+129.205.201.80,1080,Botswana,socks4.txt
+129.205.202.30,1080,Botswana,socks4.txt
+36.91.5.58,1080,Indonesia,socks4.txt
+148.230.225.64,1080,Mexico,socks4.txt
 202.5.58.74,1080,Bangladesh,socks4.txt
+109.248.131.121,1080,Kazakhstan,socks4.txt
+103.164.176.57,1080,India,socks4.txt
 102.0.3.60,1080,Kenya,socks4.txt
+150.107.235.121,1080,India,socks4.txt
+103.162.156.58,1080,India,socks4.txt
 103.150.109.242,1080,Indonesia,socks4.txt
 102.38.24.77,1080,Libya,socks4.txt
-187.102.219.42,999,Argentina,http.txt
-45.228.233.78,999,Guatemala,http.txt
+178.158.197.17,1080,Ukraine,socks4.txt
+185.149.202.10,1080,Poland,socks4.txt
+186.233.1.27,1080,Brazil,socks4.txt
+213.174.0.140,1080,Ukraine,socks4.txt
+103.81.175.210,1080,Bangladesh,socks4.txt
+102.38.9.242,1080,Libya,socks4.txt
+102.38.6.153,1080,Libya,socks4.txt
+102.38.6.151,1080,Libya,socks4.txt
+102.38.6.149,1080,Libya,socks4.txt
+181.233.50.233,8787,Ecuador,http.txt
+103.172.35.40,8080,Indonesia,http.txt
+187.94.220.85,8080,Brazil,http.txt
+187.102.219.64,999,Argentina,http.txt
 197.164.101.10,1981,Egypt,http.txt
-103.143.8.126,8089,India,http.txt
+103.131.19.30,8011,Indonesia,http.txt
+177.73.155.246,999,Colombia,http.txt
+154.73.29.33,8080,Libya,http.txt
 176.111.37.5,39811,Hong Kong,http.txt
-103.189.119.239,8080,Indonesia,http.txt
-193.38.224.169,8081,Spain,http.txt
-89.45.209.131,8080,Mexico,http.txt
-213.6.249.37,19000,Palestine,http.txt
-103.136.170.55,8080,Indonesia,http.txt
-200.110.218.10,999,Argentina,http.txt
-45.161.191.17,999,Chile,http.txt
-84.36.141.180,1981,Egypt,http.txt
-103.158.210.27,8090,Indonesia,http.txt
-193.33.157.18,8080,Syria,http.txt
-45.194.41.16,8080,India,http.txt
-113.160.235.248,19132,Vietnam,http.txt
-34.105.252.3,3128,United Kingdom,http.txt
-124.106.122.97,8086,Philippines,http.txt
-103.51.204.190,8080,Indonesia,http.txt
+43.241.247.43,8080,Indonesia,http.txt
+41.216.57.75,8080,Benin,http.txt
+103.166.158.193,1080,Indonesia,http.txt
+140.238.32.108,3128,Japan,http.txt
+45.170.131.218,999,Paraguay,http.txt
+103.160.12.159,8080,Indonesia,http.txt
+196.204.83.232,1981,Egypt,http.txt
+196.204.83.232,1976,Egypt,http.txt
+217.75.208.181,8080,Czechia,http.txt
+103.179.218.5,8080,Indonesia,http.txt
+165.99.194.139,8080,Indonesia,http.txt
+179.49.113.230,999,Honduras,http.txt
+138.186.201.77,8083,Mexico,http.txt
+201.4.69.43,8080,Brazil,http.txt
+121.101.133.105,8586,Indonesia,http.txt
+195.205.134.1,8080,Poland,http.txt
+103.132.54.42,8080,Indonesia,http.txt
+188.72.43.129,47193,Iraq,http.txt
+38.211.76.201,999,Colombia,http.txt
+181.119.177.229,999,Guatemala,http.txt
+201.4.64.239,8080,Brazil,http.txt
+38.199.88.1,999,Guatemala,http.txt
+206.135.47.106,999,Mexico,http.txt
+177.234.217.82,999,Ecuador,http.txt
+1.20.178.208,80,Thailand,http.txt
+103.242.105.31,8080,Indonesia,http.txt
+41.33.60.42,8081,Egypt,http.txt
+103.156.233.19,8080,Indonesia,http.txt
+114.34.145.135,8080,Taiwan,http.txt
+151.242.173.217,8080,Indonesia,http.txt
+185.129.0.78,8080,Azerbaijan,http.txt
+181.79.89.140,999,Colombia,http.txt
+157.10.63.14,8080,Indonesia,http.txt
+103.98.118.14,8080,Indonesia,http.txt
+119.93.42.172,8081,Philippines,http.txt
+195.62.50.201,8080,Syria,http.txt
+45.178.73.106,999,Mexico,http.txt
 173.212.207.102,1214,France,http.txt
-41.65.103.168,8080,Egypt,http.txt
-148.72.173.18,30221,Sweden,http.txt
-41.196.16.234,1981,Egypt,http.txt
+201.4.65.174,8080,Brazil,http.txt
+202.174.103.98,3128,Australia,http.txt
+20.235.56.94,8080,India,http.txt
+201.139.180.34,999,Mexico,http.txt
+180.191.230.115,3128,Philippines,http.txt
+103.48.68.110,83,India,http.txt
+203.86.122.227,3128,China,http.txt
+27.49.232.48,8095,Philippines,http.txt
+2.59.43.253,22222,Russia,http.txt
+103.192.81.54,8080,Indonesia,http.txt
+45.195.90.142,8080,India,http.txt
+54.39.158.138,3128,Canada,http.txt
+41.196.16.234,1976,Egypt,http.txt
+201.4.69.21,8080,Brazil,http.txt
 47.238.198.102,3128,Hong Kong,http.txt
 54.85.37.161,3128,United States,http.txt
+161.117.88.59,3128,Singapore,http.txt
 162.214.3.183,3128,United States,connect.txt
 8.209.255.13,3128,Japan,connect.txt
 125.209.108.83,3128,Pakistan,connect.txt
@@ -1319,972 +1678,1250 @@ dest_ip,dest_port,dest_country,metadata_file
 45.65.137.218,999,Colombia,connect.txt
 88.198.212.91,3128,Germany,connect.txt
 93.180.221.205,8080,Iraq,connect.txt
-154.73.28.253,8080,Libya,connect.txt
-45.65.227.97,999,Argentina,connect.txt
-187.251.224.167,8081,Mexico,connect.txt
-103.217.224.29,8089,Indonesia,connect.txt
-96.30.79.84,8081,Thailand,connect.txt
-38.194.246.34,999,Mexico,connect.txt
+203.174.15.83,8080,Indonesia,connect.txt
+157.66.16.48,8181,Indonesia,connect.txt
+24.72.215.236,8246,United States,connect.txt
+157.66.16.38,8070,Indonesia,connect.txt
+45.177.16.129,999,Paraguay,connect.txt
+58.84.16.214,1231,Malaysia,connect.txt
+202.93.245.54,8080,Indonesia,connect.txt
 8.213.151.128,3128,South Korea,connect.txt
 47.243.92.199,3128,Hong Kong,connect.txt
 47.89.184.18,3128,United States,connect.txt
-85.187.224.21,8080,Bulgaria,connect.txt
+116.212.149.218,8080,Cambodia,connect.txt
 186.96.111.214,999,Colombia,connect.txt
-27.112.66.122,8181,Indonesia,connect.txt
-78.9.234.55,8080,Poland,connect.txt
-103.189.249.140,1111,Indonesia,connect.txt
+102.68.128.212,8080,Libya,connect.txt
+103.176.97.223,3127,Indonesia,connect.txt
+182.253.38.179,3128,Indonesia,connect.txt
+85.208.200.185,8081,Italy,connect.txt
+103.145.34.133,1111,Indonesia,connect.txt
+103.153.63.146,8080,Indonesia,connect.txt
+213.169.33.7,8001,Bulgaria,connect.txt
+103.153.62.155,8080,Indonesia,connect.txt
 85.117.61.74,8080,Georgia,connect.txt
 14.225.240.23,8562,Vietnam,connect.txt
+45.224.149.77,999,Ecuador,connect.txt
 180.191.23.171,8081,Philippines,connect.txt
-103.48.71.6,83,India,connect.txt
-38.41.27.150,11201,Venezuela,connect.txt
-45.249.77.145,83,India,connect.txt
-103.155.169.62,8299,Indonesia,connect.txt
-103.163.13.14,1111,Indonesia,connect.txt
-200.115.96.50,999,Honduras,connect.txt
+45.230.170.30,999,Venezuela,connect.txt
+79.106.33.26,8079,Albania,connect.txt
+179.48.80.9,8085,Brazil,connect.txt
+103.166.255.170,8080,Indonesia,connect.txt
+154.73.29.161,8080,Libya,connect.txt
+202.51.106.229,8080,Indonesia,connect.txt
+177.234.226.83,1994,Ecuador,connect.txt
+197.232.158.189,41890,Kenya,connect.txt
+103.39.51.233,8085,Indonesia,connect.txt
 190.12.150.244,999,Ecuador,connect.txt
-213.169.33.3,8001,Bulgaria,connect.txt
+103.171.255.170,8080,Indonesia,connect.txt
 213.169.33.12,8001,Bulgaria,connect.txt
-103.164.171.210,8080,Indonesia,connect.txt
-157.66.50.147,8080,Indonesia,connect.txt
+103.82.246.23,6080,Indonesia,connect.txt
+103.82.246.19,6080,Indonesia,connect.txt
 213.169.33.10,8001,Bulgaria,connect.txt
+103.167.30.238,64999,Indonesia,connect.txt
 154.73.28.89,8080,Libya,connect.txt
+45.177.16.137,999,Paraguay,connect.txt
 149.78.206.146,3600,Brazil,connect.txt
 175.100.35.103,8080,Cambodia,connect.txt
-157.10.97.101,8181,Indonesia,connect.txt
-213.169.33.8,8001,Bulgaria,connect.txt
+103.122.65.242,8080,Indonesia,connect.txt
+192.203.0.166,999,Puerto Rico,connect.txt
 202.148.13.182,8080,Indonesia,connect.txt
-204.186.254.106,8080,United States,connect.txt
-154.19.38.195,1111,Indonesia,connect.txt
-203.81.69.126,1248,Myanmar,connect.txt
+198.12.37.6,8080,Argentina,connect.txt
+217.29.208.206,9999,South Africa,connect.txt
+163.223.172.29,1080,Indonesia,connect.txt
 161.49.87.222,8095,Philippines,connect.txt
 177.234.217.235,999,Ecuador,connect.txt
-181.48.234.214,8080,Colombia,connect.txt
-4.233.138.204,8888,France,connect.txt
-187.102.219.64,999,Argentina,connect.txt
-103.120.76.34,8085,Indonesia,connect.txt
-177.234.217.83,999,Ecuador,connect.txt
-103.101.193.170,1111,Indonesia,connect.txt
-103.215.60.46,8097,Indonesia,connect.txt
-167.250.141.73,8080,Brazil,connect.txt
-103.162.54.26,1111,Indonesia,connect.txt
+43.242.241.47,8080,Mongolia,connect.txt
+103.165.126.65,8080,Indonesia,connect.txt
+202.58.77.7,7777,Indonesia,connect.txt
+103.175.237.234,3128,Indonesia,connect.txt
+157.66.16.67,8758,Indonesia,connect.txt
+187.102.219.42,999,Argentina,connect.txt
+163.61.112.244,8080,Indonesia,connect.txt
+103.144.18.70,3128,Indonesia,connect.txt
+103.175.202.178,8090,Indonesia,connect.txt
+62.68.48.22,8080,Libya,connect.txt
+103.193.144.41,8080,Indonesia,connect.txt
+160.191.130.131,8080,Indonesia,connect.txt
+109.224.242.151,8080,Türkiye,connect.txt
+163.227.168.130,8080,Indonesia,connect.txt
+103.183.58.198,8181,Indonesia,connect.txt
+103.177.20.27,8181,Indonesia,connect.txt
 38.172.160.16,999,Venezuela,connect.txt
+87.76.1.80,8080,Russia,connect.txt
+103.46.11.92,8080,Indonesia,connect.txt
 187.243.251.66,999,Mexico,connect.txt
 187.190.58.152,8081,Mexico,connect.txt
+163.227.146.38,8080,Indonesia,connect.txt
+187.190.58.152,80,Mexico,connect.txt
 189.196.45.158,999,Mexico,connect.txt
-201.186.41.170,999,Chile,connect.txt
-157.15.186.71,8080,Indonesia,connect.txt
-103.244.107.150,8080,Indonesia,connect.txt
+201.139.115.38,8082,Mexico,connect.txt
+103.191.196.219,8080,Indonesia,connect.txt
+103.172.71.209,1080,Indonesia,connect.txt
+103.66.62.177,8080,Indonesia,connect.txt
+103.106.119.217,8081,Bangladesh,connect.txt
 103.229.164.178,3128,Indonesia,connect.txt
 122.2.48.121,8080,Philippines,connect.txt
+103.147.247.191,8080,Indonesia,connect.txt
 165.16.2.234,9999,Libya,connect.txt
-110.74.206.40,8181,Cambodia,connect.txt
-175.106.14.126,3128,Indonesia,connect.txt
-43.252.236.158,8080,Indonesia,connect.txt
-51.79.71.106,8080,Canada,connect.txt
-177.73.155.246,999,Colombia,connect.txt
-103.24.214.190,8082,Indonesia,connect.txt
+187.251.230.15,8080,Mexico,connect.txt
+190.131.205.150,999,Colombia,connect.txt
+176.208.93.34,8989,Russia,connect.txt
+187.102.219.34,999,Argentina,connect.txt
+103.51.205.117,8090,Indonesia,connect.txt
+103.188.173.66,8080,Indonesia,connect.txt
 203.175.103.9,3125,Indonesia,connect.txt
-45.250.215.8,8080,India,connect.txt
-114.9.55.102,1111,Indonesia,connect.txt
-201.20.79.182,8088,Brazil,connect.txt
-103.68.215.57,8181,Indonesia,connect.txt
-192.232.48.21,8181,Indonesia,connect.txt
+180.148.25.190,3128,Indonesia,connect.txt
+201.71.24.65,8082,Brazil,connect.txt
+103.191.196.211,8080,Indonesia,connect.txt
+128.140.113.110,8081,The Netherlands,connect.txt
+45.174.243.24,999,Mexico,connect.txt
+41.254.48.188,1970,Libya,connect.txt
 185.196.182.22,8080,Albania,connect.txt
-103.68.214.141,8080,Indonesia,connect.txt
-38.253.85.3,999,Dominican Republic,connect.txt
-103.176.97.108,3128,Indonesia,connect.txt
+190.8.164.245,999,Venezuela,connect.txt
+163.61.112.243,8080,Indonesia,connect.txt
+114.141.50.210,8080,Indonesia,connect.txt
 103.122.64.232,8080,Indonesia,connect.txt
-157.20.244.77,8080,Indonesia,connect.txt
-160.19.17.43,8181,Indonesia,connect.txt
-103.251.8.255,8282,Indonesia,connect.txt
+139.59.59.122,8118,India,connect.txt
+36.66.180.186,8080,Indonesia,connect.txt
+89.43.135.42,8080,Syria,connect.txt
 103.50.25.40,8080,Indonesia,connect.txt
-103.124.138.149,8080,Indonesia,connect.txt
+38.183.146.163,8080,Indonesia,connect.txt
+103.134.245.127,8090,Indonesia,connect.txt
+5.161.50.82,8118,Sweden,connect.txt
 196.25.34.194,8080,South Africa,connect.txt
-103.120.76.45,8080,Indonesia,connect.txt
-193.43.159.165,8080,Syria,connect.txt
-49.156.44.166,8080,Cambodia,connect.txt
-188.121.168.60,8080,Slovakia,connect.txt
-66.186.199.33,8080,Albania,connect.txt
-182.253.40.25,8080,Indonesia,connect.txt
-45.177.16.134,999,Paraguay,connect.txt
+202.58.66.44,8080,Indonesia,connect.txt
+163.223.78.163,8080,Indonesia,connect.txt
+103.187.113.241,1111,Indonesia,connect.txt
 146.196.108.81,8080,Indonesia,connect.txt
-161.248.176.2,8080,India,connect.txt
-157.20.128.186,8080,Indonesia,connect.txt
-103.176.96.23,8080,Indonesia,connect.txt
-154.73.28.173,8080,Libya,connect.txt
-181.129.252.124,999,Colombia,connect.txt
+121.101.129.103,8080,Indonesia,connect.txt
+103.147.247.171,8080,Indonesia,connect.txt
+202.146.230.102,8080,Indonesia,connect.txt
+103.69.106.158,8181,Indonesia,connect.txt
+103.162.17.207,8080,Indonesia,connect.txt
+45.126.250.34,8080,Indonesia,connect.txt
+103.227.187.241,6090,Indonesia,connect.txt
+103.134.221.52,1111,Indonesia,connect.txt
 210.87.92.82,8080,Indonesia,connect.txt
-157.15.187.18,8080,Indonesia,connect.txt
-207.248.0.193,999,Chile,connect.txt
-38.211.76.193,999,Colombia,connect.txt
-114.141.54.148,8080,Indonesia,connect.txt
-182.253.6.236,8080,Indonesia,connect.txt
+103.247.22.57,2022,Indonesia,connect.txt
+103.166.11.26,2021,Indonesia,connect.txt
+45.225.206.248,999,Chile,connect.txt
+181.143.145.98,8080,Colombia,connect.txt
+38.226.241.242,8080,Indonesia,connect.txt
+103.162.17.203,8080,Indonesia,connect.txt
+103.156.14.15,8080,Indonesia,connect.txt
+189.126.66.189,8080,Brazil,connect.txt
+134.249.86.47,8080,Ukraine,connect.txt
+157.15.40.252,7777,Indonesia,connect.txt
 38.19.41.228,999,Colombia,connect.txt
-102.38.30.24,8080,Libya,connect.txt
-154.88.132.50,8080,Dominican Republic,connect.txt
-103.170.46.245,8080,India,connect.txt
-177.55.68.68,8080,Brazil,connect.txt
-41.79.9.229,8080,Kenya,connect.txt
-80.51.61.1,8080,Poland,connect.txt
-45.188.125.235,9991,Mexico,connect.txt
-129.222.204.27,10000,Nigeria,connect.txt
-122.52.184.149,8082,Philippines,connect.txt
-103.6.251.240,8080,Bangladesh,connect.txt
-206.135.38.38,999,Mexico,connect.txt
-103.175.236.180,8382,Indonesia,connect.txt
+188.164.218.209,8080,Albania,connect.txt
+103.179.253.25,1111,Indonesia,connect.txt
+201.77.110.129,999,Mexico,connect.txt
+103.167.170.70,1111,Indonesia,connect.txt
+49.0.27.167,8080,Indonesia,connect.txt
+103.171.240.150,8090,Indonesia,connect.txt
+43.252.107.106,9020,Indonesia,connect.txt
+193.43.140.240,8080,Syria,connect.txt
+180.191.52.90,5050,Philippines,connect.txt
+38.52.148.18,3125,Indonesia,connect.txt
+186.194.161.201,999,Colombia,connect.txt
+103.134.1.14,8080,Pakistan,connect.txt
+190.131.205.147,999,Colombia,connect.txt
+103.159.96.158,3127,Indonesia,connect.txt
 170.78.208.32,999,Mexico,connect.txt
-180.148.25.46,8181,Indonesia,connect.txt
-103.140.188.144,8080,Indonesia,connect.txt
-180.191.52.42,8081,Philippines,connect.txt
-186.216.51.176,8080,Brazil,connect.txt
-14.170.154.193,19132,Vietnam,connect.txt
-143.208.152.62,3180,Brazil,connect.txt
+24.152.53.68,999,Guatemala,connect.txt
+103.175.84.2,80,Indonesia,connect.txt
+93.187.26.134,58080,Italy,connect.txt
+180.148.25.42,8181,Indonesia,connect.txt
+103.149.194.23,32650,India,connect.txt
+193.38.224.169,8081,Spain,connect.txt
+5.181.178.46,8080,Indonesia,connect.txt
+125.27.218.12,8080,Thailand,connect.txt
+126.209.13.2,8085,Philippines,connect.txt
 103.189.119.87,8080,Indonesia,connect.txt
-45.177.16.136,999,Paraguay,connect.txt
+160.19.16.101,8181,Indonesia,connect.txt
+24.152.58.107,999,Colombia,connect.txt
+78.155.67.224,8080,Syria,connect.txt
+89.45.209.131,8080,Mexico,connect.txt
+45.174.168.16,999,Mexico,connect.txt
+103.248.206.188,8080,Bangladesh,connect.txt
+202.61.110.162,8082,Philippines,connect.txt
+103.120.76.158,8080,Indonesia,connect.txt
 161.49.91.13,1337,Philippines,connect.txt
-202.84.39.103,8674,Bangladesh,connect.txt
-201.234.186.225,999,Colombia,connect.txt
-45.190.87.241,999,Ecuador,connect.txt
-103.172.120.33,8080,Indonesia,connect.txt
+103.245.16.133,8080,Indonesia,connect.txt
+213.6.249.37,19000,Palestine,connect.txt
+103.179.180.182,3128,Indonesia,connect.txt
+160.25.196.30,8090,Indonesia,connect.txt
+139.135.141.12,8095,Philippines,connect.txt
+34.43.46.91,443,United States,connect.txt
 34.43.46.91,80,United States,connect.txt
-200.36.152.6,999,Venezuela,connect.txt
-36.37.147.34,8080,Cambodia,connect.txt
 103.112.163.131,8080,Indonesia,connect.txt
-38.51.209.80,999,Venezuela,connect.txt
+38.210.179.36,999,Mexico,connect.txt
 38.210.179.108,999,Mexico,connect.txt
 192.188.80.38,3128,Indonesia,connect.txt
-103.183.8.183,8080,Indonesia,connect.txt
-38.50.165.125,999,Dominican Republic,connect.txt
+45.178.246.8,999,Argentina,connect.txt
 38.50.165.126,999,Dominican Republic,connect.txt
+157.20.252.170,8080,Indonesia,connect.txt
+197.248.59.159,8082,Kenya,connect.txt
+119.93.153.10,8087,Philippines,connect.txt
+103.178.194.95,8181,Indonesia,connect.txt
+124.128.149.84,8090,China,connect.txt
 49.0.79.138,8080,Thailand,connect.txt
 102.214.45.217,3128,Tanzania,connect.txt
 103.183.8.139,8080,Indonesia,connect.txt
-202.166.220.40,8080,Nepal,connect.txt
-180.191.232.74,8081,Philippines,connect.txt
 187.188.169.140,999,Mexico,connect.txt
-116.204.229.227,8070,Bangladesh,connect.txt
+89.42.71.98,8097,Mexico,connect.txt
+165.101.231.92,8090,Indonesia,connect.txt
+41.209.57.199,80,Kenya,connect.txt
+103.179.183.223,8089,Indonesia,connect.txt
+83.222.7.47,3333,Uzbekistan,connect.txt
+103.173.162.39,8818,Indonesia,connect.txt
 185.225.42.81,8080,Syria,connect.txt
-157.15.62.173,8080,Indonesia,connect.txt
-200.110.218.13,999,Argentina,connect.txt
-103.126.86.124,1080,Indonesia,connect.txt
-200.110.218.11,999,Argentina,connect.txt
-103.79.16.44,50009,Pakistan,connect.txt
+131.196.13.233,999,Ecuador,connect.txt
+101.255.209.250,3128,Indonesia,connect.txt
+160.191.12.214,8080,Indonesia,connect.txt
+189.124.85.77,33333,Brazil,connect.txt
+38.49.159.54,999,Mexico,connect.txt
+38.9.213.86,999,Colombia,connect.txt
+103.124.139.140,8080,Indonesia,connect.txt
+38.137.232.153,999,Venezuela,connect.txt
 38.210.179.65,999,Mexico,connect.txt
-103.81.65.77,8080,Indonesia,connect.txt
-102.215.79.167,8080,Kenya,connect.txt
-126.209.110.120,8087,Philippines,connect.txt
-181.119.185.194,999,Ecuador,connect.txt
-103.172.42.123,1111,Indonesia,connect.txt
-102.213.179.66,8080,Kenya,connect.txt
-85.117.56.66,8080,Georgia,connect.txt
-101.96.96.241,8080,Vietnam,connect.txt
-149.86.144.211,8080,Poland,connect.txt
-58.27.206.37,8080,Pakistan,connect.txt
-93.42.151.100,4443,Italy,connect.txt
-200.35.153.56,999,Dominican Republic,connect.txt
-102.0.25.36,8080,Kenya,connect.txt
-103.82.246.27,6080,Indonesia,connect.txt
-103.147.77.212,8080,Indonesia,connect.txt
-160.19.19.31,8080,Indonesia,connect.txt
-103.172.42.221,1111,Indonesia,connect.txt
+181.119.190.196,999,Honduras,connect.txt
+200.110.218.12,999,Argentina,connect.txt
+170.81.211.79,8080,Brazil,connect.txt
+38.19.42.183,999,Colombia,connect.txt
+38.137.232.134,999,Venezuela,connect.txt
+45.174.168.25,999,Mexico,connect.txt
+45.195.249.150,8080,Philippines,connect.txt
+103.217.179.216,8080,Pakistan,connect.txt
+103.255.146.238,8080,India,connect.txt
+103.153.247.74,8080,Indonesia,connect.txt
+78.155.66.84,8080,Syria,connect.txt
+43.252.107.46,8080,Indonesia,connect.txt
+139.135.77.166,8085,Philippines,connect.txt
+38.199.30.82,999,Colombia,connect.txt
+157.20.144.179,8080,Indonesia,connect.txt
+38.51.221.17,999,Venezuela,connect.txt
+165.99.194.184,8080,Indonesia,connect.txt
+64.76.73.131,999,Peru,connect.txt
+103.7.248.24,8080,Bangladesh,connect.txt
 195.226.213.251,8888,Ukraine,connect.txt
 195.226.213.254,8888,Ukraine,connect.txt
+144.79.241.253,3128,Indonesia,connect.txt
+203.175.102.97,8080,Indonesia,connect.txt
+157.20.207.39,8080,Indonesia,connect.txt
 103.179.252.74,3128,Indonesia,connect.txt
-38.183.146.29,7080,Indonesia,connect.txt
-45.232.0.2,8080,Argentina,connect.txt
+192.203.0.118,999,Puerto Rico,connect.txt
 202.166.172.138,8080,Pakistan,connect.txt
 144.79.241.254,3128,Indonesia,connect.txt
+103.171.245.124,8090,Indonesia,connect.txt
+102.134.19.170,8080,Nigeria,connect.txt
+126.209.105.227,5050,Philippines,connect.txt
 126.209.105.226,5050,Philippines,connect.txt
-138.186.76.57,999,Peru,connect.txt
-190.60.55.61,8080,Colombia,connect.txt
-223.25.110.77,8090,Indonesia,connect.txt
+177.234.217.46,999,Ecuador,connect.txt
+45.198.20.166,8080,Indonesia,connect.txt
+93.42.151.100,8080,Italy,connect.txt
 177.234.217.42,999,Ecuador,connect.txt
-154.18.255.99,1111,Indonesia,connect.txt
-165.99.192.25,1111,Indonesia,connect.txt
-177.234.217.45,999,Ecuador,connect.txt
-98.147.60.146,48678,United States,connect.txt
+38.41.0.62,11201,Venezuela,connect.txt
+103.172.42.141,1111,Indonesia,connect.txt
+103.193.144.13,8080,Indonesia,connect.txt
+187.251.224.167,80,Mexico,connect.txt
 203.177.217.222,8082,Philippines,connect.txt
-180.191.143.157,8081,Philippines,connect.txt
-103.158.210.12,8090,Indonesia,connect.txt
+109.224.242.98,8080,Türkiye,connect.txt
+126.209.107.171,8082,Philippines,connect.txt
+103.177.235.194,83,India,connect.txt
 103.61.234.186,8180,Indonesia,connect.txt
 113.160.155.121,19132,Vietnam,connect.txt
-103.158.210.21,8090,Indonesia,connect.txt
-103.227.145.140,8080,Indonesia,connect.txt
+200.10.30.5,8083,Colombia,connect.txt
+119.92.188.29,8080,Philippines,connect.txt
+185.225.43.57,8080,Syria,connect.txt
+103.130.82.64,8080,Indonesia,connect.txt
 200.59.191.27,999,Venezuela,connect.txt
-190.102.233.100,999,Chile,connect.txt
+38.226.243.61,8080,Indonesia,connect.txt
+198.15.30.122,8080,Indonesia,connect.txt
+38.226.242.61,8080,Indonesia,connect.txt
+103.179.252.170,3127,Indonesia,connect.txt
+202.4.127.89,81,Bangladesh,connect.txt
+103.97.141.40,8080,Indonesia,connect.txt
+181.225.68.73,999,Colombia,connect.txt
+103.169.232.138,8080,Indonesia,connect.txt
+103.122.1.188,8181,Indonesia,connect.txt
+119.93.172.135,8080,Philippines,connect.txt
+181.78.169.130,999,Colombia,connect.txt
+38.211.24.130,8080,Indonesia,connect.txt
+88.119.139.237,53281,Lithuania,connect.txt
+182.71.123.38,80,India,connect.txt
+203.175.103.201,8080,Indonesia,connect.txt
 154.18.255.112,1080,Indonesia,connect.txt
-103.160.12.159,8080,Indonesia,connect.txt
+148.224.14.253,999,Mexico,connect.txt
 185.174.80.7,3128,Spain,connect.txt
+1.0.171.213,8080,Thailand,connect.txt
+38.75.80.32,999,Dominican Republic,connect.txt
+103.4.76.233,1111,Indonesia,connect.txt
+161.248.117.161,8080,Indonesia,connect.txt
+165.99.30.34,7777,Indonesia,connect.txt
+49.0.26.97,8080,Indonesia,connect.txt
+38.58.117.72,8080,Indonesia,connect.txt
+103.184.62.10,8080,Indonesia,connect.txt
 115.178.50.124,8080,Indonesia,connect.txt
-68.225.17.237,4228,United States,connect.txt
-202.47.185.35,8080,Indonesia,connect.txt
+162.243.172.237,8118,The Netherlands,connect.txt
+102.68.131.31,8080,Libya,connect.txt
 154.59.56.73,999,Venezuela,connect.txt
+163.227.87.123,5050,Philippines,connect.txt
+103.184.54.171,8080,Indonesia,connect.txt
+38.224.153.28,999,Venezuela,connect.txt
+91.210.108.19,8080,The Netherlands,connect.txt
+38.252.213.233,999,Peru,connect.txt
+202.154.19.50,3125,Indonesia,connect.txt
 103.3.59.251,8080,Indonesia,connect.txt
-181.78.95.58,999,Paraguay,connect.txt
-45.231.170.137,999,Mexico,connect.txt
-157.15.212.38,8080,Indonesia,connect.txt
-38.211.76.161,999,Colombia,connect.txt
-102.68.132.5,19000,Libya,connect.txt
+160.19.146.72,2022,Indonesia,connect.txt
+160.19.146.89,2022,Indonesia,connect.txt
+160.19.146.95,2022,Indonesia,connect.txt
+160.19.146.173,2022,Indonesia,connect.txt
+190.102.247.122,999,Chile,connect.txt
+103.172.42.129,1111,Indonesia,connect.txt
+160.25.119.29,8080,Indonesia,connect.txt
+103.150.115.186,8080,Indonesia,connect.txt
+180.191.235.172,8080,Philippines,connect.txt
+82.39.174.98,8080,Indonesia,connect.txt
+102.216.117.18,8080,Kenya,connect.txt
+103.167.171.151,8097,Indonesia,connect.txt
+165.16.17.189,8080,Libya,connect.txt
+103.180.123.49,8788,Indonesia,connect.txt
 45.115.114.41,2379,Bangladesh,connect.txt
+157.66.239.17,8080,Indonesia,connect.txt
 154.59.56.72,999,Venezuela,connect.txt
 154.59.56.74,999,Venezuela,connect.txt
 154.59.56.76,999,Venezuela,connect.txt
-154.59.56.78,999,Venezuela,connect.txt
-103.7.120.141,8080,Bangladesh,connect.txt
+43.248.213.236,8080,Indonesia,connect.txt
+38.183.146.183,1717,Indonesia,connect.txt
+39.109.76.241,8080,Hong Kong,connect.txt
 38.7.22.165,999,Mexico,connect.txt
+90.146.196.18,8080,Austria,connect.txt
+103.90.67.44,8087,Indonesia,connect.txt
+103.189.249.152,1111,Indonesia,connect.txt
 103.55.225.54,8080,Indonesia,connect.txt
-154.0.155.133,8080,Tanzania,connect.txt
 103.82.246.93,6080,Indonesia,connect.txt
 198.244.254.77,3128,United Kingdom,connect.txt
-94.179.153.218,8081,Ukraine,connect.txt
+91.236.156.30,8282,Ukraine,connect.txt
+103.125.116.126,8080,Indonesia,connect.txt
+179.1.241.200,999,Colombia,connect.txt
 200.110.173.101,8080,Colombia,connect.txt
-197.248.18.97,8080,Kenya,connect.txt
-103.154.178.106,8080,Indonesia,connect.txt
-14.248.84.131,8080,Vietnam,connect.txt
-217.75.208.181,8080,Czechia,connect.txt
+103.67.80.153,8080,Indonesia,connect.txt
+178.217.168.164,55443,Kyrgyzstan,connect.txt
+103.161.62.69,8089,Indonesia,connect.txt
+91.203.61.52,6789,Ukraine,connect.txt
+181.78.234.82,999,Colombia,connect.txt
 196.251.213.192,8081,South Africa,connect.txt
 38.172.181.0,999,Venezuela,connect.txt
 103.124.137.193,8181,Indonesia,connect.txt
+34.65.99.32,3128,Switzerland,connect.txt
 31.24.252.97,8080,Iraq,connect.txt
-138.117.231.133,999,Guatemala,connect.txt
-102.38.30.245,8080,Libya,connect.txt
-103.142.255.227,8080,Indonesia,connect.txt
-103.179.218.5,8080,Indonesia,connect.txt
-177.234.199.89,999,Ecuador,connect.txt
-101.255.120.77,8085,Indonesia,connect.txt
-175.29.125.242,8080,Bangladesh,connect.txt
+103.156.14.35,8080,Indonesia,connect.txt
+116.204.166.149,8080,Syria,connect.txt
+45.174.243.96,999,Mexico,connect.txt
+103.25.220.61,8082,Philippines,connect.txt
+181.232.190.121,999,Dominican Republic,connect.txt
+103.130.63.13,1080,Indonesia,connect.txt
+202.73.27.116,1080,Indonesia,connect.txt
+193.33.157.18,8080,Syria,connect.txt
+103.153.190.49,3128,Indonesia,connect.txt
+201.91.248.67,20183,Brazil,connect.txt
 163.227.252.5,8080,Indonesia,connect.txt
 113.160.37.152,53281,Vietnam,connect.txt
-168.144.79.177,7777,India,connect.txt
-103.238.232.202,8080,Indonesia,connect.txt
-138.185.190.151,8080,Brazil,connect.txt
-191.103.219.225,48612,Colombia,connect.txt
 201.7.31.146,8080,The Netherlands,connect.txt
-126.209.53.149,8181,Philippines,connect.txt
-103.125.174.123,3125,Indonesia,connect.txt
-103.251.153.75,8282,Indonesia,connect.txt
-49.0.2.166,8080,Indonesia,connect.txt
+190.14.238.172,999,Colombia,connect.txt
+45.175.59.2,61950,Brazil,connect.txt
 46.10.209.230,8080,Bulgaria,connect.txt
+103.189.249.145,1111,Indonesia,connect.txt
 157.20.252.15,8833,Indonesia,connect.txt
+182.176.164.41,8080,Pakistan,connect.txt
+102.68.128.215,8080,Libya,connect.txt
 38.183.146.170,8090,Indonesia,connect.txt
-103.124.197.29,8080,Indonesia,connect.txt
 115.127.178.50,2572,Bangladesh,connect.txt
-206.42.19.65,8080,Brazil,connect.txt
-103.76.151.52,8181,Indonesia,connect.txt
-103.70.122.147,8080,Indonesia,connect.txt
-103.208.103.35,8080,Indonesia,connect.txt
-103.24.215.249,8082,Indonesia,connect.txt
-163.128.149.200,3128,Indonesia,connect.txt
-58.27.160.253,8080,Pakistan,connect.txt
+58.147.186.218,8081,Indonesia,connect.txt
+112.215.62.81,8080,Indonesia,connect.txt
+202.58.75.98,7777,Indonesia,connect.txt
+157.20.35.40,9090,Indonesia,connect.txt
+102.212.104.129,8082,Nigeria,connect.txt
+103.248.9.95,8080,Indonesia,connect.txt
 103.175.238.122,8085,Indonesia,connect.txt
-15.229.149.81,3128,The Netherlands,connect.txt
+190.94.213.20,999,Venezuela,connect.txt
+193.43.145.231,8080,Syria,connect.txt
+180.211.161.26,8080,Bangladesh,connect.txt
 103.112.139.174,8080,Indonesia,connect.txt
-102.68.128.217,8080,Libya,connect.txt
+210.16.85.42,8080,India,connect.txt
 45.118.35.169,8080,India,connect.txt
 157.66.50.125,1111,Indonesia,connect.txt
-197.248.86.237,32650,Kenya,connect.txt
-202.138.240.249,8080,Indonesia,connect.txt
-103.227.187.3,6090,Indonesia,connect.txt
-103.227.187.19,6090,Indonesia,connect.txt
-103.146.185.139,1111,Indonesia,connect.txt
-103.39.51.157,1080,Indonesia,connect.txt
-154.73.28.161,8080,Libya,connect.txt
+168.243.77.81,999,Dominican Republic,connect.txt
+38.95.89.18,999,Dominican Republic,connect.txt
+45.188.76.100,999,Mexico,connect.txt
+112.198.132.107,8082,Philippines,connect.txt
+170.83.242.76,999,Paraguay,connect.txt
+126.209.106.104,8080,Philippines,connect.txt
+38.252.213.240,999,Peru,connect.txt
+103.66.62.125,8080,Indonesia,connect.txt
+103.172.172.243,8080,Indonesia,connect.txt
+103.168.148.129,8080,Indonesia,connect.txt
+185.89.156.2,44224,Albania,connect.txt
+23.138.88.96,999,Puerto Rico,connect.txt
+124.106.223.156,9999,Philippines,connect.txt
+74.62.179.122,8080,United States,connect.txt
 38.156.246.1,999,Dominican Republic,connect.txt
+138.94.236.71,8080,Brazil,connect.txt
 103.75.54.230,8080,Indonesia,connect.txt
-103.174.236.178,1111,Indonesia,connect.txt
-103.210.35.183,8080,Indonesia,connect.txt
-210.79.140.156,8181,Indonesia,connect.txt
+103.26.130.29,3125,Indonesia,connect.txt
+103.103.115.11,3125,Indonesia,connect.txt
+41.159.154.43,3128,Gabon,connect.txt
+203.175.103.45,3125,Indonesia,connect.txt
+182.50.65.169,8080,Nepal,connect.txt
+201.4.69.178,8080,Brazil,connect.txt
 15.229.149.81,1080,The Netherlands,connect.txt
-27.74.247.173,8080,Vietnam,connect.txt
-15.229.149.81,443,The Netherlands,connect.txt
-187.44.188.238,4040,Brazil,connect.txt
-38.188.247.12,999,Dominican Republic,connect.txt
-201.54.176.64,8080,Brazil,connect.txt
-144.79.177.134,8090,Indonesia,connect.txt
-157.100.12.152,999,Ecuador,connect.txt
-181.79.57.57,8080,Colombia,connect.txt
+124.105.42.227,8081,Philippines,connect.txt
+113.160.235.248,19132,Vietnam,connect.txt
+160.25.196.44,8090,Indonesia,connect.txt
+62.220.129.81,8080,Switzerland,connect.txt
+180.191.120.247,5050,Philippines,connect.txt
+203.81.81.226,8055,Myanmar,connect.txt
+24.152.58.99,999,Colombia,connect.txt
+201.4.69.46,8080,Brazil,connect.txt
+201.4.65.79,8080,Brazil,connect.txt
+45.175.39.115,999,Venezuela,connect.txt
+201.4.68.113,8080,Brazil,connect.txt
+173.205.202.241,8181,United States,connect.txt
+202.59.201.175,8080,Indonesia,connect.txt
+210.87.93.164,8080,Indonesia,connect.txt
+42.116.10.198,514,Vietnam,connect.txt
 69.171.214.128,999,Mexico,connect.txt
-103.184.54.33,8080,Indonesia,connect.txt
-103.172.70.203,9191,Indonesia,connect.txt
-110.39.41.11,8080,Pakistan,connect.txt
-201.4.68.236,8080,Brazil,connect.txt
+103.172.70.17,9191,Indonesia,connect.txt
+38.253.240.183,9191,Indonesia,connect.txt
+186.15.187.158,999,Costa Rica,connect.txt
+103.131.19.42,8181,Indonesia,connect.txt
+163.47.25.50,8080,Indonesia,connect.txt
+103.4.76.242,1111,Indonesia,connect.txt
+103.170.97.210,7777,Indonesia,connect.txt
 154.88.164.160,999,Dominican Republic,connect.txt
-190.93.229.1,18080,Chile,connect.txt
-102.165.58.199,8080,Cambodia,connect.txt
-38.211.76.201,999,Colombia,connect.txt
-37.111.51.146,8080,Myanmar,connect.txt
-15.229.149.81,80,The Netherlands,connect.txt
-9.154.240.122,8085,Indonesia,connect.txt
+193.19.190.59,8095,Russia,connect.txt
+191.241.187.16,45005,Brazil,connect.txt
+103.191.218.214,8080,Indonesia,connect.txt
+187.249.120.139,999,Mexico,connect.txt
+15.229.149.81,80,Germany,connect.txt
+187.249.89.39,999,Mexico,connect.txt
 194.44.255.112,8080,Ukraine,connect.txt
-103.147.211.34,8080,Indonesia,connect.txt
-38.43.126.73,999,Colombia,connect.txt
+160.187.174.71,8080,Indonesia,connect.txt
 187.62.106.161,999,Mexico,connect.txt
-103.170.96.192,8181,Indonesia,connect.txt
-103.179.183.129,8090,Indonesia,connect.txt
-41.220.131.48,8040,Tanzania,connect.txt
-119.63.130.153,8080,Pakistan,connect.txt
-45.198.11.164,9191,Indonesia,connect.txt
+187.245.209.253,999,Mexico,connect.txt
+147.236.181.86,50009,Israel,connect.txt
+45.174.168.26,999,Mexico,connect.txt
 45.198.10.73,9191,Indonesia,connect.txt
 161.22.33.185,999,Venezuela,connect.txt
-45.170.34.154,999,Honduras,connect.txt
-38.7.20.200,999,Mexico,connect.txt
+161.22.33.152,999,Venezuela,connect.txt
+161.22.33.89,999,Venezuela,connect.txt
+180.191.121.219,8082,Philippines,connect.txt
+38.210.106.24,999,Peru,connect.txt
+103.155.130.94,8080,India,connect.txt
 102.244.78.61,8090,Cameroon,connect.txt
-45.179.200.89,999,Colombia,connect.txt
+201.7.31.56,8080,Syria,connect.txt
 201.7.31.41,8080,Syria,connect.txt
-102.244.78.61,8080,Cameroon,connect.txt
+201.7.31.60,8080,Syria,connect.txt
+193.43.159.166,8080,Syria,connect.txt
 102.244.78.61,8083,Cameroon,connect.txt
 102.244.78.61,8085,Cameroon,connect.txt
 102.244.78.61,8087,Cameroon,connect.txt
 173.205.202.33,8181,United States,connect.txt
+103.161.1.34,1111,Indonesia,connect.txt
 102.244.78.61,8082,Cameroon,connect.txt
 102.244.78.61,8089,Cameroon,connect.txt
 38.50.165.182,999,Dominican Republic,connect.txt
-160.19.18.173,3125,Indonesia,connect.txt
-38.253.240.231,9191,Indonesia,connect.txt
+102.38.15.44,8080,Libya,connect.txt
+38.63.98.32,999,Venezuela,connect.txt
 102.244.78.61,8086,Cameroon,connect.txt
 102.244.78.61,8088,Cameroon,connect.txt
+114.252.202.38,8888,China,connect.txt
 102.244.78.61,8084,Cameroon,connect.txt
-181.78.20.83,999,Colombia,connect.txt
-129.205.198.122,8080,Botswana,connect.txt
+103.97.140.17,8080,Indonesia,connect.txt
+200.59.186.158,999,Venezuela,connect.txt
+181.62.249.189,8081,Colombia,connect.txt
+175.107.30.110,8080,Pakistan,connect.txt
 102.244.78.61,8081,Cameroon,connect.txt
-202.70.156.250,8080,Pakistan,connect.txt
-160.236.4.102,3128,Indonesia,connect.txt
-161.22.32.31,8080,Venezuela,connect.txt
-103.193.144.251,8080,Indonesia,connect.txt
+75.148.159.121,8080,United States,connect.txt
 85.117.56.29,8080,Georgia,connect.txt
-119.159.233.2,8080,Pakistan,connect.txt
-163.223.105.86,5052,Philippines,connect.txt
+160.22.45.1,8080,Indonesia,connect.txt
+206.42.16.94,8080,Brazil,connect.txt
+125.25.167.124,80,Thailand,connect.txt
+122.52.202.231,8080,Philippines,connect.txt
+38.103.250.107,8080,Indonesia,connect.txt
+103.156.16.67,8080,Indonesia,connect.txt
 182.52.113.74,80,Thailand,connect.txt
-1.20.101.31,80,Thailand,connect.txt
-38.199.88.1,999,Guatemala,connect.txt
-103.80.83.27,8080,Indonesia,connect.txt
+190.61.61.210,999,Colombia,connect.txt
+181.129.16.218,8080,Colombia,connect.txt
+45.198.11.183,9191,Indonesia,connect.txt
 101.255.107.122,1111,Indonesia,connect.txt
+45.174.168.28,999,Mexico,connect.txt
 113.192.46.66,8080,Pakistan,connect.txt
-38.191.204.20,999,Colombia,connect.txt
-191.44.71.208,8080,Syria,connect.txt
-185.196.182.29,8080,Albania,connect.txt
-36.64.2.214,8090,Indonesia,connect.txt
-103.175.202.138,8090,Indonesia,connect.txt
-116.68.171.226,8080,Indonesia,connect.txt
-38.94.74.11,999,Mexico,connect.txt
-36.95.208.13,8080,Indonesia,connect.txt
-103.155.199.185,8080,Indonesia,connect.txt
-163.227.244.243,8080,Philippines,connect.txt
-103.177.199.37,8080,Indonesia,connect.txt
-45.233.169.24,999,Colombia,connect.txt
-157.10.97.85,1111,Indonesia,connect.txt
-2.26.234.3,8080,Indonesia,connect.txt
-167.99.3.26,8089,United States,connect.txt
-38.194.253.115,999,Mexico,connect.txt
+180.191.142.188,8080,Philippines,connect.txt
+85.117.56.85,8080,Georgia,connect.txt
+103.162.16.109,8080,Indonesia,connect.txt
+38.211.24.26,8091,Indonesia,connect.txt
+103.106.218.173,8081,Indonesia,connect.txt
+103.172.71.205,8080,Indonesia,connect.txt
 216.243.112.162,999,Indonesia,connect.txt
 45.245.208.180,8080,Egypt,connect.txt
 89.43.133.131,8080,Syria,connect.txt
 202.1.24.49,8080,Indonesia,connect.txt
-77.42.95.221,8888,United States,connect.txt
-195.62.50.98,8080,Syria,connect.txt
-203.201.190.36,8080,Indonesia,connect.txt
+103.184.52.66,8080,Indonesia,connect.txt
+182.252.89.134,8080,Bangladesh,connect.txt
 103.125.174.83,8080,Indonesia,connect.txt
 146.158.30.103,8080,Ukraine,connect.txt
-185.8.148.81,8085,Italy,connect.txt
-200.63.104.131,8089,Ecuador,connect.txt
-45.5.94.243,999,Mexico,connect.txt
-103.4.94.124,8080,Pakistan,connect.txt
-180.180.156.53,80,Thailand,connect.txt
-180.191.141.170,5050,Philippines,connect.txt
+181.198.55.155,999,Ecuador,connect.txt
+85.117.56.28,8080,Georgia,connect.txt
 151.158.133.149,8080,Indonesia,connect.txt
-151.158.133.145,8080,Indonesia,connect.txt
+206.135.47.108,999,Mexico,connect.txt
+206.135.47.110,999,Mexico,connect.txt
+206.135.66.54,999,Mexico,connect.txt
+38.226.243.161,8080,Indonesia,connect.txt
 125.25.167.164,80,Thailand,connect.txt
-20.33.10.79,80,South Africa,connect.txt
-181.191.223.178,999,Argentina,connect.txt
-167.99.8.113,8003,United States,connect.txt
-1.20.101.26,80,Thailand,connect.txt
+181.191.223.180,999,Argentina,connect.txt
+181.191.223.179,999,Argentina,connect.txt
 122.129.80.123,8080,Pakistan,connect.txt
+20.33.10.132,443,South Africa,connect.txt
 20.33.10.79,443,South Africa,connect.txt
-1.20.101.19,443,Thailand,connect.txt
-182.52.136.43,80,Thailand,connect.txt
-182.52.136.39,80,Thailand,connect.txt
-182.52.136.41,80,Thailand,connect.txt
-179.60.219.64,999,Argentina,connect.txt
+182.52.136.46,80,Thailand,connect.txt
+182.52.136.73,80,Thailand,connect.txt
+206.135.53.53,999,Mexico,connect.txt
+180.191.122.190,8181,Philippines,connect.txt
+1.10.133.83,8081,Thailand,connect.txt
+38.196.176.241,999,Dominican Republic,connect.txt
+180.180.156.96,80,Thailand,connect.txt
+38.188.97.145,999,Venezuela,connect.txt
+103.208.103.30,8080,Indonesia,connect.txt
 205.234.123.37,8080,The Netherlands,connect.txt
-5.63.9.218,10808,Iran,connect.txt
-182.52.113.84,80,Thailand,connect.txt
-181.78.27.34,999,Paraguay,connect.txt
-77.52.187.196,18080,Ukraine,connect.txt
+20.33.10.132,80,South Africa,connect.txt
+190.52.97.27,999,Venezuela,connect.txt
+101.255.166.134,1111,Indonesia,connect.txt
+103.156.217.101,1111,Indonesia,connect.txt
+182.184.30.96,8080,Pakistan,connect.txt
+103.189.249.134,1111,Indonesia,connect.txt
+128.201.29.12,8666,Brazil,connect.txt
 187.251.130.143,8081,Mexico,connect.txt
-62.146.235.7,8080,Singapore,connect.txt
+43.202.114.177,45147,Germany,connect.txt
 160.22.45.114,8080,Indonesia,connect.txt
-160.22.45.66,8080,Indonesia,connect.txt
+180.180.156.126,80,Thailand,connect.txt
+115.178.50.126,8080,Indonesia,connect.txt
+182.52.113.105,80,Thailand,connect.txt
+38.211.76.157,999,Colombia,connect.txt
 177.234.217.93,999,Ecuador,connect.txt
 115.178.50.122,8080,Indonesia,connect.txt
-77.42.95.221,8889,United States,connect.txt
-103.199.117.207,8080,Indonesia,connect.txt
-5.104.81.200,8080,Japan,connect.txt
+157.10.97.37,8080,Indonesia,connect.txt
 180.180.156.70,80,Thailand,connect.txt
-160.22.45.58,8080,Indonesia,connect.txt
-1.20.101.35,80,Thailand,connect.txt
-182.53.202.217,80,Thailand,connect.txt
-170.244.91.65,999,Venezuela,connect.txt
-1.20.178.201,80,Thailand,connect.txt
+180.180.156.95,80,Thailand,connect.txt
+103.147.40.65,8080,Bangladesh,connect.txt
+45.142.134.5,8080,Italy,connect.txt
+103.168.210.122,80,India,connect.txt
+182.52.113.106,80,Thailand,connect.txt
+34.207.102.197,8180,The Netherlands,connect.txt
+1.20.101.20,80,Thailand,connect.txt
 177.234.217.92,999,Ecuador,connect.txt
+195.158.8.123,3128,Uzbekistan,connect.txt
+31.135.214.17,8026,Uzbekistan,connect.txt
 177.234.217.84,999,Ecuador,connect.txt
-177.234.217.82,999,Ecuador,connect.txt
-152.231.27.124,999,Colombia,connect.txt
-103.134.26.153,8090,Bangladesh,connect.txt
-193.33.157.195,8080,United Kingdom,connect.txt
+101.51.131.47,8080,Thailand,connect.txt
+177.234.217.85,999,Ecuador,connect.txt
+185.146.138.151,8080,Türkiye,connect.txt
+103.238.232.50,8080,Indonesia,connect.txt
+141.144.206.124,1080,The Netherlands,connect.txt
+187.190.114.57,999,Mexico,connect.txt
+38.211.24.66,8080,Indonesia,connect.txt
+49.156.44.116,8080,Cambodia,connect.txt
+192.147.114.171,8080,Indonesia,connect.txt
+103.115.20.34,3127,Indonesia,connect.txt
+198.15.30.239,8080,Indonesia,connect.txt
+109.224.242.233,8080,Türkiye,connect.txt
+43.247.33.149,8080,Indonesia,connect.txt
 1.10.248.241,80,Thailand,connect.txt
-103.124.138.70,8090,Indonesia,connect.txt
-38.94.73.14,999,Mexico,connect.txt
-103.76.44.175,8090,Bangladesh,connect.txt
+1.10.248.236,80,Thailand,connect.txt
+1.10.248.238,80,Thailand,connect.txt
+103.147.134.137,8080,Indonesia,connect.txt
+179.60.219.66,999,Argentina,connect.txt
+181.78.82.147,999,Colombia,connect.txt
+200.121.48.105,999,Peru,connect.txt
+103.148.44.139,8080,Indonesia,connect.txt
 154.18.255.118,1111,Indonesia,connect.txt
-111.192.212.105,8888,China,connect.txt
-111.196.24.150,8888,China,connect.txt
-103.156.74.231,8080,Indonesia,connect.txt
-38.211.68.83,999,Colombia,connect.txt
-167.99.8.113,8010,United States,connect.txt
-13.245.183.150,7631,Denmark,connect.txt
-109.224.2.58,8080,Iraq,connect.txt
-40.192.70.191,51540,Germany,connect.txt
+185.146.138.159,8080,Türkiye,connect.txt
+38.51.220.209,999,Venezuela,connect.txt
+103.76.107.13,8080,Indonesia,connect.txt
+187.245.220.100,999,Mexico,connect.txt
+3.21.156.147,3128,The Netherlands,connect.txt
+117.18.21.115,3125,Indonesia,connect.txt
+103.166.213.249,8080,Indonesia,connect.txt
+149.50.228.91,8080,Türkiye,connect.txt
 193.124.83.47,8080,Syria,connect.txt
-45.133.107.192,81,Armenia,connect.txt
-103.90.67.46,8080,Indonesia,connect.txt
-187.110.232.118,8080,Brazil,connect.txt
-160.187.221.150,8082,Philippines,connect.txt
+103.247.23.204,8080,Indonesia,connect.txt
+180.180.217.52,80,Thailand,connect.txt
+82.138.122.43,80,Türkiye,connect.txt
+1.2.248.34,80,Thailand,connect.txt
+178.156.206.253,8118,United States,connect.txt
+18.157.159.247,8086,The Netherlands,connect.txt
+85.92.127.42,999,Mexico,connect.txt
+103.174.12.240,8082,Philippines,connect.txt
 190.123.83.137,999,Argentina,connect.txt
-15.217.214.40,2398,The Netherlands,connect.txt
-3.26.199.107,21942,The Netherlands,connect.txt
-40.177.104.199,30464,Germany,connect.txt
-15.217.107.97,55718,The Netherlands,connect.txt
-89.251.21.165,8080,Syria,connect.txt
-103.214.189.41,80,India,connect.txt
-160.187.174.239,8080,Indonesia,connect.txt
-103.153.63.115,8080,Indonesia,connect.txt
-18.231.214.206,55860,Austria,connect.txt
+103.66.47.9,8080,Indonesia,connect.txt
+163.61.112.246,8080,Indonesia,connect.txt
 92.249.110.22,8080,Ukraine,connect.txt
-78.12.136.220,11949,The Netherlands,connect.txt
-3.231.160.150,40218,The Netherlands,connect.txt
-79.52.108.2,8081,Italy,connect.txt
+203.28.53.59,8090,Indonesia,connect.txt
+198.15.30.218,8080,Indonesia,connect.txt
+18.142.95.213,14697,Germany,connect.txt
 103.188.252.21,8080,Indonesia,connect.txt
-1.10.248.248,80,Thailand,connect.txt
-210.16.122.12,1080,Hong Kong,connect.txt
-190.60.61.54,999,Colombia,connect.txt
+38.49.138.202,999,Mexico,connect.txt
+180.180.217.53,80,Thailand,connect.txt
+1.2.248.41,80,Thailand,connect.txt
+3.21.247.154,8334,The Netherlands,connect.txt
+16.28.101.55,9180,United States,connect.txt
 187.251.130.143,80,Mexico,connect.txt
-41.57.35.211,6060,South Africa,connect.txt
-180.191.121.96,5050,Philippines,connect.txt
-165.101.43.181,8080,Indonesia,connect.txt
+34.207.102.197,12346,United States,connect.txt
+112.198.179.17,8082,Philippines,connect.txt
+103.31.235.251,8080,Indonesia,connect.txt
 93.170.118.112,8989,Ukraine,connect.txt
+38.183.184.15,999,Venezuela,connect.txt
+119.73.125.55,8080,Pakistan,connect.txt
 31.57.178.195,8080,Indonesia,connect.txt
-161.248.176.5,8080,India,connect.txt
+103.148.45.51,8080,Indonesia,connect.txt
+103.131.18.198,8080,Indonesia,connect.txt
 177.234.217.89,999,Ecuador,connect.txt
-1.10.185.111,443,Thailand,connect.txt
+194.31.107.138,3128,Ecuador,connect.txt
+103.172.23.190,1080,Indonesia,connect.txt
 200.126.94.179,999,Chile,connect.txt
-34.229.190.39,17559,The Netherlands,connect.txt
-154.3.76.16,999,Venezuela,connect.txt
-182.253.73.13,443,Indonesia,connect.txt
+3.134.245.77,9252,The Netherlands,connect.txt
+90.38.232.85,8118,The Netherlands,connect.txt
+103.184.98.33,8080,Indonesia,connect.txt
+45.198.8.222,8080,Indonesia,connect.txt
+45.167.125.221,999,Colombia,connect.txt
+203.28.53.54,8090,Indonesia,connect.txt
 203.28.53.55,8090,Indonesia,connect.txt
-103.239.41.185,8080,Indonesia,connect.txt
-18.166.56.240,58892,The Netherlands,connect.txt
 206.135.47.109,999,Mexico,connect.txt
-195.181.40.34,8080,Iran,connect.txt
+103.139.126.41,3128,Indonesia,connect.txt
+139.255.5.98,443,Indonesia,connect.txt
+94.183.6.226,9090,Iran,connect.txt
 46.209.15.187,8080,Iran,connect.txt
-18.231.126.121,8104,The Netherlands,connect.txt
-177.93.33.55,999,Colombia,connect.txt
-119.235.220.194,3128,Indonesia,connect.txt
-103.72.89.22,8097,Indonesia,connect.txt
-103.172.71.165,9191,Indonesia,connect.txt
-18.61.230.250,8470,France,connect.txt
+38.188.99.65,999,Venezuela,connect.txt
+38.183.146.173,8181,Indonesia,connect.txt
+210.87.92.185,8080,Indonesia,connect.txt
+78.12.246.160,50155,The Netherlands,connect.txt
 38.199.250.4,999,Mexico,connect.txt
-187.245.202.245,999,Mexico,connect.txt
-102.210.40.125,8080,Kenya,connect.txt
+13.233.172.115,14814,The Netherlands,connect.txt
 154.127.70.1,1981,Libya,connect.txt
+38.19.43.76,999,Colombia,connect.txt
 118.137.63.115,8080,Indonesia,connect.txt
 150.107.104.24,1111,Indonesia,connect.txt
-38.183.184.249,999,Venezuela,connect.txt
-103.177.106.83,1080,Indonesia,connect.txt
-170.244.91.1,999,Venezuela,connect.txt
-177.93.49.170,999,Colombia,connect.txt
-200.236.76.219,999,Mexico,connect.txt
-56.112.93.245,8182,The Netherlands,connect.txt
-43.216.197.62,39564,Seychelles,connect.txt
-13.245.183.150,27143,The Netherlands,connect.txt
-165.16.30.101,9999,Libya,connect.txt
-103.193.145.87,1111,Indonesia,connect.txt
+209.61.12.217,999,Colombia,connect.txt
+190.120.180.26,999,Argentina,connect.txt
+181.79.84.254,999,Colombia,connect.txt
+201.139.180.38,999,Mexico,connect.txt
+110.76.147.22,3128,Indonesia,connect.txt
+38.134.224.179,999,Venezuela,connect.txt
+109.224.242.201,8080,Türkiye,connect.txt
+18.222.231.188,30347,The Netherlands,connect.txt
+125.25.33.137,8080,Thailand,connect.txt
+58.136.169.184,8080,Thailand,connect.txt
+109.224.242.59,8080,Türkiye,connect.txt
+185.146.138.180,8080,Türkiye,connect.txt
+35.43.246.3,53715,Germany,connect.txt
+103.176.96.178,8090,Indonesia,connect.txt
+103.31.232.179,1080,Indonesia,connect.txt
+203.96.224.94,8080,Bangladesh,connect.txt
+3.96.141.200,14270,The Netherlands,connect.txt
 202.73.27.109,8082,Indonesia,connect.txt
-103.61.16.20,8780,Indonesia,connect.txt
+103.213.131.106,9090,Indonesia,connect.txt
+18.175.170.244,30680,The Netherlands,connect.txt
+103.18.78.229,8080,Indonesia,connect.txt
+16.174.124.173,52314,The Netherlands,connect.txt
+188.132.150.249,8080,Syria,connect.txt
+102.222.51.105,8080,Botswana,connect.txt
+209.14.115.222,999,Colombia,connect.txt
 38.123.48.70,999,Dominican Republic,connect.txt
-150.228.10.232,8080,Yemen,connect.txt
 180.191.101.69,5050,Philippines,connect.txt
-3.96.141.200,9126,Italy,connect.txt
+103.227.186.68,6080,Indonesia,connect.txt
 103.150.152.27,83,India,connect.txt
-130.250.199.73,999,Mexico,connect.txt
-126.209.112.164,8082,Philippines,connect.txt
-34.220.80.147,48086,The Netherlands,connect.txt
+13.239.253.213,41344,Germany,connect.txt
+78.12.246.160,24762,The Netherlands,connect.txt
 3.26.199.107,25811,The Netherlands,connect.txt
+38.199.250.2,999,Mexico,connect.txt
+13.239.253.213,59046,The Netherlands,connect.txt
 103.176.96.179,8090,Indonesia,connect.txt
-16.51.53.116,32033,United States,connect.txt
-13.245.161.189,10808,The Netherlands,connect.txt
-18.230.23.72,9752,The Netherlands,connect.txt
-13.233.172.115,8091,The Netherlands,connect.txt
-113.197.55.156,8080,Pakistan,connect.txt
-87.192.243.177,8080,Uzbekistan,connect.txt
-16.18.22.211,40866,The Netherlands,connect.txt
-219.94.75.2,8080,Malaysia,connect.txt
-44.200.234.67,9138,Germany,connect.txt
+103.176.96.180,8090,Indonesia,connect.txt
+16.51.53.116,32033,The Netherlands,connect.txt
+41.90.103.85,8080,Kenya,connect.txt
+103.112.136.77,8080,Indonesia,connect.txt
+188.136.154.199,7060,Iran,connect.txt
+103.56.80.61,8080,Indonesia,connect.txt
+13.239.253.213,12458,The Netherlands,connect.txt
 85.117.61.120,8080,Georgia,connect.txt
+78.12.136.220,9090,The Netherlands,connect.txt
 157.100.63.247,999,Ecuador,connect.txt
-18.157.159.247,9191,The Netherlands,connect.txt
-43.207.113.167,18658,The Netherlands,connect.txt
-98.81.204.137,922,The Netherlands,connect.txt
-18.142.95.213,8516,United Arab Emirates,connect.txt
-45.7.176.246,3128,Brazil,connect.txt
+15.152.38.117,4115,The Netherlands,connect.txt
+43.202.114.177,35224,The Netherlands,connect.txt
+34.220.80.147,56791,Romania,connect.txt
+43.207.113.167,18658,Germany,connect.txt
+38.226.243.163,8080,Indonesia,connect.txt
+18.230.23.72,6892,The Netherlands,connect.txt
+180.191.143.6,8085,Philippines,connect.txt
+103.125.15.45,8181,Indonesia,connect.txt
+113.176.46.96,8080,Vietnam,connect.txt
+157.15.187.69,8090,Indonesia,connect.txt
 82.41.42.140,8181,Indonesia,connect.txt
 128.0.7.188,8085,Syria,connect.txt
+157.20.35.34,8181,Indonesia,connect.txt
+160.22.45.74,8097,Indonesia,connect.txt
 103.224.65.82,8080,Indonesia,connect.txt
-103.175.241.14,8082,Indonesia,connect.txt
-160.22.222.135,8097,Indonesia,connect.txt
-160.19.16.54,8181,Indonesia,connect.txt
+103.188.169.94,7777,Indonesia,connect.txt
+124.217.109.153,8082,Philippines,connect.txt
 31.58.57.82,1111,Indonesia,connect.txt
+160.19.146.227,2022,Indonesia,connect.txt
+163.128.126.205,3128,Bangladesh,connect.txt
+160.22.223.11,8097,Indonesia,connect.txt
+124.105.20.100,8082,Philippines,connect.txt
+202.58.64.30,8080,Indonesia,connect.txt
+103.82.246.75,6080,Indonesia,connect.txt
 16.51.53.116,24346,The Netherlands,connect.txt
-70.38.101.182,40000,Canada,connect.txt
-103.185.48.50,8080,Indonesia,connect.txt
-51.85.44.162,53196,The Netherlands,connect.txt
-18.231.214.206,56209,The Netherlands,connect.txt
-179.49.115.201,8080,Honduras,connect.txt
+125.209.77.50,8082,Pakistan,connect.txt
+51.85.44.162,47268,The Netherlands,connect.txt
 45.232.211.130,999,Chile,connect.txt
-35.183.78.223,24931,Germany,connect.txt
-114.246.192.104,8888,China,connect.txt
+160.19.18.121,8080,Indonesia,connect.txt
+35.183.78.223,53808,The Netherlands,connect.txt
+35.183.78.223,24931,The Netherlands,connect.txt
+18.224.94.46,3373,The Netherlands,connect.txt
+47.129.105.10,9619,The Netherlands,connect.txt
+190.119.81.43,999,Peru,connect.txt
+56.112.92.32,8763,The Netherlands,connect.txt
+45.174.76.182,999,Mexico,connect.txt
 160.19.203.241,999,Chile,connect.txt
 38.199.250.3,999,Mexico,connect.txt
-16.176.232.186,24453,The Netherlands,connect.txt
-119.93.238.244,5050,Philippines,connect.txt
-52.195.147.51,38226,Germany,connect.txt
-195.62.50.201,8080,Syria,connect.txt
-47.129.105.10,48662,The Netherlands,connect.txt
-196.251.210.99,8081,South Africa,connect.txt
+15.223.187.219,46002,The Netherlands,connect.txt
+63.180.203.233,27799,The Netherlands,connect.txt
+18.217.248.118,8221,The Netherlands,connect.txt
+203.28.53.62,8090,Indonesia,connect.txt
+190.94.212.244,999,Venezuela,connect.txt
+15.152.38.117,30376,Germany,connect.txt
 171.242.190.90,3128,Vietnam,connect.txt
-103.153.149.50,1111,Indonesia,connect.txt
-103.18.184.35,8080,Indonesia,connect.txt
-201.165.187.253,999,Mexico,connect.txt
+103.226.0.238,8080,India,connect.txt
+15.217.214.40,32138,The Netherlands,connect.txt
+43.202.114.177,5088,The Netherlands,connect.txt
+13.245.161.189,47067,The Netherlands,connect.txt
+43.207.113.167,26764,The Netherlands,connect.txt
 38.44.17.142,999,Dominican Republic,connect.txt
+167.99.3.26,7411,United States,connect.txt
 165.101.230.76,8080,Indonesia,connect.txt
 103.165.229.173,8080,Indonesia,connect.txt
-51.94.221.175,8692,The Netherlands,connect.txt
-51.17.99.116,6333,The Netherlands,connect.txt
-35.43.85.195,6366,The Netherlands,connect.txt
+35.183.78.223,1981,The Netherlands,connect.txt
 78.12.246.160,8282,The Netherlands,connect.txt
+51.94.221.175,8340,Denmark,connect.txt
 49.249.79.33,8080,India,connect.txt
-15.217.214.40,52991,The Netherlands,connect.txt
-27.123.254.114,8082,Bangladesh,connect.txt
-201.4.64.246,8080,Brazil,connect.txt
-2.26.234.87,8080,Indonesia,connect.txt
-201.4.69.56,8080,Syria,connect.txt
+38.172.181.51,999,Venezuela,connect.txt
+15.232.45.244,47525,The Netherlands,connect.txt
+18.166.56.240,9548,Austria,connect.txt
+169.58.121.28,6666,France,connect.txt
+16.26.208.68,331,The Netherlands,connect.txt
+119.2.44.152,8080,Indonesia,connect.txt
+103.98.117.138,8080,Indonesia,connect.txt
+113.53.29.212,80,Thailand,connect.txt
+118.172.43.253,80,Thailand,connect.txt
+103.195.65.170,80,Indonesia,connect.txt
+103.56.80.57,8080,Indonesia,connect.txt
 38.226.243.145,8080,Indonesia,connect.txt
-13.209.65.136,8282,The Netherlands,connect.txt
-98.94.14.234,22507,The Netherlands,connect.txt
-78.12.246.160,40499,The Netherlands,connect.txt
-13.208.246.143,13058,The Netherlands,connect.txt
-201.139.180.42,999,Mexico,connect.txt
-47.129.130.0,3125,The Netherlands,connect.txt
-18.175.170.244,52554,Germany,connect.txt
-18.231.126.121,6443,The Netherlands,connect.txt
-103.193.144.1,8080,Indonesia,connect.txt
-3.26.199.107,33025,Lithuania,connect.txt
-101.255.151.89,8181,Indonesia,connect.txt
-18.231.214.206,38189,The Netherlands,connect.txt
-47.129.105.10,6722,The Netherlands,connect.txt
-3.21.247.154,11111,The Netherlands,connect.txt
-34.229.190.39,25619,United States,connect.txt
+200.94.24.47,999,Mexico,connect.txt
+3.96.141.200,8282,The Netherlands,connect.txt
+13.245.183.150,11641,Germany,connect.txt
+98.94.14.234,8082,The Netherlands,connect.txt
+103.163.103.212,8080,Indonesia,connect.txt
+98.81.204.137,22616,The Netherlands,connect.txt
+18.166.56.240,13372,The Netherlands,connect.txt
+47.129.105.10,30498,France,connect.txt
+16.51.5.77,8083,The Netherlands,connect.txt
+15.223.187.219,8044,The Netherlands,connect.txt
+63.180.203.233,7104,The Netherlands,connect.txt
+3.134.245.77,4091,The Netherlands,connect.txt
+78.12.136.220,8504,The Netherlands,connect.txt
+3.21.247.154,8622,The Netherlands,connect.txt
+18.222.231.188,8686,The Netherlands,connect.txt
+15.152.38.117,4185,The Netherlands,connect.txt
+3.231.160.150,6443,The Netherlands,connect.txt
+16.28.101.55,11395,The Netherlands,connect.txt
+15.152.38.117,8081,The Netherlands,connect.txt
+15.223.187.219,11954,Germany,connect.txt
+18.142.95.213,32261,Germany,connect.txt
+13.245.183.150,46398,The Netherlands,connect.txt
+180.74.105.95,8080,Malaysia,connect.txt
+40.177.104.199,51341,Germany,connect.txt
+35.183.78.223,3818,Germany,connect.txt
+34.207.102.197,27861,Luxembourg,connect.txt
+15.217.107.97,23075,The Netherlands,connect.txt
 35.183.78.223,59077,The Netherlands,connect.txt
-18.231.126.121,9278,The Netherlands,connect.txt
 18.170.45.5,8741,The Netherlands,connect.txt
-47.129.130.0,46252,The Netherlands,connect.txt
-103.86.117.27,8080,Indonesia,connect.txt
-43.202.114.177,11273,The Netherlands,connect.txt
-47.129.130.0,54929,The Netherlands,connect.txt
-18.222.28.236,37637,The Netherlands,connect.txt
+54.198.140.56,7777,The Netherlands,connect.txt
+34.229.190.39,25370,United States,connect.txt
+98.94.14.234,8689,The Netherlands,connect.txt
+51.85.44.162,16083,The Netherlands,connect.txt
+3.231.160.150,10136,Germany,connect.txt
+18.142.95.213,28852,The Netherlands,connect.txt
+188.132.222.141,8080,Türkiye,connect.txt
+18.144.86.139,4040,The Netherlands,connect.txt
+56.112.92.32,11916,Germany,connect.txt
 195.64.158.156,8080,Poland,connect.txt
-102.0.35.122,8080,Kenya,connect.txt
+181.119.84.122,8080,Colombia,connect.txt
+18.217.248.118,8071,The Netherlands,connect.txt
+18.157.159.247,18152,The Netherlands,connect.txt
 177.234.217.91,999,Ecuador,connect.txt
-52.214.92.206,54005,The Netherlands,connect.txt
-110.92.72.204,8081,Indonesia,connect.txt
-18.142.95.213,4564,Germany,connect.txt
+52.214.92.206,54005,Sweden,connect.txt
+56.228.13.15,12815,The Netherlands,connect.txt
+78.12.136.220,48768,Germany,connect.txt
 35.43.246.3,38995,The Netherlands,connect.txt
-44.200.234.67,20773,The Netherlands,connect.txt
-16.18.22.211,41237,The Netherlands,connect.txt
-13.233.172.115,24242,United States,connect.txt
-190.13.151.244,999,Chile,connect.txt
-34.220.80.147,24935,The Netherlands,connect.txt
-114.249.230.222,8888,China,connect.txt
+15.232.45.244,4746,The Netherlands,connect.txt
+13.245.161.189,3962,Germany,connect.txt
+78.14.19.3,9269,The Netherlands,connect.txt
 40.192.70.191,44508,The Netherlands,connect.txt
-40.177.104.199,44091,The Netherlands,connect.txt
-123.112.144.2,8888,China,connect.txt
-51.85.44.162,57351,The Netherlands,connect.txt
-35.43.246.3,8182,The Netherlands,connect.txt
+35.43.246.3,8090,The Netherlands,connect.txt
+34.220.80.147,38565,Austria,connect.txt
+51.85.44.162,44195,The Netherlands,connect.txt
+15.223.187.219,46171,Germany,connect.txt
+102.0.42.136,8080,Kenya,connect.txt
 103.209.88.96,8080,India,connect.txt
-3.231.160.150,57820,The Netherlands,connect.txt
-54.117.6.131,58080,The Netherlands,connect.txt
-15.152.38.117,2270,The Netherlands,connect.txt
-179.1.203.98,999,Colombia,connect.txt
-94.60.14.97,3128,Portugal,connect.txt
-16.51.53.116,3717,The Netherlands,connect.txt
-51.85.44.162,32772,The Netherlands,connect.txt
-13.239.253.213,33961,The Netherlands,connect.txt
-52.195.147.51,5443,Germany,connect.txt
-35.43.85.195,24534,The Netherlands,connect.txt
-3.134.245.77,44759,The Netherlands,connect.txt
-56.112.92.32,9090,The Netherlands,connect.txt
-34.220.80.147,3310,The Netherlands,connect.txt
-40.177.104.199,999,Germany,connect.txt
+38.43.88.184,999,United States,connect.txt
+40.192.70.191,48211,The Netherlands,connect.txt
+43.207.113.167,9991,The Netherlands,connect.txt
+161.22.39.127,999,Venezuela,connect.txt
+180.191.141.150,8181,Philippines,connect.txt
+13.239.253.213,25053,The Netherlands,connect.txt
+51.17.99.116,25992,The Netherlands,connect.txt
+124.217.33.148,8082,Philippines,connect.txt
+40.177.104.199,999,The Netherlands,connect.txt
 38.159.37.146,999,Dominican Republic,connect.txt
-98.81.204.137,48603,Luxembourg,connect.txt
+38.159.37.150,999,Dominican Republic,connect.txt
+3.231.160.150,12470,The Netherlands,connect.txt
+35.43.85.195,31623,The Netherlands,connect.txt
 3.134.245.77,8732,The Netherlands,connect.txt
-112.211.134.23,3128,Philippines,connect.txt
 43.155.198.53,3128,South Korea,connect.txt
-101.255.210.11,3125,Indonesia,connect.txt
+34.220.80.147,44224,The Netherlands,connect.txt
 13.233.172.115,12894,The Netherlands,connect.txt
-43.207.113.167,4921,United States,connect.txt
-45.181.122.194,999,Chile,connect.txt
-3.134.245.77,8118,The Netherlands,connect.txt
-51.17.99.116,40000,The Netherlands,connect.txt
+3.26.199.107,8079,The Netherlands,connect.txt
+18.163.182.106,12387,The Netherlands,connect.txt
+40.177.104.199,29350,United States,connect.txt
+52.195.147.51,8470,The Netherlands,connect.txt
+56.112.93.245,46020,Germany,connect.txt
+98.94.14.234,13593,The Netherlands,connect.txt
+63.180.203.233,40029,The Netherlands,connect.txt
+185.225.40.122,8081,Syria,connect.txt
 103.165.41.114,3128,Indonesia,connect.txt
-13.215.184.250,14754,The Netherlands,connect.txt
-35.43.246.3,21536,The Netherlands,connect.txt
-15.232.45.244,35076,Germany,connect.txt
-49.151.193.233,8080,Philippines,connect.txt
-18.224.94.46,2080,Germany,connect.txt
-43.198.78.37,9445,United States,connect.txt
-124.121.6.222,8080,Thailand,connect.txt
-78.12.246.160,1111,Hungary,connect.txt
-3.21.247.154,1981,The Netherlands,connect.txt
-35.183.29.62,38713,The Netherlands,connect.txt
-108.131.152.118,35871,The Netherlands,connect.txt
-47.129.105.10,35796,The Netherlands,connect.txt
-3.96.141.200,1055,The Netherlands,connect.txt
+44.200.234.67,8081,The Netherlands,connect.txt
+16.176.232.186,53188,France,connect.txt
+18.142.95.213,11043,Germany,connect.txt
+223.205.59.191,8080,Thailand,connect.txt
+18.222.231.188,8402,The Netherlands,connect.txt
+204.157.171.42,8080,Myanmar,connect.txt
+165.99.194.61,1111,Indonesia,connect.txt
+18.230.23.72,30957,The Netherlands,connect.txt
+49.228.45.227,8080,Thailand,connect.txt
+78.12.246.160,1111,The Netherlands,connect.txt
+160.22.65.129,4004,Indonesia,connect.txt
 108.131.152.118,8091,The Netherlands,connect.txt
-103.82.20.76,8080,Vietnam,connect.txt
-44.251.163.66,41363,Germany,connect.txt
-44.251.163.66,3458,Austria,connect.txt
-45.143.109.137,8080,Georgia,connect.txt
-44.251.163.66,8080,Austria,connect.txt
+103.176.99.46,8080,Indonesia,connect.txt
+103.125.15.53,8080,Indonesia,connect.txt
+103.172.122.54,8080,Indonesia,connect.txt
+40.192.70.191,15768,The Netherlands,connect.txt
+18.217.248.118,54181,The Netherlands,connect.txt
+18.175.170.244,17882,The Netherlands,connect.txt
+102.201.110.207,8080,Kenya,connect.txt
+44.200.234.67,9318,The Netherlands,connect.txt
+91.224.77.229,8090,Russia,connect.txt
+34.229.190.39,33267,The Netherlands,connect.txt
 123.253.136.159,1256,Philippines,connect.txt
+131.100.19.5,4321,Brazil,connect.txt
+103.155.190.162,2080,Indonesia,connect.txt
 3.96.141.200,59093,The Netherlands,connect.txt
-51.16.4.39,23049,The Netherlands,connect.txt
-3.21.247.154,2075,The Netherlands,connect.txt
-47.129.105.10,6910,The Netherlands,connect.txt
-18.222.28.236,2075,The Netherlands,connect.txt
-18.231.126.121,11703,The Netherlands,connect.txt
-49.48.84.198,8080,Thailand,connect.txt
-16.51.53.116,48021,The Netherlands,connect.txt
-16.176.232.186,7515,The Netherlands,connect.txt
-3.21.156.147,8086,The Netherlands,connect.txt
-44.251.163.66,6930,France,connect.txt
-51.17.99.116,56762,The Netherlands,connect.txt
-18.230.23.72,6354,The Netherlands,connect.txt
-103.148.225.82,3128,Philippines,connect.txt
+43.216.197.62,2119,The Netherlands,connect.txt
+15.232.45.244,80,The Netherlands,connect.txt
+40.192.70.191,23065,The Netherlands,connect.txt
+3.134.245.77,38789,Germany,connect.txt
+171.235.168.147,8080,Vietnam,connect.txt
+18.217.248.118,8787,The Netherlands,connect.txt
+15.152.38.117,21329,The Netherlands,connect.txt
+18.166.56.240,29153,The Netherlands,connect.txt
+63.180.203.233,8158,The Netherlands,connect.txt
+34.207.102.197,8562,The Netherlands,connect.txt
+15.152.38.117,3128,The Netherlands,connect.txt
+18.224.94.46,42663,The Netherlands,connect.txt
+44.251.163.66,10950,The Netherlands,connect.txt
+103.89.85.42,3128,Vietnam,connect.txt
+37.151.124.215,3128,Kazakhstan,connect.txt
+103.255.132.92,8080,Indonesia,connect.txt
+18.230.23.72,6354,Germany,connect.txt
 13.245.183.150,52029,The Netherlands,connect.txt
-18.224.94.46,28141,The Netherlands,connect.txt
-191.97.6.147,999,Colombia,connect.txt
-3.21.247.154,30980,The Netherlands,connect.txt
-3.231.160.150,8097,The Netherlands,connect.txt
-35.43.85.195,26006,The Netherlands,connect.txt
-16.51.53.116,32056,The Netherlands,connect.txt
+18.222.231.188,15543,The Netherlands,connect.txt
+103.72.191.146,8082,Philippines,connect.txt
+47.129.105.10,14497,The Netherlands,connect.txt
+56.112.93.245,27297,The Netherlands,connect.txt
+18.217.248.118,2315,The Netherlands,connect.txt
+16.176.232.186,21351,The Netherlands,connect.txt
+20.33.10.79,9400,South Africa,connect.txt
+15.232.45.244,42250,The Netherlands,connect.txt
+45.198.11.219,9191,Indonesia,connect.txt
+52.195.147.51,38814,The Netherlands,connect.txt
+18.157.159.247,53315,The Netherlands,connect.txt
 157.10.88.179,8080,Indonesia,connect.txt
-63.180.203.233,55987,The Netherlands,connect.txt
-103.88.234.239,40011,Mexico,connect.txt
-98.94.14.234,22987,The Netherlands,connect.txt
-16.176.232.186,52599,The Netherlands,connect.txt
-56.112.92.32,24035,United States,connect.txt
-163.47.25.26,3128,Indonesia,connect.txt
-191.44.71.248,8080,Syria,connect.txt
+51.94.221.175,16041,Norway,connect.txt
+51.16.4.39,12287,The Netherlands,connect.txt
+180.191.142.94,8081,Philippines,connect.txt
+52.195.147.51,16849,The Netherlands,connect.txt
+56.112.92.32,24035,The Netherlands,connect.txt
+43.202.114.177,21613,The Netherlands,connect.txt
+201.4.64.248,8080,Brazil,connect.txt
+203.201.190.41,8080,Indonesia,connect.txt
 193.33.157.24,8080,Syria,connect.txt
-47.243.240.62,3128,Hong Kong,connect.txt
-18.217.248.118,46359,The Netherlands,connect.txt
-103.164.223.51,8080,Indonesia,connect.txt
-56.228.13.15,26695,The Netherlands,connect.txt
-18.163.182.106,2244,Sweden,connect.txt
-13.208.246.143,50923,The Netherlands,connect.txt
-34.229.190.39,40310,The Netherlands,connect.txt
-87.237.234.126,8080,Uzbekistan,connect.txt
-82.158.230.46,3128,Hong Kong,connect.txt
-103.248.206.73,8090,Bangladesh,connect.txt
+113.53.29.143,80,Thailand,connect.txt
+104.168.133.121,3128,United States,connect.txt
+15.152.38.117,16837,Switzerland,connect.txt
+43.216.197.62,18637,Germany,connect.txt
+3.231.160.150,9988,The Netherlands,connect.txt
+13.209.65.136,22470,Hungary,connect.txt
+18.163.182.106,2244,The Netherlands,connect.txt
+18.231.214.206,9595,Germany,connect.txt
+92.51.13.112,8080,Vietnam,connect.txt
+108.131.152.118,37973,The Netherlands,connect.txt
 38.210.179.23,999,Mexico,connect.txt
+52.214.92.206,11603,The Netherlands,connect.txt
 180.190.84.226,8081,Philippines,connect.txt
-18.142.95.213,12278,The Netherlands,connect.txt
-103.203.234.210,8080,Indonesia,connect.txt
-108.131.152.118,3629,The Netherlands,connect.txt
-13.208.246.143,54701,The Netherlands,connect.txt
+47.129.130.0,40008,The Netherlands,connect.txt
+18.144.86.139,2432,The Netherlands,connect.txt
+108.131.152.118,8771,United States,connect.txt
+14.224.168.18,8080,Vietnam,connect.txt
+201.7.31.115,8080,Syria,connect.txt
 15.217.214.40,10813,The Netherlands,connect.txt
-185.133.213.86,8074,Myanmar,connect.txt
-43.198.78.37,8070,The Netherlands,connect.txt
-15.152.38.117,43774,Denmark,connect.txt
-13.208.246.143,1093,The Netherlands,connect.txt
-35.183.78.223,11953,United Kingdom,connect.txt
+103.97.141.33,8080,Indonesia,connect.txt
+16.26.208.68,35470,Germany,connect.txt
+78.12.246.160,1947,The Netherlands,connect.txt
+16.174.124.173,20121,The Netherlands,connect.txt
 108.131.152.118,28201,The Netherlands,connect.txt
-18.170.45.5,19868,The Netherlands,connect.txt
-34.207.102.197,36110,The Netherlands,connect.txt
+3.96.141.200,44684,The Netherlands,connect.txt
+35.43.246.3,44780,The Netherlands,connect.txt
+15.223.187.219,19840,Germany,connect.txt
+47.129.130.0,28358,The Netherlands,connect.txt
+16.174.124.173,45889,The Netherlands,connect.txt
+3.26.199.107,43887,United States,connect.txt
+51.17.99.116,26284,The Netherlands,connect.txt
+40.192.70.191,28493,The Netherlands,connect.txt
 43.198.78.37,8090,The Netherlands,connect.txt
 35.43.246.3,48966,The Netherlands,connect.txt
-35.43.85.195,58235,The Netherlands,connect.txt
-49.0.190.114,3128,Bolivia,connect.txt
-13.245.161.189,8001,The Netherlands,connect.txt
+43.202.114.177,58673,The Netherlands,connect.txt
+35.43.85.195,58235,Luxembourg,connect.txt
+65.20.183.178,8080,Iraq,connect.txt
+43.198.78.37,8275,Canada,connect.txt
+52.195.147.51,9563,United States,connect.txt
 18.175.170.244,55773,The Netherlands,connect.txt
-47.129.130.0,55799,The Netherlands,connect.txt
 18.224.94.46,55853,The Netherlands,connect.txt
-16.28.101.55,15261,France,connect.txt
-13.245.161.189,32234,Germany,connect.txt
+16.176.232.186,6718,The Netherlands,connect.txt
+43.207.113.167,8001,The Netherlands,connect.txt
 16.26.208.68,57302,The Netherlands,connect.txt
 51.16.4.39,8118,The Netherlands,connect.txt
-3.21.156.147,38797,The Netherlands,connect.txt
-16.51.5.77,38795,Germany,connect.txt
+18.163.182.106,30141,The Netherlands,connect.txt
+18.231.126.121,15304,The Netherlands,connect.txt
+35.183.29.62,52024,United States,connect.txt
+18.231.126.121,55056,The Netherlands,connect.txt
 78.14.19.3,5794,The Netherlands,connect.txt
-18.222.231.188,5974,The Netherlands,connect.txt
+167.99.3.26,6053,United States,connect.txt
+3.21.247.154,14074,The Netherlands,connect.txt
 78.14.19.3,22158,The Netherlands,connect.txt
-16.28.101.55,46117,The Netherlands,connect.txt
-34.220.80.147,3614,Germany,connect.txt
-54.117.6.131,18905,Germany,connect.txt
-43.202.114.177,59223,The Netherlands,connect.txt
-15.223.187.219,1694,United States,connect.txt
-35.43.85.195,39819,The Netherlands,connect.txt
-51.85.44.162,8081,The Netherlands,connect.txt
-98.94.14.234,55990,The Netherlands,connect.txt
-16.26.208.68,21674,The Netherlands,connect.txt
-51.85.44.162,36790,Germany,connect.txt
-34.229.190.39,36864,United States,connect.txt
-3.96.141.200,18870,France,connect.txt
-78.12.136.220,5837,The Netherlands,connect.txt
+56.112.92.32,11194,The Netherlands,connect.txt
+108.137.124.195,43014,The Netherlands,connect.txt
+18.61.230.250,1698,The Netherlands,connect.txt
+15.217.107.97,9659,The Netherlands,connect.txt
+18.231.126.121,9689,The Netherlands,connect.txt
+18.163.182.106,9694,The Netherlands,connect.txt
+18.61.230.250,9688,United States,connect.txt
+3.21.247.154,25803,The Netherlands,connect.txt
+44.251.163.66,25987,The Netherlands,connect.txt
+51.94.221.175,2026,Denmark,connect.txt
+3.231.160.150,55963,The Netherlands,connect.txt
+51.85.44.162,8095,The Netherlands,connect.txt
+43.216.197.62,3035,The Netherlands,connect.txt
+43.207.113.167,8151,The Netherlands,connect.txt
+59.103.44.149,8080,Pakistan,connect.txt
+18.217.248.118,2108,The Netherlands,connect.txt
+18.217.248.118,7789,The Netherlands,connect.txt
+200.112.238.109,999,Chile,connect.txt
 3.26.98.202,21450,The Netherlands,connect.txt
+52.195.147.51,11143,France,connect.txt
 3.26.98.202,48729,The Netherlands,connect.txt
-163.227.252.4,8080,Indonesia,connect.txt
+3.26.98.202,8888,The Netherlands,connect.txt
+108.137.124.195,32485,The Netherlands,connect.txt
+51.17.99.116,9052,The Netherlands,connect.txt
 102.210.154.230,8080,Kenya,connect.txt
-114.141.50.146,8080,Indonesia,connect.txt
-89.251.21.144,8080,Syria,connect.txt
-62.105.221.81,8080,United States,connect.txt
-35.183.29.62,45203,The Netherlands,connect.txt
-43.216.197.62,51165,United States,connect.txt
-158.101.95.172,7890,Japan,connect.txt
-18.144.86.139,14048,The Netherlands,connect.txt
+113.11.179.98,8080,Indonesia,connect.txt
+157.15.139.13,8080,Indonesia,connect.txt
+162.4.219.110,8080,Indonesia,connect.txt
+98.81.204.137,10006,The Netherlands,connect.txt
+44.200.234.67,2100,The Netherlands,connect.txt
+18.217.248.118,10918,The Netherlands,connect.txt
+16.51.53.116,7778,The Netherlands,connect.txt
 3.26.98.202,59982,The Netherlands,connect.txt
+43.207.113.167,9651,The Netherlands,connect.txt
 15.232.45.244,43393,The Netherlands,connect.txt
-151.242.116.115,8089,Indonesia,connect.txt
 18.170.45.5,17583,The Netherlands,connect.txt
+63.180.203.233,10001,The Netherlands,connect.txt
+152.231.25.24,999,Colombia,connect.txt
 51.94.221.175,8090,The Netherlands,connect.txt
-3.26.98.202,8040,The Netherlands,connect.txt
-103.13.234.13,8080,Indonesia,connect.txt
-18.230.23.72,102,The Netherlands,connect.txt
-103.158.155.100,8080,Indonesia,connect.txt
-13.209.65.136,18108,The Netherlands,connect.txt
-15.152.38.117,17085,The Netherlands,connect.txt
+47.242.108.47,3128,Hong Kong,connect.txt
+163.52.149.213,8080,,connect.txt
+195.62.50.254,8080,Syria,connect.txt
+18.142.95.213,26832,The Netherlands,connect.txt
+38.191.210.120,999,Colombia,connect.txt
+13.208.246.143,9965,The Netherlands,connect.txt
+16.176.232.186,41245,Germany,connect.txt
+139.135.65.158,8082,Philippines,connect.txt
 13.209.65.136,6157,The Netherlands,connect.txt
 103.167.222.10,3128,Indonesia,connect.txt
 15.232.45.244,56776,The Netherlands,connect.txt
+103.142.240.162,8080,Indonesia,connect.txt
+103.56.92.187,8787,Indonesia,connect.txt
+193.202.11.126,20000,Canada,connect.txt
 190.94.232.42,999,Venezuela,connect.txt
+181.191.227.202,999,Venezuela,connect.txt
+178.254.186.1,6666,Croatia,connect.txt
 18.163.182.106,58407,The Netherlands,connect.txt
-47.129.130.0,8091,The Netherlands,connect.txt
-63.180.203.233,8691,The Netherlands,connect.txt
-34.229.190.39,34187,United States,connect.txt
-43.216.197.62,6071,United States,connect.txt
-3.231.160.150,22823,The Netherlands,connect.txt
-51.16.4.39,31170,The Netherlands,connect.txt
-3.134.245.77,8055,The Netherlands,connect.txt
-44.251.163.66,53652,The Netherlands,connect.txt
-44.251.163.66,11213,The Netherlands,connect.txt
-3.26.98.202,9060,The Netherlands,connect.txt
-141.11.31.20,8080,France,connect.txt
-13.233.172.115,44802,Switzerland,connect.txt
-43.198.78.37,52732,The Netherlands,connect.txt
-18.61.230.250,11321,The Netherlands,connect.txt
-200.62.236.154,999,Peru,connect.txt
-13.203.215.158,3128,India,connect.txt
-15.217.214.40,8049,The Netherlands,connect.txt
+16.28.101.55,11857,The Netherlands,connect.txt
+115.186.138.170,3128,Pakistan,connect.txt
+45.224.23.192,999,Ecuador,connect.txt
+3.231.160.150,34732,The Netherlands,connect.txt
+3.96.141.200,42554,The Netherlands,connect.txt
+43.202.114.177,50360,The Netherlands,connect.txt
+13.233.172.115,58303,The Netherlands,connect.txt
+54.117.6.131,8421,The Netherlands,connect.txt
+18.222.28.236,8517,The Netherlands,connect.txt
+98.94.14.234,16518,Norway,connect.txt
+18.163.182.106,10443,The Netherlands,connect.txt
+15.152.38.117,8086,The Netherlands,connect.txt
+43.135.145.201,10808,United States,connect.txt
+98.81.204.137,13994,The Netherlands,connect.txt
+40.177.104.199,7144,The Netherlands,connect.txt
+98.94.14.234,7069,France,connect.txt
+78.14.19.3,8254,Sweden,connect.txt
+43.216.197.62,6071,The Netherlands,connect.txt
+3.231.160.150,22823,Germany,connect.txt
+98.94.14.234,26183,The Netherlands,connect.txt
+51.17.99.116,20238,The Netherlands,connect.txt
+18.144.86.139,3278,The Netherlands,connect.txt
+47.129.130.0,18630,The Netherlands,connect.txt
+98.81.204.137,12354,The Netherlands,connect.txt
+47.129.130.0,59544,The Netherlands,connect.txt
+3.26.98.202,8989,United States,connect.txt
+51.17.99.135,41562,The Netherlands,connect.txt
+98.81.204.137,8922,Germany,connect.txt
+13.245.183.150,8953,The Netherlands,connect.txt
+51.85.44.162,6826,The Netherlands,connect.txt
+16.174.124.173,30190,France,connect.txt
+18.231.126.121,38215,Seychelles,connect.txt
+63.180.203.233,5560,The Netherlands,connect.txt
+13.245.183.150,13621,The Netherlands,connect.txt
+43.198.78.37,29352,The Netherlands,connect.txt
+44.251.163.66,8199,The Netherlands,connect.txt
+44.200.234.67,37157,The Netherlands,connect.txt
+3.26.98.202,11617,The Netherlands,connect.txt
+18.224.94.46,3502,The Netherlands,connect.txt
+106.51.36.181,8080,India,connect.txt
+3.239.74.54,3128,United States,connect.txt
 103.174.23.104,8092,Bangladesh,connect.txt
-35.183.29.62,48347,Germany,connect.txt
-52.214.92.206,10029,The Netherlands,connect.txt
-95.211.198.233,3128,The Netherlands,connect.txt
-3.21.156.147,16721,The Netherlands,connect.txt
+116.193.219.12,8080,Bangladesh,connect.txt
 193.33.157.4,8080,Syria,connect.txt
-16.28.101.55,34828,The Netherlands,connect.txt
-13.245.161.189,4852,Italy,connect.txt
-103.75.54.174,8899,Indonesia,connect.txt
+13.208.246.143,6854,The Netherlands,connect.txt
+13.215.184.250,36174,The Netherlands,connect.txt
+18.175.170.244,18246,The Netherlands,connect.txt
+108.131.152.118,13863,The Netherlands,connect.txt
+18.142.95.213,54412,The Netherlands,connect.txt
+18.222.28.236,12674,The Netherlands,connect.txt
+18.231.126.121,31391,The Netherlands,connect.txt
+16.28.101.55,46021,The Netherlands,connect.txt
+18.217.248.118,57113,France,connect.txt
+111.192.56.163,8888,China,connect.txt
+13.215.184.250,37395,The Netherlands,connect.txt
 16.174.124.173,52224,United States,connect.txt
-16.51.5.77,48968,The Netherlands,connect.txt
-18.231.214.206,20610,Luxembourg,connect.txt
-13.245.183.150,8001,The Netherlands,connect.txt
-13.245.183.150,24008,The Netherlands,connect.txt
-40.177.104.199,29568,The Netherlands,connect.txt
-13.245.161.189,29706,United States,connect.txt
-13.233.172.115,38085,The Netherlands,connect.txt
-206.135.52.21,8080,Mexico,connect.txt
-34.229.190.39,6080,The Netherlands,connect.txt
-44.251.163.66,30000,The Netherlands,connect.txt
-13.239.253.213,13514,The Netherlands,connect.txt
-35.43.85.195,21703,The Netherlands,connect.txt
-18.222.28.236,21727,The Netherlands,connect.txt
-18.175.170.244,54971,The Netherlands,connect.txt
-98.94.14.234,55036,The Netherlands,connect.txt
-43.216.197.62,54987,The Netherlands,connect.txt
-56.228.13.15,51544,Germany,connect.txt
-78.12.136.220,29922,Germany,connect.txt
-51.17.99.135,37844,The Netherlands,connect.txt
-78.12.136.220,8070,The Netherlands,connect.txt
-44.200.234.67,48304,Germany,connect.txt
-47.129.105.10,25523,Denmark,connect.txt
-63.180.203.233,18400,The Netherlands,connect.txt
-98.81.204.137,27142,The Netherlands,connect.txt
-56.112.92.32,14172,Germany,connect.txt
-43.216.197.62,39520,United States,connect.txt
-78.14.19.3,8089,The Netherlands,connect.txt
-47.129.105.10,11092,The Netherlands,connect.txt
-51.17.99.116,42295,Germany,connect.txt
-51.17.99.135,39593,United Kingdom,connect.txt
+16.26.208.68,34488,The Netherlands,connect.txt
+18.231.214.206,27441,The Netherlands,connect.txt
+18.170.45.5,40544,The Netherlands,connect.txt
+15.217.107.97,28257,The Netherlands,connect.txt
+203.150.113.234,8080,Thailand,connect.txt
+18.231.126.121,18255,The Netherlands,connect.txt
+98.94.14.234,54609,The Netherlands,connect.txt
+3.26.98.202,54551,Germany,connect.txt
+56.112.93.245,13480,The Netherlands,connect.txt
+3.96.141.200,29935,The Netherlands,connect.txt
+44.200.234.67,54938,The Netherlands,connect.txt
+40.177.104.199,54961,The Netherlands,connect.txt
+43.216.197.62,54987,Germany,connect.txt
+56.228.13.15,51544,The Netherlands,connect.txt
+3.96.141.200,21783,Lithuania,connect.txt
+13.209.65.136,29865,The Netherlands,connect.txt
+35.43.246.3,37967,The Netherlands,connect.txt
+16.26.208.68,46249,Germany,connect.txt
+43.216.197.62,5234,The Netherlands,connect.txt
+47.129.105.10,25523,Germany,connect.txt
+43.198.78.37,37799,The Netherlands,connect.txt
+78.12.136.220,9052,The Netherlands,connect.txt
+51.17.99.116,52016,The Netherlands,connect.txt
+3.21.247.154,45320,Switzerland,connect.txt
+3.26.199.107,8123,The Netherlands,connect.txt
+56.112.92.32,8079,The Netherlands,connect.txt
+34.220.80.147,50001,Germany,connect.txt
+54.198.140.56,4713,The Netherlands,connect.txt
+54.117.6.131,11907,The Netherlands,connect.txt
+34.207.102.197,27476,Norway,connect.txt
+51.17.99.116,42295,Italy,connect.txt
+54.117.6.131,39859,The Netherlands,connect.txt
+78.12.246.160,52966,The Netherlands,connect.txt
 56.112.93.245,57677,Germany,connect.txt
-18.163.182.106,9727,The Netherlands,connect.txt
-51.17.99.135,30525,The Netherlands,connect.txt
-51.17.99.116,46817,The Netherlands,connect.txt
-35.43.246.3,14875,The Netherlands,connect.txt
-15.217.107.97,23115,The Netherlands,connect.txt
-43.207.113.167,23173,Germany,connect.txt
-40.177.104.199,56024,Norway,connect.txt
-18.144.86.139,8082,The Netherlands,connect.txt
-47.129.130.0,15331,The Netherlands,connect.txt
-18.157.159.247,30000,The Netherlands,connect.txt
-18.170.45.5,23775,Germany,connect.txt
-18.142.95.213,32179,The Netherlands,connect.txt
-13.215.184.250,11273,Germany,connect.txt
-18.142.95.213,8180,The Netherlands,connect.txt
-78.12.136.220,48642,The Netherlands,connect.txt
-16.26.208.68,48653,The Netherlands,connect.txt
-44.200.234.67,56688,Lithuania,connect.txt
+35.43.85.195,53325,The Netherlands,connect.txt
+56.228.13.15,12813,Germany,connect.txt
+56.112.93.245,47349,The Netherlands,connect.txt
+43.207.113.167,51172,The Netherlands,connect.txt
+15.217.107.97,3000,The Netherlands,connect.txt
+16.26.208.68,46806,France,connect.txt
+18.61.230.250,6454,The Netherlands,connect.txt
+16.18.22.211,14794,The Netherlands,connect.txt
+35.183.29.62,14861,The Netherlands,connect.txt
+18.157.159.247,23163,The Netherlands,connect.txt
+40.177.104.199,56024,The Netherlands,connect.txt
+51.16.4.39,6958,Germany,connect.txt
+43.198.78.37,6977,The Netherlands,connect.txt
+47.129.130.0,15331,Germany,connect.txt
+35.43.85.195,10808,Germany,connect.txt
+16.28.101.55,1981,Germany,connect.txt
+18.170.45.5,23775,The Netherlands,connect.txt
+51.85.44.162,23870,The Netherlands,connect.txt
 18.231.214.206,56882,The Netherlands,connect.txt
-35.43.85.195,15901,France,connect.txt
-18.61.230.250,15866,The Netherlands,connect.txt
-35.183.29.62,15930,The Netherlands,connect.txt
-16.176.232.186,32538,The Netherlands,connect.txt
+78.14.19.3,7446,The Netherlands,connect.txt
+13.233.172.115,15874,The Netherlands,connect.txt
+3.21.247.154,8282,The Netherlands,connect.txt
+51.16.4.39,32451,The Netherlands,connect.txt
+35.43.246.3,32580,The Netherlands,connect.txt
 3.21.156.147,41047,The Netherlands,connect.txt
-13.239.253.213,49430,The Netherlands,connect.txt
-35.183.29.62,49478,The Netherlands,connect.txt
-54.198.140.56,57727,The Netherlands,connect.txt
-18.231.214.206,57904,The Netherlands,connect.txt
-78.12.246.160,8910,Germany,connect.txt
+13.245.183.150,1090,The Netherlands,connect.txt
+18.217.248.118,57759,Germany,connect.txt
+16.26.208.68,8945,The Netherlands,connect.txt
+16.174.124.173,17281,The Netherlands,connect.txt
+51.16.4.39,25359,Germany,connect.txt
 3.96.141.200,25393,The Netherlands,connect.txt
-3.26.199.107,33734,The Netherlands,connect.txt
+3.26.98.202,33717,Luxembourg,connect.txt
 16.26.208.68,33771,The Netherlands,connect.txt
-18.224.94.46,42149,Germany,connect.txt
-51.17.99.135,50313,Switzerland,connect.txt
-18.166.56.240,9795,United States,connect.txt
+108.137.124.195,8084,United States,connect.txt
+98.81.204.137,42094,The Netherlands,connect.txt
+44.251.163.66,42266,The Netherlands,connect.txt
+56.112.92.32,18128,The Netherlands,connect.txt
 16.51.53.116,18195,The Netherlands,connect.txt
-18.142.95.213,26464,The Netherlands,connect.txt
-44.251.163.66,26568,Germany,connect.txt
-54.198.140.56,34620,Germany,connect.txt
-15.217.107.97,59378,The Netherlands,connect.txt
-47.129.105.10,2107,The Netherlands,connect.txt
-52.214.92.206,26645,The Netherlands,connect.txt
+44.200.234.67,42897,The Netherlands,connect.txt
+18.217.248.118,59441,The Netherlands,connect.txt
+18.222.28.236,39593,The Netherlands,connect.txt
+18.224.94.46,18485,The Netherlands,connect.txt
+44.251.163.66,18606,The Netherlands,connect.txt
+35.43.85.195,9090,The Netherlands,connect.txt
 16.51.5.77,8007,The Netherlands,connect.txt
-34.229.190.39,48611,The Netherlands,connect.txt
-44.251.163.66,8787,The Netherlands,connect.txt
-18.222.231.188,27182,The Netherlands,connect.txt
+43.198.78.37,59844,The Netherlands,connect.txt
+43.207.113.167,59862,The Netherlands,connect.txt
+16.18.22.211,3128,Germany,connect.txt
+98.81.204.137,1994,The Netherlands,connect.txt
+18.175.170.244,10783,The Netherlands,connect.txt
+3.231.160.150,19055,The Netherlands,connect.txt
+56.112.93.245,43361,The Netherlands,connect.txt
+98.94.14.234,43420,Hungary,connect.txt
 16.51.5.77,43359,The Netherlands,connect.txt
-35.43.85.195,51761,The Netherlands,connect.txt
-98.81.204.137,51732,The Netherlands,connect.txt
-43.202.114.177,51681,The Netherlands,connect.txt
-108.131.152.118,11482,Sweden,connect.txt
-15.223.187.219,11421,The Netherlands,connect.txt
-18.224.94.46,11514,France,connect.txt
-54.198.140.56,44143,The Netherlands,connect.txt
-18.231.126.121,44142,Germany,connect.txt
-43.207.113.167,9459,The Netherlands,connect.txt
+18.217.248.118,27968,The Netherlands,connect.txt
 180.149.235.49,1911,Bangladesh,connect.txt
 179.252.208.59,8443,Seychelles,connect.txt
-14.224.144.179,8080,Vietnam,connect.txt
 89.251.21.164,8080,Syria,connect.txt
-121.101.129.101,3128,Indonesia,connect.txt
-103.135.224.98,8080,Indonesia,connect.txt
-16.176.232.186,1544,The Netherlands,connect.txt
-16.51.5.77,6381,Germany,connect.txt
-3.26.199.107,39417,The Netherlands,connect.txt
-16.51.53.116,8294,The Netherlands,connect.txt
-18.231.126.121,33189,France,connect.txt
-35.183.29.62,2190,The Netherlands,connect.txt
-209.97.204.2,8080,Canada,connect.txt
+110.74.195.9,8080,Cambodia,connect.txt
+160.187.127.110,8080,Pakistan,connect.txt
+35.183.78.223,999,The Netherlands,connect.txt
+35.183.78.223,8082,Germany,connect.txt
+16.51.5.77,6381,The Netherlands,connect.txt
+35.183.29.62,14914,The Netherlands,connect.txt
 209.97.204.27,8080,Canada,connect.txt
-63.180.203.233,4735,The Netherlands,connect.txt
-15.217.107.97,5745,Germany,connect.txt
-51.94.221.175,48013,Germany,connect.txt
-52.195.147.51,6261,The Netherlands,connect.txt
-18.142.95.213,46490,The Netherlands,connect.txt
+35.183.29.62,8273,The Netherlands,connect.txt
+18.157.159.247,40602,The Netherlands,connect.txt
+51.94.221.175,48013,The Netherlands,connect.txt
+56.228.13.15,16802,The Netherlands,connect.txt
+52.195.147.51,16352,Germany,connect.txt
+54.117.6.131,55197,The Netherlands,connect.txt
+3.134.245.77,9754,The Netherlands,connect.txt
 13.209.65.136,8998,The Netherlands,connect.txt
-108.137.124.195,9001,The Netherlands,connect.txt
-15.152.38.117,21219,United States,connect.txt
-18.61.230.250,32239,The Netherlands,connect.txt
+13.208.246.143,16602,The Netherlands,connect.txt
+108.137.124.195,8516,Germany,connect.txt
+3.21.247.154,10924,The Netherlands,connect.txt
 16.18.22.211,9358,The Netherlands,connect.txt
-52.195.147.51,59065,Romania,connect.txt
-35.43.246.3,47938,The Netherlands,connect.txt
-13.245.161.189,354,Italy,connect.txt
+16.28.101.55,36672,Germany,connect.txt
+18.217.248.118,30901,The Netherlands,connect.txt
 203.28.53.61,8090,Indonesia,connect.txt
-15.217.214.40,4214,United States,connect.txt
-18.224.94.46,52135,Germany,connect.txt
-13.233.172.115,4761,France,connect.txt
-18.217.59.211,3128,United States,connect.txt
-98.94.14.234,22250,The Netherlands,connect.txt
-16.51.53.116,53446,The Netherlands,connect.txt
-18.157.159.247,59368,The Netherlands,connect.txt
-51.16.4.39,17407,The Netherlands,connect.txt
-43.207.113.167,5206,The Netherlands,connect.txt
+34.220.80.147,43885,Austria,connect.txt
+13.233.172.115,4761,The Netherlands,connect.txt
+18.222.231.188,8158,The Netherlands,connect.txt
+143.255.86.201,999,Venezuela,connect.txt
+18.157.159.247,8120,The Netherlands,connect.txt
+43.207.113.167,5206,Germany,connect.txt
 45.198.35.24,8080,Seychelles,connect.txt
-34.229.190.39,8989,United States,connect.txt
-185.9.72.57,3000,Russia,connect.txt
-43.207.113.167,15541,The Netherlands,connect.txt
-63.180.203.233,38025,The Netherlands,connect.txt
-51.17.99.116,9459,The Netherlands,connect.txt
-3.26.199.107,55345,Germany,connect.txt
+3.134.245.77,23387,The Netherlands,connect.txt
+3.21.247.154,46414,The Netherlands,connect.txt
+18.170.45.5,15537,Germany,connect.txt
+98.81.204.137,8636,The Netherlands,connect.txt
+18.170.45.5,8787,The Netherlands,connect.txt
+18.166.56.240,46020,The Netherlands,connect.txt
 3.238.226.171,3128,United States,connect.txt
+56.228.13.15,7405,The Netherlands,connect.txt
 56.112.93.245,15116,The Netherlands,connect.txt
-16.174.124.173,8383,Hungary,connect.txt
 43.207.113.167,20090,The Netherlands,connect.txt
-108.137.124.195,1000,The Netherlands,connect.txt
 36.73.248.147,8080,Indonesia,connect.txt
 108.137.124.195,43554,The Netherlands,connect.txt
 119.92.26.191,8080,Philippines,connect.txt
-95.78.251.196,8090,Russia,connect.txt
-3.26.199.107,5555,The Netherlands,connect.txt
-54.198.140.56,2840,United States,connect.txt
-98.94.14.234,18467,The Netherlands,connect.txt
-18.157.159.247,9935,The Netherlands,connect.txt
-16.176.232.186,4091,The Netherlands,connect.txt
-54.117.6.131,769,The Netherlands,connect.txt
-47.129.105.10,1083,United States,connect.txt
-16.176.232.186,6115,The Netherlands,connect.txt
-44.251.163.66,4040,Austria,connect.txt
-3.21.156.147,12085,United States,connect.txt
-18.230.23.72,13386,The Netherlands,connect.txt
-18.224.94.46,3310,The Netherlands,connect.txt
-16.174.124.173,57271,The Netherlands,connect.txt
-16.176.232.186,3400,The Netherlands,connect.txt
-35.43.246.3,5059,The Netherlands,connect.txt
-18.222.231.188,15212,Germany,connect.txt
-43.207.113.167,16180,Germany,connect.txt
-108.137.124.195,10366,The Netherlands,connect.txt
-43.216.197.62,42647,The Netherlands,connect.txt
-13.209.65.136,15097,The Netherlands,connect.txt
+18.144.86.139,534,The Netherlands,connect.txt
+43.216.197.62,12149,The Netherlands,connect.txt
+3.21.156.147,12085,Germany,connect.txt
 49.48.88.132,8080,Thailand,connect.txt
 18.175.170.244,54480,The Netherlands,connect.txt
-51.17.99.135,54250,The Netherlands,connect.txt
-13.209.65.136,51272,The Netherlands,connect.txt
-3.96.141.200,46821,Germany,connect.txt
-34.207.102.197,53937,Sweden,connect.txt
-3.231.160.150,12426,Germany,connect.txt
-3.231.160.150,8710,The Netherlands,connect.txt
-15.217.107.97,34085,The Netherlands,connect.txt
-51.94.221.175,20980,The Netherlands,connect.txt
+13.209.65.136,51272,Sweden,connect.txt
+54.117.6.131,2561,The Netherlands,connect.txt
+3.96.141.200,46821,The Netherlands,connect.txt
+51.94.221.175,20980,France,connect.txt
+63.180.203.233,9980,The Netherlands,connect.txt
 18.175.170.244,24662,The Netherlands,connect.txt
-47.129.105.10,15848,The Netherlands,connect.txt
-34.220.80.147,54695,Germany,connect.txt
-44.251.163.66,17025,France,connect.txt
-34.207.102.197,53508,The Netherlands,connect.txt
-18.217.248.118,48356,The Netherlands,connect.txt
-44.251.163.66,40373,The Netherlands,connect.txt
-13.233.172.115,8989,The Netherlands,connect.txt
-3.21.247.154,10911,The Netherlands,connect.txt
-108.137.124.195,9443,The Netherlands,connect.txt
-18.166.56.240,38025,The Netherlands,connect.txt
-51.17.99.135,5872,Switzerland,connect.txt
-3.96.141.200,29782,Germany,connect.txt
+34.229.190.39,17095,The Netherlands,connect.txt
+18.166.56.240,27161,The Netherlands,connect.txt
+13.233.172.115,59982,The Netherlands,connect.txt
+18.144.86.139,3499,Germany,connect.txt
+13.233.172.115,39811,The Netherlands,connect.txt
+54.117.6.131,6968,The Netherlands,connect.txt
+56.228.13.15,38025,The Netherlands,connect.txt
+47.238.172.80,1080,Hong Kong,connect.txt
+3.26.199.107,23099,Italy,connect.txt
+51.16.4.39,28824,Germany,connect.txt
+15.217.107.97,9091,The Netherlands,connect.txt
+16.18.22.211,17633,The Netherlands,connect.txt
+15.232.45.244,38353,The Netherlands,connect.txt
+18.157.159.247,47819,Germany,connect.txt
+54.198.140.56,52641,The Netherlands,connect.txt
+103.220.45.207,8080,Indonesia,connect.txt
+16.174.124.173,10366,The Netherlands,connect.txt
+15.217.214.40,23474,Germany,connect.txt
+18.144.86.139,9001,The Netherlands,connect.txt
+16.176.232.186,40418,The Netherlands,connect.txt
+18.231.126.121,15541,The Netherlands,connect.txt
+78.12.246.160,42063,The Netherlands,connect.txt
+43.198.78.37,29264,Canada,connect.txt
+44.251.163.66,7854,The Netherlands,connect.txt
+34.229.190.39,21005,United States,connect.txt
+44.251.163.66,46842,The Netherlands,connect.txt
+34.220.80.147,38025,The Netherlands,connect.txt
+18.231.214.206,8083,The Netherlands,connect.txt
+18.222.28.236,10907,The Netherlands,connect.txt
+44.251.163.66,8282,The Netherlands,connect.txt
+52.195.147.51,80,France,connect.txt
+35.43.246.3,20987,The Netherlands,connect.txt
+51.17.99.135,9110,The Netherlands,connect.txt
+18.163.182.106,8118,Germany,connect.txt
+108.137.124.195,56466,The Netherlands,connect.txt
+27.65.255.66,3128,Vietnam,connect.txt
+18.170.45.5,8806,Germany,connect.txt
+18.230.23.72,40,The Netherlands,connect.txt
+3.231.160.150,56404,The Netherlands,connect.txt
