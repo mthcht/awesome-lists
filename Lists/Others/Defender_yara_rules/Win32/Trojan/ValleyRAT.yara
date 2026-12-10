@@ -645,3 +645,24 @@ rule Trojan_Win32_ValleyRAT_LR_2147982950_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_ValleyRAT_IG_2147983898_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ValleyRAT.IG!MTB"
+        threat_id = "2147983898"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ValleyRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_7_1 = "src\\vctools\\VC7Libs\\Ship\\ATLMFC\\Src\\privacy-sandbox-attestations\\Release\\privacy-sandbox-attestations.pdb" ascii //weight: 7
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

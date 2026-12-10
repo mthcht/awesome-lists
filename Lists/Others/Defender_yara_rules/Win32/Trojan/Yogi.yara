@@ -161,3 +161,27 @@ rule Trojan_Win32_Yogi_D_2147983498_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Yogi_PM_2147983900_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Yogi.PM!MTB"
+        threat_id = "2147983900"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Yogi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "Low"
+    strings:
+        $x_3_1 = {8b 45 ec 2b 45 e8 6a 40 68 00 30 00 00 50 6a 00 ff 15 ?? ?? ?? ?? 8b f8 85 ff 75 ?? ba ?? ?? ?? ?? e8 ?? ?? ?? ?? 50 e8 ?? ?? ?? ?? 83 c4 04 8d 77 02 eb ?? 8b 45 ec 8b 4d e8 2b c1 50 51 57 e8 ?? ?? ?? ?? 83 c4 0c 68 88 13 00 00 ff ?? ff}  //weight: 3, accuracy: Low
+        $x_2_2 = {6a 00 6a 50 68 c4 88 02 10 56 ff 15 ?? ?? ?? ?? 89 45 dc 85 c0 75 ?? 56 ff 15}  //weight: 2, accuracy: Low
+        $x_1_3 = "Detected sandbox environment" ascii //weight: 1
+        $x_1_4 = "HARDWARE\\DESCRIPTION\\System\\BIOS" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

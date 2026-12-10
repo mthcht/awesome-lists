@@ -296,11 +296,33 @@ rule Trojan_Win64_VidarStealer_ULS_2147983796_0
         family = "VidarStealer"
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
-        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
         threshold = "1"
         strings_accuracy = "High"
     strings:
         $x_1_1 = {c7 45 27 bb 27 ee 29 c7 45 2b ff cb 34 4e c7 45 2f c3 ac 66 22 c7 45 33 dd 88 0a b5}  //weight: 1, accuracy: High
+        $x_1_2 = {c7 44 24 50 b2 47 be 48 c7 44 24 54 9d 06 bd d3 c7 44 24 58 36 8a 3c 55}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (1 of ($x*))
+}
+
+rule Trojan_Win64_VidarStealer_MKL_2147983873_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/VidarStealer.MKL!MTB"
+        threat_id = "2147983873"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "VidarStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "1"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = {65 48 8b 04 25 60 00 00 00 48 b9 ?? ?? ?? ?? ?? ?? ?? ?? 48 33 c1 48 89 45 10 0f 31 48 8b 4d 10 48 c1 e2 20 48 0b c2 48 03 c1 48 89 45 10 48 8b 45 10 e8}  //weight: 1, accuracy: Low
     condition:
         (filesize < 20MB) and
         (all of ($x*))

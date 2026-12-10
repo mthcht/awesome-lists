@@ -1174,6 +1174,28 @@ rule Trojan_Win64_CoinMiner_LR_2147965372_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_CoinMiner_LR_2147965372_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/CoinMiner.LR!MTB"
+        threat_id = "2147965372"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "CoinMiner"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {0f b6 4c 04 60 80 f1 37 88 4c 04 40 48 ff c0 48 83 f8 11}  //weight: 20, accuracy: High
+        $x_10_2 = {c6 44 24 60 52 c6 44 24 61 59 c6 44 24 62 54 c6 44 24 63 45 c6 44 24 64 4e c6 44 24 65 47 c6 44 24 66 43 c6 44 24 67 52 c6 44 24 68 53 c6 44 24 69 67 c6 44 24 6a 56 c6 44 24 6b 44 c6 44 24 6c 44 c6 44 24 6d 40 c6 44 24 6e 58 c6 44 24 6f 45 c6 44 24 70 53 33 c0}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_CoinMiner_GVA_2147965499_0
 {
     meta:

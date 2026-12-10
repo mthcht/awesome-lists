@@ -747,3 +747,25 @@ rule Trojan_Win32_Zloader_AZL_2147971685_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Zloader_LR_2147983887_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Zloader.LR!MTB"
+        threat_id = "2147983887"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Zloader"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {0f b6 5c 3d 00 8a 7c 3d 01 0f b6 44 3e ff 30 d8 32 5c 3e f7 8a 24 3e 30 fc 08 c4 b8 00 00 00 00 0f 45 d0 32 7c 3e f8 08 df 0f 45 c8 83 c7 02}  //weight: 20, accuracy: High
+        $x_10_2 = "s204 boat ride-on-deck loop 2 -> 4 players" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

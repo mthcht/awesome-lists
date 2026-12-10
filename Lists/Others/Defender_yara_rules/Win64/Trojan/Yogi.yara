@@ -1174,3 +1174,26 @@ rule Trojan_Win64_Yogi_MKA_2147983820_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Yogi_LR_2147983888_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Yogi.LR!MTB"
+        threat_id = "2147983888"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Yogi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {48 8b 57 50 49 8b c1 44 0f b7 47 48 0f b6 0a c1 c8 0d 80 f9 61 72 ?? 48 83 c0 e0 48 03 c1 49 03 d3 66 45 03 c2}  //weight: 20, accuracy: Low
+        $x_10_2 = {0f be 02 48 ff c2 c1 c9 0d 03 c8 40 38 2a 75 ?? 81 f9 b8 0a 4c 53 75 ?? 42 8b 4c 03 1c 41 0f b7 12 49 03 c8 44 8b 34 91 4d 03 f0 4c 89 74 24 20 66 45 03 dc}  //weight: 10, accuracy: Low
+        $x_5_3 = "\\*.*\" /s /d >nul 2>nul" ascii //weight: 5
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

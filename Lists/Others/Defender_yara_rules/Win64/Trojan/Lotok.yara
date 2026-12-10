@@ -296,3 +296,31 @@ rule Trojan_Win64_Lotok_BQ_2147978056_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Lotok_LR_2147983884_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Lotok.LR!MTB"
+        threat_id = "2147983884"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Lotok"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "36"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "%sdc%lu_%lu_%u%s" ascii //weight: 1
+        $x_2_2 = "\" -NoLogo -NoProfile -ExecutionPolicy Bypass -EncodedCommand" ascii //weight: 2
+        $x_3_3 = "\"%s\" -NoLogo -NoProfile -ExecutionPolicy Bypass -File \"%s\"" ascii //weight: 3
+        $x_4_4 = "\"%s\" -NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File \"%s\"" ascii //weight: 4
+        $x_5_5 = "\"%s\" //B //Nologo //T:90 \"%s\"" ascii //weight: 5
+        $x_6_6 = "%s\\cmd.exe" ascii //weight: 6
+        $x_7_7 = "\"%s\" /d /s /c \"\"%s\"\"" ascii //weight: 7
+        $x_8_8 = "\" -NoProfile -WindowStyle Hidden -EncodedCommand" ascii //weight: 8
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

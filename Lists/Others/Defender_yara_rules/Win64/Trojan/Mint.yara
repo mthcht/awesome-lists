@@ -343,3 +343,25 @@ rule Trojan_Win64_Mint_LR_2147977424_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Mint_LR_2147977424_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Mint.LR!MTB"
+        threat_id = "2147977424"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Mint"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {c7 44 24 38 40 55 53 56 c7 44 24 3c 57 41 54 41 c7 44 24 40 55 41 56 41 c7 44 24 44 57 48 81 ec c7 44 24 48 48 8d ac 24 49 8b dd 48 89 5c 24 30 41 8b fd 44 89 6c 24 24 45 8b f5 44 89 6c 24 2c}  //weight: 20, accuracy: High
+        $x_10_2 = {49 8b c3 49 f7 e9 4c 8b c2 49 c1 f8 04 49 8b c0 48 c1 e8 3f 4c 03 c0 41 ff c8 49 63 c0 48 6b d8 58 49 03 da 48 8d 45 c0 48 3b c3}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -2096,3 +2096,24 @@ rule Trojan_Win32_Tedy_AT_2147981462_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Tedy_PM_2147983878_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Tedy.PM!MTB"
+        threat_id = "2147983878"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {8b 45 fc 83 c0 01 89 45 fc 8b 4d 08 51 e8 ?? ?? ?? ?? 83 c4 04 39 45 fc 73 ?? 8b 55 08 03 55 fc 0f be 02 83 f0 02 8b 4d 08 03 4d fc 88 01 eb}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

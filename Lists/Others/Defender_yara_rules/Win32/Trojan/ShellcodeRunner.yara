@@ -1209,6 +1209,29 @@ rule Trojan_Win32_ShellcodeRunner_AR_2147983676_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "High"
+    strings:
+        $x_12_1 = "shellcode_loader" ascii //weight: 12
+        $x_5_2 = {50 8b c6 2b c7 50 8d 04 1f 50 eb}  //weight: 5, accuracy: High
+        $x_3_3 = {c7 85 c4 fd ff ff 58 40 41 00 8d 85 b4 fd ff ff c7 85 d0 fd ff ff}  //weight: 3, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_ShellcodeRunner_AR_2147983676_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ShellcodeRunner.AR!MTB"
+        threat_id = "2147983676"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ShellcodeRunner"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "15"
         strings_accuracy = "Low"
     strings:

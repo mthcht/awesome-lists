@@ -3071,3 +3071,25 @@ rule Trojan_Win64_Mikey_B_2147982652_1
         (all of ($x*))
 }
 
+rule Trojan_Win64_Mikey_AY_2147983904_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Mikey.AY!MTB"
+        threat_id = "2147983904"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Mikey"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "14"
+        strings_accuracy = "Low"
+    strings:
+        $x_4_1 = {49 8b c9 48 c1 e9 0c 49 33 c9 48 8b d1 48 c1 e2 19 48 33 d1 4c 8b c2 49 c1 e8 1b 4c 33 c2 49 8b c8 4c 0f af c3 48 c1 e9 38 41 30 0c 03 4d 8d 48 01 4c 03 c8 48 ff c0 49 3b c2}  //weight: 4, accuracy: High
+        $x_10_2 = {41 0f b6 ca 41 0f b7 c2 80 e1 03 4d 8d 49 02 c0 e1 03 ba ?? ?? ?? ?? d3 ea 49 ff c2 66 43 33 54 0b fe 6b c8 11 66 03 cb 66 33 d1 66 41 89 51 fe 4d 3b d0 72}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

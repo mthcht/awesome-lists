@@ -1276,3 +1276,25 @@ rule Trojan_Win64_ValleyRAT_HG_2147983597_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_ValleyRAT_HG_2147983597_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ValleyRAT.HG!MTB"
+        threat_id = "2147983597"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ValleyRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_4_1 = {49 6e 76 6f 6b 65 4d 61 69 6e 56 69 61 43 52 54 00 22 4d 61 69 6e 20 49 6e 76 6f 6b 65 64 2e 22 00 02 46 69 6c 65 4e 61 6d 65}  //weight: 4, accuracy: High
+        $x_3_2 = "src\\vctools\\VC7Libs\\Ship\\ATLMFC\\NvDriverDiagnostics\\Release\\NvDriverDiagnostics.pdb" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

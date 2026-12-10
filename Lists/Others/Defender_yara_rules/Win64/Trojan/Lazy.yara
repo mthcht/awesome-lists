@@ -6296,6 +6296,28 @@ rule Trojan_Win64_Lazy_LR_2147964502_2
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {0f b7 0a 69 c0 3f 00 01 00 42 03 c1 80 3a 00 75 ?? 89 45 fc}  //weight: 20, accuracy: Low
+        $x_10_2 = {8b 41 04 83 e8 08 46 d1 e8 3b f0 72 ?? 8b 45 fc 03 49 04 3b c8}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Lazy_LR_2147964502_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Lazy.LR!MTB"
+        threat_id = "2147964502"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Lazy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
         strings_accuracy = "High"
     strings:
         $x_20_1 = {48 8d 4d b7 66 c7 45 c0 6c 00 c7 45 b7 62 63 72 79 c7 45 bb 70 74 2e 64 c6 45 bf 6c ff d0 48 8b d8 48 85 c0}  //weight: 20, accuracy: High
@@ -6305,7 +6327,7 @@ rule Trojan_Win64_Lazy_LR_2147964502_2
         (all of ($x*))
 }
 
-rule Trojan_Win64_Lazy_LR_2147964502_3
+rule Trojan_Win64_Lazy_LR_2147964502_4
 {
     meta:
         author = "defender2yara"
@@ -6327,7 +6349,7 @@ rule Trojan_Win64_Lazy_LR_2147964502_3
         (all of ($x*))
 }
 
-rule Trojan_Win64_Lazy_LR_2147964502_4
+rule Trojan_Win64_Lazy_LR_2147964502_5
 {
     meta:
         author = "defender2yara"
@@ -6349,7 +6371,7 @@ rule Trojan_Win64_Lazy_LR_2147964502_4
         (all of ($x*))
 }
 
-rule Trojan_Win64_Lazy_LR_2147964502_5
+rule Trojan_Win64_Lazy_LR_2147964502_6
 {
     meta:
         author = "defender2yara"
@@ -6371,7 +6393,7 @@ rule Trojan_Win64_Lazy_LR_2147964502_5
         (all of ($x*))
 }
 
-rule Trojan_Win64_Lazy_LR_2147964502_6
+rule Trojan_Win64_Lazy_LR_2147964502_7
 {
     meta:
         author = "defender2yara"
@@ -6393,7 +6415,7 @@ rule Trojan_Win64_Lazy_LR_2147964502_6
         (all of ($x*))
 }
 
-rule Trojan_Win64_Lazy_LR_2147964502_7
+rule Trojan_Win64_Lazy_LR_2147964502_8
 {
     meta:
         author = "defender2yara"
@@ -6415,7 +6437,7 @@ rule Trojan_Win64_Lazy_LR_2147964502_7
         (all of ($x*))
 }
 
-rule Trojan_Win64_Lazy_LR_2147964502_8
+rule Trojan_Win64_Lazy_LR_2147964502_9
 {
     meta:
         author = "defender2yara"
@@ -6437,7 +6459,7 @@ rule Trojan_Win64_Lazy_LR_2147964502_8
         (all of ($x*))
 }
 
-rule Trojan_Win64_Lazy_LR_2147964502_9
+rule Trojan_Win64_Lazy_LR_2147964502_10
 {
     meta:
         author = "defender2yara"
@@ -6459,7 +6481,7 @@ rule Trojan_Win64_Lazy_LR_2147964502_9
         (all of ($x*))
 }
 
-rule Trojan_Win64_Lazy_LR_2147964502_10
+rule Trojan_Win64_Lazy_LR_2147964502_11
 {
     meta:
         author = "defender2yara"
@@ -6481,7 +6503,7 @@ rule Trojan_Win64_Lazy_LR_2147964502_10
         (all of ($x*))
 }
 
-rule Trojan_Win64_Lazy_LR_2147964502_11
+rule Trojan_Win64_Lazy_LR_2147964502_12
 {
     meta:
         author = "defender2yara"
@@ -6507,7 +6529,7 @@ rule Trojan_Win64_Lazy_LR_2147964502_11
         (all of ($x*))
 }
 
-rule Trojan_Win64_Lazy_LR_2147964502_12
+rule Trojan_Win64_Lazy_LR_2147964502_13
 {
     meta:
         author = "defender2yara"

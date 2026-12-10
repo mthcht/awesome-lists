@@ -19,3 +19,25 @@ rule Trojan_Win64_WardenStealer_BZ_2147981455_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_WardenStealer_A_2147983901_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/WardenStealer.A!MTB"
+        threat_id = "2147983901"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "WardenStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "Low"
+    strings:
+        $x_30_1 = {89 f1 48 2b 4c 24 ?? 48 29 ca 48 83 c3 ?? 48 31 d3 48 8b 54 24 ?? 48 2b da 48 31 d3 48 3b c3}  //weight: 30, accuracy: Low
+        $x_20_2 = {d8 40 30 f3 28 d8 44 28 f8 40 30 f0 0f b6 c0}  //weight: 20, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

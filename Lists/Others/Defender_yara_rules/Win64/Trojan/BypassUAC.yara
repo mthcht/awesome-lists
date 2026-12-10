@@ -447,3 +447,27 @@ rule Trojan_Win64_BypassUAC_2147983771_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_BypassUAC_AR_2147983891_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/BypassUAC.AR!MTB"
+        threat_id = "2147983891"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "BypassUAC"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = "/create /tn \"\\Microsoft\\Windows\\DeviceSync\\SystemHealthMonitor\" /xml" ascii //weight: 2
+        $x_8_2 = "username\":\"CRY STEALER\",\"content\":\"@everyone @here\\n" ascii //weight: 8
+        $x_6_3 = "CRY STEALER data logs" ascii //weight: 6
+        $x_4_4 = "(mfa\\.[\\w-]{80,90}|[\\w-]{24,28}\\.[\\w-]{6}\\.[\\w-]{27,38})" ascii //weight: 4
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

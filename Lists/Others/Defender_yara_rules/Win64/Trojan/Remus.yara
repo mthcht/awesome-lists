@@ -1148,3 +1148,46 @@ rule Trojan_Win64_Remus_DN_2147983667_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Remus_YBQ_2147983871_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Remus.YBQ!MTB"
+        threat_id = "2147983871"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Remus"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "11"
+        strings_accuracy = "Low"
+    strings:
+        $x_11_1 = {8b 44 24 2c 48 98 ff 44 24 2c 8b 4c 24 2c 69 c9 ?? ?? ?? ?? 66 31 4c 44 30 8b 44 24 2c 83 f8 04 72 de}  //weight: 11, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Remus_AJ_2147983889_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Remus.AJ!MTB"
+        threat_id = "2147983889"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Remus"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_11_1 = {48 f7 e9 48 01 ca 48 c1 fa ?? 4c 8d 3c 92 49 d1 e7 4c 29 f9 48 83 f9}  //weight: 11, accuracy: Low
+        $x_9_2 = {4e 8b 24 d2 4d 89 e5 49 f7 dc 49 ff c2 49 ff c1 4d 85 ed 4d 0f 4c ec 49 89 c4 48 b8 ?? ?? ?? ?? ?? ?? ?? ?? 49 89 d7 49 f7 ed 48 c1 fa 05 49 c1 fd ?? 4c 29 ea 48 01 d1 4c 89 e0 4c 89 fa}  //weight: 9, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

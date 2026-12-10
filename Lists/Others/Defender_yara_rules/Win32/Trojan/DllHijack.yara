@@ -457,3 +457,26 @@ rule Trojan_Win32_DllHijack_AA_2147980454_0
         (1 of ($x*))
 }
 
+rule Trojan_Win32_DllHijack_LR_2147983885_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/DllHijack.LR!MTB"
+        threat_id = "2147983885"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "DllHijack"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "Risk Read Action, Thread ID: %d" ascii //weight: 1
+        $x_2_2 = "Micr Dump WriterC" ascii //weight: 2
+        $x_3_3 = "Dump WriterC" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

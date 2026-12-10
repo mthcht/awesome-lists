@@ -273,6 +273,28 @@ rule Trojan_Win64_Keylogger_LR_2147968428_1
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {b8 93 24 49 92 41 f7 e8 41 03 d0 c1 fa 05 8b c2 c1 e8 1f 03 d0 0f be c2 6b c8 38 41 0f b6 c0 2a c1 04 33 41 30 01 41 ff c0 4d 8d 49 01 41 83 f8 26}  //weight: 20, accuracy: High
+        $x_10_2 = {48 2b cf 48 c1 f9 03 48 63 86 00 02 00 00 48 ff c0 33 d2 48 f7 f1 89 96 00 02 00 00 48 63 c2 48 8b 3c c7 33 d2 41 b8 00 01 00 00 48 8d 4d d0}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Keylogger_LR_2147968428_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Keylogger.LR!MTB"
+        threat_id = "2147968428"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Keylogger"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "43"
         strings_accuracy = "High"
     strings:
@@ -288,7 +310,7 @@ rule Trojan_Win64_Keylogger_LR_2147968428_1
         (all of ($x*))
 }
 
-rule Trojan_Win64_Keylogger_LR_2147968428_2
+rule Trojan_Win64_Keylogger_LR_2147968428_3
 {
     meta:
         author = "defender2yara"

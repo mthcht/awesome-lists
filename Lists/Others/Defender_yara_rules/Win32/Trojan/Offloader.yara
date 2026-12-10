@@ -1466,3 +1466,25 @@ rule Trojan_Win32_Offloader_SV_2147966642_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Offloader_GP_2147983899_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Offloader.GP!MTB"
+        threat_id = "2147983899"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Offloader"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "4"
+        strings_accuracy = "High"
+    strings:
+        $x_4_1 = {72 44 6c 50 74 53 cd e6 d7 7b 0b 2a 02 00 00 00 d7 09 20 00 00 00 00 00 88 ee 0d 00 00 00 00 00 00 0c 44 00 20 83 87 ef 00 96}  //weight: 4, accuracy: High
+        $x_4_2 = {72 44 6c 50 74 53 cd e6 d7 7b 0b 2a 02 00 00 00 1a 0a 20 00 00 00 00 00 f0 ee 0d 00 00 00 00 00 00 0c 44 00 58 e7 cc 25 00 96}  //weight: 4, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (1 of ($x*))
+}
+
