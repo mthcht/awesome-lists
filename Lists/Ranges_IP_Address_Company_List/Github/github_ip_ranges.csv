@@ -843,6 +843,10 @@ src_ip,metadata_comment,first_seen,last_seen,active
 132.220.87.96/28,GitHub actions IP range,2026-10-31,2026-12-10,yes
 132.220.88.0/21,GitHub actions IP range,2026-10-31,2026-12-10,yes
 132.220.96.0/19,GitHub actions IP range,2026-10-31,2026-12-10,yes
+134.112.42.64/28,GitHub git - web IP range,2026-12-10,2026-12-10,yes
+134.112.58.144/28,GitHub git - web IP range,2026-12-10,2026-12-10,yes
+134.112.58.160/28,GitHub git - web IP range,2026-12-10,2026-12-10,yes
+134.112.58.176/28,GitHub git - web IP range,2026-12-10,2026-12-10,yes
 134.138.0.0/17,GitHub actions IP range,2026-09-24,2026-12-10,yes
 134.149.0.0/17,GitHub actions IP range,2025-05-29,2026-10-30,no
 134.149.0.0/21,GitHub actions IP range,2026-10-31,2026-12-10,yes
@@ -1384,6 +1388,7 @@ src_ip,metadata_comment,first_seen,last_seen,active
 172.211.0.0/16,GitHub actions IP range,2025-05-29,2026-12-10,yes
 172.212.0.0/17,GitHub actions IP range,2025-05-29,2026-12-10,yes
 172.212.128.0/17,GitHub actions IP range,2025-05-29,2026-12-10,yes
+172.213.77.160/28,GitHub git - web IP range,2026-12-10,2026-12-10,yes
 172.214.0.0/17,GitHub actions IP range,2025-05-29,2026-12-10,yes
 172.214.128.0/17,GitHub actions IP range,2025-05-29,2026-12-10,yes
 172.215.128.0/18,GitHub actions IP range,2025-05-29,2026-12-10,yes
@@ -2463,6 +2468,7 @@ src_ip,metadata_comment,first_seen,last_seen,active
 20.207.73.85/32,GitHub api IP range,2025-05-29,2026-12-10,yes
 20.207.73.86/32,GitHub packages IP range,2025-05-29,2026-12-10,yes
 20.208.89.80/28,GitHub git - web IP range,2026-11-12,2026-12-10,yes
+20.208.91.0/28,GitHub git - web IP range,2026-12-10,2026-12-10,yes
 20.209.0.0/23,GitHub actions IP range,2025-05-29,2026-12-10,yes
 20.209.10.0/23,GitHub actions IP range,2025-05-29,2026-12-10,yes
 20.209.100.0/23,GitHub actions IP range,2025-05-29,2026-12-10,yes
@@ -2520,6 +2526,11 @@ src_ip,metadata_comment,first_seen,last_seen,active
 20.209.92.0/23,GitHub actions IP range,2025-05-29,2026-12-10,yes
 20.209.96.0/23,GitHub actions IP range,2025-05-29,2026-12-10,yes
 20.209.98.0/23,GitHub actions IP range,2025-05-29,2026-12-10,yes
+20.215.35.144/28,GitHub git - web IP range,2026-12-10,2026-12-10,yes
+20.215.35.160/28,GitHub git - web IP range,2026-12-10,2026-12-10,yes
+20.215.35.176/28,GitHub git - web IP range,2026-12-10,2026-12-10,yes
+20.215.35.192/28,GitHub git - web IP range,2026-12-10,2026-12-10,yes
+20.215.35.208/28,GitHub git - web IP range,2026-12-10,2026-12-10,yes
 20.217.135.0/32,GitHub api IP range,2025-05-29,2026-12-10,yes
 20.217.135.1/32,GitHub git - packages - web IP range,2025-05-29,2026-12-10,yes
 20.217.135.4/32,GitHub git IP range,2025-05-29,2026-12-10,yes
@@ -6819,6 +6830,9 @@ src_ip,metadata_comment,first_seen,last_seen,active
 4.229.128.0/17,GitHub actions IP range,2026-04-18,2026-12-10,yes
 4.231.0.0/17,GitHub actions IP range,2025-05-29,2026-12-10,yes
 4.231.128.0/17,GitHub actions IP range,2025-05-29,2026-12-10,yes
+4.232.238.192/28,GitHub git - web IP range,2026-12-10,2026-12-10,yes
+4.232.238.208/28,GitHub git - web IP range,2026-12-10,2026-12-10,yes
+4.232.238.80/28,GitHub git - web IP range,2026-12-10,2026-12-10,yes
 4.234.31.128/28,GitHub git - web IP range,2026-11-13,2026-12-10,yes
 4.234.31.32/28,GitHub git - web IP range,2026-11-10,2026-12-10,yes
 4.234.47.112/28,GitHub git - web IP range,2026-11-13,2026-12-10,yes
@@ -11649,6 +11663,7 @@ src_ip,metadata_comment,first_seen,last_seen,active
 74.158.248.0/28,GitHub git - web IP range,2026-11-20,2026-12-10,yes
 74.159.0.0/17,GitHub actions IP range,2026-07-21,2026-12-10,yes
 74.159.128.0/17,GitHub actions IP range,2026-08-12,2026-12-10,yes
+74.161.57.176/28,GitHub git - web IP range,2026-12-10,2026-12-10,yes
 74.161.79.192/28,GitHub git - web IP range,2026-11-12,2026-12-10,yes
 74.178.0.0/17,GitHub actions IP range,2025-05-29,2026-12-10,yes
 74.178.128.0/17,GitHub actions IP range,2025-05-29,2026-12-10,yes
@@ -11811,6 +11826,11 @@ src_ip,metadata_comment,first_seen,last_seen,active
 9.234.252.0/22,GitHub actions IP range,2026-10-01,2026-10-05,no
 9.234.98.160/28,GitHub hooks IP range,2026-10-07,2026-12-10,yes
 9.234.98.176/28,GitHub hooks IP range,2026-10-07,2026-12-10,yes
+9.235.100.0/28,GitHub git - web IP range,2026-12-10,2026-12-10,yes
+9.235.28.112/28,GitHub git - web IP range,2026-12-10,2026-12-10,yes
+9.235.30.16/28,GitHub git - web IP range,2026-12-10,2026-12-10,yes
+9.235.30.32/28,GitHub git - web IP range,2026-12-10,2026-12-10,yes
+9.235.83.0/28,GitHub git - web IP range,2026-12-10,2026-12-10,yes
 94.245.104.0/21,GitHub actions IP range,2025-05-29,2026-12-10,yes
 94.245.117.96/27,GitHub actions IP range,2025-05-29,2026-12-10,yes
 94.245.118.0/25,GitHub actions IP range,2025-05-29,2026-12-10,yes
