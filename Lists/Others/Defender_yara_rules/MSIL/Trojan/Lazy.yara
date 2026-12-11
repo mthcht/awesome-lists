@@ -4818,3 +4818,24 @@ rule Trojan_MSIL_Lazy_PZ_2147983811_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Lazy_UM_2147984007_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Lazy.UM!MTB"
+        threat_id = "2147984007"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Lazy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {0a 16 0b 2b 2e 00 06 07 7e ?? 00 00 04 07 91 28 ?? 00 00 0a 7e ?? 00 00 04 6f ?? 00 00 0a 07 7e ?? 00 00 04 6f ?? 00 00 0a 5d 91 61 d2 9c 00 07 17 58 0b 07 7e ?? 00 00 04 8e 69 fe 04 0c 08 2d c4}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

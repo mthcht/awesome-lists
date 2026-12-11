@@ -313,3 +313,25 @@ rule TrojanDownloader_Win32_Phorpiex_AH_2147964219_0
         (all of ($x*))
 }
 
+rule TrojanDownloader_Win32_Phorpiex_KK_2147984032_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "TrojanDownloader:Win32/Phorpiex.KK!MTB"
+        threat_id = "2147984032"
+        type = "TrojanDownloader"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Phorpiex"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {ba 25 00 00 00 66 89 95 ?? f8 ff ff b8 61 00 00 00 66 89 85 ?? f8 ff ff b9 70 00 00 00 66 89 8d ?? f8 ff ff ba 70 00 00 00 66 89 95 ?? f8 ff ff b8 64 00 00 00 66 89 85 ?? f8 ff ff b9 61 00 00 00 66 89 8d ?? f8 ff ff ba 74 00 00 00 66 89 95 ?? f8 ff ff b8 61 00 00 00 66 89 85 ?? f8 ff ff b9 25 00 00 00 66 89 8d ?? f8 ff ff ba 5c 00 00 00 66 89 95 ?? f8 ff ff b8 77 00 00 00 66 89 85 ?? f8 ff ff b9 69 00 00 00 66 89 8d ?? f8 ff ff ba 6e 00 00 00 66 89 95 ?? f8 ff ff b8 64 00 00 00 66 89 85 ?? f8 ff ff b9 72 00 00 00 66 89 8d ?? f8 ff ff ba 78 00 00 00 66 89 95 ?? f8 ff ff b8}  //weight: 20, accuracy: Low
+        $x_10_2 = {2e 00 00 00 66 89 85 ?? f8 ff ff b9 74 00 00 00 66 89 8d ?? f8 ff ff ba 78 00 00 00 66 89 95 ?? f8 ff ff b8 74 00 00 00}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

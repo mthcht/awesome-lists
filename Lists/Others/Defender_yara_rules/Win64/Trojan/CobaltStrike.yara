@@ -20143,3 +20143,24 @@ rule Trojan_Win64_CobaltStrike_PAI_2147980659_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_CobaltStrike_TV_2147984049_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/CobaltStrike.TV!MTB"
+        threat_id = "2147984049"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "CobaltStrike"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {39 d0 74 0a 80 31 ?? ff c0 48 ff c1 eb f2}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

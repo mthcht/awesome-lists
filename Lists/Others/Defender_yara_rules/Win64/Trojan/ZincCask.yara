@@ -193,3 +193,55 @@ rule Trojan_Win64_ZincCask_GN_2147983928_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_ZincCask_BN_2147984005_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ZincCask.BN!MTB"
+        threat_id = "2147984005"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ZincCask"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "8"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = "LLD PDB" ascii //weight: 1
+        $x_1_2 = "IsDebuggerPresent" ascii //weight: 1
+        $x_1_3 = "IsProcessorFeaturePresent" ascii //weight: 1
+        $x_1_4 = {8b c8 48 c1 e1 20 48 33 c8 48 8d 44 24 20 48 33 4c 24 20 48 33 c8}  //weight: 1, accuracy: High
+        $x_2_5 = {4c 4c 44 20 50 44 42 2e 01 00 00 00 [0-31] 2e 70 64 62 00}  //weight: 2, accuracy: Low
+        $x_2_6 = {45 30 d0 41 f6 d0 44 88 02 48 83 c2 01 48 39 d0}  //weight: 2, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_ZincCask_HN_2147984006_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ZincCask.HN!MTB"
+        threat_id = "2147984006"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ZincCask"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = "LLD PDB" ascii //weight: 1
+        $x_1_2 = "IsDebuggerPresent" ascii //weight: 1
+        $x_1_3 = "IsProcessorFeaturePresent" ascii //weight: 1
+        $x_1_4 = {8b c8 48 c1 e1 20 48 33 c8 48 8d 44 24 20 48 33 4c 24 20 48 33 c8}  //weight: 1, accuracy: High
+        $x_1_5 = {4c 4c 44 20 50 44 42 2e 01 00 00 00 [0-31] 2e 70 64 62 00}  //weight: 1, accuracy: Low
+        $x_5_6 = {30 d1 48 0f 44 f3 44 39 c8 0f 92 c0 30 d0}  //weight: 5, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

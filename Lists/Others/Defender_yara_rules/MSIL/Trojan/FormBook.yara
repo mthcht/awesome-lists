@@ -19420,6 +19420,27 @@ rule Trojan_MSIL_FormBook_ZU_2147983020_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_FormBook_ZU_2147983020_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/FormBook.ZU!MTB"
+        threat_id = "2147983020"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "FormBook"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {75 36 00 00 01 20 00 52 02 00 73 f7 00 00 06 28 ?? 00 00 2b 0b d0 32 00 00 01 28 ?? 00 00 0a 72 f5 0b 00 70 20 00 01 00 00 14 14 17 8d 1a 00 00 01 25 16 07 28 ?? 00 00 2b a2 28 ?? 00 00 0a 75 32 00 00 01 0c 08 6f 9c 00 00 0a 17 9a 0d 7e 9c 00 00 04 72 ff 0b 00 70 28 ?? 00 00 0a 13 04 19 8d 56 00 00 01 25 16 11 04 16 9a a2 25 17 11 04 17 9a a2 25 18 72 2f 0c 00 70 a2 13 05 d0 7e 00 00 01 28 ?? 00 00 0a 1b 8d 56 00 00 01 25 16 72 3d 0c 00 70 a2 25 17 72 43 0c 00 70 a2 25 18 72 4b 0c 00 70 a2 25 19 72 55 0c 00 70 a2 25 1a 72 5b 0c 00 70 a2 28 ?? 00 00 0a 20 00 01 00 00 14 14 18 8d 1a 00 00 01 25 16 09 a2 25 17 11 05 a2 28 ?? 00 00 0a 13 06}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_FormBook_TB_2147983044_0
 {
     meta:

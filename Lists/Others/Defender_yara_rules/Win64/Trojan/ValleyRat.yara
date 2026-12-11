@@ -2173,6 +2173,35 @@ rule Trojan_Win64_ValleyRat_GB_2147982960_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_ValleyRat_AAJ_2147983446_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ValleyRat.AAJ!AMTB"
+        threat_id = "2147983446"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ValleyRat"
+        severity = "Critical"
+        info = "AMTB: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "14"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "\\Documents\\Visual Studio 2010\\Projects\\Microsoft.VC80.ATL.manifest\\Release\\Microsoft.VC80.ATL.manifest.pdb" ascii //weight: 10
+        $x_1_2 = "/c start \"\" \"%s\" \"%s\",SSOStringBundle \"%s\"" wide //weight: 1
+        $x_1_3 = "/c start \"\" \"%s\" \"%s\",Microsoft_VC80_CRT_manifest \"%s\"" wide //weight: 1
+        $x_1_4 = "%sOneDriveWidgetHost_26.198.%s.%s_26.199.%s.%s.exe" wide //weight: 1
+        $x_1_5 = "bitsadmin.exe\" /transfer myJob_%u /download /priority foreground \"%s\" \"%s\"" wide //weight: 1
+        $x_1_6 = "%s\\certutil.exe\" -urlcache -split -f" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_10_*) and 4 of ($x_1_*))) or
+            (all of ($x*))
+        )
+}
+
 rule Trojan_Win64_ValleyRat_KX_2147983547_0
 {
     meta:

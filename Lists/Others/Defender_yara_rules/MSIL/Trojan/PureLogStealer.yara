@@ -4934,3 +4934,25 @@ rule Trojan_MSIL_PureLogStealer_AH_2147979834_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_PureLogStealer_UN_2147984029_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/PureLogStealer.UN!MTB"
+        threat_id = "2147984029"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "PureLogStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {26 1a 0b 2b dc 02 7b ?? ?? 00 04 7e ?? ?? 00 04 20 84 00 00 00 7e ?? ?? 00 04 20 84 00 00 00 93 7e ?? ?? 00 04 20 20 01 00 00 93 61 1f 50 5f 9d 2a}  //weight: 5, accuracy: Low
+        $x_5_2 = {26 16 0b 2b dc 02 7b ?? ?? 00 04 7e ?? ?? 00 04 1f 45 7e ?? ?? 00 04 1f 45 94 7e ?? ?? 00 04 1f 77 94 58 1f 36 5f 9e 2a}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -564,6 +564,27 @@ rule Trojan_Win64_Vidar_KK_2147955082_1
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {48 8b 94 24 98 [0-12] b9 00 30 00 00 bf 40 00 00 00 31 f6 0f 57 c0 [0-10] e8 ?? ?? ?? 00 48 89 84 24}  //weight: 20, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Vidar_KK_2147955082_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Vidar.KK!MTB"
+        threat_id = "2147955082"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Vidar"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "30"
         strings_accuracy = "High"
     strings:
@@ -574,7 +595,7 @@ rule Trojan_Win64_Vidar_KK_2147955082_1
         (all of ($x*))
 }
 
-rule Trojan_Win64_Vidar_KK_2147955082_2
+rule Trojan_Win64_Vidar_KK_2147955082_3
 {
     meta:
         author = "defender2yara"
@@ -597,7 +618,7 @@ rule Trojan_Win64_Vidar_KK_2147955082_2
         (all of ($x*))
 }
 
-rule Trojan_Win64_Vidar_KK_2147955082_3
+rule Trojan_Win64_Vidar_KK_2147955082_4
 {
     meta:
         author = "defender2yara"
@@ -620,7 +641,7 @@ rule Trojan_Win64_Vidar_KK_2147955082_3
         (all of ($x*))
 }
 
-rule Trojan_Win64_Vidar_KK_2147955082_4
+rule Trojan_Win64_Vidar_KK_2147955082_5
 {
     meta:
         author = "defender2yara"
@@ -642,7 +663,7 @@ rule Trojan_Win64_Vidar_KK_2147955082_4
         (all of ($x*))
 }
 
-rule Trojan_Win64_Vidar_KK_2147955082_5
+rule Trojan_Win64_Vidar_KK_2147955082_6
 {
     meta:
         author = "defender2yara"
@@ -664,7 +685,7 @@ rule Trojan_Win64_Vidar_KK_2147955082_5
         (all of ($x*))
 }
 
-rule Trojan_Win64_Vidar_KK_2147955082_6
+rule Trojan_Win64_Vidar_KK_2147955082_7
 {
     meta:
         author = "defender2yara"
@@ -686,7 +707,7 @@ rule Trojan_Win64_Vidar_KK_2147955082_6
         (all of ($x*))
 }
 
-rule Trojan_Win64_Vidar_KK_2147955082_7
+rule Trojan_Win64_Vidar_KK_2147955082_8
 {
     meta:
         author = "defender2yara"
@@ -708,7 +729,7 @@ rule Trojan_Win64_Vidar_KK_2147955082_7
         (all of ($x*))
 }
 
-rule Trojan_Win64_Vidar_KK_2147955082_8
+rule Trojan_Win64_Vidar_KK_2147955082_9
 {
     meta:
         author = "defender2yara"

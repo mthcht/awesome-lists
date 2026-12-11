@@ -1023,6 +1023,30 @@ rule Trojan_MSIL_Bobik_A_2147977597_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Bobik_A_2147977597_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Bobik.A!MTB"
+        threat_id = "2147977597"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Bobik"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "100"
+        strings_accuracy = "High"
+    strings:
+        $x_40_1 = "BeaverForm+<DoSteal>d_" ascii //weight: 40
+        $x_30_2 = "BeaverForm+<SendWebhook>d_" ascii //weight: 30
+        $x_20_3 = "<DoSteal>d_" ascii //weight: 20
+        $x_10_4 = "<SendWebhook>d_" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_Bobik_AA_2147977626_0
 {
     meta:

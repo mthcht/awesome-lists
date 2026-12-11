@@ -1703,6 +1703,37 @@ rule Trojan_Win64_Stealer_D_2147983542_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Stealer_AAF_2147983575_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Stealer.AAF!AMTB"
+        threat_id = "2147983575"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Stealer"
+        severity = "Critical"
+        info = "AMTB: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "13"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "\\jdk8u321\\2141\\build\\windows-amd64\\jdk\\objs\\keytool_objs\\keytool.pdb" ascii //weight: 10
+        $x_10_2 = "\\jdk8u321\\2141\\build\\windows-amd64\\jdk\\objs\\tnameserv_objs\\tnameserv.pdb" ascii //weight: 10
+        $x_10_3 = "\\jdk8u321\\2141\\build\\windows-amd64\\jdk\\objs\\java-rmi_objs\\java-rmi.pdb" ascii //weight: 10
+        $x_10_4 = "\\jdk8u321\\2141\\build\\windows-amd64\\jdk\\objs\\jjs_objs\\jjs.pdb" ascii //weight: 10
+        $x_1_5 = "<!-- Identify the application security requirements. -->" ascii //weight: 1
+        $x_1_6 = "<!-- Indicate this JDK version is Windows 7 compatible -->" ascii //weight: 1
+        $x_1_7 = "register_thread_local_exe_atexit_callback" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_10_*) and 3 of ($x_1_*))) or
+            ((2 of ($x_10_*))) or
+            (all of ($x*))
+        )
+}
+
 rule Trojan_Win64_Stealer_BF_2147983858_0
 {
     meta:

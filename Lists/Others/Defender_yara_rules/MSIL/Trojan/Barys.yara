@@ -1744,3 +1744,25 @@ rule Trojan_MSIL_Barys_SN_2147973845_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Barys_AC_2147984050_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Barys.AC!MTB"
+        threat_id = "2147984050"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Barys"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "8"
+        strings_accuracy = "High"
+    strings:
+        $x_4_1 = {06 02 07 91 03 07 91 61 60 0a 07 17 58 0b 07 02 8e 69 32 ec}  //weight: 4, accuracy: High
+        $x_4_2 = {11 0c 8d 10 00 00 01 13 0e 11 0b 11 0e 11 0c 28 1c 00 00 0a 11 0e 13 0f de 06}  //weight: 4, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

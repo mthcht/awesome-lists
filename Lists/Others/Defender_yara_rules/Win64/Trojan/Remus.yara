@@ -1212,3 +1212,25 @@ rule Trojan_Win64_Remus_CX_2147983997_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Remus_AY_2147984035_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Remus.AY!MTB"
+        threat_id = "2147984035"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Remus"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "15"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {8a 14 08 80 f2 71 88 54 04 ?? 48 ff c0 48 83 f8}  //weight: 10, accuracy: Low
+        $x_5_2 = {41 89 c0 41 83 e0 07 41 89 c1 41 c1 e9 03 4e 63 14 89 49 01 ca 4e 63 0c 8a 49 01 d1 47 8a 0c 08 47 32 0c 10 44 88 4c 04 ?? 48 ff c0 48 83 f8}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

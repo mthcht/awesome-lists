@@ -845,3 +845,26 @@ rule Trojan_Win32_Grandoreiro_GS_2147983930_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Grandoreiro_GW_2147984037_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Grandoreiro.GW!MTB"
+        threat_id = "2147984037"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Grandoreiro"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "15"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = {84 10 30 28 9c 16 94}  //weight: 5, accuracy: High
+        $x_5_2 = {04 06 02 0a 94 30 2a 3c 88}  //weight: 5, accuracy: High
+        $x_5_3 = {5a c5 46 42 14 14 82 32 2a}  //weight: 5, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -663,3 +663,27 @@ rule Trojan_MSIL_Exnet_C_2147983355_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Exnet_C_2147984046_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Exnet.C!AMTB"
+        threat_id = "2147984046"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Exnet"
+        severity = "Critical"
+        info = "AMTB: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = "WINRAT_NO_HARDEN" ascii //weight: 2
+        $x_2_2 = "Local\\WinRat.single" ascii //weight: 2
+        $x_2_3 = "WINRAT_DEBUG" ascii //weight: 2
+        $x_1_4 = "winrat/2 c2s key" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

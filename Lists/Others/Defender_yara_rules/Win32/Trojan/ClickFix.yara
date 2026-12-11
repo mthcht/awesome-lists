@@ -7551,6 +7551,7 @@ rule Trojan_Win32_ClickFix_CCX_2147945258_0
         $x_1_6 = "htt'+'p" wide //weight: 1
         $n_100_7 = "msedgewebview2.exe" wide //weight: -100
         $n_100_8 = "\\Microsoft\\Edge\\Application\\msedge.exe" wide //weight: -100
+        $n_100_9 = "News and Advisories" wide //weight: -100
     condition:
         (filesize < 20MB) and
         (not (any of ($n*))) and
@@ -13534,8 +13535,10 @@ rule Trojan_Win32_ClickFix_DJS_2147968527_0
         $x_1_3 = "Wscript.Shell" wide //weight: 1
         $x_1_4 = "powershell" wide //weight: 1
         $x_1_5 = "Start-Sleep" wide //weight: 1
+        $n_100_6 = "_soft\\AutoHotkey\\onda.ahk" wide //weight: -100
     condition:
         (filesize < 20MB) and
+        (not (any of ($n*))) and
         (all of ($x*))
 }
 

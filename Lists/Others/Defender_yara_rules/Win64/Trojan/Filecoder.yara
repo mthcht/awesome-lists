@@ -427,3 +427,26 @@ rule Trojan_Win64_Filecoder_LRC_2147973745_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Filecoder_KK_2147984033_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Filecoder.KK!MTB"
+        threat_id = "2147984033"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Filecoder"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {0f b7 0c 46 31 d1 83 c2 0d 66 41 89 0c 40 48 83 c0 01 48 83 f8 08 75}  //weight: 20, accuracy: High
+        $x_10_2 = {66 0f 71 f0 01 66 41 0f fd c4 66 0f 71 f0 02 66 41 0f fd c4 66 0f fd c3 66 0f ef 42 f0 0f 11 40 f0 48 39 c1 0f}  //weight: 10, accuracy: High
+        $x_5_3 = {b8 35 7e 35 7e}  //weight: 5, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

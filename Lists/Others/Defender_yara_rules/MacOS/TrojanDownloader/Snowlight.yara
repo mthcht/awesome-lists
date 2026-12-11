@@ -22,3 +22,26 @@ rule TrojanDownloader_MacOS_Snowlight_A_2147943308_0
         (2 of ($x*))
 }
 
+rule TrojanDownloader_MacOS_Snowlight_KK_2147984034_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "TrojanDownloader:MacOS/Snowlight.KK!MTB"
+        threat_id = "2147984034"
+        type = "TrojanDownloader"
+        platform = "MacOS: "
+        family = "Snowlight"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_MACHOHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {ff ff 3b 85 84 ?? ff ff 0f 8d 30 00 00 00 48 63 85 ?? ?? ff ff 0f be 8c 05 e0 ?? ff ff 81 f1 99 00 00 00 88 8c 05 e0 ?? ff ff 8b 85 ?? ?? ff ff 83 c0 01 89 85}  //weight: 20, accuracy: Low
+        $x_10_2 = "/tmp/.X1-unix" ascii //weight: 10
+        $x_5_3 = "[kworker/0:2]" ascii //weight: 5
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

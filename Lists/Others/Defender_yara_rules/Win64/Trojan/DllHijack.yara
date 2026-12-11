@@ -52,6 +52,27 @@ rule Trojan_Win64_DllHijack_AG_2147913606_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_6_1 = {48 83 f9 60 0f 84 aa 00 00 00 48 8d 34 08 48 ff c1 45 31 c0 49 83 f8 06 74 1a 46 8a 8c 04 70 01 00 00 46 32 0c 02 49 ff c0 41 80 f9 c9 74 e5 48 ff c2 eb cc}  //weight: 6, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_DllHijack_AG_2147913606_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/DllHijack.AG!MTB"
+        threat_id = "2147913606"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "DllHijack"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "5"
         strings_accuracy = "Low"
     strings:
@@ -1769,6 +1790,29 @@ rule Trojan_Win64_DllHijack_AR_2147983995_0
         $x_10_1 = {48 33 c8 48 8b e9 48 c1 ed ?? 48 33 e9 48 8b c5 49 0f af c1 48 c1 e8 ?? 42 30 04 02 48 ff c2 48 3b d3 72}  //weight: 10, accuracy: Low
         $x_6_2 = "%04u-%02u-%02uT%02u:%02u:%02u.%03uZ [%lu:%lu] %s" ascii //weight: 6
         $x_4_3 = "\\Microsoft\\Windows\\DiskCleanup\\SilentCleanup\" /I" ascii //weight: 4
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_DllHijack_AY_2147984036_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/DllHijack.AY!MTB"
+        threat_id = "2147984036"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "DllHijack"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {32 c1 0f b6 4d ?? 32 c2 8a 55 ?? 32 c3 32 45 ?? 88 8e ?? ?? ?? ?? 32 45 ?? 0f b6 4d ?? 88 96 ?? ?? ?? ?? 88 8e ?? ?? ?? ?? 88 86 ?? ?? ?? ?? 46 83 fe ?? 0f 8c}  //weight: 5, accuracy: Low
+        $x_4_2 = {80 f2 1b 8a c3 32 c2 32 c1 32 45 ?? 8a 8e ?? ?? ?? ?? 32 45 ?? 88 45 ?? 8a c1 02 c0 84 c9}  //weight: 4, accuracy: Low
+        $x_1_3 = "Software\\Microsoft\\Windows\\CurrentVersion\\Run" ascii //weight: 1
     condition:
         (filesize < 20MB) and
         (all of ($x*))
