@@ -408,6 +408,7 @@ I regularly update most of these lists after each tool i analyze in my [detectio
 - [speakeasy (kernel and user mode emulation)](https://github.com/mandiant/speakeasy)
 - [DOGGuard](https://app.docguard.io/)
 - [Kaspersky Threat Intelligence Portal](https://opentip.kaspersky.com/?tab=upload)
+- [BrowserBox (commercial self-hosted remote browser isolation for untrusted URLs and PDFs)](https://browserbox.io/go/int-mthcht-awesome-lists?to=evaluate)
 
 </details>
 
