@@ -1118,3 +1118,62 @@ rule Trojan_Win32_Downloader_PM_2147949924_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Downloader_2147984125_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Downloader!atmn"
+        threat_id = "2147984125"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Downloader"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "100"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "-w hidden" wide //weight: 10
+        $x_10_2 = "New-Object" wide //weight: 10
+        $x_10_3 = "Net.WebClient" wide //weight: 10
+        $x_10_4 = ".DownloadFile" wide //weight: 10
+        $x_10_5 = "://182.255.88.100/install-1.bat" wide //weight: 10
+        $x_10_6 = "%TEMP%\\i.bat" wide //weight: 10
+        $x_10_7 = "NEMESIIS-DL:OK" wide //weight: 10
+        $x_10_8 = "NEMESIIS-RUN:OK)" wide //weight: 10
+        $x_10_9 = "NEMESIIS-DL:FAIL))" wide //weight: 10
+        $x_10_10 = "NEMESIIS-END>>%TEMP%\\o" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_Downloader_2147984125_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Downloader!atmn"
+        threat_id = "2147984125"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Downloader"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "90"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "/c (powershell" wide //weight: 10
+        $x_10_2 = "-NoProfile" wide //weight: 10
+        $x_10_3 = "-Command Invoke-WebRequest" wide //weight: 10
+        $x_10_4 = "-UseBasicParsing" wide //weight: 10
+        $x_10_5 = "-Uri http://149.104.83.63/x.ps1" wide //weight: 10
+        $x_10_6 = "-OutFile C:\\Windows\\Temp\\b.dat)" wide //weight: 10
+        $x_10_7 = "%TEMP%\\e" wide //weight: 10
+        $x_10_8 = "echo" wide //weight: 10
+        $x_10_9 = "NEMESIIS-END>>%TEMP%\\o" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

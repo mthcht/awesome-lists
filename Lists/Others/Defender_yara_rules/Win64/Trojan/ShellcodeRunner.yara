@@ -1470,6 +1470,27 @@ rule Trojan_Win64_ShellcodeRunner_C_2147945037_2
         (all of ($x*))
 }
 
+rule Trojan_Win64_ShellcodeRunner_C_2147945037_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ShellcodeRunner.C!MTB"
+        threat_id = "2147945037"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ShellcodeRunner"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_30_1 = {49 2b d4 4d 01 f1 45 8b ec 48 89 e9 41 83 e5 ?? 48 c1 e9 ?? 49 bb ff 00 ff 00 ff 00 ff 00 49 23 cb 49 23 eb 48 03 e9 48 b9 ?? 00 01 00 01 00 01 00 48 83 c1 ?? 48 0f af cd 48 c1 e9 ?? 48 01 c8 b9 ?? 00 00 00 48 83 e9 ?? 4c 39 e9}  //weight: 30, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_ShellcodeRunner_DEL_2147945717_0
 {
     meta:

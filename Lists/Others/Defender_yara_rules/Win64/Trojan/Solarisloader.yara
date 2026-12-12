@@ -66,3 +66,24 @@ rule Trojan_Win64_Solarisloader_NM_2147983650_0
         )
 }
 
+rule Trojan_Win64_Solarisloader_BD_2147984143_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Solarisloader.BD!MTB"
+        threat_id = "2147984143"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Solarisloader"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {41 31 c8 41 f7 d0 09 c8 44 21 c0 01 c0 29 c2 89 d0 24 ?? 00 c0 80 f2 ?? 00 c2 48 8b 45 ?? 88 54 05 00 48 8b 45 ?? 89 c1 83 e1 01 48 83 c8 01 48 01 c8 48 89 45 60 48 8b 45 ?? 48 83 f8 13 72}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

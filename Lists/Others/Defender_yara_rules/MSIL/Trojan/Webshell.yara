@@ -530,12 +530,12 @@ rule Trojan_MSIL_Webshell_CFF_2147976855_0
         (all of ($x*))
 }
 
-rule Trojan_MSIL_Webshell_DA_2147984066_0
+rule Trojan_MSIL_Webshell_DAA_2147984137_0
 {
     meta:
         author = "defender2yara"
-        detection_name = "Trojan:MSIL/Webshell.DA!MTB"
-        threat_id = "2147984066"
+        detection_name = "Trojan:MSIL/Webshell.DAA!MTB"
+        threat_id = "2147984137"
         type = "Trojan"
         platform = "MSIL: .NET intermediate language scripts"
         family = "Webshell"
@@ -548,9 +548,36 @@ rule Trojan_MSIL_Webshell_DA_2147984066_0
         $x_10_1 = {c3 9e c5 93 2e 2d c3 a4 e2 80 98 c2 bd e2 80 b0 59 5d 6d 2e c5 92 c3 8d e2 80 9a 37 c3 9c e2 80 ba 15 76 c2 b7 c5 a0 2d c3 8c c3 8e c2 a2 2c 63 c2 b3 c3 bd 4c e2 80 93 69 79 c3 a5 2a c3 8c 19 c3 80 c3 bb 6c 7d c3 a9 c3 90 c3 8e c3 92 c3 8a c3 90 40 44 4a 60 60 62 2e c2 b2 45 e2 80 93 76 77 c3 9d 3d c5 92 c3 ae 42 5a 44 2b c2 ac 7d 70 0f c3 9f e2 80 94 c3 80 7d 5e 44 2c c2 b3 2a 6b 7b 43 02 c3 91 e2 84 a2 c3 9b c3 a4 1e e2 80}  //weight: 10, accuracy: High
         $x_10_2 = {c3 a3 c2 b1 e2 80 ba 49 c3 83 2b 03 05 7e c2 bd c2 a0 2e 68 c3 ae c3 ae c2 8d c3 8c 2d c3 ad 6a 2e 69 1b c3 b9 c3 b7 74 c2 8d c3 9e 17 c3 95 3d e2 80 b9 6f 63 c2 bd 2b 3b 6c 1c 75 6d c3 b0 c3 87 c3 b4 c3 8d 72 67 c3 ad cb 86 6c 0f c3 92 c6 92 35 c2 a0 7a 1c 06 1e c2 9d c3 93 3b c3 88 4e 4a 0a c5 a0 5c 19 1c 5c c3 95 1b e2 80 a2 e2 80 b9 25 72 e2 80 93 14 e2 80 98 4b c3 a0 17 c3 83 c3 a9 2c 2d 54 7c e2 80}  //weight: 10, accuracy: High
         $x_10_3 = {c2 9d 1b 48 4f cb 86 65 19 05 c3 84 2c 4d 0b c3 b7 e2 80 a2 e2 82 ac 2b 0b 56 c3 9e c3 89 e2 80 99 2c c2 af c3 8f 55 c2 b9 60 c5 bd 7b 2c c3 86 20 c3 96 25 c2 ac 01 70 4f 47 21 0b 7b 63 c3 ba c2 ba 00 24 c2 bb c2 ba 05 6f c2 b1 c2 ba 6d c3 ac 3b 29 65 c5 a1 c3 8e 2d c3 8d 61 62 c3 a2 c3 92 22 78 70 73}  //weight: 10, accuracy: High
-        $x_10_4 = {0a 6f 12 00 00 0a 0b 07 8c 01 00 00 1b 2d 12 28 01 00 00 2b 0b 02 7b 11 00 00 0a 07 6f 14 00 00 0a 07 0a 2b 00 06 2a 4a 02 28 15 00 00 0a 02 73 16 00 00 0a 7d 11 00 00 0a 2a 00 13 30 03 00 4f 00 00 00 07 00 00 11 02 28 18 00 00 0a 02 72 01 00 00 70 6f 19 00 00 0a 7e 05 00 00 04 2d 36 02 6f 1a 00 00 0a 28 1b 00 00 0a 80 06 00 00 04 17 8d 18 00 00 01 0a 06 16 72 01 00 00 70 a2 02 06 6f 1c 00 00 0a 28 1b 00 00 0a 80 07 00 00 04 17 80 05 00 00 04 2a 00 13 30 01 00 15 00 00 00 08 00 00 11 02 6f 1d 00 00 0a 6f 1e 00 00 0a 74 0a 00 00 01 0a 2b 00 06 2a 00 00 00}  //weight: 10, accuracy: High
     condition:
         (filesize < 20MB) and
         (1 of ($x*))
+}
+
+rule Trojan_MSIL_Webshell_DAB_2147984138_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Webshell.DAB!MTB"
+        threat_id = "2147984138"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Webshell"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "21"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = {44 00 69 00 6d 00 20 00 ?? 00 3d 00 48 00 74 00 74 00 70 00 43 00 6f 00 6e 00 74 00 65 00 78 00 74 00 2e 00 43 00 75 00 72 00 72 00 65 00 6e 00 74 00 2e 00 52 00 65 00 73 00 70 00 6f 00 6e 00 73 00 65 00}  //weight: 1, accuracy: Low
+        $x_1_2 = {44 00 69 00 6d 00 20 00 ?? 00 3d 00 48 00 74 00 74 00 70 00 43 00 6f 00 6e 00 74 00 65 00 78 00 74 00 2e 00 43 00 75 00 72 00 72 00 65 00 6e 00 74 00 2e 00 52 00 65 00 71 00 75 00 65 00 73 00 74}  //weight: 1, accuracy: Low
+        $x_1_3 = {28 00 22 00 63 00 6d 00 64 00 22 00 2c 00 48 00 74 00 74 00 70 00 43 00 6f 00 6e 00 74 00 65 00 78 00 74 00 2e 00 43 00 75 00 72 00 72 00 65 00 6e 00 74 00 2e 00 52 00 65 00 71 00 75 00 65 00 73 00 74}  //weight: 1, accuracy: High
+        $x_10_4 = "/.../.../.../.../.../.../.../.../Windows/WinSxS/" ascii //weight: 10
+        $x_10_5 = {0a 6f 12 00 00 0a 0b 07 8c 01 00 00 1b 2d 12 28 01 00 00 2b 0b 02 7b 11 00 00 0a 07 6f 14 00 00 0a 07 0a 2b 00 06 2a 4a 02 28 15 00 00 0a 02 73 16 00 00 0a 7d 11 00 00 0a 2a 00 13 30 03 00 4f 00 00 00 07 00 00 11 02 28 18 00 00 0a 02 72 01 00 00 70 6f 19 00 00 0a 7e 05 00 00 04 2d 36 02 6f 1a 00 00 0a 28 1b 00 00 0a 80 06 00 00 04 17 8d 18 00 00 01 0a 06 16 72 01 00 00 70 a2 02 06 6f 1c 00 00 0a 28 1b 00 00 0a 80 07 00 00 04 17 80 05 00 00 04 2a 00 13 30 01 00 15 00 00 00 08 00 00 11 02 6f 1d 00 00 0a 6f 1e 00 00 0a 74 0a 00 00 01 0a 2b 00 06 2a 00 00 00}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (
+            ((2 of ($x_10_*) and 1 of ($x_1_*))) or
+            (all of ($x*))
+        )
 }
 

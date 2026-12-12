@@ -629,6 +629,29 @@ rule Trojan_Win64_Dacic_C_2147945427_1
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "60"
+        strings_accuracy = "High"
+    strings:
+        $x_30_1 = "[--no-wallets] [--keep] [--install] [--self-delete]" ascii //weight: 30
+        $x_20_2 = "stealer [--out <dir>] [--webhook <url>] [--auth <token>]" ascii //weight: 20
+        $x_10_3 = "attachments\":[{\"type\":\"file\",\"payload\":{\"token\":" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Dacic_C_2147945427_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Dacic.C!MTB"
+        threat_id = "2147945427"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Dacic"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "14"
         strings_accuracy = "High"
     strings:
@@ -1033,6 +1056,30 @@ rule Trojan_Win64_Dacic_B_2147978857_0
         $x_30_1 = "ProgramData\\SmithGuard\\SmithGuard.exe" ascii //weight: 30
         $x_20_2 = "+%d path(s), +%d proc(s), behavior-monitor-off=%s" ascii //weight: 20
         $x_10_3 = "{\"type\":\"hello\",\"host\":\"%s\",\"user\":\"%s\",\"mac\":\"%s\",\"admin\":%d,\"ver\":\"%s\"}" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Dacic_B_2147978857_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Dacic.B!MTB"
+        threat_id = "2147978857"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Dacic"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "100"
+        strings_accuracy = "High"
+    strings:
+        $x_40_1 = "[keylog] SetWindowsHookExW failed:" ascii //weight: 40
+        $x_30_2 = "[discord_inject] skipped (no webhook script from server)" ascii //weight: 30
+        $x_20_3 = "[error] rdp: no relay ip (client discovery failed)rdp stopped" ascii //weight: 20
+        $x_10_4 = "[error] webcam: no relay ip (client discovery failed)" ascii //weight: 10
     condition:
         (filesize < 20MB) and
         (all of ($x*))

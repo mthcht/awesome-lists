@@ -3126,6 +3126,43 @@ rule Trojan_Win32_ClipBanker_2147976555_2
         family = "ClipBanker"
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "55"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "powershell.exe" wide //weight: 10
+        $x_10_2 = "-NoProfile" wide //weight: 10
+        $x_10_3 = "-NonInteractive" wide //weight: 10
+        $x_10_4 = "-WindowStyle Hidden" wide //weight: 10
+        $x_10_5 = "-ExecutionPolicy Bypass" wide //weight: 10
+        $x_2_6 = "JABFAHIAcgBvAHIAQQBjAHQAaQBvAG4AUAByAGUAZgBlAHIAZQBuAGMAZQA9A" wide //weight: 2
+        $x_2_7 = {4a 00 77 00 42 00 44 00 41 00 44 00 6f 00 41 00 58 00 41 00 42 00 56 00 41 00 48 00 4d 00 41 00 5a 00 51 00 42 00 79 00 41 00 48 00 4d 00 41 00 58 00 41 00 [0-17] 77 00 41 00 51 00 51 00 42 00 77 00 41 00 48 00 41 00 41 00 52 00 41 00 42 00 68 00 41 00 48 00 51 00 41 00 59 00 51 00 42 00 63 00 41 00 45 00 77 00 41 00 62 00 77 00 42 00 6a 00 41 00 47 00 45 00 41 00 62 00 41 00 42 00 63 00 41 00 46 00 51 00 41 00 5a 00 51 00 42 00 74 00 41 00 48 00 41 00 41 00 4a 00 77 00}  //weight: 2, accuracy: Low
+        $x_2_8 = "cAOwBmAG8AcgAoACQAaQA9ADAAOwAkAGkAIAAtAGwAdAAgADYAOwAkAGkAKwArACkAewAkAGkAZAArAD0AKABHAGUAdAAtAFIAYQBuAGQAbwBtACAALQBNAG" wide //weight: 2
+        $x_3_9 = {63 00 41 00 51 00 77 00 41 00 36 00 41 00 46 00 77 00 41 00 56 00 51 00 42 00 7a 00 41 00 47 00 55 00 41 00 63 00 67 00 42 00 7a 00 41 00 46 00 77 00 41 00 [0-16] 63 00 41 00 45 00 45 00 41 00 63 00 41 00 42 00 77 00 41 00 45 00 51 00 41 00 59 00 51 00 42 00 30 00 41 00 47 00 45 00 41 00 58 00 41 00 42 00 4d 00 41 00 47 00 38 00 41 00 59 00 77 00 42 00 68 00 41 00 47 00 77 00 41 00 58 00 41 00 42 00 55 00 41 00 47 00 55 00 41 00 62 00 51 00 42 00 77 00 41 00 43 00 63 00 41 00}  //weight: 3, accuracy: Low
+        $x_3_10 = {4a 00 77 00 42 00 44 00 41 00 44 00 6f 00 41 00 58 00 41 00 42 00 56 00 41 00 48 00 4d 00 41 00 5a 00 51 00 42 00 79 00 41 00 48 00 4d 00 41 00 58 00 41 00 [0-17] 77 00 41 00 51 00 51 00 42 00 77 00 41 00 48 00 41 00 41 00 52 00 41 00 42 00 68 00 41 00 48 00 51 00 41 00 59 00 51 00 42 00 63 00 41 00 45 00 77 00 41 00 62 00 77 00 42 00 6a 00 41 00 47 00 45 00 41 00 62 00 41 00 42 00 63 00 41 00}  //weight: 3, accuracy: Low
+        $x_3_11 = "aQByAG0ALgBzAHQALw" wide //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (
+            ((4 of ($x_10_*) and 3 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((5 of ($x_10_*) and 3 of ($x_2_*))) or
+            ((5 of ($x_10_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((5 of ($x_10_*) and 2 of ($x_3_*))) or
+            (all of ($x*))
+        )
+}
+
+rule Trojan_Win32_ClipBanker_2147976555_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ClipBanker!atmn"
+        threat_id = "2147976555"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ClipBanker"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_PEHSTR"
         threshold = "11"
         strings_accuracy = "High"

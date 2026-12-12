@@ -1217,3 +1217,24 @@ rule Trojan_MSIL_QuasarRAT_BD_2147981456_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_QuasarRAT_BI_2147984141_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/QuasarRAT.BI!MTB"
+        threat_id = "2147984141"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "QuasarRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {02 7b 03 00 00 04 6f 5a 00 00 06 2d 10 72 97 01 00 70 28 01 00 00 06 18 28 1e 00 00 0a 72 f1 01 00 70 28 01 00 00 06 28 18 00 00 0a 28 ?? ?? 00 06 26 73 6c 00 00 06 0a 02 28 06 00 00 06 2c 22 02 7b 03 00 00 04}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

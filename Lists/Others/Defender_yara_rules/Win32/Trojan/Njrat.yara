@@ -36,6 +36,31 @@ rule Trojan_Win32_Njrat_2147983093_0
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "netsh" wide //weight: 10
+        $x_10_2 = "firewall" wide //weight: 10
+        $x_10_3 = "allowedprogram" wide //weight: 10
+        $x_10_4 = "\\AppData\\Roaming\\Svchositip.bat" wide //weight: 10
+        $x_10_5 = "ENABLE" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_Njrat_2147983093_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Njrat!atmn"
+        threat_id = "2147983093"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Njrat"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
         threshold = "60"
         strings_accuracy = "Low"
     strings:

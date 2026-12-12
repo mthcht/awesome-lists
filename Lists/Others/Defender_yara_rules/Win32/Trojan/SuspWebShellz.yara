@@ -121,3 +121,47 @@ rule Trojan_Win32_SuspWebShellz_D_2147984072_0
         )
 }
 
+rule Trojan_Win32_SuspWebShellz_CCB_2147984139_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/SuspWebShellz.CCB!MTB"
+        threat_id = "2147984139"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "SuspWebShellz"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "2"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "echo " wide //weight: 1
+        $x_1_2 = ".b64" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_SuspWebShellz_CCB_2147984139_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/SuspWebShellz.CCB!MTB"
+        threat_id = "2147984139"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "SuspWebShellz"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "2"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "certutil -decode" wide //weight: 1
+        $x_1_2 = ".b64" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
