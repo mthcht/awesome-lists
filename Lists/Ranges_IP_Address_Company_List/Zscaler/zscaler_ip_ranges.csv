@@ -68,6 +68,7 @@ src_ip,metadata_reference
 128.177.129.0/24,
 128.177.135.0/24,
 128.177.136.0/24,
+128.229.200.0/24,
 129.127.226.0/24,
 129.127.227.0/24,
 129.176.208.0/24,
@@ -249,6 +250,7 @@ src_ip,metadata_reference
 137.31.160.0/23,https://config.zscaler.com/api/zscalertwo.net/cenr/json
 137.31.162.0/23,https://config.zscaler.com/api/zscalertwo.net/cenr/json
 137.31.164.0/24,
+137.31.167.0/24,
 137.31.168.0/24,
 137.31.169.0/24,
 137.31.17.0/24,
@@ -280,6 +282,10 @@ src_ip,metadata_reference
 137.31.22.0/23,https://config.zscaler.com/api/zscalertwo.net/cenr/json
 137.31.220.0/23,https://config.zscaler.com/api/zscalertwo.net/cenr/json
 137.31.223.0/24,
+137.31.224.0/23,
+137.31.226.0/23,
+137.31.228.0/23,
+137.31.230.0/23,
 137.31.24.0/23,https://config.zscaler.com/api/zscalertwo.net/cenr/json
 137.31.26.0/23,https://config.zscaler.com/api/zscalertwo.net/cenr/json
 137.31.28.0/23,https://config.zscaler.com/api/zscalertwo.net/cenr/json
@@ -482,6 +488,8 @@ src_ip,metadata_reference
 153.69.28.0/24,
 153.69.30.0/24,
 154.113.23.0/24,https://config.zscaler.com/api/zscalertwo.net/cenr/json
+155.178.7.0/24,
+155.178.8.0/24,
 155.95.82.0/24,
 155.95.84.0/24,
 155.95.86.0/24,
@@ -629,6 +637,7 @@ src_ip,metadata_reference
 161.151.240.0/24,
 161.151.241.0/24,
 162.128.187.0/24,https://config.zscaler.com/api/zscalertwo.net/cenr/json
+162.58.6.0/24,
 162.82.254.0/24,
 164.137.0.0/16,
 164.137.0.0/24,
@@ -1377,6 +1386,8 @@ src_ip,metadata_reference
 185.46.212.0/22,
 185.46.212.0/23,https://config.zscaler.com/api/zscalertwo.net/cenr/json
 185.46.214.0/23,
+192.26.208.0/24,
+192.26.209.0/24,
 194.9.100.0/23,https://config.zscaler.com/api/zscalertwo.net/cenr/json
 194.9.102.0/23,https://config.zscaler.com/api/zscalertwo.net/cenr/json
 194.9.104.0/23,https://config.zscaler.com/api/zscalertwo.net/cenr/json
@@ -1603,6 +1614,7 @@ src_ip,metadata_reference
 220.243.154.0/23,https://config.zscaler.com/api/zscalertwo.net/cenr/json
 220.243.158.0/24,https://config.zscaler.com/api/zscalertwo.net/cenr/json
 220.42.0.0/16,
+220.42.0.0/23,
 220.42.16.0/23,https://config.zscaler.com/api/zscalertwo.net/cenr/json
 220.42.18.0/23,
 220.42.20.0/23,
@@ -1612,9 +1624,12 @@ src_ip,metadata_reference
 220.42.26.0/24,
 220.42.27.0/24,
 220.42.34.0/23,https://config.zscaler.com/api/zscalertwo.net/cenr/json
+220.42.40.0/22,
 220.42.48.0/23,https://config.zscaler.com/api/zscalertwo.net/cenr/json
+220.42.50.0/23,
 220.42.52.0/23,https://config.zscaler.com/api/zscalertwo.net/cenr/json
 220.42.54.0/23,https://config.zscaler.com/api/zscalertwo.net/cenr/json
+220.42.64.0/24,
 220.43.0.0/16,
 221.122.91.0/24,https://config.zscaler.com/api/zscalertwo.net/cenr/json
 2400:7aa0:1200::/40,https://config.zscaler.com/api/zscalertwo.net/cenr/json
@@ -1783,6 +1798,10 @@ src_ip,metadata_reference
 2a03:eec0:322c::/48,
 2a03:eec0:322d::/48,https://config.zscaler.com/api/zscalertwo.net/cenr/json
 2a03:eec0:322e::/48,
+2a03:eec0:322f::/48,
+2a03:eec0:3230::/48,
+2a03:eec0:3231::/48,
+2a03:eec0:3232::/48,
 2a03:eec0:3300::/40,https://config.zscaler.com/api/zscalertwo.net/cenr/json
 2a03:eec0:3400::/40,https://config.zscaler.com/api/zscalertwo.net/cenr/json
 2a03:eec0:3500::/40,
