@@ -594,3 +594,31 @@ rule Trojan_MSIL_Disco_A_2147982627_1
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Disco_B_2147984117_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Disco.B!MTB"
+        threat_id = "2147984117"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Disco"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "8"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "[+] C2 baglandi, komut bekleniyor..." wide //weight: 1
+        $x_1_2 = "[.] C2 yok/kesildi (" wide //weight: 1
+        $x_1_3 = "Detay: %TEMP%\\rat_crash.txt" wide //weight: 1
+        $x_1_4 = "c2.cfg" wide //weight: 1
+        $x_1_5 = "OK:run-key + scheduled-task installed" wide //weight: 1
+        $x_1_6 = "===== WIFI (profiles + keys) =====" wide //weight: 1
+        $x_1_7 = "/create /sc onlogon /tn WinHelper /tr" wide //weight: 1
+        $x_1_8 = "(mfa\\.[\\w-]{84}|[\\w-]{24,26}\\.[\\w-]{6}\\.[\\w-]{27,40})" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

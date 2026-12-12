@@ -41,3 +41,25 @@ rule Trojan_Win64_Zinccask_AB_2147983407_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Zinccask_MK_2147984098_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Zinccask.MK!MTB"
+        threat_id = "2147984098"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Zinccask"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {8a 54 24 4f f6 da 80 f2 8d f6 da 80 c2 f9 0f b6 d2 49 39 d4}  //weight: 20, accuracy: High
+        $x_15_2 = {30 0a 48 ff c2 48 c1 c1 38 48 3b d0}  //weight: 15, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

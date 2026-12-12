@@ -192,3 +192,32 @@ rule Trojan_Win32_QuasarRAT_2147982570_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_QuasarRAT_2147982570_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/QuasarRAT!atmn"
+        threat_id = "2147982570"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "QuasarRAT"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "90"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "powershell.exe" wide //weight: 10
+        $x_10_2 = "-WindowStyle Hidden" wide //weight: 10
+        $x_10_3 = "QQB0AEwAbwBnAG8AbgAg" wide //weight: 10
+        $x_10_4 = "AEEAbABsAG8AdwBTAHQAYQByAHQASQBmAE8AbgBCAGEAdAB0AGUAcgBpAGUAcwAg" wide //weight: 10
+        $x_10_5 = "eQBcAEEAcABwAEQAYQB0AGEAXABSAG8AYQBtAGkAbgBnAFwA" wide //weight: 10
+        $x_10_6 = "RQB4AGUAYwB1AHQAZQAg" wide //weight: 10
+        $x_10_7 = "agAuAGIAYQB0ACIA " wide //weight: 10
+        $x_10_8 = "YwBtAGQALgBlAHgAZQAn" wide //weight: 10
+        $x_10_9 = "AFIAZQBnAGkAcwB0AGUAcgAtAFMAYwBoAGUAZAB1AGwAZQBkAFQAYQBzAGsA" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

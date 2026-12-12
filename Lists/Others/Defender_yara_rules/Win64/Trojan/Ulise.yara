@@ -871,3 +871,26 @@ rule Trojan_Win64_Ulise_AR_2147983564_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Ulise_AY_2147984092_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Ulise.AY!MTB"
+        threat_id = "2147984092"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Ulise"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "16"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {8b c1 c1 e8 18 30 42 ff 49 83 e8 01 75}  //weight: 10, accuracy: High
+        $x_5_2 = {48 8d 14 30 41 0f b6 ca 32 0a 42 38 0c 02 75 ?? 48 ff c0 48 83 f8}  //weight: 5, accuracy: Low
+        $x_1_3 = "out\\release\\app.pdb" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

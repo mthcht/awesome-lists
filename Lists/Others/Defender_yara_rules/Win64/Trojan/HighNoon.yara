@@ -26,3 +26,28 @@ rule Trojan_Win64_HighNoon_AH_2147983943_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_HighNoon_AO_2147984076_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/HighNoon.AO!MTB"
+        threat_id = "2147984076"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "HighNoon"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "AemaNeliFpmeTteG" ascii //weight: 1
+        $x_1_2 = "rundll32.exe \"%s\", sqlite3_get_version" ascii //weight: 1
+        $x_1_3 = "About RbDoor" ascii //weight: 1
+        $x_1_4 = "RbDoor, Version 1.0" ascii //weight: 1
+        $x_1_5 = "RBDOOR" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

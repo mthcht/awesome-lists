@@ -1862,6 +1862,27 @@ rule Trojan_Win32_Tedy_C_2147978327_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {0f be 04 19 33 c6 c1 ee 08 25 ff 00 00 00 33 34 85 ?? ?? ?? ?? 41 3b ca 7c}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_Tedy_C_2147978327_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Tedy.C!MTB"
+        threat_id = "2147978327"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "50"
         strings_accuracy = "Low"
     strings:
@@ -2112,6 +2133,32 @@ rule Trojan_Win32_Tedy_PM_2147983878_0
         strings_accuracy = "Low"
     strings:
         $x_5_1 = {8b 45 fc 83 c0 01 89 45 fc 8b 4d 08 51 e8 ?? ?? ?? ?? 83 c4 04 39 45 fc 73 ?? 8b 55 08 03 55 fc 0f be 02 83 f0 02 8b 4d 08 03 4d fc 88 01 eb}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_Tedy_LR_2147984091_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Tedy.LR!MTB"
+        threat_id = "2147984091"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "23"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "[*] FindServiceByClassName: scanning dataModel..." ascii //weight: 1
+        $x_2_2 = "[*] Relance complete du cheat demandee..." ascii //weight: 2
+        $x_3_3 = "[*] Detection de desynchronisation memoire (DataModel/Workspace inaccessible). Redemarrage soft du cheat..." ascii //weight: 3
+        $x_4_4 = "[*] Verification du driver noyau..." ascii //weight: 4
+        $x_6_5 = "[*]   Scan des offsets de fakeDataModel..." ascii //weight: 6
+        $x_7_6 = "[*] VisualEngine pointer resolved: 0x" ascii //weight: 7
     condition:
         (filesize < 20MB) and
         (all of ($x*))

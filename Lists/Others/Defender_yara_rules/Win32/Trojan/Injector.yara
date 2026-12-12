@@ -2465,6 +2465,28 @@ rule Trojan_Win32_Injector_MK_2147956188_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {8a 04 0e 02 c1 34 68 f6 d0 2a c1 34 64 88 04 0e 41 3b ca}  //weight: 20, accuracy: High
+        $x_15_2 = {6a 12 50 c7 45 c0 8e 94 b9 88 c7 45 c4 7d 7e 83 84 c7 45 c8 74 73 e7 e2 66 c7 45 cc e0 d1}  //weight: 15, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_Injector_MK_2147956188_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Injector.MK!MTB"
+        threat_id = "2147956188"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Injector"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "25"
         strings_accuracy = "High"
     strings:

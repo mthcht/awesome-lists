@@ -9131,6 +9131,30 @@ rule Trojan_Win64_Tedy_AR_2147980991_0
         (1 of ($x*))
 }
 
+rule Trojan_Win64_Tedy_AR_2147980991_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Tedy.AR!MTB"
+        threat_id = "2147980991"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {f3 0f 6f 0c 03 83 c0 ?? 0f 57 c8 0f 56 d9 f3 0f 6f 0c 0b f3 0f 6f 84 0d ?? ?? ?? ?? 0f 57 c8 0f 56 d1 3d}  //weight: 5, accuracy: Low
+        $x_10_2 = "ioyotirfkgjgjgj.log" ascii //weight: 10
+        $x_2_3 = "for /F \"tokens=*\" %%x in ('wevtutil.exe el') DO wevtutil.exe cl \"%%x" ascii //weight: 2
+        $x_3_4 = "del /s /f /q \"%APPDATA%\\Microsoft\\Windows\\PowerShell\\PSReadLine\\ConsoleHost_history.txt" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Tedy_BC_2147981035_0
 {
     meta:

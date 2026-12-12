@@ -218,3 +218,27 @@ rule Trojan_Win64_Xworm_PX_2147981511_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Xworm_MK_2147983716_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Xworm.MK!MTB"
+        threat_id = "2147983716"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Xworm"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "20"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "stage: self-delete armed" wide //weight: 10
+        $x_5_2 = "stage: inject enter, target=" wide //weight: 5
+        $x_3_3 = "v8 envelope missing inject flag, host or target" wide //weight: 3
+        $x_2_4 = "stage: host mapped via image section" wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

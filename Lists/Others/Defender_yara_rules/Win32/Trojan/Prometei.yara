@@ -92,3 +92,32 @@ rule Trojan_Win32_Prometei_ABVS_2147966297_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Prometei_C_2147984115_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Prometei.C!MTB"
+        threat_id = "2147984115"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Prometei"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "prometeicmd" ascii //weight: 1
+        $x_1_2 = "%PROCESSOR_ARCHITECTURE%,%COMPUTERNAME%" ascii //weight: 1
+        $x_1_3 = "(New-Object Net.WebClient).DownloadFile('http:" ascii //weight: 1
+        $x_1_4 = "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\WDigest\" /v UseLogonCredential /f /t REG_DWORD /d 1" ascii //weight: 1
+        $x_1_5 = "Add-MpPreference -ExclusionPath \"C:\\Windows" ascii //weight: 1
+        $x_1_6 = "enckey\":\"" ascii //weight: 1
+        $x_1_7 = "antivirus" ascii //weight: 1
+        $x_1_8 = "<rsp:ShellId>" ascii //weight: 1
+        $x_1_9 = "-session-encrypted\";boundary=\"Encrypted Boundary\"" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

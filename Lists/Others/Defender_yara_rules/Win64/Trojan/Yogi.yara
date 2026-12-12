@@ -662,6 +662,30 @@ rule Trojan_Win64_Yogi_MK_2147981552_2
         (all of ($x*))
 }
 
+rule Trojan_Win64_Yogi_MK_2147981552_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Yogi.MK!MTB"
+        threat_id = "2147981552"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Yogi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "$obfuscatedName += $quote + $char + $quote" ascii //weight: 10
+        $x_5_2 = "} $action = New-ScheduledTaskAction -Execute $obfuscatedPath" ascii //weight: 5
+        $x_3_3 = "Get-ScheduledTask -TaskPath $taskPath -TaskName $taskName -ErrorAction SilentlyContinue;" ascii //weight: 3
+        $x_2_4 = "$fullTaskName -Confirm:$false -ErrorAction SilentlyContinue; } $originalPath" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Yogi_YBC_2147981620_0
 {
     meta:
