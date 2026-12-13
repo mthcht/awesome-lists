@@ -1347,3 +1347,29 @@ rule Trojan_Win64_ValleyRAT_SL_2147984089_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_ValleyRAT_SR_2147984148_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ValleyRAT.SR!MTB"
+        threat_id = "2147984148"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ValleyRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = "\\System_Module.drv" ascii //weight: 2
+        $x_1_2 = "T3ZlclN5c3RlbURydl9WOA==" ascii //weight: 1
+        $x_1_3 = "ezNFNUZDN0Y5LTlBNTEtNDM2Ny05MDYzLUExMjAyNDRGQkVDN30=" ascii //weight: 1
+        $x_1_4 = "ezZFREQ2RDc0LUMwMDctNEU3NS1CNzZBLUU1NzQwOTk1RTI0Q30=" ascii //weight: 1
+        $x_1_5 = "RWxldmF0aW9uOkFkbWluaXN0cmF0b3IhbmV3Og==" ascii //weight: 1
+        $x_1_6 = "[+] Shellcode" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

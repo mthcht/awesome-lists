@@ -63,3 +63,36 @@ rule Trojan_Win64_DataStealer_A_2147980619_0
         )
 }
 
+rule Trojan_Win64_DataStealer_BA_2147984149_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/DataStealer.BA!MTB"
+        threat_id = "2147984149"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "DataStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "44"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = "inject alloc" ascii //weight: 2
+        $x_2_2 = "inject write" ascii //weight: 2
+        $x_2_3 = "screenshot.bmp" ascii //weight: 2
+        $x_5_4 = "encrypted_key" ascii //weight: 5
+        $x_5_5 = "Discord/tokens.txt" ascii //weight: 5
+        $x_5_6 = "Clipboard/clipboard.txt" ascii //weight: 5
+        $x_5_7 = "Clipboard/clipboardData.db" ascii //weight: 5
+        $x_5_8 = "encryptedUsername" ascii //weight: 5
+        $x_5_9 = "encryptedPassword" ascii //weight: 5
+        $x_2_10 = "upload_url" ascii //weight: 2
+        $x_2_11 = "browsers" ascii //weight: 2
+        $x_2_12 = "cookies" ascii //weight: 2
+        $x_2_13 = "wallets" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
