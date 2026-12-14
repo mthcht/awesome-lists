@@ -563,6 +563,7 @@ I regularly update most of these lists after each tool i analyze in my [detectio
 - [IC3 CSA feed](https://www.ic3.gov/CSA/rss)
 - [Infostealers Hub News Feed](https://www.infostealers.com/learn-info-stealers/feed/)
 - [infostealers reports feed](https://www.infostealers.com/info-stealers-reports/feed/)
+- [Intezer Research feed](https://research.intezer.com/blog/index.xml)
 - [Intrinsec feed](https://www.intrinsec.com/feed/)
 - [isc sans edu feed](https://isc.sans.edu/rssfeed.xml)
 - [JPCERT feed](https://blogs.jpcert.or.jp/en/atom.xml)
