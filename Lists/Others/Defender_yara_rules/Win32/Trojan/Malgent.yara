@@ -1720,32 +1720,6 @@ rule Trojan_Win32_Malgent_2147976556_51
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_PEHSTR"
-        threshold = "13"
-        strings_accuracy = "High"
-    strings:
-        $x_3_1 = "Global\\ZhongYiZhiBoZhuShou_Updater_Single" wide //weight: 3
-        $x_3_2 = "SWAP QUEUE CALL OK MoveFileEx(DELAY_UNTIL_REBOOT|REPLACE_EXISTING) stage=" wide //weight: 3
-        $x_2_3 = "INSTALL install local-trust mode" wide //weight: 2
-        $x_2_4 = "DL seg abort: _abortReplace=true" wide //weight: 2
-        $x_2_5 = "Global\\ZhongYi_UpdDl" wide //weight: 2
-        $x_1_6 = "signedVer=" wide //weight: 1
-    condition:
-        (filesize < 20MB) and
-        (all of ($x*))
-}
-
-rule Trojan_Win32_Malgent_2147976556_52
-{
-    meta:
-        author = "defender2yara"
-        detection_name = "Trojan:Win32/Malgent!atmn"
-        threat_id = "2147976556"
-        type = "Trojan"
-        platform = "Win32: Windows 32-bit platform"
-        family = "Malgent"
-        severity = "Critical"
-        info = "atmn: an internal category used to refer to some threats"
-        signature_type = "SIGNATURE_TYPE_PEHSTR"
         threshold = "18"
         strings_accuracy = "High"
     strings:
@@ -1761,7 +1735,7 @@ rule Trojan_Win32_Malgent_2147976556_52
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_53
+rule Trojan_Win32_Malgent_2147976556_52
 {
     meta:
         author = "defender2yara"
@@ -1787,7 +1761,7 @@ rule Trojan_Win32_Malgent_2147976556_53
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_54
+rule Trojan_Win32_Malgent_2147976556_53
 {
     meta:
         author = "defender2yara"
@@ -1816,7 +1790,7 @@ rule Trojan_Win32_Malgent_2147976556_54
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_55
+rule Trojan_Win32_Malgent_2147976556_54
 {
     meta:
         author = "defender2yara"
@@ -1840,7 +1814,7 @@ rule Trojan_Win32_Malgent_2147976556_55
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_56
+rule Trojan_Win32_Malgent_2147976556_55
 {
     meta:
         author = "defender2yara"
@@ -1870,7 +1844,7 @@ rule Trojan_Win32_Malgent_2147976556_56
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_57
+rule Trojan_Win32_Malgent_2147976556_56
 {
     meta:
         author = "defender2yara"

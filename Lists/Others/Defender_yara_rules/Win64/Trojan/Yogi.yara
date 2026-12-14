@@ -1221,3 +1221,26 @@ rule Trojan_Win64_Yogi_LR_2147983888_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Yogi_BC_2147984184_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Yogi.BC!MTB"
+        threat_id = "2147984184"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Yogi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = {0f b6 08 32 4c 24 0f 41 88 09 48 83 c0 01 49 83 c1 01 48 39 d0 75}  //weight: 3, accuracy: High
+        $x_1_2 = "encrypted_key" ascii //weight: 1
+        $x_1_3 = "credit_cards" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

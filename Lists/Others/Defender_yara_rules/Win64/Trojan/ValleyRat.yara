@@ -2258,3 +2258,33 @@ rule Trojan_Win64_ValleyRat_EN_2147983639_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_ValleyRat_KY_2147983875_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ValleyRat.KY!MTB"
+        threat_id = "2147983875"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ValleyRat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "REMARK" ascii //weight: 1
+        $x_1_2 = "GROUP" ascii //weight: 1
+        $x_1_3 = "360tray.exe" ascii //weight: 1
+        $x_1_4 = "Telegram.exe" ascii //weight: 1
+        $x_1_5 = "onlyloadinmyself" ascii //weight: 1
+        $x_1_6 = "InternetOpenUrlW" ascii //weight: 1
+        $x_1_7 = "Software\\Tencent\\WeChat" ascii //weight: 1
+        $x_1_8 = "NtAdjustPrivilegesToken" ascii //weight: 1
+        $x_1_9 = "ConsentPromptBehaviorAdmin" ascii //weight: 1
+        $x_1_10 = "\\DisplaySessionContainers.log" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

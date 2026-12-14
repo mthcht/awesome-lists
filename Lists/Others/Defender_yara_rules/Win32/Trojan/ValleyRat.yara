@@ -1188,3 +1188,26 @@ rule Trojan_Win32_ValleyRat_EV_2147984114_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_ValleyRat_EW_2147984192_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ValleyRat.EW!MTB"
+        threat_id = "2147984192"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ValleyRat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "Low"
+    strings:
+        $x_4_1 = {fe c7 8d 95 ?? ?? ?? ?? 0f b6 c7 03 d0 8a 1a 02 cb 0f b6 c1 88 8d ?? ?? ?? ?? 8d 8d ?? ?? ?? ?? 03 c8 0f b6 01 88 02 88 19 0f b6 02 8a 8d ?? ?? ?? ?? 02 c3 0f b6 c0 0f b6 84 05 ?? ?? ?? ?? 30 04 3e 46 81 fe 69 9b 12 00 72}  //weight: 4, accuracy: Low
+        $x_2_2 = {8b c6 8a 9c 35 ?? ?? ?? ?? 33 d2 f7 f1 8d 8d ?? ?? ?? ?? 0f b6 82 ?? ?? ?? ?? 02 c3 02 f8 0f b6 c7 03 c8 0f b6 01 88 84 35 ?? ?? ?? ?? 46 88 19 b9 0b 00 00 00 81 fe 00 01 00 00 7c}  //weight: 2, accuracy: Low
+        $x_1_3 = "hide.log" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
