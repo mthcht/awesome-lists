@@ -1534,3 +1534,27 @@ rule Trojan_Win64_DLLHijack_GR_2147983002_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_DLLHijack_DBC_2147984258_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/DLLHijack.DBC!MTB"
+        threat_id = "2147984258"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "DLLHijack"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {48 8b 04 25 60 00 00 00 48 8b 40 18 4c 8d 50 20 48 8b 40 20 49 39 c2 74 4a 66 83 78 48 17 4c 8b 40 50 76 3a 4d 85 c0 74 35 66 45 8b 08 41 83 c9 20 66 41 83 f9 6b 75 26 66 45 8b 48 02 41 83 c9 20 66 41 83 f9 65 75 16 66 41 83 78 0c 33 75 0e 66 41 83 78 0e 32 75 06 48 8b 48 20 eb 05 48 8b 00 eb b1 48 89 0d}  //weight: 10, accuracy: High
+        $x_10_2 = {8b 54 24 0c 83 c2 18 88 51 09 c6 41 05 74 c6 41 07 64 c6 41 03 79 c6 41 06 2e c6 41 02 72 8b 54 24 0c 83 c2 53 88 51 09 8b 54 24 0c 83 c2 49 88 11 c6 41 08 6c c6 41 01 63 c6 41 04 70 8b 54 24 0c 8b 4c}  //weight: 10, accuracy: High
+        $x_10_3 = {45 31 c0 d1 e8 41 89 c6 45 39 f0 73 36 66 42 8b 44 42 08 89 c7 66 25 ff 0f 66 c1 ef 0c 66 83 ff 0a 75 0c 0f b7 c0 4c 01 c8 48 01 34 03 eb 0f 66 83 ff 03 75 09 0f b7 c0 4c 01 c8 01 34 03 49 ff c0 eb c5 89 c8 41 01 ca 48 01 c2}  //weight: 10, accuracy: High
+        $x_10_4 = "{\"mode\":\"stealth_hijack\",\"hijack_dir\":\"%s\",\"e1\":\"%s\",\"e2\":\"%s\"}" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (1 of ($x*))
+}
+

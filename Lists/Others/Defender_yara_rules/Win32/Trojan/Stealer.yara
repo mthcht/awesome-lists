@@ -1745,3 +1745,26 @@ rule Trojan_Win32_Stealer_NT_2147977588_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Stealer_A_2147984231_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Stealer.A!AMTB"
+        threat_id = "2147984231"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Stealer"
+        severity = "Critical"
+        info = "AMTB: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "https://maymun.nexamc.site/api.php" ascii //weight: 3
+        $x_3_2 = "C:\\Windows\\System32\\drivers\\VBoxMouse.sys" ascii //weight: 3
+        $x_3_3 = "C:\\Windows\\System32\\drivers\\vmhgfs.sys" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

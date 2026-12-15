@@ -7378,3 +7378,25 @@ rule Trojan_MSIL_XWorm_EO_2147983818_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_XWorm_UQ_2147984211_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/XWorm.UQ!MTB"
+        threat_id = "2147984211"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "XWorm"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {06 09 16 09 8e 69 6f ?? 00 00 0a 25 13 04 16 30 d0 08 6f ?? 00 00 0a 13 06 11 06 8e 69 1f 40 31 16 11 06 16 91 1f 4d 33 0e 11 06 17 91 1f 5a 33 06 11 06 13 07 de 18 de 03 26 de 00}  //weight: 5, accuracy: Low
+        $x_5_2 = {31 05 14 13 07 de 59 08 09 16 11 04 6f ?? 00 00 0a 06 09 16 09 8e}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

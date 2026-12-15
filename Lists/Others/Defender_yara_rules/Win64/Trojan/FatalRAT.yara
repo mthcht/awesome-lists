@@ -42,3 +42,26 @@ rule Trojan_Win64_FatalRAT_NR_2147968206_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_FatalRAT_AMX_2147983664_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/FatalRAT.AMX!MTB"
+        threat_id = "2147983664"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "FatalRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {b9 10 00 00 00 ff 15 ?? ?? 02 00 0f b7 d8 66 c1 eb 0f b9 14 00 00 00 ff 15 ?? ?? 02 00 24 01 84 db}  //weight: 5, accuracy: Low
+        $x_5_2 = "Local\\ClientMutex_%08X" wide //weight: 5
+        $x_5_3 = "KONG_SKIP_KEYLOGGER" ascii //weight: 5
+    condition:
+        (filesize < 20MB) and
+        (2 of ($x*))
+}
+

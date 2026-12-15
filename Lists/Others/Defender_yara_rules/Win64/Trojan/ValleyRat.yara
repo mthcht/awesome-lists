@@ -2202,6 +2202,32 @@ rule Trojan_Win64_ValleyRat_AAJ_2147983446_0
         )
 }
 
+rule Trojan_Win64_ValleyRat_AAI_2147983538_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ValleyRat.AAI!AMTB"
+        threat_id = "2147983538"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ValleyRat"
+        severity = "Critical"
+        info = "AMTB: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "AntiVirusDisableNotify" wide //weight: 1
+        $x_1_2 = "[WARN]" wide //weight: 1
+        $x_1_3 = "[Step 2] Security Center" wide //weight: 1
+        $x_1_4 = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System" wide //weight: 1
+        $x_1_5 = "promise already satisfied" ascii //weight: 1
+        $x_1_6 = "$_Fake_no_copy_callable_adapter" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_ValleyRat_KX_2147983547_0
 {
     meta:
@@ -2283,6 +2309,31 @@ rule Trojan_Win64_ValleyRat_KY_2147983875_0
         $x_1_8 = "NtAdjustPrivilegesToken" ascii //weight: 1
         $x_1_9 = "ConsentPromptBehaviorAdmin" ascii //weight: 1
         $x_1_10 = "\\DisplaySessionContainers.log" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_ValleyRat_XR_2147984193_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ValleyRat.XR!MTB"
+        threat_id = "2147984193"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ValleyRat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "Kq6QjX3pR9mNwHb8CjW2pYn6dK8Vq3MzG" ascii //weight: 1
+        $x_1_2 = "TelegramUpdater.exe" ascii //weight: 1
+        $x_1_3 = "svchost.exe" ascii //weight: 1
+        $x_1_4 = "C:\\tg_zip_debug.txt" ascii //weight: 1
+        $x_1_5 = "tupdates.exe" ascii //weight: 1
     condition:
         (filesize < 20MB) and
         (all of ($x*))

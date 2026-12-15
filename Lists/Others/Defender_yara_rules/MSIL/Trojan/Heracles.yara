@@ -8742,6 +8742,28 @@ rule Trojan_MSIL_Heracles_KK_2147956149_1
         threshold = "30"
         strings_accuracy = "High"
     strings:
+        $x_20_1 = {28 03 00 00 0a 26 28 04 00 00 0a 02 6f 05 00 00 0a 2a}  //weight: 20, accuracy: High
+        $x_10_2 = "PfsdfdsfsdfhantofnNOtg" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Heracles_KK_2147956149_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Heracles.KK!MTB"
+        threat_id = "2147956149"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Heracles"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
         $x_20_1 = {02 00 70 28 a0 00 00 0a 26 02 28 11 00 00 0a 0a 28 9a 00 00 0a 06 16 06 8e 69 6f 9b 00 00 0a 2a}  //weight: 20, accuracy: High
         $x_10_2 = {6f 8c 00 00 0a 16 26 26 18 8d 1d 00 00 01 25 16 17 9c 25 17 18 9c 2a}  //weight: 10, accuracy: High
     condition:
@@ -8749,7 +8771,7 @@ rule Trojan_MSIL_Heracles_KK_2147956149_1
         (all of ($x*))
 }
 
-rule Trojan_MSIL_Heracles_KK_2147956149_2
+rule Trojan_MSIL_Heracles_KK_2147956149_3
 {
     meta:
         author = "defender2yara"
@@ -8773,7 +8795,7 @@ rule Trojan_MSIL_Heracles_KK_2147956149_2
         (all of ($x*))
 }
 
-rule Trojan_MSIL_Heracles_KK_2147956149_3
+rule Trojan_MSIL_Heracles_KK_2147956149_4
 {
     meta:
         author = "defender2yara"

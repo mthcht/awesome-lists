@@ -2319,6 +2319,33 @@ rule Trojan_Win64_Mikey_LR_2147964559_5
         (all of ($x*))
 }
 
+rule Trojan_Win64_Mikey_LR_2147964559_6
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Mikey.LR!MTB"
+        threat_id = "2147964559"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Mikey"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "28"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "\\*.*\" /s /d >nul 2>nul" ascii //weight: 1
+        $x_2_2 = "AV/Social detection: decrypted %zu keys from database" ascii //weight: 2
+        $x_3_3 = "AV/Social detection: scan complete, %d processes enumerated, %zu item(s) detected" ascii //weight: 3
+        $x_4_4 = "taskkill /f /im" ascii //weight: 4
+        $x_5_5 = "Restart_client: ShellExecute failed (%ld), falling back to KillSelfByPid" ascii //weight: 5
+        $x_6_6 = "SelfInject: filename=%s resolved to %s (param=%s md5=%s)" ascii //weight: 6
+        $x_7_7 = "heartbeat_14e1f.txt" ascii //weight: 7
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Mikey_WD_2147965129_0
 {
     meta:

@@ -2980,6 +2980,33 @@ rule Trojan_Win32_Lazy_LR_2147965174_1
         (all of ($x*))
 }
 
+rule Trojan_Win32_Lazy_LR_2147965174_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Lazy.LR!MTB"
+        threat_id = "2147965174"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Lazy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "28"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "Set WshShell = CreateObject(\"Scripting.FileSystemObject\")" ascii //weight: 1
+        $x_2_2 = "WshShell.CopyFile \"" ascii //weight: 2
+        $x_3_3 = "cmd /c WMIC Process Call Create \"C:\\Windows\\System32\\Wscript.exe //NOLOGO" ascii //weight: 3
+        $x_4_4 = "\\FileInfo.txt" ascii //weight: 4
+        $x_5_5 = "Abd891.tmp" ascii //weight: 5
+        $x_6_6 = "bd891.tmp" ascii //weight: 6
+        $x_7_7 = "Stp.exe\"" ascii //weight: 7
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win32_Lazy_K_2147966215_0
 {
     meta:

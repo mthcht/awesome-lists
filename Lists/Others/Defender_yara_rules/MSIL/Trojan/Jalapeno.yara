@@ -4440,3 +4440,69 @@ rule Trojan_MSIL_Jalapeno_AR_2147983806_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Jalapeno_B_2147984254_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Jalapeno.B!MTB"
+        threat_id = "2147984254"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Jalapeno"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {28 3e 00 00 0a 28 40 00 00 0a 11 0a 11 2d 6f 41 00 00 0a 2b 16 12 2f 28 3e 00 00 0a 6d 28 44 00 00 0a 11 0a 11 2d 6f 41 00 00 0a}  //weight: 20, accuracy: High
+        $x_10_2 = {28 01 00 00 06 13 09 11 09 7e 0c 00 00 0a 28 38 00 00 0a 2c 1a 7e 0c 00 00 0a 11 04 28 3c 00 00 0a ?? ?? ?? ?? ?? ?? ?? 28 01 00 00 06}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Jalapeno_C_2147984255_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Jalapeno.C!MTB"
+        threat_id = "2147984255"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Jalapeno"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {8d 0c 00 00 01 13 04 2b 0b 09 11 04 16 11 05 6f 0d 00 00 0a 08 11 04 16 11 04 8e}  //weight: 20, accuracy: High
+        $x_10_2 = {02 11 16 11 08 11 09 11 18 28 ?? 00 00 06 12 0a 7b ?? 00 00 04 11 17 11 16 11 16 8e 69 12 19 28 05 00 00 06}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Jalapeno_MDD_2147984259_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Jalapeno.MDD!MTB"
+        threat_id = "2147984259"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Jalapeno"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "2"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = {41 00 66 00 74 00 65 00 72 00 62 00 75 00 72 00 6e 00 65 00 72 00 2e 00 64 00 6c 00 6c}  //weight: 1, accuracy: High
+        $x_1_2 = "2F9C0B3D6A18" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

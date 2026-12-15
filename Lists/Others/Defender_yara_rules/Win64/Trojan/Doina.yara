@@ -692,3 +692,24 @@ rule Trojan_Win64_Doina_MK_2147981370_1
         (4 of ($x*))
 }
 
+rule Trojan_Win64_Doina_ARAD_2147984226_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Doina.ARAD!MTB"
+        threat_id = "2147984226"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Doina"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "4"
+        strings_accuracy = "High"
+    strings:
+        $x_4_1 = {74 09 80 34 03 aa 48 ff c0 eb f2}  //weight: 4, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

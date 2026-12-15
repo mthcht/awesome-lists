@@ -112,3 +112,26 @@ rule Trojan_Win64_MuddyWater_GVH_2147961473_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_MuddyWater_A_2147984213_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/MuddyWater.A!MTB"
+        threat_id = "2147984213"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "MuddyWater"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "60"
+        strings_accuracy = "Low"
+    strings:
+        $x_30_1 = "KBdXzwoziuLi|idXiksiomUiviomz" ascii //weight: 30
+        $x_20_2 = "[!] Not supported relocations format at %d: %d" ascii //weight: 20
+        $x_10_3 = {48 8b c8 48 ?? ?? ?? ?? 41 ff d4 85 c0 74 ?? 0f 1f 44 00 00}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

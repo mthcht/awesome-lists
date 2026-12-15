@@ -601,6 +601,36 @@ rule Trojan_MSIL_Zusy_AZ_2147893304_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Zusy_AZ_2147893304_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Zusy.AZ!MTB"
+        threat_id = "2147893304"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Zusy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "VEXORA" ascii //weight: 1
+        $x_1_2 = "flushdns" ascii //weight: 1
+        $x_1_3 = "terimakichutkitnibaar.txt" ascii //weight: 1
+        $x_1_4 = "ShivamAnyKey" ascii //weight: 1
+        $x_1_5 = "fake KeyAuth listening 127.0.0.1:443" ascii //weight: 1
+        $x_1_6 = "fake VPS listening 45.137.70.58" ascii //weight: 1
+        $x_1_7 = "interface ipv4 add address \"Loopback Pseudo-Interface 1\" 45.137.70.58 255.255.255.255" ascii //weight: 1
+        $x_1_8 = "interface ipv4 delete address \"Loopback Pseudo-Interface 1\" 45.137.70.58" ascii //weight: 1
+        $x_1_9 = "mAVPPckATk" ascii //weight: 1
+        $x_1_10 = "vexora-team-pvt" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_Zusy_KA_2147896272_0
 {
     meta:

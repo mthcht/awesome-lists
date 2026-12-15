@@ -1165,6 +1165,29 @@ rule Trojan_Win64_Convagent_KK_2147957569_3
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {0f b6 44 24 44 8b 4c 24 40 03 c8 8b c1 0f b6 4c 24 44 8b 54 24 40 23 d1 8b ca d1 e1 2b c1 8b 4c 24 40 88 84 0c b0 02 00 00 eb}  //weight: 20, accuracy: High
+        $x_10_2 = {8b 44 24 40 48 8b 8c 24 88 00 00 00 0f b6 04 01 8b 4c 24 40 48 8b 94 24 88 00 00 00 0f b6 84 04 b0 02 00 00 88 04 0a eb}  //weight: 10, accuracy: High
+        $x_5_3 = "1d.bin" ascii //weight: 5
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Convagent_KK_2147957569_4
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Convagent.KK!MTB"
+        threat_id = "2147957569"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Convagent"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
         strings_accuracy = "Low"
     strings:
         $x_20_1 = {41 8d 50 01 49 83 c3 01 44 0f b6 c2 0f b6 d2 0f b6 04 14 42 8d 0c 08 44 0f b6 c9 0f b6 c9 44 0f b6 14 0c 44 88 14 14 88 04 0c 02 04 14 0f b6 c0 0f b6 04 04 41 30 43 ff 49 39 db}  //weight: 20, accuracy: High
@@ -1175,7 +1198,7 @@ rule Trojan_Win64_Convagent_KK_2147957569_3
         (all of ($x*))
 }
 
-rule Trojan_Win64_Convagent_KK_2147957569_4
+rule Trojan_Win64_Convagent_KK_2147957569_5
 {
     meta:
         author = "defender2yara"
@@ -1198,7 +1221,7 @@ rule Trojan_Win64_Convagent_KK_2147957569_4
         (all of ($x*))
 }
 
-rule Trojan_Win64_Convagent_KK_2147957569_5
+rule Trojan_Win64_Convagent_KK_2147957569_6
 {
     meta:
         author = "defender2yara"
@@ -1222,7 +1245,7 @@ rule Trojan_Win64_Convagent_KK_2147957569_5
         (all of ($x*))
 }
 
-rule Trojan_Win64_Convagent_KK_2147957569_6
+rule Trojan_Win64_Convagent_KK_2147957569_7
 {
     meta:
         author = "defender2yara"

@@ -851,6 +851,33 @@ rule Trojan_Win64_Farfli_LR_2147968427_5
         (all of ($x*))
 }
 
+rule Trojan_Win64_Farfli_LR_2147968427_6
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Farfli.LR!MTB"
+        threat_id = "2147968427"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Farfli"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "28"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "\"%s\" dump -c password,cookie,creditcard -f json -d results --zip" ascii //weight: 1
+        $x_2_2 = "%s\\handler*.dll" ascii //weight: 2
+        $x_3_3 = "\"%s\" export --src \"%s\" --out \"%s\" --fast --no-vss" ascii //weight: 3
+        $x_4_4 = "SELECT * FROM Win32_ShadowCopy WHERE ID='%s'" ascii //weight: 4
+        $x_5_5 = "%s\\porter.log" ascii //weight: 5
+        $x_6_6 = "%s\\hack-browser-data.exe" ascii //weight: 6
+        $x_7_7 = "%ssrpx_%u_%u.dll" ascii //weight: 7
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Farfli_SXI_2147969025_0
 {
     meta:

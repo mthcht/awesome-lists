@@ -180,3 +180,25 @@ rule Trojan_Win32_Banload_MBFW_2147905877_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Banload_KK_2147984235_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Banload.KK!MTB"
+        threat_id = "2147984235"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Banload"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {ba 00 00 40 00 8b 42 3c 01 d0 83 c0 04 83 c0 14 8b 40 10 05 00 00 40 00 ff e0}  //weight: 20, accuracy: High
+        $x_10_2 = {c6 85 f4 fe ff ff 53 c6 85 f5 fe ff ff 65 c6 85 f6 fe ff ff 74 c6 85 f7 fe ff ff 20 c6 85 f8 fe ff ff 49 c6 85 f9 fe ff ff 6d c6 85 fa fe ff ff 61 c6 85 fb fe ff ff 67 c6 85 fc fe ff ff 65 c6 85 fd fe ff ff 20 c6 85 fe fe ff ff 77 c6 85 ff fe ff ff 72 c6 85 00 ff ff ff 69 c6 85 01 ff ff ff 74 c6 85 02 ff ff ff 61 c6 85 03 ff ff ff 62 c6 85 04 ff ff ff 6c c6 85 05 ff ff ff 65 c6 85 06 ff ff ff 3a}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

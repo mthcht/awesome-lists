@@ -2150,6 +2150,28 @@ rule Trojan_Win32_Tedy_LR_2147984091_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {50 dc e9 4a 24 a4 1c 8b 76 52 a2 22 17 f1 8e 14 6f cb 07 2d cb 48 f9 61 66 8b e3 7f d9 f0 e5 a6 2c b4 24 08 8c aa df b2 73 3e 5e 10 cc 30 b0 2d ef fd 45 0b 09 05 79 f8 b7 cf ee 1b cf 8b 44 e7 fd 07 fc b7 03}  //weight: 10, accuracy: High
+        $x_20_2 = {28 1c fd 9c 7c ce 68 ac 59 5b fd 8c 4e 00 2b da d5 01 d7 a2 2c 0a fd 93 ac 3e b6 e7 46 01 1f c8 a6 55 07 4e e4 42 e6 db 17 ec 9c 64 fc 92 4e 44 d7 e1 0c 16 52 41 14 7d 9b 97 53 bd 53 29 89 e3 ec 4e 83 3f}  //weight: 20, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_Tedy_LR_2147984091_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Tedy.LR!MTB"
+        threat_id = "2147984091"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "23"
         strings_accuracy = "High"
     strings:
@@ -2159,6 +2181,30 @@ rule Trojan_Win32_Tedy_LR_2147984091_0
         $x_4_4 = "[*] Verification du driver noyau..." ascii //weight: 4
         $x_6_5 = "[*]   Scan des offsets de fakeDataModel..." ascii //weight: 6
         $x_7_6 = "[*] VisualEngine pointer resolved: 0x" ascii //weight: 7
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_Tedy_B_2147984253_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Tedy.B!MTB"
+        threat_id = "2147984253"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "13"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {8d 8d f4 fd ff ff 51 68 ?? ?? ?? ?? ff 15 ?? ?? ?? ?? 5e 85 c0 74 34 6a 00 6a 00 8d 95 ec fb ff ff 52 8d 85 f4 fd ff ff 50 6a 00 6a 00 ff 15}  //weight: 10, accuracy: Low
+        $x_1_2 = "\\Update\\Tmp\\fls.txt" wide //weight: 1
+        $x_1_3 = "/c del" wide //weight: 1
+        $x_1_4 = "*.xlsx" wide //weight: 1
     condition:
         (filesize < 20MB) and
         (all of ($x*))

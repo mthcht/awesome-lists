@@ -302,3 +302,25 @@ rule Trojan_Win32_Cerbu_MX_2147982921_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Cerbu_A_2147984252_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Cerbu.A!MTB"
+        threat_id = "2147984252"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Cerbu"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "25"
+        strings_accuracy = "Low"
+    strings:
+        $x_15_1 = {8d 84 24 80 00 00 00 50 ff d6 8d 8c 24 80 00 00 00 68 00 02 00 00 51 68 ?? ?? ?? ?? ff d5 8d 94 24 80 00 00 00 52 ff d6}  //weight: 15, accuracy: Low
+        $x_10_2 = {8d 7c 24 1c 83 c9 ff 33 c0 8d 54 24 1c f2 ae f7 d1 49 83 ea 02 80 3c 11 78}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

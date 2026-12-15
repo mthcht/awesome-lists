@@ -31,6 +31,29 @@ rule Trojan_AndroidOS_Banker_A_2147755547_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_DEXHSTR_EXT"
+        threshold = "60"
+        strings_accuracy = "High"
+    strings:
+        $x_30_1 = {48 05 01 04 48 06 02 04 b7 65 8d 55 4f 05 03 04 d8 04 04 01 28 f4}  //weight: 30, accuracy: High
+        $x_20_2 = "goldfish" ascii //weight: 20
+        $x_10_3 = "sdk_gphone" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_AndroidOS_Banker_A_2147755547_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:AndroidOS/Banker.A!MTB"
+        threat_id = "2147755547"
+        type = "Trojan"
+        platform = "AndroidOS: Android operating system"
+        family = "Banker"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_DEXHSTR_EXT"
         threshold = "3"
         strings_accuracy = "High"
     strings:
