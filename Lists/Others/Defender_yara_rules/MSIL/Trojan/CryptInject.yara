@@ -3627,3 +3627,34 @@ rule Trojan_MSIL_CryptInject_AC_2147978472_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_CryptInject_AT_2147984425_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/CryptInject.AT!MTB"
+        threat_id = "2147984425"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "CryptInject"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "Low"
+    strings:
+        $x_2_1 = {0b 07 06 6f ?? 00 00 06 2d 1b 02 28 ?? 00 00 06 2d 07 72 ?? 12 00 70 2b 05 72 ?? 12 00 70 28 ?? 00 00 06 2b 07 02 06 28 ?? 00 00 06 0c de 56 26 07 06 6f ?? 00 00 06 2c 07 07 06 6f ?? 00 00 06 28 ?? 00 00 06 2d 11 28 ?? 00 00 0a 72 ?? 13 00 70 28 ?? 00 00 0a 2b 0f 28 ?? 00 00 0a 72 ?? 13 00 70 28 ?? 00 00 0a 0d 07 09 06 6f}  //weight: 2, accuracy: Low
+        $x_1_2 = "updater.bat" ascii //weight: 1
+        $x_1_3 = "@echo off" ascii //weight: 1
+        $x_1_4 = "net stop" ascii //weight: 1
+        $x_1_5 = "%windir%\\system32\\rundll32.exe advapi32.dll,ProcessIdleTasks" ascii //weight: 1
+        $x_1_6 = "remover.bat" ascii //weight: 1
+        $x_1_7 = "del \"%PROG%%SERVICE_EXE%\"" ascii //weight: 1
+        $x_1_8 = "ellink.bat" ascii //weight: 1
+        $x_1_9 = "del \"%PROG%%SERVICENAME%\".*" ascii //weight: 1
+        $x_1_10 = "CheckAndInstall" ascii //weight: 1
+        $x_1_11 = "DoInstall" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

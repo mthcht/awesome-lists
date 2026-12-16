@@ -8648,3 +8648,28 @@ rule Trojan_Win64_Lazy_DN_2147982644_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Lazy_AAA_2147984416_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Lazy.AAA!AMTB"
+        threat_id = "2147984416"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Lazy"
+        severity = "Critical"
+        info = "AMTB: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "Microsoft\\SyncServices\\runstate.bin" ascii //weight: 1
+        $x_1_2 = "http://217.60.102.123:8093" ascii //weight: 1
+        $x_1_3 = "http://91.92.243.204:8093" ascii //weight: 1
+        $x_1_4 = "Microsoft\\Terminal Server Client\\state.bin" ascii //weight: 1
+        $x_1_5 = "LOLD_COM_CLSID_PLACEHOLDER" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

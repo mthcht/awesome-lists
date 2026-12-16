@@ -527,3 +527,26 @@ rule Trojan_Win64_InfoStealer_C_2147984323_0
         )
 }
 
+rule Trojan_Win64_InfoStealer_AAE_2147984415_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/InfoStealer.AAE!AMTB"
+        threat_id = "2147984415"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "InfoStealer"
+        severity = "Critical"
+        info = "AMTB: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "14"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "C:\\agent\\_work\\1\\s\\build\\x64\\Release\\SynTPEnh.pdb" ascii //weight: 10
+        $x_2_2 = "SynTPEnh.exe" wide //weight: 2
+        $x_2_3 = {68 74 74 70 73 3a 2f 2f 6b 69 74 73 75 2e 63 63 2e 63 64 2f 78 2f 6d 2f [0-26] 2e 62 69 6e}  //weight: 2, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

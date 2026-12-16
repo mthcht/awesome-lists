@@ -581,3 +581,31 @@ rule Trojan_MSIL_Webshell_DAB_2147984138_0
         )
 }
 
+rule Trojan_MSIL_Webshell_DAF_2147984405_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Webshell.DAF!MTB"
+        threat_id = "2147984405"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Webshell"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {20 01 1c 1d 0e 04 07 01 1d 0e 04 20 00 12 2d 04 20 00 12 65 04 07 01 12 29 03 07 01 02 04 20 00 12 31 04 07 01 12 1c 03 00 00 0e 04 07 01 12 2d 07 20 03 12 71 08 08 02 04 07 01 12 6d 05 20 02 01 1c 08 03 07 01 08 03 07 01 1c}  //weight: 10, accuracy: High
+        $x_5_2 = {01 13 00 69 00 e5 01 b5 00 79 00 e5 01 c4 00 81 00 e5 01 13 00 14 00 e5 01 13 00 1c 00 e5 01 13 00 24 00 e5 01 13 00 14 00 19 03 68 00 1c 00 19 03 68 00 59 00 b4 06 07 01 59 00 8d 02 0c 01 59 00 a6 02 18 01 24 00 19 03 68 00 89 00 e5 01 13 00 91 00 e5 01 13 00 99 00 e5 01 29 01 2c 00 62 03 6d 00 34 00 49 07 68 00 a1 00 5d 07 93 01 34 00 6c 07 9e 01 11 00 e5 01 13 00 34 00 e5 01 13 00 a9 00 e5 01 ad 01 41 00 e5 01 13 00 b1 00}  //weight: 5, accuracy: High
+        $x_5_3 = {b9 07 29 01 b1 00 d4 07 b8 01 b9 00 16 08 bc 01 41 00 2c 08 c1 01 41 00 47 08 cc 01 59 00 0d 04 d1 01 59 00 2f 04 df 01 21 00 5f 08 e9 01 d1 00 77 08 ee 01 41 00 94 08 13 00 b1 00 b5 08 f9 01 d9 00 d7 08 94 00 41 00 63 04 13 00 b1 00 ea 08 06 02 41 00 03 09 94 00 41 00 8d 02 0c 01 21 00 1e 09 13 00 41 00 93 04 9d 00 e9 00 e5 01 13 00 61 00 e5 01 13 00 f1 00 e5 01 14 02 f9 00 e5 01 13 00 01 01 e5 01 29 01 09 01 e5 01 19 02 20 00 23 00 e3}  //weight: 5, accuracy: High
+        $x_10_4 = {01 b2 01 06 00 ec 01 e5 01 0a 00 4a 02 20 02 0e 00 7b 02 70 02 0e 00 93 02 70 02 0a 00 cb 02 ad 02 0a 00 4d 03 23 03 0e 00 80 03 72 03 0e 00 9d 03 85 03 0e 00 f8 03 e5 03 0e 00 81 04 70 02 0e 00 d2 04 70 02 12 00 20 06 0a 06 12 00 39 06 0a 06 12 00 66 06 4e 06 06 00 90 06 7d 06 0a 00 db 06 b4 06 0a 00 f3 06 13 00 12 00 28 07 0b 07 06 00 47 07 e5 01 06 00 89 07 6a 07 0e 00 9d 07 72 03 06 00 fb 07 db 07 06 00 19 08 e5 01 0e 00 47 08 e5 03 12 00 72 08 53 08 0e 00 9f 08 72 03 0e 00 c1 08 72 03 06 00 47 09 7d 06 06 00 64 09 db 07 06 00 84 09 db 07 06 00 bc 09 a2 09 06 00 e5 09 d5 09 06 00 fc 09 d5 09}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (
+            ((2 of ($x_5_*))) or
+            ((1 of ($x_10_*))) or
+            (all of ($x*))
+        )
+}
+

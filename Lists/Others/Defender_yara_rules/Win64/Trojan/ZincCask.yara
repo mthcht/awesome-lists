@@ -245,3 +245,51 @@ rule Trojan_Win64_ZincCask_HN_2147984006_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_ZincCask_MK_2147984098_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ZincCask.MK!MTB"
+        threat_id = "2147984098"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ZincCask"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {8a 54 24 4f f6 da 80 f2 8d f6 da 80 c2 f9 0f b6 d2 49 39 d4}  //weight: 20, accuracy: High
+        $x_15_2 = {30 0a 48 ff c2 48 c1 c1 38 48 3b d0}  //weight: 15, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_ZincCask_MK_2147984098_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ZincCask.MK!MTB"
+        threat_id = "2147984098"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ZincCask"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "11"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {31 c0 8b c8 83 e1 07 8a 8c 0c 88 00 00 00 30 0c 07 48 ff c0 4c 39 e8 75 e9}  //weight: 5, accuracy: High
+        $x_1_2 = "LLD PDB" ascii //weight: 1
+        $x_1_3 = "IsDebuggerPresent" ascii //weight: 1
+        $x_1_4 = "IsProcessorFeaturePresent" ascii //weight: 1
+        $x_1_5 = {8b c8 48 c1 e1 20 48 33 c8 48 8d 44 24 20 48 33 4c 24 20 48 33 c8}  //weight: 1, accuracy: High
+        $x_2_6 = {4c 4c 44 20 50 44 42 2e 01 00 00 00 [0-31] 2e 70 64 62 00}  //weight: 2, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

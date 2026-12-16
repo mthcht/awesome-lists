@@ -375,6 +375,464 @@ rule Trojan_Win32_Malgent_2147976556_0
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "powershell.exe" wide //weight: 10
+        $x_10_2 = "-NoProfile" wide //weight: 10
+        $x_10_3 = "-WindowStyle Hidden" wide //weight: 10
+        $x_2_4 = "WwBTAHkAcwB0AGUAbQAuAE4AZQB0AC4AVwBlAGIAUgBlAHEAdQBlAHMAdABdADoAOg" wide //weight: 2
+        $x_2_5 = "nAGgAdAB0AHAAcwA6AC8ALwB0AC0AdAByAHUAcwB0AHIAZQBzAHQALgBjAG8AbQAvAHAAPwB0AD0A" wide //weight: 2
+        $x_2_6 = "nAGgAdAB0AHAAOgAvAC8ANQAyADMAOQA5ADcAMAA3ADQALwBwAD8AdAA9ADAANgA0ADQAOAA5ADkAOQA5ADMAOAAzACcA" wide //weight: 2
+        $x_3_7 = "SABLAEMAVQA6AFwAUwBvAGYAdAB3AGEAcgBlAFwAVgBhAGwAdgBlAFwAUwB0AGUAYQBtAFwAQQBjAHQAaQB2AGUAUAByAG8AYwBlAHMAcw" wide //weight: 3
+        $x_3_8 = {63 00 41 00 61 00 41 00 42 00 30 00 41 00 48 00 51 00 41 00 63 00 41 00 42 00 7a 00 41 00 44 00 6f 00 41 00 4c 00 77 00 41 00 76 00 41 00 47 00 63 00 41 00 61 00 51 00 42 00 30 00 41 00 47 00 67 00 41 00 64 00 51 00 42 00 69 00 41 00 43 00 34 00 41 00 63 00 41 00 42 00 33 00 41 00 43 00 38 00 41 00 63 00 41 00 41 00 2f 00 41 00 48 00 51 00 41 00 50 00 51 00 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 51 00 41 00 6e 00 41 00}  //weight: 3, accuracy: Low
+        $x_3_9 = "EAGUAZgBhAHUAbAB0AFcAZQBiAFAAcgBvAHgAeQ" wide //weight: 3
+        $x_3_10 = "nAGgAdAB0AHAAOgAvAC8AagA3AHQAcgBhAGMAawBlAHIALgBnAGIALgBuAGUAdAAvAHAAPwB0AD0AMAA2ADQANAA4ADkAOQA5ADkAMwA4ADMAJw" wide //weight: 3
+        $x_4_11 = "nACAALQBFAEEAIABTAGkAbABlAG4AdABsAHkAQwBvAG4AdABpAG4AdQBlACkALgBBAGMAdABpAHYAZQBVAHMAZQByADsAaQBmACgAJABhACkAewAkAGkAZAA" wide //weight: 4
+        $x_4_12 = "WwBOAGUAdAAuAFMAZQByAHYAaQBjAGUAUABvAGkAbgB0AE0AYQBuAGEAZwBlAHIAXQA6ADoA" wide //weight: 4
+        $x_4_13 = "OAGUAdwAtAE8AYgBqAGUAYwB0A" wide //weight: 4
+        $x_4_14 = "bAE4AZQB0AC4AUwBlAHIAdgBpAGMAZQBQAG8AaQBuAHQATQBhAG4AYQBnAGUAcgBdADoAOg" wide //weight: 4
+        $x_5_15 = "JwAgAC0ARQBBACAAUwBpAGwAZQBuAHQAbAB5AEMAbwBuAHQAaQBuAHUAZQApAC4AUwB0AGUAYQBtAFAAYQB0AGgAOwBpAGYAKAAkAHMAcAApAHsAJAB2AD0A" wide //weight: 5
+        $x_5_16 = "bAE4AZQB0AC4ASAB0AHQAcABXAGUAYgBSAGUAcQB1AGUAcwB0AF0AOgA6AEMAcgBlAGEAdABlACgA" wide //weight: 5
+        $x_5_17 = "UwB5AHMAdABlAG0ALgBOAGUAdAAuAFcAZQBiAFAAcgBvAHgAeQ" wide //weight: 5
+        $x_5_18 = "sATgBlAHQALgBIAHQAdABwAFcAZQBiAFIAZQBxAHUAZQBzAHQAXQA6ADoAQwByAGUAYQB0AGUAKA" wide //weight: 5
+        $x_6_19 = "JwA7AGkAZgAoAFQAZQBzAHQALQBQAGEAdABoACAAJAB2ACkAewAkAHQAPQBHAGUAdAAtAEMAbwBuAHQAZQBuAHQAIAAkAHYAIAAtAFIAYQB3ADsAJABtAD0A" wide //weight: 6
+        $x_6_20 = "WwBOAGUAdAAuAEgAdAB0AHAAVwBlAGIAUgBlAHEAdQBlAHMAdABdADoAOgBDAHIAZQBhAHQAZQAoA" wide //weight: 6
+        $x_6_21 = "oAHQAdABwAHMAOgAvAC8AcwB0AHIAZQBhAG0ALgBsAG8AYwBhAGwALwBvAG4AYwBvAG4AbgBlAGMAdAAuAHAAcwAxA" wide //weight: 6
+    condition:
+        (filesize < 20MB) and
+        (
+            ((4 of ($x_5_*) and 3 of ($x_4_*) and 4 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((4 of ($x_5_*) and 4 of ($x_4_*) and 3 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((4 of ($x_5_*) and 4 of ($x_4_*) and 4 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_6_*) and 2 of ($x_5_*) and 4 of ($x_4_*) and 4 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_6_*) and 3 of ($x_5_*) and 3 of ($x_4_*) and 4 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_6_*) and 3 of ($x_5_*) and 4 of ($x_4_*) and 3 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_6_*) and 3 of ($x_5_*) and 4 of ($x_4_*) and 4 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_6_*) and 4 of ($x_5_*) and 2 of ($x_4_*) and 4 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_6_*) and 4 of ($x_5_*) and 3 of ($x_4_*) and 2 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_6_*) and 4 of ($x_5_*) and 3 of ($x_4_*) and 3 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_6_*) and 4 of ($x_5_*) and 3 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((1 of ($x_6_*) and 4 of ($x_5_*) and 4 of ($x_4_*) and 1 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_6_*) and 4 of ($x_5_*) and 4 of ($x_4_*) and 2 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_6_*) and 4 of ($x_5_*) and 4 of ($x_4_*) and 3 of ($x_3_*))) or
+            ((2 of ($x_6_*) and 1 of ($x_5_*) and 4 of ($x_4_*) and 4 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_6_*) and 2 of ($x_5_*) and 3 of ($x_4_*) and 4 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_6_*) and 2 of ($x_5_*) and 4 of ($x_4_*) and 2 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_6_*) and 2 of ($x_5_*) and 4 of ($x_4_*) and 3 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_6_*) and 2 of ($x_5_*) and 4 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((2 of ($x_6_*) and 3 of ($x_5_*) and 2 of ($x_4_*) and 3 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_6_*) and 3 of ($x_5_*) and 2 of ($x_4_*) and 4 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_6_*) and 3 of ($x_5_*) and 3 of ($x_4_*) and 2 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_6_*) and 3 of ($x_5_*) and 3 of ($x_4_*) and 3 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_6_*) and 3 of ($x_5_*) and 3 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((2 of ($x_6_*) and 3 of ($x_5_*) and 4 of ($x_4_*) and 1 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_6_*) and 3 of ($x_5_*) and 4 of ($x_4_*) and 2 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_6_*) and 3 of ($x_5_*) and 4 of ($x_4_*) and 3 of ($x_3_*))) or
+            ((2 of ($x_6_*) and 4 of ($x_5_*) and 4 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_6_*) and 4 of ($x_5_*) and 1 of ($x_4_*) and 3 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_6_*) and 4 of ($x_5_*) and 1 of ($x_4_*) and 4 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_6_*) and 4 of ($x_5_*) and 2 of ($x_4_*) and 2 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_6_*) and 4 of ($x_5_*) and 2 of ($x_4_*) and 3 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_6_*) and 4 of ($x_5_*) and 2 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((2 of ($x_6_*) and 4 of ($x_5_*) and 3 of ($x_4_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_6_*) and 4 of ($x_5_*) and 3 of ($x_4_*) and 1 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_6_*) and 4 of ($x_5_*) and 3 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((2 of ($x_6_*) and 4 of ($x_5_*) and 4 of ($x_4_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_6_*) and 4 of ($x_5_*) and 4 of ($x_4_*) and 1 of ($x_3_*))) or
+            ((3 of ($x_6_*) and 4 of ($x_4_*) and 4 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 1 of ($x_5_*) and 3 of ($x_4_*) and 3 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 1 of ($x_5_*) and 3 of ($x_4_*) and 4 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 1 of ($x_5_*) and 4 of ($x_4_*) and 2 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 1 of ($x_5_*) and 4 of ($x_4_*) and 3 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 1 of ($x_5_*) and 4 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((3 of ($x_6_*) and 2 of ($x_5_*) and 1 of ($x_4_*) and 4 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 2 of ($x_5_*) and 2 of ($x_4_*) and 3 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 2 of ($x_5_*) and 2 of ($x_4_*) and 4 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 2 of ($x_5_*) and 3 of ($x_4_*) and 2 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 2 of ($x_5_*) and 3 of ($x_4_*) and 3 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 2 of ($x_5_*) and 3 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((3 of ($x_6_*) and 2 of ($x_5_*) and 4 of ($x_4_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 2 of ($x_5_*) and 4 of ($x_4_*) and 1 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 2 of ($x_5_*) and 4 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((3 of ($x_6_*) and 3 of ($x_5_*) and 4 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 3 of ($x_5_*) and 1 of ($x_4_*) and 3 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 3 of ($x_5_*) and 1 of ($x_4_*) and 4 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 3 of ($x_5_*) and 2 of ($x_4_*) and 1 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 3 of ($x_5_*) and 2 of ($x_4_*) and 2 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 3 of ($x_5_*) and 2 of ($x_4_*) and 3 of ($x_3_*))) or
+            ((3 of ($x_6_*) and 3 of ($x_5_*) and 3 of ($x_4_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 3 of ($x_5_*) and 3 of ($x_4_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 3 of ($x_5_*) and 3 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((3 of ($x_6_*) and 3 of ($x_5_*) and 4 of ($x_4_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 3 of ($x_5_*) and 4 of ($x_4_*) and 1 of ($x_3_*))) or
+            ((3 of ($x_6_*) and 4 of ($x_5_*) and 2 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 4 of ($x_5_*) and 3 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 4 of ($x_5_*) and 4 of ($x_3_*))) or
+            ((3 of ($x_6_*) and 4 of ($x_5_*) and 1 of ($x_4_*) and 1 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 4 of ($x_5_*) and 1 of ($x_4_*) and 2 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 4 of ($x_5_*) and 1 of ($x_4_*) and 3 of ($x_3_*))) or
+            ((3 of ($x_6_*) and 4 of ($x_5_*) and 2 of ($x_4_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 4 of ($x_5_*) and 2 of ($x_4_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_6_*) and 4 of ($x_5_*) and 2 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((3 of ($x_6_*) and 4 of ($x_5_*) and 3 of ($x_4_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_5_*) and 3 of ($x_4_*) and 4 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_5_*) and 4 of ($x_4_*) and 3 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_5_*) and 4 of ($x_4_*) and 4 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_5_*) and 2 of ($x_4_*) and 4 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_5_*) and 3 of ($x_4_*) and 3 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_5_*) and 3 of ($x_4_*) and 4 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_5_*) and 4 of ($x_4_*) and 1 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_5_*) and 4 of ($x_4_*) and 2 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_5_*) and 4 of ($x_4_*) and 3 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 4 of ($x_5_*) and 1 of ($x_4_*) and 4 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 4 of ($x_5_*) and 2 of ($x_4_*) and 2 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 4 of ($x_5_*) and 2 of ($x_4_*) and 3 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 4 of ($x_5_*) and 2 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 4 of ($x_5_*) and 3 of ($x_4_*) and 1 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 4 of ($x_5_*) and 3 of ($x_4_*) and 2 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 4 of ($x_5_*) and 3 of ($x_4_*) and 3 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 4 of ($x_5_*) and 4 of ($x_4_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 4 of ($x_5_*) and 4 of ($x_4_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 4 of ($x_5_*) and 4 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 4 of ($x_4_*) and 4 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 3 of ($x_4_*) and 4 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 4 of ($x_4_*) and 3 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 4 of ($x_4_*) and 4 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 2 of ($x_4_*) and 4 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 3 of ($x_4_*) and 2 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 3 of ($x_4_*) and 3 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 3 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 4 of ($x_4_*) and 1 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 4 of ($x_4_*) and 2 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 4 of ($x_4_*) and 3 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_5_*) and 1 of ($x_4_*) and 3 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_5_*) and 1 of ($x_4_*) and 4 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_5_*) and 2 of ($x_4_*) and 2 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_5_*) and 2 of ($x_4_*) and 3 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_5_*) and 2 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_5_*) and 3 of ($x_4_*) and 1 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_5_*) and 3 of ($x_4_*) and 2 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_5_*) and 3 of ($x_4_*) and 3 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_5_*) and 4 of ($x_4_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_5_*) and 4 of ($x_4_*) and 1 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 4 of ($x_5_*) and 3 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 4 of ($x_5_*) and 4 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 4 of ($x_5_*) and 1 of ($x_4_*) and 2 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 4 of ($x_5_*) and 1 of ($x_4_*) and 3 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 4 of ($x_5_*) and 1 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 4 of ($x_5_*) and 2 of ($x_4_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 4 of ($x_5_*) and 2 of ($x_4_*) and 1 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 4 of ($x_5_*) and 2 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 4 of ($x_5_*) and 3 of ($x_4_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 4 of ($x_5_*) and 3 of ($x_4_*) and 1 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 1 of ($x_6_*) and 4 of ($x_5_*) and 4 of ($x_4_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 3 of ($x_4_*) and 4 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 4 of ($x_4_*) and 2 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 4 of ($x_4_*) and 3 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 4 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 2 of ($x_4_*) and 3 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 2 of ($x_4_*) and 4 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 3 of ($x_4_*) and 2 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 3 of ($x_4_*) and 3 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 3 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 4 of ($x_4_*) and 1 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 4 of ($x_4_*) and 2 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 4 of ($x_4_*) and 3 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_5_*) and 4 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_5_*) and 1 of ($x_4_*) and 3 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_5_*) and 1 of ($x_4_*) and 4 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_5_*) and 2 of ($x_4_*) and 2 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_5_*) and 2 of ($x_4_*) and 3 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_5_*) and 2 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_5_*) and 3 of ($x_4_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_5_*) and 3 of ($x_4_*) and 1 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_5_*) and 3 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_5_*) and 4 of ($x_4_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_5_*) and 4 of ($x_4_*) and 1 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 3 of ($x_5_*) and 3 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 3 of ($x_5_*) and 4 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 3 of ($x_5_*) and 1 of ($x_4_*) and 1 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 3 of ($x_5_*) and 1 of ($x_4_*) and 2 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 3 of ($x_5_*) and 1 of ($x_4_*) and 3 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 3 of ($x_5_*) and 2 of ($x_4_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 3 of ($x_5_*) and 2 of ($x_4_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 3 of ($x_5_*) and 2 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 3 of ($x_5_*) and 3 of ($x_4_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 3 of ($x_5_*) and 3 of ($x_4_*) and 1 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 3 of ($x_5_*) and 4 of ($x_4_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 4 of ($x_5_*) and 1 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 4 of ($x_5_*) and 2 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 4 of ($x_5_*) and 3 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 4 of ($x_5_*) and 1 of ($x_4_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 4 of ($x_5_*) and 1 of ($x_4_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 4 of ($x_5_*) and 1 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_6_*) and 4 of ($x_5_*) and 2 of ($x_4_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_4_*) and 4 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 2 of ($x_4_*) and 3 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 2 of ($x_4_*) and 4 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 3 of ($x_4_*) and 2 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 3 of ($x_4_*) and 3 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 3 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 4 of ($x_4_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 4 of ($x_4_*) and 1 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 4 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_5_*) and 4 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_5_*) and 1 of ($x_4_*) and 3 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_5_*) and 1 of ($x_4_*) and 4 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_5_*) and 2 of ($x_4_*) and 1 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_5_*) and 2 of ($x_4_*) and 2 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_5_*) and 2 of ($x_4_*) and 3 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_5_*) and 3 of ($x_4_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_5_*) and 3 of ($x_4_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_5_*) and 3 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_5_*) and 4 of ($x_4_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_5_*) and 4 of ($x_4_*) and 1 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 2 of ($x_5_*) and 2 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 2 of ($x_5_*) and 3 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 2 of ($x_5_*) and 4 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 2 of ($x_5_*) and 1 of ($x_4_*) and 1 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 2 of ($x_5_*) and 1 of ($x_4_*) and 2 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 2 of ($x_5_*) and 1 of ($x_4_*) and 3 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 2 of ($x_5_*) and 2 of ($x_4_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 2 of ($x_5_*) and 2 of ($x_4_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 2 of ($x_5_*) and 2 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 2 of ($x_5_*) and 3 of ($x_4_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 3 of ($x_5_*) and 1 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 3 of ($x_5_*) and 2 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 3 of ($x_5_*) and 3 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 3 of ($x_5_*) and 1 of ($x_4_*) and 2 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 3 of ($x_5_*) and 1 of ($x_4_*) and 1 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 3 of ($x_5_*) and 2 of ($x_4_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 4 of ($x_5_*) and 1 of ($x_2_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 4 of ($x_5_*) and 1 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 3 of ($x_6_*) and 4 of ($x_5_*) and 1 of ($x_4_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_4_*) and 4 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 4 of ($x_4_*) and 3 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 4 of ($x_4_*) and 4 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_5_*) and 2 of ($x_4_*) and 4 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_5_*) and 3 of ($x_4_*) and 3 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_5_*) and 3 of ($x_4_*) and 4 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_5_*) and 4 of ($x_4_*) and 1 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_5_*) and 4 of ($x_4_*) and 2 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_5_*) and 4 of ($x_4_*) and 3 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_5_*) and 1 of ($x_4_*) and 4 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_5_*) and 2 of ($x_4_*) and 2 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_5_*) and 2 of ($x_4_*) and 3 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_5_*) and 2 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_5_*) and 3 of ($x_4_*) and 1 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_5_*) and 3 of ($x_4_*) and 2 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_5_*) and 3 of ($x_4_*) and 3 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_5_*) and 4 of ($x_4_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_5_*) and 4 of ($x_4_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_5_*) and 4 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_5_*) and 3 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_5_*) and 4 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_5_*) and 1 of ($x_4_*) and 2 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_5_*) and 1 of ($x_4_*) and 3 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_5_*) and 1 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_5_*) and 2 of ($x_4_*) and 1 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_5_*) and 2 of ($x_4_*) and 2 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_5_*) and 2 of ($x_4_*) and 3 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_5_*) and 3 of ($x_4_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_5_*) and 3 of ($x_4_*) and 1 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_5_*) and 4 of ($x_4_*))) or
+            ((2 of ($x_10_*) and 4 of ($x_5_*) and 2 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 4 of ($x_5_*) and 3 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 4 of ($x_5_*) and 4 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 4 of ($x_5_*) and 1 of ($x_4_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 4 of ($x_5_*) and 1 of ($x_4_*) and 1 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 4 of ($x_5_*) and 1 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 4 of ($x_5_*) and 2 of ($x_4_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 4 of ($x_5_*) and 2 of ($x_4_*) and 1 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 4 of ($x_5_*) and 3 of ($x_4_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_4_*) and 4 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_4_*) and 2 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_4_*) and 3 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 4 of ($x_4_*) and 1 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 4 of ($x_4_*) and 2 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 4 of ($x_4_*) and 3 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 1 of ($x_4_*) and 3 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 1 of ($x_4_*) and 4 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 2 of ($x_4_*) and 2 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 2 of ($x_4_*) and 3 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 2 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 3 of ($x_4_*) and 1 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 3 of ($x_4_*) and 2 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 3 of ($x_4_*) and 3 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 4 of ($x_4_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 4 of ($x_4_*) and 1 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 3 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 4 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 1 of ($x_4_*) and 2 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 1 of ($x_4_*) and 3 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 1 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 2 of ($x_4_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 2 of ($x_4_*) and 1 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 2 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 3 of ($x_4_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 3 of ($x_4_*) and 1 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 4 of ($x_4_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_5_*) and 1 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_5_*) and 2 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_5_*) and 3 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_5_*) and 1 of ($x_4_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_5_*) and 1 of ($x_4_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_5_*) and 1 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_5_*) and 2 of ($x_4_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_5_*) and 2 of ($x_4_*) and 1 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_5_*) and 3 of ($x_4_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 4 of ($x_5_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 4 of ($x_5_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 4 of ($x_5_*) and 2 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 1 of ($x_6_*) and 4 of ($x_5_*) and 1 of ($x_4_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 4 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_4_*) and 3 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_4_*) and 4 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_4_*) and 2 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_4_*) and 3 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 3 of ($x_4_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 3 of ($x_4_*) and 1 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 3 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 4 of ($x_4_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 4 of ($x_4_*) and 1 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 3 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 4 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 1 of ($x_4_*) and 1 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 1 of ($x_4_*) and 2 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 1 of ($x_4_*) and 3 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 2 of ($x_4_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 2 of ($x_4_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 2 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 3 of ($x_4_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 3 of ($x_4_*) and 1 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 4 of ($x_4_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_5_*) and 1 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_5_*) and 2 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_5_*) and 3 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_5_*) and 1 of ($x_4_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_5_*) and 1 of ($x_4_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_5_*) and 1 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_5_*) and 2 of ($x_4_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 3 of ($x_5_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 3 of ($x_5_*) and 1 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 3 of ($x_5_*) and 1 of ($x_4_*))) or
+            ((2 of ($x_10_*) and 2 of ($x_6_*) and 4 of ($x_5_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_6_*) and 2 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_6_*) and 3 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_6_*) and 4 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_4_*) and 1 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_4_*) and 2 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_4_*) and 3 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_6_*) and 2 of ($x_4_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_6_*) and 2 of ($x_4_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_6_*) and 2 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_6_*) and 3 of ($x_4_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_5_*) and 1 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_5_*) and 2 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_5_*) and 3 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_5_*) and 1 of ($x_4_*) and 2 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_5_*) and 1 of ($x_4_*) and 1 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_5_*) and 2 of ($x_4_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_6_*) and 2 of ($x_5_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_6_*) and 2 of ($x_5_*) and 1 of ($x_3_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_6_*) and 2 of ($x_5_*) and 1 of ($x_4_*))) or
+            ((2 of ($x_10_*) and 3 of ($x_6_*) and 3 of ($x_5_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_4_*) and 4 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_4_*) and 2 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_4_*) and 3 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 3 of ($x_4_*) and 1 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 3 of ($x_4_*) and 2 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 3 of ($x_4_*) and 3 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 4 of ($x_4_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 4 of ($x_4_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 4 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_5_*) and 3 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_5_*) and 4 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_5_*) and 1 of ($x_4_*) and 2 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_5_*) and 1 of ($x_4_*) and 3 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_5_*) and 1 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_5_*) and 2 of ($x_4_*) and 1 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_5_*) and 2 of ($x_4_*) and 2 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_5_*) and 2 of ($x_4_*) and 3 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_5_*) and 3 of ($x_4_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_5_*) and 3 of ($x_4_*) and 1 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_5_*) and 4 of ($x_4_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_5_*) and 2 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_5_*) and 3 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_5_*) and 4 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_5_*) and 1 of ($x_4_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_5_*) and 1 of ($x_4_*) and 1 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_5_*) and 1 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_5_*) and 2 of ($x_4_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_5_*) and 2 of ($x_4_*) and 1 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_5_*) and 3 of ($x_4_*))) or
+            ((3 of ($x_10_*) and 3 of ($x_5_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 3 of ($x_5_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 3 of ($x_5_*) and 2 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 3 of ($x_5_*) and 1 of ($x_4_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 3 of ($x_5_*) and 1 of ($x_4_*) and 1 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 3 of ($x_5_*) and 2 of ($x_4_*))) or
+            ((3 of ($x_10_*) and 4 of ($x_5_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 4 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_4_*) and 2 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_4_*) and 3 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_4_*) and 4 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_4_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_4_*) and 1 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_4_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_4_*) and 1 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 4 of ($x_4_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 1 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 2 of ($x_3_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 3 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 1 of ($x_4_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 1 of ($x_4_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 1 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 2 of ($x_4_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 2 of ($x_4_*) and 1 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 1 of ($x_5_*) and 3 of ($x_4_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 2 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 2 of ($x_5_*) and 1 of ($x_4_*))) or
+            ((3 of ($x_10_*) and 1 of ($x_6_*) and 3 of ($x_5_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_3_*) and 3 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_6_*) and 3 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_4_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_4_*) and 1 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_4_*) and 2 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_4_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 2 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 1 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_6_*) and 1 of ($x_5_*) and 1 of ($x_4_*))) or
+            ((3 of ($x_10_*) and 2 of ($x_6_*) and 2 of ($x_5_*))) or
+            ((3 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_2_*))) or
+            ((3 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_3_*))) or
+            ((3 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_4_*))) or
+            ((3 of ($x_10_*) and 3 of ($x_6_*) and 1 of ($x_5_*))) or
+            (all of ($x*))
+        )
+}
+
+rule Trojan_Win32_Malgent_2147976556_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Malgent!atmn"
+        threat_id = "2147976556"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Malgent"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
         threshold = "40"
         strings_accuracy = "High"
     strings:
@@ -387,7 +845,7 @@ rule Trojan_Win32_Malgent_2147976556_0
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_1
+rule Trojan_Win32_Malgent_2147976556_2
 {
     meta:
         author = "defender2yara"
@@ -412,7 +870,7 @@ rule Trojan_Win32_Malgent_2147976556_1
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_2
+rule Trojan_Win32_Malgent_2147976556_3
 {
     meta:
         author = "defender2yara"
@@ -437,7 +895,7 @@ rule Trojan_Win32_Malgent_2147976556_2
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_3
+rule Trojan_Win32_Malgent_2147976556_4
 {
     meta:
         author = "defender2yara"
@@ -460,7 +918,7 @@ rule Trojan_Win32_Malgent_2147976556_3
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_4
+rule Trojan_Win32_Malgent_2147976556_5
 {
     meta:
         author = "defender2yara"
@@ -484,7 +942,7 @@ rule Trojan_Win32_Malgent_2147976556_4
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_5
+rule Trojan_Win32_Malgent_2147976556_6
 {
     meta:
         author = "defender2yara"
@@ -508,7 +966,7 @@ rule Trojan_Win32_Malgent_2147976556_5
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_6
+rule Trojan_Win32_Malgent_2147976556_7
 {
     meta:
         author = "defender2yara"
@@ -533,7 +991,7 @@ rule Trojan_Win32_Malgent_2147976556_6
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_7
+rule Trojan_Win32_Malgent_2147976556_8
 {
     meta:
         author = "defender2yara"
@@ -566,7 +1024,7 @@ rule Trojan_Win32_Malgent_2147976556_7
         )
 }
 
-rule Trojan_Win32_Malgent_2147976556_8
+rule Trojan_Win32_Malgent_2147976556_9
 {
     meta:
         author = "defender2yara"
@@ -591,7 +1049,7 @@ rule Trojan_Win32_Malgent_2147976556_8
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_9
+rule Trojan_Win32_Malgent_2147976556_10
 {
     meta:
         author = "defender2yara"
@@ -617,7 +1075,7 @@ rule Trojan_Win32_Malgent_2147976556_9
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_10
+rule Trojan_Win32_Malgent_2147976556_11
 {
     meta:
         author = "defender2yara"
@@ -645,7 +1103,7 @@ rule Trojan_Win32_Malgent_2147976556_10
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_11
+rule Trojan_Win32_Malgent_2147976556_12
 {
     meta:
         author = "defender2yara"
@@ -670,7 +1128,7 @@ rule Trojan_Win32_Malgent_2147976556_11
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_12
+rule Trojan_Win32_Malgent_2147976556_13
 {
     meta:
         author = "defender2yara"
@@ -697,7 +1155,7 @@ rule Trojan_Win32_Malgent_2147976556_12
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_13
+rule Trojan_Win32_Malgent_2147976556_14
 {
     meta:
         author = "defender2yara"
@@ -721,7 +1179,7 @@ rule Trojan_Win32_Malgent_2147976556_13
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_14
+rule Trojan_Win32_Malgent_2147976556_15
 {
     meta:
         author = "defender2yara"
@@ -748,7 +1206,7 @@ rule Trojan_Win32_Malgent_2147976556_14
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_15
+rule Trojan_Win32_Malgent_2147976556_16
 {
     meta:
         author = "defender2yara"
@@ -772,7 +1230,7 @@ rule Trojan_Win32_Malgent_2147976556_15
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_16
+rule Trojan_Win32_Malgent_2147976556_17
 {
     meta:
         author = "defender2yara"
@@ -799,7 +1257,7 @@ rule Trojan_Win32_Malgent_2147976556_16
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_17
+rule Trojan_Win32_Malgent_2147976556_18
 {
     meta:
         author = "defender2yara"
@@ -826,7 +1284,7 @@ rule Trojan_Win32_Malgent_2147976556_17
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_18
+rule Trojan_Win32_Malgent_2147976556_19
 {
     meta:
         author = "defender2yara"
@@ -853,7 +1311,7 @@ rule Trojan_Win32_Malgent_2147976556_18
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_19
+rule Trojan_Win32_Malgent_2147976556_20
 {
     meta:
         author = "defender2yara"
@@ -879,7 +1337,7 @@ rule Trojan_Win32_Malgent_2147976556_19
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_20
+rule Trojan_Win32_Malgent_2147976556_21
 {
     meta:
         author = "defender2yara"
@@ -905,7 +1363,7 @@ rule Trojan_Win32_Malgent_2147976556_20
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_21
+rule Trojan_Win32_Malgent_2147976556_22
 {
     meta:
         author = "defender2yara"
@@ -934,7 +1392,7 @@ rule Trojan_Win32_Malgent_2147976556_21
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_22
+rule Trojan_Win32_Malgent_2147976556_23
 {
     meta:
         author = "defender2yara"
@@ -961,7 +1419,7 @@ rule Trojan_Win32_Malgent_2147976556_22
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_23
+rule Trojan_Win32_Malgent_2147976556_24
 {
     meta:
         author = "defender2yara"
@@ -1009,7 +1467,7 @@ rule Trojan_Win32_Malgent_2147976556_23
         )
 }
 
-rule Trojan_Win32_Malgent_2147976556_24
+rule Trojan_Win32_Malgent_2147976556_25
 {
     meta:
         author = "defender2yara"
@@ -1033,7 +1491,7 @@ rule Trojan_Win32_Malgent_2147976556_24
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_25
+rule Trojan_Win32_Malgent_2147976556_26
 {
     meta:
         author = "defender2yara"
@@ -1059,7 +1517,7 @@ rule Trojan_Win32_Malgent_2147976556_25
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_26
+rule Trojan_Win32_Malgent_2147976556_27
 {
     meta:
         author = "defender2yara"
@@ -1084,7 +1542,7 @@ rule Trojan_Win32_Malgent_2147976556_26
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_27
+rule Trojan_Win32_Malgent_2147976556_28
 {
     meta:
         author = "defender2yara"
@@ -1108,7 +1566,7 @@ rule Trojan_Win32_Malgent_2147976556_27
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_28
+rule Trojan_Win32_Malgent_2147976556_29
 {
     meta:
         author = "defender2yara"
@@ -1134,7 +1592,7 @@ rule Trojan_Win32_Malgent_2147976556_28
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_29
+rule Trojan_Win32_Malgent_2147976556_30
 {
     meta:
         author = "defender2yara"
@@ -1158,7 +1616,7 @@ rule Trojan_Win32_Malgent_2147976556_29
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_30
+rule Trojan_Win32_Malgent_2147976556_31
 {
     meta:
         author = "defender2yara"
@@ -1183,7 +1641,7 @@ rule Trojan_Win32_Malgent_2147976556_30
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_31
+rule Trojan_Win32_Malgent_2147976556_32
 {
     meta:
         author = "defender2yara"
@@ -1210,7 +1668,7 @@ rule Trojan_Win32_Malgent_2147976556_31
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_32
+rule Trojan_Win32_Malgent_2147976556_33
 {
     meta:
         author = "defender2yara"
@@ -1237,7 +1695,7 @@ rule Trojan_Win32_Malgent_2147976556_32
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_33
+rule Trojan_Win32_Malgent_2147976556_34
 {
     meta:
         author = "defender2yara"
@@ -1264,7 +1722,7 @@ rule Trojan_Win32_Malgent_2147976556_33
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_34
+rule Trojan_Win32_Malgent_2147976556_35
 {
     meta:
         author = "defender2yara"
@@ -1287,7 +1745,7 @@ rule Trojan_Win32_Malgent_2147976556_34
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_35
+rule Trojan_Win32_Malgent_2147976556_36
 {
     meta:
         author = "defender2yara"
@@ -1310,7 +1768,7 @@ rule Trojan_Win32_Malgent_2147976556_35
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_36
+rule Trojan_Win32_Malgent_2147976556_37
 {
     meta:
         author = "defender2yara"
@@ -1336,7 +1794,7 @@ rule Trojan_Win32_Malgent_2147976556_36
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_37
+rule Trojan_Win32_Malgent_2147976556_38
 {
     meta:
         author = "defender2yara"
@@ -1362,7 +1820,7 @@ rule Trojan_Win32_Malgent_2147976556_37
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_38
+rule Trojan_Win32_Malgent_2147976556_39
 {
     meta:
         author = "defender2yara"
@@ -1390,7 +1848,7 @@ rule Trojan_Win32_Malgent_2147976556_38
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_39
+rule Trojan_Win32_Malgent_2147976556_40
 {
     meta:
         author = "defender2yara"
@@ -1415,7 +1873,7 @@ rule Trojan_Win32_Malgent_2147976556_39
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_40
+rule Trojan_Win32_Malgent_2147976556_41
 {
     meta:
         author = "defender2yara"
@@ -1437,7 +1895,7 @@ rule Trojan_Win32_Malgent_2147976556_40
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_41
+rule Trojan_Win32_Malgent_2147976556_42
 {
     meta:
         author = "defender2yara"
@@ -1464,7 +1922,7 @@ rule Trojan_Win32_Malgent_2147976556_41
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_42
+rule Trojan_Win32_Malgent_2147976556_43
 {
     meta:
         author = "defender2yara"
@@ -1488,7 +1946,7 @@ rule Trojan_Win32_Malgent_2147976556_42
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_43
+rule Trojan_Win32_Malgent_2147976556_44
 {
     meta:
         author = "defender2yara"
@@ -1516,7 +1974,7 @@ rule Trojan_Win32_Malgent_2147976556_43
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_44
+rule Trojan_Win32_Malgent_2147976556_45
 {
     meta:
         author = "defender2yara"
@@ -1543,7 +2001,7 @@ rule Trojan_Win32_Malgent_2147976556_44
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_45
+rule Trojan_Win32_Malgent_2147976556_46
 {
     meta:
         author = "defender2yara"
@@ -1568,7 +2026,7 @@ rule Trojan_Win32_Malgent_2147976556_45
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_46
+rule Trojan_Win32_Malgent_2147976556_47
 {
     meta:
         author = "defender2yara"
@@ -1592,7 +2050,7 @@ rule Trojan_Win32_Malgent_2147976556_46
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_47
+rule Trojan_Win32_Malgent_2147976556_48
 {
     meta:
         author = "defender2yara"
@@ -1619,7 +2077,7 @@ rule Trojan_Win32_Malgent_2147976556_47
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_48
+rule Trojan_Win32_Malgent_2147976556_49
 {
     meta:
         author = "defender2yara"
@@ -1647,7 +2105,7 @@ rule Trojan_Win32_Malgent_2147976556_48
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_49
+rule Trojan_Win32_Malgent_2147976556_50
 {
     meta:
         author = "defender2yara"
@@ -1676,7 +2134,7 @@ rule Trojan_Win32_Malgent_2147976556_49
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_50
+rule Trojan_Win32_Malgent_2147976556_51
 {
     meta:
         author = "defender2yara"
@@ -1708,7 +2166,7 @@ rule Trojan_Win32_Malgent_2147976556_50
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_51
+rule Trojan_Win32_Malgent_2147976556_52
 {
     meta:
         author = "defender2yara"
@@ -1735,7 +2193,7 @@ rule Trojan_Win32_Malgent_2147976556_51
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_52
+rule Trojan_Win32_Malgent_2147976556_53
 {
     meta:
         author = "defender2yara"
@@ -1761,7 +2219,7 @@ rule Trojan_Win32_Malgent_2147976556_52
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_53
+rule Trojan_Win32_Malgent_2147976556_54
 {
     meta:
         author = "defender2yara"
@@ -1790,7 +2248,7 @@ rule Trojan_Win32_Malgent_2147976556_53
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_54
+rule Trojan_Win32_Malgent_2147976556_55
 {
     meta:
         author = "defender2yara"
@@ -1814,7 +2272,7 @@ rule Trojan_Win32_Malgent_2147976556_54
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_55
+rule Trojan_Win32_Malgent_2147976556_56
 {
     meta:
         author = "defender2yara"
@@ -1844,7 +2302,7 @@ rule Trojan_Win32_Malgent_2147976556_55
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_56
+rule Trojan_Win32_Malgent_2147976556_57
 {
     meta:
         author = "defender2yara"
