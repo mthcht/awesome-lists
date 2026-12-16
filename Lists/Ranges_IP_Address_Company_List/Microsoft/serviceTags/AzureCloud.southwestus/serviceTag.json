@@ -2,7 +2,7 @@
     "name": "AzureCloud.southwestus",
     "id": "AzureCloud.southwestus",
     "properties": {
-        "changeNumber": 6,
+        "changeNumber": 7,
         "region": "southwestus",
         "regionId": 103,
         "platform": "Azure",
@@ -50,6 +50,7 @@
             "2603:1061:1312:6000::/54",
             "2603:1061:1600:b130::/60",
             "2603:1061:1748::/63",
+            "2603:1063:2001:b130::/60",
             "2603:1063:2204:c::/64"
         ],
         "networkFeatures": [

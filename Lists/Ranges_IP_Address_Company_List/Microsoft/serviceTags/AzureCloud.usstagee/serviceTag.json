@@ -2,7 +2,7 @@
     "name": "AzureCloud.usstagee",
     "id": "AzureCloud.usstagee",
     "properties": {
-        "changeNumber": 19,
+        "changeNumber": 20,
         "region": "usstagee",
         "regionId": 68,
         "platform": "Azure",
@@ -93,7 +93,8 @@
             "2603:1061:1600:b090::/60",
             "2603:1061:1700::/48",
             "2603:1061:2010:27::/64",
-            "2603:1061:2011:27::/64"
+            "2603:1061:2011:27::/64",
+            "2603:1063:2001:b090::/60"
         ],
         "networkFeatures": [
             "API",

@@ -2,7 +2,7 @@
     "name": "AzureCloud.southeastus3",
     "id": "AzureCloud.southeastus3",
     "properties": {
-        "changeNumber": 18,
+        "changeNumber": 19,
         "region": "southeastus3",
         "regionId": 105,
         "platform": "Azure",
@@ -51,6 +51,7 @@
             "2603:1061:1312:5800::/54",
             "2603:1061:1600:b110::/60",
             "2603:1061:174a::/63",
+            "2603:1063:2001:b110::/60",
             "2603:1063:2206:4c::/64"
         ],
         "networkFeatures": [
