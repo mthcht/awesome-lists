@@ -3368,6 +3368,7 @@ dest_ip,metadata_region,metadata_service,metadata_network_border_group
 15.230.4.154/31,ap-southeast-1,AMAZON,ap-southeast-1
 15.230.79.128/26,ca-central-1,AMAZON,ca-central-1
 15.230.149.4/31,ap-southeast-2,AMAZON,ap-southeast-2
+35.34.107.0/24,eu-west-1,AMAZON,eu-west-1
 52.93.99.0/24,ap-south-1,AMAZON,ap-south-1
 52.93.127.71/32,sa-east-1,AMAZON,sa-east-1
 52.94.249.240/28,eu-south-2,AMAZON,eu-south-2
@@ -3468,6 +3469,7 @@ dest_ip,metadata_region,metadata_service,metadata_network_border_group
 51.118.0.0/16,eu-south-1,AMAZON,eu-south-1
 52.93.153.66/32,eu-west-2,AMAZON,eu-west-2
 54.239.106.0/23,eu-central-1,AMAZON,eu-central-1
+69.107.13.216/29,eu-west-1,AMAZON,eu-west-1
 71.132.0.0/18,cn-north-1,AMAZON,cn-north-1
 80.126.2.0/24,ap-east-1,AMAZON,ap-east-1
 96.0.136.0/21,ap-southeast-1,AMAZON,ap-southeast-1
@@ -3798,7 +3800,6 @@ dest_ip,metadata_region,metadata_service,metadata_network_border_group
 69.107.7.96/29,us-east-1,AMAZON,us-east-1
 76.223.170.0/28,ca-west-1,AMAZON,ca-west-1
 150.222.102.0/24,us-west-2,AMAZON,us-west-2
-1.178.86.0/24,ap-southeast-3,AMAZON,ap-southeast-3
 1.178.172.0/23,GLOBAL,AMAZON,GLOBAL
 3.2.106.0/24,us-west-2,AMAZON,us-west-2
 3.4.12.2/32,ap-southeast-2,AMAZON,ap-southeast-2
@@ -4860,6 +4861,7 @@ dest_ip,metadata_region,metadata_service,metadata_network_border_group
 54.239.1.192/28,eu-south-2,AMAZON,eu-south-2
 63.246.114.0/23,GLOBAL,AMAZON,GLOBAL
 69.107.9.224/29,ap-southeast-2,AMAZON,ap-southeast-2
+69.107.13.208/29,eu-west-1,AMAZON,eu-west-1
 95.40.0.0/15,ap-east-1,AMAZON,ap-east-1
 99.77.246.0/24,eu-north-1,AMAZON,eu-north-1
 136.18.32.0/24,us-east-1,AMAZON,us-east-1
@@ -5075,6 +5077,7 @@ dest_ip,metadata_region,metadata_service,metadata_network_border_group
 3.4.12.42/32,us-west-2,AMAZON,us-west-2
 13.248.69.0/24,ap-northeast-1,AMAZON,ap-northeast-1
 15.230.9.14/31,eu-west-2,AMAZON,eu-west-2
+35.34.108.0/24,eu-west-1,AMAZON,eu-west-1
 52.18.0.0/15,eu-west-1,AMAZON,eu-west-1
 52.93.76.0/24,us-east-1,AMAZON,us-east-1
 52.93.91.99/32,us-east-1,AMAZON,us-east-1
@@ -5684,6 +5687,7 @@ dest_ip,metadata_region,metadata_service,metadata_network_border_group
 65.2.14.0/23,ap-south-1,AMAZON,ap-south-1
 65.2.16.0/23,ap-south-1,AMAZON,ap-south-1
 65.2.192.0/26,ap-south-1,AMAZON,ap-south-1
+16.113.212.0/23,ap-south-2,AMAZON,ap-south-2
 16.113.58.0/23,ap-south-2,AMAZON,ap-south-2
 18.60.125.0/24,ap-south-2,AMAZON,ap-south-2
 18.60.127.0/24,ap-south-2,AMAZON,ap-south-2
@@ -8237,7 +8241,6 @@ dest_ip,metadata_region,metadata_service,metadata_network_border_group
 35.55.22.0/24,eu-west-3,EC2,eu-west-3
 51.74.128.0/18,eusc-de-east-1,EC2,eusc-de-east-1
 54.194.0.0/15,eu-west-1,EC2,eu-west-1
-1.178.86.0/24,ap-southeast-3,EC2,ap-southeast-3
 3.2.106.0/24,us-west-2,EC2,us-west-2
 15.129.80.0/22,eu-west-1,EC2,eu-west-1
 35.50.232.0/24,ap-south-1,EC2,ap-south-1
@@ -9135,6 +9138,7 @@ dest_ip,metadata_region,metadata_service,metadata_network_border_group
 99.83.98.0/24,us-west-1,GLOBALACCELERATOR,us-west-1
 75.2.0.0/17,GLOBAL,GLOBALACCELERATOR,GLOBAL
 99.83.104.0/24,ap-southeast-1,GLOBALACCELERATOR,ap-southeast-1
+35.34.107.0/24,eu-west-1,GLOBALACCELERATOR,eu-west-1
 93.77.128.0/19,GLOBAL,GLOBALACCELERATOR,GLOBAL
 99.82.160.0/24,ap-south-1,GLOBALACCELERATOR,ap-south-1
 13.248.108.0/24,us-east-1,GLOBALACCELERATOR,us-east-1
@@ -9179,6 +9183,7 @@ dest_ip,metadata_region,metadata_service,metadata_network_border_group
 13.248.126.0/24,ca-central-1,GLOBALACCELERATOR,ca-central-1
 3.2.55.0/24,us-west-2,GLOBALACCELERATOR,us-west-2
 13.248.116.0/24,us-east-1,GLOBALACCELERATOR,us-east-1
+35.34.108.0/24,eu-west-1,GLOBALACCELERATOR,eu-west-1
 3.33.128.0/17,GLOBAL,GLOBALACCELERATOR,GLOBAL
 35.54.16.0/20,GLOBAL,GLOBALACCELERATOR,GLOBAL
 13.248.101.0/24,eu-west-2,GLOBALACCELERATOR,eu-west-2
