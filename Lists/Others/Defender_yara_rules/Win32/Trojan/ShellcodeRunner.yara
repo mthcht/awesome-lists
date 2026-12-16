@@ -1182,6 +1182,27 @@ rule Trojan_Win32_ShellcodeRunner_A_2147978465_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_30_1 = {31 f0 31 c2 89 d0 c1 e8 ?? 69 f0 ?? ?? 00 00 31 d6 81 f6 ?? ?? 00 00 69 d6 ?? ?? 00 00 81 f2 ?? ?? 00 00 0f b7 d2 31 d0 69 d0 ?? ?? 00 00 31 f2 81 f2 ?? ?? 00 00 0f b7 d2 69 f2 ?? ?? 00 00 31 c6}  //weight: 30, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_ShellcodeRunner_A_2147978465_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ShellcodeRunner.A!MTB"
+        threat_id = "2147978465"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ShellcodeRunner"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "2"
         strings_accuracy = "Low"
     strings:

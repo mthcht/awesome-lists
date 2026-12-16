@@ -103,3 +103,25 @@ rule Trojan_Win64_WinGoObfusc_TMC_2147969492_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_WinGoObfusc_EX_2147984375_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/WinGoObfusc.EX!MTB"
+        threat_id = "2147984375"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "WinGoObfusc"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {0f b6 0c 10 48 89 c3 48 83 e3 e0 48 89 c6 48 29 de 48 8d 1d ?? ?? ?? ?? 0f b6 34 1e 31 f1 88 0c 02 48 ff c0 0f 1f 84 00 00 00 00 00 48 3d b8 2b 00 00 7c}  //weight: 5, accuracy: Low
+        $x_2_2 = "knBgT455AKCyPcpECPy-/vZMr0CMIesT2J23UYF8o/1QbZX-65hu7KQkXUxESj/hW3k8JSYNqN2cEoNPsdF" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

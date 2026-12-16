@@ -4014,6 +4014,29 @@ rule Trojan_MSIL_AgentTesla_MK_2147759711_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {28 cc 01 00 06 07 28 51 00 00 06 7d cd 00 00 04 72 25 6b 00 70 72 69 6b 00 70 28 26 00 00 06}  //weight: 20, accuracy: High
+        $x_10_2 = "<CollectDiagnosticsBackground>b__0" ascii //weight: 10
+        $x_5_3 = "<CleanOldFiles>b__46_0" ascii //weight: 5
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_AgentTesla_MK_2147759711_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/AgentTesla.MK!MTB"
+        threat_id = "2147759711"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "AgentTesla"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "1"
         strings_accuracy = "Low"
     strings:

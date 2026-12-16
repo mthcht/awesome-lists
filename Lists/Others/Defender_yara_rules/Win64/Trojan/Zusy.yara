@@ -3237,6 +3237,28 @@ rule Trojan_Win64_Zusy_MK_2147952544_1
         threshold = "35"
         strings_accuracy = "High"
     strings:
+        $x_20_1 = {0f b6 04 3a 48 ff c2 49 0f af ca 48 03 c8 49 3b d0}  //weight: 20, accuracy: High
+        $x_15_2 = {8b c2 ff c2 41 0f b7 0c 43 41 33 c8 44 69 c1 93 01 00 01 41 3b d1 72}  //weight: 15, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Zusy_MK_2147952544_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Zusy.MK!MTB"
+        threat_id = "2147952544"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Zusy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
         $x_20_1 = {49 b9 cb 96 8d 68 6c 5b d7 35 49 83 c1 4d 4d 89 e2 49 29 da 4d 01 ca 49 31 ca 0f 57 d2 42 0f 11 14 10}  //weight: 20, accuracy: High
         $x_15_2 = {4f 8b 04 c8 49 8b 80 f0 00 00 00 31 c8 45 01 e6 41 31 c6 41 0f b7 de 48 89 da}  //weight: 15, accuracy: High
     condition:
@@ -3244,7 +3266,7 @@ rule Trojan_Win64_Zusy_MK_2147952544_1
         (all of ($x*))
 }
 
-rule Trojan_Win64_Zusy_MK_2147952544_2
+rule Trojan_Win64_Zusy_MK_2147952544_3
 {
     meta:
         author = "defender2yara"
@@ -3430,6 +3452,29 @@ rule Trojan_Win64_Zusy_PGZI_2147953959_1
 }
 
 rule Trojan_Win64_Zusy_MKB_2147954292_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Zusy.MKB!MTB"
+        threat_id = "2147954292"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Zusy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_30_1 = {0f b7 d0 66 c1 ea 0c 25 ff 0f 00 00 41 8b 08 48 03 c3 48 03 c8 66 83 fa 0a 75 05 4c 01 11 eb 09 66 83 fa 03 75 03 44 01 11}  //weight: 30, accuracy: High
+        $x_3_2 = "Write shellcode failed" ascii //weight: 3
+        $x_2_3 = "Shellcode alloc failed" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Zusy_MKB_2147954292_1
 {
     meta:
         author = "defender2yara"

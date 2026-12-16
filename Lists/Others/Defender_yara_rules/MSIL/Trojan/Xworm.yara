@@ -825,3 +825,25 @@ rule Trojan_MSIL_Xworm_PW_2147983306_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Xworm_RU_2147984327_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Xworm.RU!MTB"
+        threat_id = "2147984327"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Xworm"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_4_1 = "$32b6467a-d742-40d7-9cc4-aa8584b38e84" ascii //weight: 4
+        $x_3_2 = "wormieClient.g.resources" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

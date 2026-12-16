@@ -1311,6 +1311,27 @@ rule Trojan_Win64_ValleyRAT_KG_2147984027_0
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "7"
+        strings_accuracy = "Low"
+    strings:
+        $x_7_1 = {48 83 f8 46 74 0e 80 b4 04 ?? ?? 00 00 ?? 48 83 c0 02 eb ec}  //weight: 7, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_ValleyRAT_KG_2147984027_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ValleyRAT.KG!MTB"
+        threat_id = "2147984027"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ValleyRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
         strings_accuracy = "High"
     strings:
         $x_7_1 = "vctools\\vc7libs\\ship\\atlmfc\\privacy-sandbox-attestations\\Release\\privacy-sandbox-attestations.pdb" ascii //weight: 7

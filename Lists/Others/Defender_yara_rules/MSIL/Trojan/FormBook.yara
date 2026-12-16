@@ -19487,3 +19487,28 @@ rule Trojan_MSIL_FormBook_TU_2147983403_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_FormBook_PAK_2147984333_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/FormBook.PAK!MTB"
+        threat_id = "2147984333"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "FormBook"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "4"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "NepaliBridge.Properties.Resources.resources" ascii //weight: 1
+        $x_1_2 = "LobsterFleet.Properties.Resources.resources" ascii //weight: 1
+        $x_1_3 = "ManipulatorByteStream" ascii //weight: 1
+        $x_1_4 = {20 00 52 02 00 73}  //weight: 1, accuracy: High
+        $x_1_5 = {73 ff 05 9b 01 ff fb 03 41 ff 00 8d 00 ff 68 0c 2b ff 00 00 00 ff be 01 65 ff 00 fa 04 ff 65 74 66 ff e1 00 73 ff 45 49 00 ff 4c 00 68 ff 67 00 74 ff 72 61 70 ff 78 61 6c}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (4 of ($x*))
+}
+

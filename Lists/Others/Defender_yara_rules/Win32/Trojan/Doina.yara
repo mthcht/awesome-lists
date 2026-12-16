@@ -1128,3 +1128,28 @@ rule Trojan_Win32_Doina_VA_2147978458_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Doina_AN_2147984308_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Doina.AN!MTB"
+        threat_id = "2147984308"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Doina"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "8"
+        strings_accuracy = "Low"
+    strings:
+        $x_3_1 = {c7 45 94 54 79 70 65 c7 45 98 3a 20 61 70 c7 45 9c 70 6c 69 63 c7 45 a0 61 74 69 6f c7 45 a4 6e 2f 78 2d c7 45 a8 77 77 77 2d c7 45 ac 66 6f 72 6d c7 45 b0 2d 75 72 6c c7 45 b4 65 6e 63 6f c7 45 b8 64 65 64 00 ff 15 ?? ?? ?? ?? 89 45 84 33 ff 89 7d 88 c6 00 61 8b 55 84 c6 42 01 70 8b 45 84 c6 40 02 70 8b 4d 84}  //weight: 3, accuracy: Low
+        $x_2_2 = {8b 35 b4 70 41 00 83 c4 0c 68 ?? ?? 41 00 8d ?? ?? fc ff ff 50 ff d6 68 ?? ?? 41 00 8d ?? ?? fc ff ff 51 ff d6 68 ?? ?? 41 00 8d ?? ?? fc ff ff 52 ff d6}  //weight: 2, accuracy: Low
+        $x_1_3 = "edg499.dat" ascii //weight: 1
+        $x_1_4 = "TPX499.dat" ascii //weight: 1
+        $x_1_5 = "AdbFle.tmp" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

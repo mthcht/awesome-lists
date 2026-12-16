@@ -948,6 +948,37 @@ rule Trojan_Win32_Mikey_LR_2147978897_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Mikey_LR_2147978897_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Mikey.LR!MTB"
+        threat_id = "2147978897"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Mikey"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "66"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "schtasks /Create /sc MINUTE /mo 1 /tn tmkeeprunning /tr" ascii //weight: 1
+        $x_2_2 = "{\\'mark\\':\\'ret\\',\\'id\\':" ascii //weight: 2
+        $x_3_3 = "{\\'c\\':\\'fun\\',\\'a\\':\\'tick\\'" ascii //weight: 3
+        $x_4_4 = "/api100.php" ascii //weight: 4
+        $x_5_5 = "yd\\tmlr.del" ascii //weight: 5
+        $x_6_6 = "yd\\gzimg.jpg" ascii //weight: 6
+        $x_7_7 = "{\"name\":\"baiguoshu\",\"type\":\"showlogo\"}" ascii //weight: 7
+        $x_8_8 = "inject-helper64.exe msvcrts.dll 0" ascii //weight: 8
+        $x_9_9 = "Y@%s->[P:%05x][T:%05x][%s]->[%s] %s" ascii //weight: 9
+        $x_10_10 = "schtasks /delete /tn tmkeeprunning /f" ascii //weight: 10
+        $x_11_11 = "cmd /c powercfg /devicedisablewake \"" ascii //weight: 11
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win32_Mikey_PM_2147979433_0
 {
     meta:

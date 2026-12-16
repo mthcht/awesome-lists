@@ -1498,10 +1498,13 @@ rule Trojan_MSIL_Stealer_DYAA_2147902697_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
-        threshold = "5"
+        threshold = "8"
         strings_accuracy = "High"
     strings:
         $x_5_1 = {16 0c 2b 0d 06 08 02 08 91 07 61 d2 9c 08 17 58 0c 08 02 8e 69 32 ed}  //weight: 5, accuracy: High
+        $x_1_2 = "FromBase64String" ascii //weight: 1
+        $x_1_3 = "CreateDecryptor" ascii //weight: 1
+        $x_1_4 = "DownloadString" ascii //weight: 1
     condition:
         (filesize < 20MB) and
         (all of ($x*))

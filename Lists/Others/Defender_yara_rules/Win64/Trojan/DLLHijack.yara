@@ -968,13 +968,56 @@ rule Trojan_Win64_DLLHijack_MK_2147976437_3
         threshold = "35"
         strings_accuracy = "High"
     strings:
-        $x_35_1 = {48 8b 85 c8 04 00 00 48 8d 4c 24 50 48 89 85 e8 00 00 00 33 d2 48 8d 85 c8 04 00 00 41 b8 98 00 00 00 48 83 c0 08 48 89 85 88 00 00 00 e8 45 9e 01 00 48 8b 85 c8 04 00 00 48 89 44 24 60 c7 44 24 50 15 00 00 40 c7 44 24 54 01}  //weight: 35, accuracy: High
+        $x_20_1 = {c7 45 e4 64 00 6c 00 c7 45 e8 6c 00 68 00 c7 45 ec 6f 00 73 00 c7 45 f0 74 00 2e 00 c7 45 f4 65 00 78 00 c7 45 f8 65}  //weight: 20, accuracy: High
+        $x_15_2 = {8d 45 e0 50 68 00 50 00 00 68 90 dd 00 10 56 ff b5 c0 fc ff ff}  //weight: 15, accuracy: High
     condition:
         (filesize < 20MB) and
         (all of ($x*))
 }
 
 rule Trojan_Win64_DLLHijack_MK_2147976437_4
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/DLLHijack.MK!MTB"
+        threat_id = "2147976437"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "DLLHijack"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_35_1 = {48 8b 15 2d 1f 00 00 41 8b c9 83 e1 07 49 8b c2 c1 e1 03 83 e0 07 48 d3 ea 49 ff c2 48 8d 0d 09 1f 00 00 8a 04 08 32 c2 0f b6 d0 41 0f b7 c1 41 ff c1 6b c8 11 66 2b d1 66 2b d3 66 41 89 13 4d 8d 5b 02 41 83 f9 06}  //weight: 35, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_DLLHijack_MK_2147976437_5
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/DLLHijack.MK!MTB"
+        threat_id = "2147976437"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "DLLHijack"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_35_1 = {48 8b 85 c8 04 00 00 48 8d 4c 24 50 48 89 85 e8 00 00 00 33 d2 48 8d 85 c8 04 00 00 41 b8 98 00 00 00 48 83 c0 08 48 89 85 88 00 00 00 e8 45 9e 01 00 48 8b 85 c8 04 00 00 48 89 44 24 60 c7 44 24 50 15 00 00 40 c7 44 24 54 01}  //weight: 35, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_DLLHijack_MK_2147976437_6
 {
     meta:
         author = "defender2yara"
@@ -996,7 +1039,7 @@ rule Trojan_Win64_DLLHijack_MK_2147976437_4
         (all of ($x*))
 }
 
-rule Trojan_Win64_DLLHijack_MK_2147976437_5
+rule Trojan_Win64_DLLHijack_MK_2147976437_7
 {
     meta:
         author = "defender2yara"
@@ -1018,7 +1061,7 @@ rule Trojan_Win64_DLLHijack_MK_2147976437_5
         (all of ($x*))
 }
 
-rule Trojan_Win64_DLLHijack_MK_2147976437_6
+rule Trojan_Win64_DLLHijack_MK_2147976437_8
 {
     meta:
         author = "defender2yara"

@@ -228,3 +228,24 @@ rule Trojan_Win64_AdaptixC2_KK_2147979616_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_AdaptixC2_EX_2147984381_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/AdaptixC2.EX!MTB"
+        threat_id = "2147984381"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "AdaptixC2"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {44 39 ce 7e 3d 8d 47 01 99 f7 fb 4c 63 d2 4c 89 d7 4d 01 c2 41 0f b6 02 89 c1 01 e8 99 f7 fb 48 63 c2 48 89 c5 4c 01 c0 8a 10 41 88 12 88 08 41 02 0a 0f b6 c9 41 8a 04 08 43 30 04 0b 49 ff c1}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

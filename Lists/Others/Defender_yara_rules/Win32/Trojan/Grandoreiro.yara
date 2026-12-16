@@ -834,6 +834,28 @@ rule Trojan_Win32_Grandoreiro_GS_2147983930_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {89 02 c3 08 c5 a1 ?? ?? ?? ?? 44 88 de 4f 51 b2 5d 59 95}  //weight: 5, accuracy: Low
+        $x_5_2 = {48 97 54 2d 36 df 81 5c 0d 55 8b ec 83 c4 e4 53 33 c0 89 45 e4 b8 ?? ?? ?? ?? e8 ?? ?? ?? ?? 33 c0 55 68 ?? ?? ?? ?? 64 ff 30 64 89 20 e8 ?? ?? ?? ?? dd 5d e8 9b ff 75 ec ff 75 e8 8d 55 e4 a1 ?? ?? ?? ?? e8 ?? ?? ?? ?? 8b 55 e4}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_Grandoreiro_GS_2147983930_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Grandoreiro.GS!MTB"
+        threat_id = "2147983930"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Grandoreiro"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "11"
         strings_accuracy = "Low"
     strings:

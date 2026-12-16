@@ -108,3 +108,25 @@ rule Backdoor_Win64_AdaptixC2_MKC_2147970599_0
         (all of ($x*))
 }
 
+rule Backdoor_Win64_AdaptixC2_GS_2147984359_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Backdoor:Win64/AdaptixC2.GS!MTB"
+        threat_id = "2147984359"
+        type = "Backdoor"
+        platform = "Win64: Windows 64-bit platform"
+        family = "AdaptixC2"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {42 88 3c 01 49 8d 70 01 48 89 f2 48 39 d3 7e 28 0f b6 34 10 48 89 d7 48 83 e2 f0 49 89 f8 48 29 d7 48 8d 15 ?? ?? ?? ?? 0f b6 3c 3a 31 f7 4c 39 c3}  //weight: 5, accuracy: Low
+        $x_5_2 = {0f b6 94 04 ?? ?? ?? ?? 48 89 c6 48 83 e6 f0 48 89 c7 48 29 f7 48 8d 35 ?? ?? ?? ?? 0f b6 3c 3e 31 d7 40 88 bc 04 ?? ?? ?? ?? 48 ff c0 48 83 f8 14}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

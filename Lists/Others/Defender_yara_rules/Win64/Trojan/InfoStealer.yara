@@ -498,3 +498,32 @@ rule Trojan_Win64_InfoStealer_PA_2147980705_0
         (23 of ($x*))
 }
 
+rule Trojan_Win64_InfoStealer_C_2147984323_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/InfoStealer.C!AMTB"
+        threat_id = "2147984323"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "InfoStealer"
+        severity = "Critical"
+        info = "AMTB: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = "AutoStealRun" ascii //weight: 2
+        $x_2_2 = "Steal ALL" ascii //weight: 2
+        $x_1_3 = "Stealer" ascii //weight: 1
+        $x_1_4 = "GrabTdata" ascii //weight: 1
+        $x_1_5 = "workstation locked" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_2_*) and 3 of ($x_1_*))) or
+            ((2 of ($x_2_*) and 1 of ($x_1_*))) or
+            (all of ($x*))
+        )
+}
+

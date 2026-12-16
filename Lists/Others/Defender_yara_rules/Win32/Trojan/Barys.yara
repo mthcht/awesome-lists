@@ -538,3 +538,25 @@ rule Trojan_Win32_Barys_KK_2147982836_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Barys_A_2147984337_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Barys.A!MTB"
+        threat_id = "2147984337"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Barys"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "Low"
+    strings:
+        $x_30_1 = {8a 44 17 04 8b 55 10 8b 4d 08 32 04 0a 32 04 3b 8b 55 18 8b 4d 14 88 04 0a}  //weight: 30, accuracy: High
+        $x_20_2 = {0f be 04 3b 69 c0 ?? ?? ?? 00 03 d0 8b ca c1 e9 ?? 33 d1 43 3b de 7c}  //weight: 20, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

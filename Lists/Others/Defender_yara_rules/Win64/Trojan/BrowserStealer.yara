@@ -104,3 +104,35 @@ rule Trojan_Win64_BrowserStealer_PVA_2147960498_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_BrowserStealer_SB_2147984335_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/BrowserStealer.SB!MTB"
+        threat_id = "2147984335"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "BrowserStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "main.CopyFileToDirectory" ascii //weight: 1
+        $x_1_2 = "main.decipherPassword" ascii //weight: 1
+        $x_1_3 = "main.getHashTable" ascii //weight: 1
+        $x_1_4 = "main.getHistoryWithPowerShell" ascii //weight: 1
+        $x_1_5 = "main.getHistoryFromRegistery" ascii //weight: 1
+        $x_1_6 = "main.DecryptAES" ascii //weight: 1
+        $x_1_7 = "main.CrackMozila" ascii //weight: 1
+        $x_1_8 = "main.decodeLoginData" ascii //weight: 1
+        $x_1_9 = "main.isMasterPasswordCorrect" ascii //weight: 1
+        $x_1_10 = "main.getFirefoxProfiles" ascii //weight: 1
+        $x_1_11 = "main.CrackIEandEdgeNew" ascii //weight: 1
+        $x_1_12 = "browsers-password-cracker/main.go" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

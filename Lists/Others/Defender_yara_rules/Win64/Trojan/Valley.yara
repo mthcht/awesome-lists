@@ -226,6 +226,28 @@ rule Trojan_Win64_Valley_KK_2147981862_1
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {41 0f b6 1c 7b 8d 6b bf 44 8d 73 20 40 80 fd 1a 41 0f b6 ee 0f 43 eb 6b de 21 40 0f b6 f5 31 de 48 ff c7}  //weight: 20, accuracy: High
+        $x_10_2 = {48 8b 44 24 28 44 8b 14 81 44 03 14 91 41 c1 c2 07 46 33 14 81 46 89 14 81 44 03 14 91 41 c1 c2 09 46 33 14 89 46 89 14 89 46 03 14 81 41 c1 c2 0d 44 33 14 81 44 89 14 81 46 03 14 89 41 c1 c2 12 44 31 14 91}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Valley_KK_2147981862_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Valley.KK!MTB"
+        threat_id = "2147981862"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Valley"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
         strings_accuracy = "Low"
     strings:
         $x_20_1 = {41 0f b6 1c 7b 8d 6b bf 44 8d 73 20 40 80 fd 1a 41 0f b6 ee 0f 43 eb 6b de 21 40 0f b6 f5 31 de 48 ff c7}  //weight: 20, accuracy: High

@@ -1447,6 +1447,29 @@ rule Trojan_Win64_Injector_AR_2147982461_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Injector_AR_2147982461_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Injector.AR!MTB"
+        threat_id = "2147982461"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Injector"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {ff c8 83 c8 ?? ff c0 48 98 42 0f b6 84 00 ?? ?? ?? ?? 42 32 84 01 ?? ?? ?? ?? 88 44 0d 30 48 8d 41}  //weight: 10, accuracy: Low
+        $x_6_2 = "[IO.File]::WriteAllBytes(  (Join-Path $env:temp 'out.exe'),  [Convert]::FromBase64String($p));" ascii //weight: 6
+        $x_4_3 = "Start-Process (Join-Path $env:temp 'out.exe')" ascii //weight: 4
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Injector_AA_2147982500_0
 {
     meta:

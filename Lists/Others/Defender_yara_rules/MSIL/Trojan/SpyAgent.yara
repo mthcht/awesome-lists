@@ -425,3 +425,28 @@ rule Trojan_MSIL_SpyAgent_H_2147978702_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_SpyAgent_I_2147984326_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/SpyAgent.I!AMTB"
+        threat_id = "2147984326"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "SpyAgent"
+        severity = "Critical"
+        info = "AMTB: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "steal: profiles=" ascii //weight: 1
+        $x_1_2 = "fakeoff" ascii //weight: 1
+        $x_1_3 = "fake screen hidden" ascii //weight: 1
+        $x_1_4 = "steal: start" ascii //weight: 1
+        $x_1_5 = "explorer spawned" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

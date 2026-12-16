@@ -898,6 +898,28 @@ rule Trojan_Win64_Vidar_MKB_2147955469_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {8b 45 67 2b cb 0d b9 e9 00 00 89 45 67 8b 45 67 35 c2 cd 69 8a 2d 58 41 1b 12 89 45 67}  //weight: 20, accuracy: High
+        $x_15_2 = {c7 45 f3 a8 0a 9c ce c7 45 f7 dc a8 7e df c7 45 fb 53 df 24 f7 c7 45 ff ca 0f c6 8d}  //weight: 15, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Vidar_MKB_2147955469_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Vidar.MKB!MTB"
+        threat_id = "2147955469"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Vidar"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "30"
         strings_accuracy = "High"
     strings:

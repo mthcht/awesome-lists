@@ -1227,3 +1227,28 @@ rule Trojan_Win32_SuspClickFix_AB_2147980948_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_SuspClickFix_AC_2147984339_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/SuspClickFix.AC"
+        threat_id = "2147984339"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "SuspClickFix"
+        severity = "Critical"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "14"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = {5c 00 53 00 79 00 73 00 74 00 65 00 6d 00 33 00 32 00 5c 00 6d 00 73 00 69 00 65 00 78 00 65 00 63 00 2e 00 65 00 78 00 65 00 00 00}  //weight: 5, accuracy: High
+        $x_5_2 = " http" wide //weight: 5
+        $x_1_3 = ".msi " wide //weight: 1
+        $x_1_4 = " /qn" wide //weight: 1
+        $x_1_5 = " SUBID=" wide //weight: 1
+        $x_1_6 = " CID=" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

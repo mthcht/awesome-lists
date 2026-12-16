@@ -1043,3 +1043,29 @@ rule Trojan_MSIL_Noon_AI_2147982928_1
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Noon_AR_2147984353_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Noon.AR!MTB"
+        threat_id = "2147984353"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Noon"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "22"
+        strings_accuracy = "Low"
+    strings:
+        $x_7_1 = {11 0a 1f 61 2e 58 11 0a 1f 68 2e 2c 11 0a 1f 70 2e 39 38 ?? ?? ?? ?? 11 08 18 28 ?? ?? ?? ?? 13 0a 11 0a 1f 6b 2e 4d 11 0a 1f 70 2e 6a 11 0a 1f 74 2e 54}  //weight: 7, accuracy: Low
+        $x_5_2 = {02 11 07 17 58 25 13 07 9a 0c 2b 2d 17 0d 2b 29 02 11 07 17 58 25 13 07 9a 13 04 11 04}  //weight: 5, accuracy: High
+        $x_1_3 = "<Fetch>b__7_0" ascii //weight: 1
+        $x_3_4 = "p4WQg4aGi8XfxNrKwr2DhI6FnZnKpL7K29rE2tHKvYOE3N7RypLc3sPKq5qaho+9j4ihg57F39ndx" ascii //weight: 3
+        $x_2_5 = "sKW3r6+tqKg=" ascii //weight: 2
+        $x_4_6 = "0MPWjM7DwA==" ascii //weight: 4
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

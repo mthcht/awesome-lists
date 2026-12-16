@@ -735,3 +735,27 @@ rule Trojan_Linux_SAgnt_AI_2147962235_0
         (2 of ($x*))
 }
 
+rule Trojan_Linux_SAgnt_BB_2147984313_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Linux/SAgnt.BB!AMTB"
+        threat_id = "2147984313"
+        type = "Trojan"
+        platform = "Linux: Linux platform"
+        family = "SAgnt"
+        severity = "Critical"
+        info = "AMTB: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_ELFHSTR_EXT"
+        threshold = "8"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "_distutils_hack/.local/lib/pytho/site-packages/" ascii //weight: 3
+        $x_1_2 = "/proc/self/fd/" ascii //weight: 1
+        $x_2_3 = "getenv" ascii //weight: 2
+        $x_2_4 = "getlogin" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

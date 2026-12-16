@@ -952,3 +952,25 @@ rule Trojan_MSIL_NanoCore_PAD_2147978397_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_NanoCore_RU_2147984336_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/NanoCore.RU!MTB"
+        threat_id = "2147984336"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "NanoCore"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "8"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {1b 8d 09 00 00 01 25 16 72 ?? 0e 00 70 a2 25 17 72 ?? 0e 00 70 a2 25 18 72 ?? 0e 00 70 a2 25 19 72 ?? 0e 00 70 a2 25 1a 72 ?? 0e 00 70 a2 28 ?? 00 00 0a 20 00 01 00 00 14 14 18 8d ?? 00 00 01 25 16 11 02 a2 25 17 11 06 a2 28 ?? 00 00 0a}  //weight: 5, accuracy: Low
+        $x_3_2 = {d0 59 00 00 01 28 ?? 00 00 0a 72 ?? 0e 00 70 20 00 01 00 00 14 14 17 8d ?? 00 00 01 25 16 11 00 28 ?? 00 00 2b a2 28 ?? 00 00 0a 75 ?? 00 00 01 13 01}  //weight: 3, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
