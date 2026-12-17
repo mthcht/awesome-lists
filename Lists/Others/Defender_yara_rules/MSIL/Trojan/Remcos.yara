@@ -15493,3 +15493,25 @@ rule Trojan_MSIL_Remcos_AV_2147982270_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Remcos_RU_2147984623_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Remcos.RU!MTB"
+        threat_id = "2147984623"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Remcos"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "Low"
+    strings:
+        $x_4_1 = {00 00 0a 06 28 02 00 00 2b 6f ?? 00 00 0a 0b 07 6f ?? 00 00 0a 17 9a 0c 7e ?? ?? ?? ?? 72 55 0b 00 70 28 ?? 00 00 0a 0d 19 8d ?? 00 00 01}  //weight: 4, accuracy: Low
+        $x_3_2 = {25 16 72 a1 0b 00 70 a2 25 17 72 a7 0b 00 70 a2 25 18 72 af 0b 00 70 a2 25 19 72 b9 0b 00 70 a2 25 1a 72 bf 0b 00 70 a2 28 ?? 00 00 0a 20 00 01 00 00 14 14 18 8d ?? 00 00 01 25 16 08 a2 25 17 11 04 a2 28 ?? 00 00 0a}  //weight: 3, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

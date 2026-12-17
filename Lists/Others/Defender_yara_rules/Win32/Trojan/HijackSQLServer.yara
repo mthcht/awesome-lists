@@ -163,6 +163,9 @@ rule Trojan_Win32_HijackSQLServer_A_2147984488_0
         $x_20_2 = "powershell.exe" wide //weight: 20
         $x_20_3 = "certutil.exe" wide //weight: 20
         $x_20_4 = "curl.exe" wide //weight: 20
+        $x_20_5 = "wget.exe" wide //weight: 20
+        $x_20_6 = "mshta.exe" wide //weight: 20
+        $x_20_7 = "bitsadmin.exe" wide //weight: 20
     condition:
         (filesize < 20MB) and
         (1 of ($x*))

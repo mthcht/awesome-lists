@@ -134,3 +134,25 @@ rule Trojan_Win64_DBadur_AS_2147982838_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_DBadur_A_2147984628_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/DBadur.A!MTB"
+        threat_id = "2147984628"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "DBadur"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "Low"
+    strings:
+        $x_30_1 = {0f b6 04 01 0f b6 4c 24 34 0f b6 c9 33 c1 48 63 4c 24 58 88 84 0c 00 01 00 00 eb}  //weight: 30, accuracy: High
+        $x_20_2 = {8b 4c 24 48 48 69 c9 ?? ?? 00 00 48 8b 94 24 90 00 00 00 8b 4c 0a 04 48 03 c1 8b 4c 24 48 48 69 c9}  //weight: 20, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

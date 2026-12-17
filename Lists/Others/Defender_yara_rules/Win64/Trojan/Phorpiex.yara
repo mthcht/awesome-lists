@@ -64,3 +64,26 @@ rule Trojan_Win64_Phorpiex_APO_2147968888_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Phorpiex_AJ_2147984629_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Phorpiex.AJ!MTB"
+        threat_id = "2147984629"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Phorpiex"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "High"
+    strings:
+        $x_6_1 = {f7 f9 8d 85 d0 f9 ff ff 03 d7 52 50 68}  //weight: 6, accuracy: High
+        $x_9_2 = {53 8d 45 e8 50 ff 75 f8 8d 85 d0 e9 ff ff 50 ff 75 f0}  //weight: 9, accuracy: High
+        $x_5_3 = "%s\\%d%d.exe" ascii //weight: 5
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

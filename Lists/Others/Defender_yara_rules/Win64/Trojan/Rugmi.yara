@@ -240,3 +240,24 @@ rule Trojan_Win64_Rugmi_B_2147981284_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Rugmi_ULS_2147984621_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Rugmi.ULS!MTB"
+        threat_id = "2147984621"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Rugmi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "1"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = {49 39 c6 74 13 8a 8c 05 80 01 00 00 41 32 0c 07 88 0c 06 48 ff c0 eb e8}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -3428,3 +3428,26 @@ rule Trojan_MSIL_Rozena_AJ_2147984499_0
         )
 }
 
+rule Trojan_MSIL_Rozena_AB_2147984613_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Rozena.AB!MTB"
+        threat_id = "2147984613"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Rozena"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "8"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = {73 04 00 00 0a 72 01 00 00 70 28 05 00 00 0a 0a 7e 06 00 00 0a 06 8e 69 20 00 30 00 00 1f 40 28 01 00 00 06 0b 06 16 07 06 8e 69 28 07 00 00 0a 7e 06 00 00 0a}  //weight: 5, accuracy: High
+        $x_2_2 = "WebClient" ascii //weight: 2
+        $x_1_3 = "CreateThread" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -17,6 +17,10 @@ rule Trojan_Win32_HijackIIsServer_A_2147984489_0
         $x_10_2 = "powershell.exe" wide //weight: 10
         $x_10_3 = "certutil.exe" wide //weight: 10
         $x_10_4 = "curl.exe" wide //weight: 10
+        $x_10_5 = "wget.exe" wide //weight: 10
+        $x_10_6 = "mshta.exe" wide //weight: 10
+        $x_10_7 = "appcmd.exe" wide //weight: 10
+        $x_10_8 = "bitsadmin.exe" wide //weight: 10
     condition:
         (filesize < 20MB) and
         (1 of ($x*))

@@ -69,3 +69,51 @@ rule Trojan_Linux_VShell_AMTB_2147970422_0
         )
 }
 
+rule Trojan_Linux_VShell_AR_2147984631_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Linux/VShell.AR!MTB"
+        threat_id = "2147984631"
+        type = "Trojan"
+        platform = "Linux: Linux platform"
+        family = "VShell"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_ELFHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "High"
+    strings:
+        $x_6_1 = "sEXqGgo3VF.X4cjN_Zty0J0" ascii //weight: 6
+        $x_4_2 = "sEXqGgo3VF.(*iH7U_L_).WriteString" ascii //weight: 4
+        $x_7_3 = "F2u1lllnTi.NXhQL4NCb6" ascii //weight: 7
+        $x_3_4 = "h5laTi.(*XZi_JOCz0N).WriteTo" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Linux_VShell_AJ_2147984632_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Linux/VShell.AJ!MTB"
+        threat_id = "2147984632"
+        type = "Trojan"
+        platform = "Linux: Linux platform"
+        family = "VShell"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_ELFHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "High"
+    strings:
+        $x_6_1 = "sDL2u4V.Nadwt02RCt" ascii //weight: 6
+        $x_4_2 = "hN1ZpzMlKU.FPxE6lhY_" ascii //weight: 4
+        $x_7_3 = "sDL2u4V.(*QQI7FIRt4).Copy" ascii //weight: 7
+        $x_3_4 = "A57SWtCMb.aDq7odDF9zAz.Write" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

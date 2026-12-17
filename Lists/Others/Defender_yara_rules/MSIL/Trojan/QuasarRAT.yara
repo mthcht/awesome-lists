@@ -1261,3 +1261,35 @@ rule Trojan_MSIL_QuasarRAT_AMTB_2147984492_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_QuasarRAT_TD_2147984610_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/QuasarRAT.TD!MTB"
+        threat_id = "2147984610"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "QuasarRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "14"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = "elkyKURSZZU" ascii //weight: 2
+        $x_2_2 = "reHyHHPPGfBCLTg" ascii //weight: 2
+        $x_1_3 = "server.Resources.resources" ascii //weight: 1
+        $x_1_4 = "ComputeHash" ascii //weight: 1
+        $x_1_5 = "MemoryStream" ascii //weight: 1
+        $x_1_6 = "BitConverter" ascii //weight: 1
+        $x_1_7 = "set_Key" ascii //weight: 1
+        $x_1_8 = "CreateDecryptor" ascii //weight: 1
+        $x_1_9 = "FromBase64String" ascii //weight: 1
+        $x_1_10 = "TransformFinalBlock" ascii //weight: 1
+        $x_1_11 = "$cc7fad03-816e-432c-9b92-001f2d358386" ascii //weight: 1
+        $x_1_12 = "InvokeMethod" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

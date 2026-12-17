@@ -35,55 +35,6 @@ rule PWS_MSIL_Stealer_DHA_2147755907_0
         (6 of ($x*))
 }
 
-rule PWS_MSIL_Stealer_DHC_2147755908_0
-{
-    meta:
-        author = "defender2yara"
-        detection_name = "PWS:MSIL/Stealer.DHC!MTB"
-        threat_id = "2147755908"
-        type = "PWS"
-        platform = "MSIL: .NET intermediate language scripts"
-        family = "Stealer"
-        severity = "Critical"
-        info = "MTB: Microsoft Threat Behavior"
-        signature_type = "SIGNATURE_TYPE_PEHSTR"
-        threshold = "9"
-        strings_accuracy = "High"
-    strings:
-        $x_1_1 = "\\Discord.exe" wide //weight: 1
-        $x_1_2 = "\\Local\\Discord" wide //weight: 1
-        $x_1_3 = "ObbedCode Token Bot" wide //weight: 1
-        $x_1_4 = "ProjectUpdatedDiscordStealer" wide //weight: 1
-        $x_1_5 = "TOKENS!" wide //weight: 1
-        $x_1_6 = "/C ping 1.1.1.1 -n 1 -w 3000 > Nul & Del" wide //weight: 1
-        $x_1_7 = "https://static.nulled.to/uploads/profile/" wide //weight: 1
-        $x_1_8 = "Webhook" ascii //weight: 1
-        $x_1_9 = "password" ascii //weight: 1
-        $x_1_10 = "\\discord\\Local Storage\\leveldb\\" wide //weight: 1
-        $x_1_11 = "Discord" wide //weight: 1
-        $x_1_12 = "https://danbooru.donmai.us/data/" wide //weight: 1
-        $x_1_13 = "avatar_url" wide //weight: 1
-        $x_1_14 = "Token :" wide //weight: 1
-        $x_1_15 = "content" wide //weight: 1
-        $x_1_16 = "https://wtfismyip.com/text" wide //weight: 1
-        $x_1_17 = "https://discordapp.com/api/webhooks/" wide //weight: 1
-        $x_1_18 = "No_Virus_EXE_By_Haf" ascii //weight: 1
-        $x_1_19 = "No valid .ldb or .log file found" wide //weight: 1
-        $x_1_20 = "Haf.exe" wide //weight: 1
-        $x_1_21 = "\\AppData\\" wide //weight: 1
-        $x_1_22 = "\\Local Storage\\leveldb" wide //weight: 1
-        $x_1_23 = "*.ldb" wide //weight: 1
-        $x_1_24 = "*.log" wide //weight: 1
-        $x_1_25 = "Roaming\\Discord" wide //weight: 1
-        $x_1_26 = "Roaming\\discordcanary" wide //weight: 1
-        $x_1_27 = "Roaming\\discordptb" wide //weight: 1
-        $x_1_28 = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run" wide //weight: 1
-        $x_1_29 = "//moanfor.me/mc.zip" wide //weight: 1
-    condition:
-        (filesize < 20MB) and
-        (9 of ($x*))
-}
-
 rule PWS_MSIL_Stealer_DHD_2147755909_0
 {
     meta:

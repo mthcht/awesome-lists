@@ -412,3 +412,24 @@ rule Trojan_Win64_VidarStealer_JS_2147984439_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_VidarStealer_HR_2147984602_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/VidarStealer.HR!MTB"
+        threat_id = "2147984602"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "VidarStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "1"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = {49 89 d0 48 f7 eb 48 01 da 48 c1 fa 06 49 89 d9 48 c1 fb 3f 48 29 da 48 6b d2 61 4c 89 cb 49 29 d1 41 31 f1 48 89 fa 48 c1 e7 05 48 29 d7 44 31 cf 41 88 3c 10 48 89 d7 e9}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
