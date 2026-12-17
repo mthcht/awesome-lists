@@ -235,3 +235,24 @@ rule Ransom_Win64_Mallox_AMTB_2147984471_0
         (all of ($x*))
 }
 
+rule Ransom_Win64_Mallox_DA_2147984532_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Ransom:Win64/Mallox.DA!MTB"
+        threat_id = "2147984532"
+        type = "Ransom"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Mallox"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "l_no_alloc@V<lambda_c47a8ea8eb0de5acdc0be58edaef8318>@@_NAEAV?$UniqueHandle@PEAXH$1?CloseHandle@@YAHPEAX@Z@detail@handle@meta@@@s" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

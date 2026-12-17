@@ -28,3 +28,30 @@ rule Trojan_MacOS_ClickFix_DA_2147965640_0
         )
 }
 
+rule Trojan_MacOS_ClickFix_ON_2147984558_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MacOS/ClickFix.ON!MTB"
+        threat_id = "2147984558"
+        type = "Trojan"
+        platform = "MacOS: "
+        family = "ClickFix"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "curl -" wide //weight: 1
+        $x_1_2 = "bash -c" wide //weight: 1
+        $x_1_3 = "&& exec bash" wide //weight: 1
+        $x_1_4 = ">/dev/null" wide //weight: 1
+        $x_1_5 = "; perl -" wide //weight: 1
+        $x_1_6 = ";exec@" wide //weight: 1
+        $x_1_7 = "::setsid;fork" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

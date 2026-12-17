@@ -16416,6 +16416,30 @@ rule Trojan_Win32_ClickFix_OL_2147980968_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_ClickFix_OL_2147980968_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ClickFix.OL!MTB"
+        threat_id = "2147980968"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ClickFix"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "4"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = {70 00 6f 00 77 00 65 00 72 00 73 00 68 00 65 00 6c 00 6c 00 [0-80] 24 00}  //weight: 1, accuracy: Low
+        $x_1_2 = ".cmd'; $" wide //weight: 1
+        $x_1_3 = "/c curl" wide //weight: 1
+        $x_1_4 = ".cmd&&" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win32_ClickFix_OM_2147980969_0
 {
     meta:

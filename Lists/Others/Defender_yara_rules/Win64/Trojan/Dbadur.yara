@@ -19,3 +19,27 @@ rule Trojan_Win64_Dbadur_GCM_2147929128_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Dbadur_MK_2147984534_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Dbadur.MK!MTB"
+        threat_id = "2147984534"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Dbadur"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "20"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "'; netsh advfirewall firewall delete rule name='VLCManager' | Out-Null; netsh advfirewall firewall" wide //weight: 10
+        $x_5_2 = "\",SlayRun slaymark" wide //weight: 5
+        $x_3_3 = "r\\ShellCache" wide //weight: 3
+        $x_2_4 = "slay7za_" wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

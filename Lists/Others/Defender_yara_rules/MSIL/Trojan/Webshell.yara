@@ -609,3 +609,78 @@ rule Trojan_MSIL_Webshell_DAF_2147984405_0
         )
 }
 
+rule Trojan_MSIL_Webshell_DAD_2147984508_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Webshell.DAD!MTB"
+        threat_id = "2147984508"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Webshell"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {08 b7 7a 5c 56 19 34 e0 89 08 b0 3f 5f 7f 11 d5 0a 3a 03 20 00 01 03 00 00 01 04 00 00 12 08 07 06 15 12 10 01 12 08 04 00 00 12 0d 07 06 15 12 10 01 12 0d 04 00 00 12 11 04 00 00 12 15 04 00 00 12 19 07 06 15 12 10 01 12 19 04 08 00 12 08 04 08 00 12 0d 04 08 00 12 11 04 08 00 12 15 04 08 00 12 19 02 13 00 04 20 00 13 00 07 06 15 12 1d 01 13 00 04 28 00 13 00 02 06 02 02 06 1c 04 20 00 12 29 03 20 00 02 04 20 00 12 2d 05 20 01 01 12 14 04 20 01 01 1c 03 20 00 08 05 20 01 01 12 31 04 28 00 12 29 03 28 00 02 04 28 00 12}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Webshell_DAG_2147984529_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Webshell.DAG!MTB"
+        threat_id = "2147984529"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Webshell"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "106"
+        strings_accuracy = "Low"
+    strings:
+        $x_100_1 = {65 6e 64 5f 63 6c 61 73 73 5f 73 75 62 5f [0-4] 5f 5f 5f 63 74 72 6c 5f 5f 5f 63 6f 6e 73 74 5f [0-32] 65 6e 64 69 66}  //weight: 100, accuracy: Low
+        $x_100_2 = {65 6e 64 5f 73 75 62 5f 73 75 62 5f [0-4] 5f 5f 5f 63 74 72 6c 5f 5f 5f 63 6f 6e 73 74 5f [0-32] 65 6e 64 69 66}  //weight: 100, accuracy: Low
+        $x_5_3 = "end_class_shared_sub_new" ascii //weight: 5
+        $x_5_4 = "end_sub_shared_sub_new" ascii //weight: 5
+        $x_5_5 = "end_sub_class_asp_class_global_asax" ascii //weight: 5
+        $x_1_6 = {28 20 23 00 49 00 66 00 20 00}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_100_*) and 1 of ($x_5_*) and 1 of ($x_1_*))) or
+            ((1 of ($x_100_*) and 2 of ($x_5_*))) or
+            ((2 of ($x_100_*))) or
+            (all of ($x*))
+        )
+}
+
+rule Trojan_MSIL_Webshell_DAH_2147984543_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Webshell.DAH!MTB"
+        threat_id = "2147984543"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Webshell"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "3"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "end_sub_shared_sub_new" ascii //weight: 1
+        $x_1_2 = "_windows_winsxs_x86_netfx4_aspnet_webadmin_b03f5f7f11d50a3a_4" ascii //weight: 1
+        $x_1_3 = {28 20 23 00 49 00 66 00 20 00}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

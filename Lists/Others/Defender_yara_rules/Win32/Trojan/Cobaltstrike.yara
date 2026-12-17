@@ -216,6 +216,27 @@ rule Trojan_Win32_Cobaltstrike_DD_2147798234_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Cobaltstrike_DD_2147798234_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Cobaltstrike.DD!MTB"
+        threat_id = "2147798234"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Cobaltstrike"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {0c 22 db ff 69 25 db ff 69 25 db ff 69 25 db ff 69 25 db ff 04 23 db ff 69 25 db ff 69 25 db ff 69 25 db ff 69 25 db ff 69 25 db ff b2 25 db ff 69 25 db ff 69 25 db ff 69 25 db ff 69 25 db ff 2f 24 db ff 69 25 db ff c9 22 db ff}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win32_Cobaltstrike_DE_2147798235_0
 {
     meta:

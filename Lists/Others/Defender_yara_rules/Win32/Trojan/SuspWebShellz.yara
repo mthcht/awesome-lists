@@ -165,3 +165,322 @@ rule Trojan_Win32_SuspWebShellz_CCB_2147984139_1
         (all of ($x*))
 }
 
+rule Trojan_Win32_SuspWebShellz_BBA_2147984572_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/SuspWebShellz.BBA!MTB"
+        threat_id = "2147984572"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "SuspWebShellz"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "1"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "xp_cmdshell" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_SuspWebShellz_BBD_2147984573_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/SuspWebShellz.BBD!MTB"
+        threat_id = "2147984573"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "SuspWebShellz"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "foreach($" wide //weight: 1
+        $x_1_2 = "Password=$($" wide //weight: 1
+        $x_1_3 = ".SqlConnection($" wide //weight: 1
+        $x_1_4 = ");while($" wide //weight: 1
+        $x_1_5 = ".CreateCommand" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_SuspWebShellz_BBE_2147984574_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/SuspWebShellz.BBE!MTB"
+        threat_id = "2147984574"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "SuspWebShellz"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "3"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "& powershell" wide //weight: 1
+        $x_1_2 = "echo" wide //weight: 1
+        $x_1_3 = "where sqlcmd" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_SuspWebShellz_BBF_2147984575_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/SuspWebShellz.BBF!MTB"
+        threat_id = "2147984575"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "SuspWebShellz"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "2"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "[IO.File]::ReadAllText" wide //weight: 1
+        $x_1_2 = "FromBase64String($" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_SuspWebShellz_BBG_2147984576_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/SuspWebShellz.BBG!MTB"
+        threat_id = "2147984576"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "SuspWebShellz"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "11"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = {64 00 69 00 72 00 20 00 5c 00 5c 00 [0-6] 2e 00 [0-6] 2e 00 [0-6] 2e 00 [0-6] 5c 00}  //weight: 1, accuracy: Low
+        $x_10_2 = "\\ADMIN$\\" wide //weight: 10
+        $x_10_3 = "\\N$\\" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_10_*) and 1 of ($x_1_*))) or
+            ((2 of ($x_10_*))) or
+            (all of ($x*))
+        )
+}
+
+rule Trojan_Win32_SuspWebShellz_BBBF_2147984577_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/SuspWebShellz.BBBF!MTB"
+        threat_id = "2147984577"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "SuspWebShellz"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "3"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "cmd /c" wide //weight: 1
+        $x_1_2 = "req query" wide //weight: 1
+        $x_1_3 = "\\ExchangeServer" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_SuspWebShellz_CCA_2147984578_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/SuspWebShellz.CCA!MTB"
+        threat_id = "2147984578"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "SuspWebShellz"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "2"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "echo|set" wide //weight: 1
+        $x_1_2 = ".aspx.b64" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_SuspWebShellz_CCD_2147984579_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/SuspWebShellz.CCD!MTB"
+        threat_id = "2147984579"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "SuspWebShellz"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "1"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "[Convert]::ToBase64String([IO.File]::ReadAllBytes" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_SuspWebShellz_CCE_2147984580_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/SuspWebShellz.CCE!MTB"
+        threat_id = "2147984580"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "SuspWebShellz"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "1"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "DllImport(\"advapi32.dll" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_SuspWebShellz_CCH_2147984581_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/SuspWebShellz.CCH!MTB"
+        threat_id = "2147984581"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "SuspWebShellz"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "2"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "& rundll32" wide //weight: 1
+        $x_1_2 = "ping -n" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_SuspWebShellz_CCI_2147984582_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/SuspWebShellz.CCI!MTB"
+        threat_id = "2147984582"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "SuspWebShellz"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "2"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "& powershell" wide //weight: 1
+        $x_1_2 = "ping -n" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_SuspWebShellz_CCJ_2147984583_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/SuspWebShellz.CCJ!MTB"
+        threat_id = "2147984583"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "SuspWebShellz"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "3"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "[IO.File]::WriteAllBytes(" wide //weight: 1
+        $x_1_2 = "Convert]::FromBase64String(" wide //weight: 1
+        $x_1_3 = "); powershell" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_SuspWebShellz_CCL_2147984584_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/SuspWebShellz.CCL!MTB"
+        threat_id = "2147984584"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "SuspWebShellz"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "4"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "schtasks" wide //weight: 1
+        $x_1_2 = "/create" wide //weight: 1
+        $x_1_3 = "cmd.exe /c" wide //weight: 1
+        $x_1_4 = "/ru SYSTEM" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_SuspWebShellz_CCM_2147984585_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/SuspWebShellz.CCM!MTB"
+        threat_id = "2147984585"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "SuspWebShellz"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "3"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "Authentication Kerberos" wide //weight: 1
+        $x_1_2 = ":FromBase64String" wide //weight: 1
+        $x_1_3 = ":Unicode.GetString(" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

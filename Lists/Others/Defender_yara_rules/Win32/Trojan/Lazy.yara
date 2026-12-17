@@ -3375,6 +3375,32 @@ rule Trojan_Win32_Lazy_2147976554_1
         )
 }
 
+rule Trojan_Win32_Lazy_2147976554_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Lazy!atmn"
+        threat_id = "2147976554"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Lazy"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "14"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "XiseOs/HKDF-Salt/v1" ascii //weight: 3
+        $x_3_2 = "XISE_INJECT" ascii //weight: 3
+        $x_2_3 = "XISE_UAC" ascii //weight: 2
+        $x_2_4 = "XISE_CHECK_VIRTUAL_ENVIRONMENT" ascii //weight: 2
+        $x_2_5 = "C:\\ProgramData\\Xise" wide //weight: 2
+        $x_2_6 = "\"C:\\Windows\\System32\\schtasks.exe\" /Create /F /SC ONLOGON /TN " wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win32_Lazy_HAU_2147978220_0
 {
     meta:

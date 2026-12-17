@@ -218,3 +218,28 @@ rule Trojan_Win32_BypassUAC_AA_2147978719_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_BypassUAC_2147984551_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/BypassUAC!atmn"
+        threat_id = "2147984551"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "BypassUAC"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "schtasks /Create /TN SideLoadWatch /SC MINUTE /MO 5 /RU SYSTEM /RL HIGHEST" wide //weight: 3
+        $x_3_2 = "defender exclusions set (registry)" ascii //weight: 3
+        $x_1_3 = "SOFTWARE\\Microsoft\\Windows Defender\\Exclusions\\Processes" wide //weight: 1
+        $x_1_4 = "/api/rig/enroll" wide //weight: 1
+        $x_1_5 = "/api/rig/heartbeat" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

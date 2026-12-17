@@ -62,3 +62,28 @@ rule Trojan_Win32_SDBot_PABM_2147893852_0
         (1 of ($x*))
 }
 
+rule Trojan_Win32_SDBot_2147984552_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/SDBot!atmn"
+        threat_id = "2147984552"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "SDBot"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "mIRC v7.46 SDshock" ascii //weight: 3
+        $x_3_2 = "spy has been created on %s:%d, in channel %s." ascii //weight: 3
+        $x_2_3 = "just sending %d udp packets to: %s. packet size: %d, delay: %d[ms]." ascii //weight: 2
+        $x_2_4 = "downloaded %.1f kb to %s @ %.1f kb/sec. updating..." ascii //weight: 2
+        $x_2_5 = "win64cfg.exe" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

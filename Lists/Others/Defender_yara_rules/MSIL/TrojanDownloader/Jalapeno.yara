@@ -121,3 +121,26 @@ rule TrojanDownloader_MSIL_Jalapeno_JLK_2147948437_0
         (all of ($x*))
 }
 
+rule TrojanDownloader_MSIL_Jalapeno_MK_2147984535_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "TrojanDownloader:MSIL/Jalapeno.MK!MTB"
+        threat_id = "2147984535"
+        type = "TrojanDownloader"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Jalapeno"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_30_1 = {17 13 0f dd 43 01 00 00 1f 10 8d 17 00 00 01 13 04 06 16 11 04 16 1f 10}  //weight: 30, accuracy: High
+        $x_3_2 = "ZeroForge\\zlog.txt" wide //weight: 3
+        $x_2_3 = "run url=" wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
