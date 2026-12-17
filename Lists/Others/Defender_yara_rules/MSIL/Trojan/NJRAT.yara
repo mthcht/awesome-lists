@@ -45,3 +45,27 @@ rule Trojan_MSIL_NJRAT_NV_2147983573_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_NJRAT_MV_2147984496_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/NJRAT.MV!MTB"
+        threat_id = "2147984496"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "NJRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "14"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = "NJRAT.NJRAT" ascii //weight: 5
+        $x_2_2 = "KeyloggerToolStripMenuItem" ascii //weight: 2
+        $x_5_3 = "njRAT v0." ascii //weight: 5
+        $x_2_4 = "clsListviewSorter" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

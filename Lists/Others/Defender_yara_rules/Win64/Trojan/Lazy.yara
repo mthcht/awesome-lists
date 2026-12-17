@@ -6496,6 +6496,28 @@ rule Trojan_Win64_Lazy_LR_2147964502_10
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {c7 85 c8 00 00 00 31 3f 28 34 41 8b cd c7 85 cc 00 00 00 3f 36 69 68 c7 85 d0 00 00 00 74 3e 36 36 44 88 ad d4 00 00 00 c7 85 d8 00 00 00 2d 33 34 32 c7 85 dc 00 00 00 2e 2e 2a 74 c7 85 e0 00 00 00 3e 36 36 00 0f 1f 44 00 00}  //weight: 20, accuracy: High
+        $x_10_2 = {48 63 c1 ff c1 80 b4 05 c8 00 00 00 5a 44 38 ac 05 c9 00 00 00 75 e9 41 8b cd}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Lazy_LR_2147964502_11
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Lazy.LR!MTB"
+        threat_id = "2147964502"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Lazy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
         strings_accuracy = "Low"
     strings:
         $x_20_1 = {80 74 0d b7 a4 48 ff c1 48 3b ce 7c ?? 48 8d 4d b7 ff d0 48 8b d8 48 85 c0}  //weight: 20, accuracy: Low
@@ -6505,7 +6527,7 @@ rule Trojan_Win64_Lazy_LR_2147964502_10
         (all of ($x*))
 }
 
-rule Trojan_Win64_Lazy_LR_2147964502_11
+rule Trojan_Win64_Lazy_LR_2147964502_12
 {
     meta:
         author = "defender2yara"
@@ -6527,7 +6549,7 @@ rule Trojan_Win64_Lazy_LR_2147964502_11
         (all of ($x*))
 }
 
-rule Trojan_Win64_Lazy_LR_2147964502_12
+rule Trojan_Win64_Lazy_LR_2147964502_13
 {
     meta:
         author = "defender2yara"
@@ -6553,7 +6575,7 @@ rule Trojan_Win64_Lazy_LR_2147964502_12
         (all of ($x*))
 }
 
-rule Trojan_Win64_Lazy_LR_2147964502_13
+rule Trojan_Win64_Lazy_LR_2147964502_14
 {
     meta:
         author = "defender2yara"
@@ -6570,6 +6592,31 @@ rule Trojan_Win64_Lazy_LR_2147964502_13
     strings:
         $x_20_1 = {4c 89 c0 4d 8b 88 10 01 00 00 4d 85 c9 74 ?? 44 0f b7 40 02 4c 8d 52 01 4c 89 01 4c 89 51 08 48 85 d2 ba 18 01 00 00 41 b8 78 01 00 00 4c 0f 44 c2 4c 89 49 10 ba 08 00 00 00 48 89 c1}  //weight: 20, accuracy: Low
         $x_10_2 = {53 48 81 ec 88 05 00 00 0f 29 b4 24 70 05 00 00 48 8b 01 48 89 44 24 58 48 8b 41 10 48 89 44 24 50 48 8b 41 30 48 89 44 24 68 48 89 4c 24 48 48 8b 41 20 48 89 44 24 60}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Lazy_LR_2147964502_15
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Lazy.LR!MTB"
+        threat_id = "2147964502"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Lazy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "15"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "Failed to start driver. Error:" ascii //weight: 1
+        $x_2_2 = "Driver started successfully." ascii //weight: 2
+        $x_3_3 = "Driver failed to start. Current state:" ascii //weight: 3
+        $x_4_4 = "[OK] WM_SETTINGCHANGE" ascii //weight: 4
+        $x_5_5 = "T3ZlclN5c3RlbURydl9WOA==" ascii //weight: 5
     condition:
         (filesize < 20MB) and
         (all of ($x*))

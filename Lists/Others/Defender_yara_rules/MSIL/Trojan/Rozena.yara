@@ -3402,3 +3402,29 @@ rule Trojan_MSIL_Rozena_LV_2147983711_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Rozena_AJ_2147984499_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Rozena.AJ!MTB"
+        threat_id = "2147984499"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Rozena"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_14_1 = {0a 7e 06 00 00 0a 06 8e 69 20 00 30 00 00 1f 40 28 ?? 00 00 06 0b 06 16 07 06 8e 69 28 ?? 00 00 0a 7e 06 00 00 0a 16 07 7e 06 00 00 0a 16 7e 06 00 00 0a 28 ?? 00 00 06 0c 08 15 28 ?? 00 00 06 26 2a}  //weight: 14, accuracy: Low
+        $x_6_2 = {68 00 74 00 74 00 70 00 3a 00 2f 00 2f 00 31 00 37 00 30 00 2e 00 32 00 33 00 31 00 2e 00 32 00 [0-8] 36 00 3a 00 34 00 34 00 33 00 2f 00 64 00 6f 00 77 00 6e 00 6c 00 6f 00 61 00 64 00 2f 00 63 00 73 00 36 00 34 00 2e 00 62 00 69 00 6e 00}  //weight: 6, accuracy: Low
+        $x_6_3 = {68 74 74 70 3a 2f 2f 31 37 30 2e 32 33 31 2e 32 [0-8] 36 3a 34 34 33 2f 64 6f 77 6e 6c 6f 61 64 2f 63 73 36 34 2e 62 69 6e}  //weight: 6, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_14_*) and 1 of ($x_6_*))) or
+            (all of ($x*))
+        )
+}
+

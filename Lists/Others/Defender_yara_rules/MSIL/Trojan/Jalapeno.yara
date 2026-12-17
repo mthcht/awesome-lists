@@ -4528,3 +4528,25 @@ rule Trojan_MSIL_Jalapeno_D_2147984440_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Jalapeno_LR_2147984503_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Jalapeno.LR!MTB"
+        threat_id = "2147984503"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Jalapeno"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {11 07 11 08 06 09 11 08 58 91 11 05 11 08 11 04 5d 91 61 d2 9c 11 08 17 58 13 08 11 08 11 06 32 df 16 13 09 11 07 11 09 28 08 00 00 0a 13 0a 11 09 1a 58 13 09 11 0a 16 30 03 14 2b 0b 11 07 11 09 11 0a 28 1b 00 00 06 13 0b 11 09 11 0a 58 13 09 11 07 11 09 28 08 00 00 0a 13 0c 11 09 1a 58 13 09 11 0c 16 30 03 14 2b 0b 11 07 11 09 11 0c 28 1b 00 00 06 13 0d 28 09 00 00 0a 1e 2e 04 11 0d 2b 02 11 0b 13 0e 11 0e 2d 01 2a 11 0e 02 28 1d 00 00 06 72 01 00 00 70 28 23 00 00 06}  //weight: 20, accuracy: High
+        $x_10_2 = {58 28 2c 00 00 0a 13 05 08 2d 10 02 06 1f 18 58 1f 1c 58 28 2c 00 00 0a 6e 2b 0d 02 06 1f 18 58 1f 18 58 28 2d 00 00 0a 13 06 08 2d 09 06 1f 18 58 1f 60 58 2b 07 06 1f 18 58 1f 70 58 13 07 02 11 07 1f 28 58 28 08 00 00 0a 13 08 02 11 07 1f 2c 58 28 08 00 00 0a 13 09 05 03 28 2e 00 00 0a 72 17 01 00 70 04 72 17 01 00 70 28 12 00 00 0a 13 0b 12 0c fe 15 08 00 00 02 12 0c d0 08 00 00 02 28 23 00 00 0a 28 24 00 00 0a 7d 12 00 00 04 12 0c 17 7d 1d 00 00 04 04 11 0b 7e 20 00 00 0a 7e 20 00 00 0a 16 20 0c 00 00 08 7e 20 00 00 0a 7e 20 00 00 0a 12 0c 12 0a 28 01 00 00 06 2d 0b 72 23 00 00 70 73 10 00 00 0a 7a 16 13 0d}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

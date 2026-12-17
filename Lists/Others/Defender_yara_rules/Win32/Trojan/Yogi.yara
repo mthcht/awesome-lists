@@ -185,3 +185,28 @@ rule Trojan_Win32_Yogi_PM_2147983900_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Yogi_LR_2147984504_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Yogi.LR!MTB"
+        threat_id = "2147984504"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Yogi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "28"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {41 56 48 81 ec 28 08 00 00 48 8b d9 48 85 c9 0f 84 ?? ?? ?? ?? 66 83 39 00 0f 84 ?? ?? ?? ?? e8 aa fd ff ff 48 85 c0 0f 84 ?? ?? ?? ?? ba 7b 59 cf 9f 48 8b c8}  //weight: 20, accuracy: Low
+        $x_10_2 = {41 8d 50 01 81 fa 00 04 00 00 73 ?? 41 8b c0 44 8b c2 48 8d 0c 00 0f b7 04 19 66 89 44 0c 20 66 44 39 3c 53}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_20_*) and 1 of ($x_10_*))) or
+            (all of ($x*))
+        )
+}
+

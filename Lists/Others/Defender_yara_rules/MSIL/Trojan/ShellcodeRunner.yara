@@ -607,3 +607,26 @@ rule Trojan_MSIL_ShellcodeRunner_KK_2147982303_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_ShellcodeRunner_BV_2147984493_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/ShellcodeRunner.BV!MTB"
+        threat_id = "2147984493"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "ShellcodeRunner"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = "[payload.bin|-]" ascii //weight: 5
+        $x_2_2 = "STARTUPINFO" ascii //weight: 2
+        $x_2_3 = "RunPeHollow64" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

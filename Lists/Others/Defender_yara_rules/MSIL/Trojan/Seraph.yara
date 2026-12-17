@@ -3819,10 +3819,11 @@ rule Trojan_MSIL_Seraph_SPDF_2147898284_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
-        threshold = "4"
+        threshold = "5"
         strings_accuracy = "High"
     strings:
         $x_4_1 = {06 08 91 0d 06 08 06 07 08 59 17 59 91 9c 06 07 08 59 17 59 09 9c 08 17 58 0c 08 07 18 5b 32 e0}  //weight: 4, accuracy: High
+        $x_1_2 = {68 00 74 00 74 00 70 00 73 00 3a 00 2f 00 2f 00 72 00 65 00 6d 00 69 00 73 00 61 00 74 00 2e 00 63 00 6f 00 6d 00 2e 00 75 00 79 00 2f 00 6e 00 6f 00 6e 00 2f 00 4d 00 62 00 76 00 6c 00 66 00 66 00 2e 00 64 00 61 00 74}  //weight: 1, accuracy: High
     condition:
         (filesize < 20MB) and
         (all of ($x*))
@@ -4362,10 +4363,11 @@ rule Trojan_MSIL_Seraph_SSSP_2147900209_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
-        threshold = "4"
+        threshold = "5"
         strings_accuracy = "Low"
     strings:
         $x_4_1 = {2b 1e 11 0d 6f ?? ?? ?? 0a 13 25 11 0c 11 25 11 15 59 61 13 0c 11 15 11 0c 19 58 1e 63 59 13 15 11 0d 6f ?? ?? ?? 06 2d d9 de 0c}  //weight: 4, accuracy: Low
+        $x_1_2 = "RFEQRB26X3PDEDFWVBNNz7Z5LqvJaYhBqzMPIQb93YplgNHPM4189lIZcVRUKIkvpDx6XyTyImBe2JWqGmPJYOGZruKd4cPHwDCng3w" ascii //weight: 1
     condition:
         (filesize < 20MB) and
         (all of ($x*))

@@ -2648,6 +2648,29 @@ rule Trojan_Win64_Tedy_AH_2147939502_3
         (all of ($x*))
 }
 
+rule Trojan_Win64_Tedy_AJ_2147939503_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Tedy.AJ!MTB"
+        threat_id = "2147939503"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_12_1 = {8b c2 ff c2 83 e0 0f 42 8a 84 20 ?? ?? ?? ?? 30 01 48 ff c1 3b d7 72}  //weight: 12, accuracy: Low
+        $x_3_2 = "{%08X-%04X-%04X-%02X%02X-%02X%02X%02X%02X%02X%02X}" ascii //weight: 3
+        $x_5_3 = "%swup_%d.hta" ascii //weight: 5
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Tedy_WIV_2147939599_0
 {
     meta:
@@ -6317,6 +6340,30 @@ rule Trojan_Win64_Tedy_LR_2147964862_8
 }
 
 rule Trojan_Win64_Tedy_LR_2147964862_9
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Tedy.LR!MTB"
+        threat_id = "2147964862"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "while(c--)if(k[c])p=p.replace(new RegExp('\\\\b'+e(c)+'\\\\b','g'),k[c])" ascii //weight: 1
+        $x_2_2 = "return p}('m(d(p,a,c,k,e,r){e=d(c){f c.n(a)}" ascii //weight: 2
+        $x_3_3 = "<p>The requested URL {} was not found on this server.</p>" ascii //weight: 3
+        $x_4_4 = "'':e(parseInt(c/a)))+((c=c%a)>35" ascii //weight: 4
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Tedy_LR_2147964862_10
 {
     meta:
         author = "defender2yara"

@@ -10,6 +10,32 @@ rule HackTool_Win64_Tedy_LR_2147978727_0
         severity = "High"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {03 c3 59 3b f7 76 ?? 3b c3 76 ?? 4e 8a 0e 48 3a 08 75 ?? 3b f7}  //weight: 20, accuracy: Low
+        $x_1_2 = "Location of input XML file" ascii //weight: 1
+        $x_2_3 = "Rendezvous location" ascii //weight: 2
+        $x_3_4 = "Stop execution after parameter validation" ascii //weight: 3
+        $x_4_5 = "Where to write output parameters file" ascii //weight: 4
+        $x_5_6 = "Where to write log file" ascii //weight: 5
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule HackTool_Win64_Tedy_LR_2147978727_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "HackTool:Win64/Tedy.LR!MTB"
+        threat_id = "2147978727"
+        type = "HackTool"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Tedy"
+        severity = "High"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "55"
         strings_accuracy = "High"
     strings:

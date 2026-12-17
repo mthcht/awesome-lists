@@ -5207,3 +5207,58 @@ rule Trojan_MSIL_Bladabindi_LV_2147983712_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Bladabindi_LV_2147983712_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Bladabindi.LV!MTB"
+        threat_id = "2147983712"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Bladabindi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "23"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = "XClient" ascii //weight: 5
+        $x_2_2 = "Spread" ascii //weight: 2
+        $x_2_3 = "AlgorithmAES" ascii //weight: 2
+        $x_2_4 = "ActivatePong" ascii //weight: 2
+        $x_2_5 = "ClientSocket" ascii //weight: 2
+        $x_2_6 = "capCreateCaptureWindowA" ascii //weight: 2
+        $x_2_7 = "capGetDriverDescriptionA" ascii //weight: 2
+        $x_2_8 = "GetLastInputInfo" ascii //weight: 2
+        $x_2_9 = "<PrivateImplementationDetails>{" ascii //weight: 2
+        $x_1_10 = "Antivirus" ascii //weight: 1
+        $x_1_11 = "Debugger" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Bladabindi_RV_2147984495_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Bladabindi.RV!MTB"
+        threat_id = "2147984495"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Bladabindi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "11"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {00 11 08 17 58 13 08 11 09 ?? ?? 64 11 09 61 20 ?? ?? 00 00 5f 13 1f 11 05 11 1f 11 08 9e 11 06 11 1f 17 9c 11 09 1e 64}  //weight: 5, accuracy: Low
+        $x_2_2 = "capGetDriverDescriptionA" ascii //weight: 2
+        $x_2_3 = "avicap32.dll" ascii //weight: 2
+        $x_2_4 = "capCreateCaptureWindowA" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

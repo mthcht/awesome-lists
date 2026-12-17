@@ -1199,3 +1199,25 @@ rule Trojan_Win32_Midie_LR_2147976092_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Midie_LR_2147976092_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Midie.LR!MTB"
+        threat_id = "2147976092"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Midie"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {48 8d 40 40 49 3b c8 72 ?? 48 3b cf 73 ?? 48 8d 04 11 48 2b f9 80 30 5a 48 8d 40 01 48 83 ef 01}  //weight: 10, accuracy: Low
+        $x_20_2 = {49 8b ce 48 2b cf 48 3b f1 77 ?? 48 8d 04 37 48 89 44 24 78 48 8d 44 24 68 49 83 fe 0f 48 0f 47 44 24 68 48 03 f8 4c 8b c6 48 8d 95 d0 03 00 00 48 8b cf}  //weight: 20, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

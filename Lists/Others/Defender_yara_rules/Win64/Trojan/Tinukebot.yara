@@ -77,3 +77,28 @@ rule Trojan_Win64_Tinukebot_LR_2147966549_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Tinukebot_LR_2147966549_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Tinukebot.LR!MTB"
+        threat_id = "2147966549"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Tinukebot"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "15"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "no profiles.ini -> fresh profile launch" ascii //weight: 1
+        $x_2_2 = "chromium: session launch handed over to the victim's browser (attempt %d) - freeing the profile again" ascii //weight: 2
+        $x_3_3 = "Componenti di sistema importanti potrebbero essere cancellati." ascii //weight: 3
+        $x_4_4 = "Installazione dei pacchetti di aggiornamento di Windows" ascii //weight: 4
+        $x_5_5 = "Belangrijke systeemonderdelen kunnen worden gewist." ascii //weight: 5
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

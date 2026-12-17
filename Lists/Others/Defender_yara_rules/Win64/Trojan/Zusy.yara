@@ -5349,6 +5349,29 @@ rule Trojan_Win64_Zusy_LR_2147976672_3
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "25"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {75 2b 49 8d 85 cc fe ff ff 83 fa 08 89 8d dc fe ff ff 0f 43 c3 33 d2 66 89 14 48 8b 95 e0 fe ff ff 8b 8d dc fe ff ff 8b 9d cc fe ff ff 8b c2 2b c1 83 f8 0b 72 32 83 fa 08 8d b5 cc fe ff ff 6a 16 0f 43 f3}  //weight: 20, accuracy: High
+        $x_2_2 = "[Init] System Lang: %u, Free Space: %llu MB" ascii //weight: 2
+        $x_3_3 = "GoogleUpdate_Cache.tmp" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Zusy_LR_2147976672_4
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Zusy.LR!MTB"
+        threat_id = "2147976672"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Zusy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "30"
         strings_accuracy = "High"
     strings:
@@ -5359,7 +5382,7 @@ rule Trojan_Win64_Zusy_LR_2147976672_3
         (all of ($x*))
 }
 
-rule Trojan_Win64_Zusy_LR_2147976672_4
+rule Trojan_Win64_Zusy_LR_2147976672_5
 {
     meta:
         author = "defender2yara"
@@ -5386,7 +5409,7 @@ rule Trojan_Win64_Zusy_LR_2147976672_4
         (all of ($x*))
 }
 
-rule Trojan_Win64_Zusy_LR_2147976672_5
+rule Trojan_Win64_Zusy_LR_2147976672_6
 {
     meta:
         author = "defender2yara"
@@ -5408,6 +5431,34 @@ rule Trojan_Win64_Zusy_LR_2147976672_5
         $x_5_5 = "Downloads.txtDownloads History" ascii //weight: 5
         $x_6_6 = "LEFT JOIN urls u ON duc.chain_index = 0 AND u.id = duc.url_id" ascii //weight: 6
         $x_7_7 = "ORDER BY d.start_time DESC" ascii //weight: 7
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Zusy_LR_2147976672_7
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Zusy.LR!MTB"
+        threat_id = "2147976672"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Zusy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "36"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "[trace] exception 0x%08lX at %p in %ls (+0x%zX)" ascii //weight: 1
+        $x_2_2 = "[hold] target called ExitProcess(%u) -- intercepted, process stays alive" ascii //weight: 2
+        $x_3_3 = "[hold] pid = %lu : open Task Manager and you should see ONLY this loader process," ascii //weight: 3
+        $x_4_4 = "[hold]        no <target>.exe process exists, because it is just a mapped image." ascii //weight: 4
+        $x_5_5 = "[4/10] copying headers and sections ..." ascii //weight: 5
+        $x_6_6 = "[1/10] using in-memory image for \"%ls\" (%zu bytes)" ascii //weight: 6
+        $x_7_7 = "[10/10] calling TLS callbacks (DLL_PROCESS_ATTACH) ..." ascii //weight: 7
+        $x_8_8 = "[dokan] silent elevate: Run -> %ls  %ls (hr=0x%08lX)" ascii //weight: 8
     condition:
         (filesize < 20MB) and
         (all of ($x*))
@@ -5647,6 +5698,29 @@ rule Trojan_Win64_Zusy_AZ_2147983128_0
         $x_10_1 = {89 c1 80 f1 ?? 40 00 e9 30 0c 07 48 ff c0 48 39 c3 75}  //weight: 10, accuracy: Low
         $x_6_2 = {49 89 c2 43 0f b6 34 08 49 ff c1 48 31 f0 49 0f af c3 49 83 f9}  //weight: 6, accuracy: High
         $x_4_3 = {8a 14 01 30 54 01 ?? 48 ff c0 48 83 f8}  //weight: 4, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Zusy_AJ_2147984500_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Zusy.AJ!MTB"
+        threat_id = "2147984500"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Zusy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {41 89 c4 48 83 c1 01 41 c1 e4 ?? 44 01 e0 01 d0 0f b6 11 84 d2 75 ?? 35 ?? ?? ?? ?? 41 39 c2 74 ?? 49 83 c0 ?? 4d 39 d8 75 be}  //weight: 10, accuracy: Low
+        $x_6_2 = {0f b7 c2 49 83 c0 ?? 0f b6 d2 44 8d 48 bf 83 c0 20 41 83 f9 ?? 0f 43 c2 89 ca c1 e2 ?? 01 d1 41 0f b7 10 01 c1 66 85 d2}  //weight: 6, accuracy: Low
+        $x_4_3 = {44 0f b6 0c 0e 41 83 f1 ?? 44 88 0c 0a 48 83 c1 ?? 48 39 cb 75}  //weight: 4, accuracy: Low
     condition:
         (filesize < 20MB) and
         (all of ($x*))
