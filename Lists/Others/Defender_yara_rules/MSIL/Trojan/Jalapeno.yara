@@ -4506,3 +4506,25 @@ rule Trojan_MSIL_Jalapeno_MDD_2147984259_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Jalapeno_D_2147984440_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Jalapeno.D!MTB"
+        threat_id = "2147984440"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Jalapeno"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {28 25 00 00 0a 11 0a 11 2d 6f 26 00 00 0a 2b 16 12 2f 28 23 00 00 0a 6d 28 29 00 00 0a 11 0a 11 2d 6f 26 00 00 0a}  //weight: 20, accuracy: High
+        $x_10_2 = {11 0a 8e 69 31 06 11 0a 8e 69 13 0b 02 16 11 0a 16 11 0b 28 22 00 00 0a 16}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

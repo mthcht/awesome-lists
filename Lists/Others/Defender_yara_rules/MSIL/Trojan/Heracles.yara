@@ -12361,3 +12361,48 @@ rule Trojan_MSIL_Heracles_MDD_2147984112_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Heracles_L_2147984441_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Heracles.L!MTB"
+        threat_id = "2147984441"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Heracles"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {fe 16 1f 00 00 01 6f 22 00 00 0a 72 ?? ?? ?? ?? 28 26 00 00 0a 28 27 00 00 0a 25 02 28 28 00 00 0a 03}  //weight: 20, accuracy: Low
+        $x_10_2 = {03 80 06 00 00 04 05 ?? ?? ?? ?? 04 04 80 07 00 00 04 7e 17 00 00 04 25}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Heracles_M_2147984442_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Heracles.M!MTB"
+        threat_id = "2147984442"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Heracles"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {8d 17 00 00 01 25 16 72 ?? ?? ?? ?? a2 25 17 72 ?? ?? ?? ?? a2 25 18 05 a2 28 27 00 00 06 28 24 00 00 06}  //weight: 10, accuracy: Low
+        $x_1_2 = "ReverseProxyR" ascii //weight: 1
+        $x_1_3 = "ConnectReverseProxy" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

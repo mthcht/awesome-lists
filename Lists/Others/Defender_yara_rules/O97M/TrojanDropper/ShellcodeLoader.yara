@@ -51,3 +51,31 @@ rule TrojanDropper_O97M_ShellcodeLoader_RHA_2147983803_0
         (all of ($x*))
 }
 
+rule TrojanDropper_O97M_ShellcodeLoader_RHB_2147984470_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "TrojanDropper:O97M/ShellcodeLoader.RHB!MTB"
+        threat_id = "2147984470"
+        type = "TrojanDropper"
+        platform = "O97M: Office 97, 2000, XP, 2003, 2007, and 2010 macros - those that affect Word, Excel, and PowerPoint"
+        family = "ShellcodeLoader"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_MACROHSTR_EXT"
+        threshold = "90"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = "champFusion" ascii //weight: 20
+        $x_10_2 = "CreateObject(" ascii //weight: 10
+        $x_10_3 = "pvGetFil" ascii //weight: 10
+        $x_10_4 = "adodb.stream" ascii //weight: 10
+        $x_10_5 = "/easydore/document/champsFusion" ascii //weight: 10
+        $x_10_6 = "ipadr" ascii //weight: 10
+        $x_10_7 = "/easydore/document/fileupload" ascii //weight: 10
+        $x_10_8 = "PostFile(" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

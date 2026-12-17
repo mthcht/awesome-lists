@@ -6449,3 +6449,54 @@ rule Trojan_Win64_Vidar_AJ_2147983890_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Vidar_YBT_2147984448_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Vidar.YBT!MTB"
+        threat_id = "2147984448"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Vidar"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {46 88 1c 12 48 ff c0 48 3d ?? ?? ?? ?? 7d 1d 4d 8b 14 c1 46 0f b6 1c 00 66 0f 1f 44 00 00 49 81 fa}  //weight: 10, accuracy: Low
+        $x_10_2 = {69 c9 6d 4e c6 41 81 c1 39 30 00 00 44 0f b6 84 04 ?? ?? ?? ?? 41 89 c9 41 c1 e9 ?? 45 29 c8 44 88 04 02 48 ff c0}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Vidar_SQ_2147984456_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Vidar.SQ!MTB"
+        threat_id = "2147984456"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Vidar"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "main.runOnce" ascii //weight: 1
+        $x_1_2 = "main.handleAttack" ascii //weight: 1
+        $x_1_3 = "main.optInt" ascii //weight: 1
+        $x_1_4 = "main.dispatch" ascii //weight: 1
+        $x_1_5 = "main.startUDPFlood" ascii //weight: 1
+        $x_1_6 = "main.startTCPFlood" ascii //weight: 1
+        $x_1_7 = "main.startHTTPFlood" ascii //weight: 1
+        $x_1_8 = "Go build ID: \"" ascii //weight: 1
+        $x_1_9 = {48 8d 0d fa 00 00 00 48 89 08 48 8b 4c 24 20 48 89 48 08 48 8b 54 24 28 48 89 50 10}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

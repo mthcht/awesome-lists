@@ -88,3 +88,24 @@ rule Ransom_MSIL_Chaos_MX_2147964440_0
         (all of ($x*))
 }
 
+rule Ransom_MSIL_Chaos_AC_2147984443_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Ransom:MSIL/Chaos.AC!MTB"
+        threat_id = "2147984443"
+        type = "Ransom"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Chaos"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "1"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = {13 05 16 13 04 2b 3e 08 73 ?? 00 00 06 0c 11 05 11 04 9a 0d 08 06 7d ?? 00 00 04 08 09 7d ?? 00 00 04 07 28 ?? 00 00 0a 08 25 fe ?? ?? 00 00 06 73 ?? 00 00 0a 6f ?? 00 00 0a 6f ?? 00 00 0a 11 04 17 d6 13 04 11 04 11 05 8e b7}  //weight: 1, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

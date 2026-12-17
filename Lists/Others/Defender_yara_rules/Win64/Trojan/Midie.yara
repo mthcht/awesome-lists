@@ -1650,3 +1650,25 @@ rule Trojan_Win64_Midie_E_2147983623_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Midie_F_2147984458_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Midie.F!MTB"
+        threat_id = "2147984458"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Midie"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {48 b8 00 ff 00 ff 00 ff 00 ff 48 89 45 e8 4c 89 6d f0 49 8b 5d 00 48 33 d8 48 89 5d e0 4d 89 7d 00 41 8b cf bf 03 00 00 00 4c 8d 25}  //weight: 20, accuracy: High
+        $x_10_2 = {4c 8d 45 48 48 8d 55 58 48 8b 0d ?? ?? ?? ?? 41 ff d1 90 48 8d 45 38 4c 89 6d e8 48 89 45 f0 48 89 5d e0 4c 89 38 41 8b cf 48 8d 1d}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

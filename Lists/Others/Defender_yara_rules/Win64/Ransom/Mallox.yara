@@ -211,3 +211,27 @@ rule Ransom_Win64_Mallox_AXD_2147969733_0
         (all of ($x*))
 }
 
+rule Ransom_Win64_Mallox_AMTB_2147984471_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Ransom:Win64/Mallox!AMTB"
+        threat_id = "2147984471"
+        type = "Ransom"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Mallox"
+        severity = "Critical"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "rox.txt" ascii //weight: 1
+        $x_1_2 = "http://193.143.1.163/" ascii //weight: 1
+        $x_1_3 = "Error init target key" ascii //weight: 1
+        $x_1_4 = ".lock" ascii //weight: 1
+        $x_1_5 = "Error init session key" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

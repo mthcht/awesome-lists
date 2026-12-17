@@ -144,3 +144,27 @@ rule Trojan_Win32_HijackSQLServer_F_2147910271_0
         )
 }
 
+rule Trojan_Win32_HijackSQLServer_A_2147984488_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/HijackSQLServer.A!wcontain"
+        threat_id = "2147984488"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "HijackSQLServer"
+        severity = "Critical"
+        info = "wcontain: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {63 00 6d 00 64 00 2e 00 65 00 78 00 65 00 [0-32] 2f 00 63 00}  //weight: 20, accuracy: Low
+        $x_20_2 = "powershell.exe" wide //weight: 20
+        $x_20_3 = "certutil.exe" wide //weight: 20
+        $x_20_4 = "curl.exe" wide //weight: 20
+    condition:
+        (filesize < 20MB) and
+        (1 of ($x*))
+}
+

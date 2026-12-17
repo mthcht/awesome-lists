@@ -174,3 +174,25 @@ rule Trojan_Win64_Grandoreiro_2147844892_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Grandoreiro_GX_2147984472_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Grandoreiro.GX!MTB"
+        threat_id = "2147984472"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Grandoreiro"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {50 6a ff 6a 00 e8 ?? ?? ?? ?? 8b d8 85 db 74 0c e8 ?? ?? ?? ?? 3d b7 00 00 00 75 40 33 c0 55 68 ?? ?? ?? ?? 64 ff 30 64 89 20 b8 03 00 00 00}  //weight: 10, accuracy: Low
+        $x_10_2 = {55 8b ec 83 c4 e4 53 33 c0 89 45 e4 b8 ?? ?? ?? ?? e8 ?? ?? ?? ?? 33 c0 55 68 ?? ?? ?? ?? 64 ff 30 64 89 20 e8 ?? ?? ?? ?? dd 5d e8 9b ff 75 ec ff 75 e8 8d 55 e4}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

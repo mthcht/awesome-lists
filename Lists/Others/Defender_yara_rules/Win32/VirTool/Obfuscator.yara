@@ -3604,33 +3604,6 @@ rule VirTool_Win32_Obfuscator_IK_2147632413_1
         (1 of ($x*))
 }
 
-rule VirTool_Win32_Obfuscator_IY_2147632459_0
-{
-    meta:
-        author = "defender2yara"
-        detection_name = "VirTool:Win32/Obfuscator.IY"
-        threat_id = "2147632459"
-        type = "VirTool"
-        platform = "Win32: Windows 32-bit platform"
-        family = "Obfuscator"
-        severity = "Critical"
-        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
-        threshold = "3"
-        strings_accuracy = "Low"
-    strings:
-        $x_2_1 = {66 83 39 6a 0f 85}  //weight: 2, accuracy: High
-        $x_1_2 = {31 44 24 04 58 05 00 b8}  //weight: 1, accuracy: Low
-        $x_1_3 = {81 e9 34 12 00 00}  //weight: 1, accuracy: High
-        $x_1_4 = {81 38 8b ff 8b ff}  //weight: 1, accuracy: High
-    condition:
-        (filesize < 20MB) and
-        (
-            ((3 of ($x_1_*))) or
-            ((1 of ($x_2_*) and 1 of ($x_1_*))) or
-            (all of ($x*))
-        )
-}
-
 rule VirTool_Win32_Obfuscator_IL_2147632836_0
 {
     meta:
