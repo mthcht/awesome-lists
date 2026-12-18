@@ -16549,27 +16549,6 @@ rule Trojan_Win64_CobaltStrike_GA_2147928374_0
         (all of ($x*))
 }
 
-rule Trojan_Win64_CobaltStrike_AMCS_2147928390_0
-{
-    meta:
-        author = "defender2yara"
-        detection_name = "Trojan:Win64/CobaltStrike.AMCS!MTB"
-        threat_id = "2147928390"
-        type = "Trojan"
-        platform = "Win64: Windows 64-bit platform"
-        family = "CobaltStrike"
-        severity = "Critical"
-        info = "MTB: Microsoft Threat Behavior"
-        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
-        threshold = "1"
-        strings_accuracy = "Low"
-    strings:
-        $x_1_1 = {49 89 c1 41 83 e1 ?? 47 8a 0c 08 44 30 0c 01 48 ff c0}  //weight: 1, accuracy: Low
-    condition:
-        (filesize < 20MB) and
-        (all of ($x*))
-}
-
 rule Trojan_Win64_CobaltStrike_LM_2147928930_0
 {
     meta:

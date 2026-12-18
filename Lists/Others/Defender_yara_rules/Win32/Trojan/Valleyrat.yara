@@ -105,3 +105,31 @@ rule Trojan_Win32_Valleyrat_ZB_2147977988_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Valleyrat_2147984685_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Valleyrat!atmn"
+        threat_id = "2147984685"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Valleyrat"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "32"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "C:\\Windows\\syswow64\\ENCRASHREP.dll" wide //weight: 10
+        $x_10_2 = ",Microsoft_VC80_CRT_manifest" wide //weight: 10
+        $x_10_3 = "C:\\Windows\\syswow64\\regsvr32.exe" wide //weight: 10
+        $x_2_4 = "dllhost.exe" wide //weight: 2
+        $x_2_5 = "rundll32.exe" wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (
+            ((3 of ($x_10_*) and 1 of ($x_2_*))) or
+            (all of ($x*))
+        )
+}
+

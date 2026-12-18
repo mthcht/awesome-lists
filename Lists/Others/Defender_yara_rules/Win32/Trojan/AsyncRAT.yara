@@ -687,6 +687,40 @@ rule Trojan_Win32_AsyncRAT_2147982334_2
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "72"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "cmd.exe" wide //weight: 10
+        $x_10_2 = "/c schtasks" wide //weight: 10
+        $x_10_3 = "/create" wide //weight: 10
+        $x_10_4 = "/sc onlogon" wide //weight: 10
+        $x_10_5 = "/rl highest" wide //weight: 10
+        $x_10_6 = {2f 00 74 00 72 00 20 00 27 00 [0-29] 5c 00 41 00 70 00 70 00 44 00 61 00 74 00 61 00 5c 00 52 00 6f 00 61 00 6d 00 69 00 6e 00 67 00 5c 00 [0-17] 2e 00 65 00 78 00 65 00 [0-1] 27 00}  //weight: 10, accuracy: Low
+        $x_10_7 = "exit" wide //weight: 10
+        $x_2_8 = {2f 00 74 00 6e 00 20 00 [0-1] 57 00 61 00 6e 00 6e 00 61 00 63 00 72 00 79 00}  //weight: 2, accuracy: Low
+        $x_2_9 = {2f 00 74 00 6e 00 20 00 [0-1] 63 00 76 00 62 00}  //weight: 2, accuracy: Low
+        $x_2_10 = {2f 00 74 00 6e 00 20 00 [0-1] 77 00 61 00 64 00 70 00 61 00 64 00}  //weight: 2, accuracy: Low
+        $x_2_11 = {2f 00 74 00 6e 00 20 00 [0-6] 65 00 55 00 70 00 64 00 61 00 74 00 65 00}  //weight: 2, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (
+            ((7 of ($x_10_*) and 1 of ($x_2_*))) or
+            (all of ($x*))
+        )
+}
+
+rule Trojan_Win32_AsyncRAT_2147982334_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/AsyncRAT!atmn"
+        threat_id = "2147982334"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "AsyncRAT"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
         threshold = "55"
         strings_accuracy = "Low"
     strings:
@@ -708,7 +742,7 @@ rule Trojan_Win32_AsyncRAT_2147982334_2
         )
 }
 
-rule Trojan_Win32_AsyncRAT_2147982334_3
+rule Trojan_Win32_AsyncRAT_2147982334_4
 {
     meta:
         author = "defender2yara"

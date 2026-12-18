@@ -196,10 +196,17 @@ rule Worm_Win32_IISNemes_GBD_2147984664_0
         $x_3_6 = "jiancai008.com" ascii //weight: 3
         $x_3_7 = "zhzy999.net" ascii //weight: 3
         $x_3_8 = "trustx.cc" ascii //weight: 3
+        $x_2_9 = "Global\\FileSyncSlot" ascii //weight: 2
+        $x_2_10 = "User-Agent: FileSync" ascii //weight: 2
     condition:
         (filesize < 20MB) and
         (
+            ((1 of ($x_3_*) and 2 of ($x_2_*) and 2 of ($x_1_*))) or
+            ((2 of ($x_3_*) and 1 of ($x_2_*) and 1 of ($x_1_*))) or
+            ((2 of ($x_3_*) and 2 of ($x_2_*))) or
             ((3 of ($x_3_*))) or
+            ((1 of ($x_6_*) and 1 of ($x_2_*) and 1 of ($x_1_*))) or
+            ((1 of ($x_6_*) and 2 of ($x_2_*))) or
             ((1 of ($x_6_*) and 1 of ($x_3_*))) or
             (all of ($x*))
         )

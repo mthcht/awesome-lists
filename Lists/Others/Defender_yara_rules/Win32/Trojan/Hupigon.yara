@@ -176,3 +176,26 @@ rule Trojan_Win32_Hupigon_AHU_2147956372_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Hupigon_2147984683_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Hupigon!atmn"
+        threat_id = "2147984683"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Hupigon"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "cmd.exe" wide //weight: 10
+        $x_10_2 = "/c del" wide //weight: 10
+        $x_10_3 = "\\AppData\\Local\\Temp\\5258.exe" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

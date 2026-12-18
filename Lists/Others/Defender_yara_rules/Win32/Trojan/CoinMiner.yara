@@ -3616,6 +3616,31 @@ rule Trojan_Win32_CoinMiner_2147982760_4
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "sc.exe" wide //weight: 10
+        $x_10_2 = "create" wide //weight: 10
+        $x_10_3 = "Adobe Session Task" wide //weight: 10
+        $x_10_4 = {62 00 69 00 6e 00 70 00 61 00 74 00 68 00 3d 00 20 00 [0-1] 43 00 3a 00 5c 00 50 00 72 00 6f 00 67 00 72 00 61 00 6d 00 44 00 61 00 74 00 61 00 5c 00 49 00 6e 00 74 00 65 00 6c 00 5c 00 43 00 6f 00 6d 00 6d 00 6f 00 6e 00 46 00 69 00 6c 00 65 00 73 00 5c 00 57 00 65 00 62 00 43 00 61 00 63 00 68 00 65 00 5c 00 [0-13] 5c 00 52 00 65 00 61 00 6c 00 74 00 65 00 6b 00 44 00 69 00 73 00 70 00 6c 00 61 00 79 00 4d 00 61 00 6e 00 61 00 67 00 65 00 72 00 2e 00 65 00 78 00 65 00}  //weight: 10, accuracy: Low
+        $x_10_5 = {73 00 74 00 61 00 72 00 74 00 3d 00 20 00 [0-1] 61 00 75 00 74 00 6f 00}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_CoinMiner_2147982760_5
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/CoinMiner!atmn"
+        threat_id = "2147982760"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "CoinMiner"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
         threshold = "40"
         strings_accuracy = "High"
     strings:
@@ -3628,7 +3653,7 @@ rule Trojan_Win32_CoinMiner_2147982760_4
         (all of ($x*))
 }
 
-rule Trojan_Win32_CoinMiner_2147982760_5
+rule Trojan_Win32_CoinMiner_2147982760_6
 {
     meta:
         author = "defender2yara"
@@ -3655,7 +3680,7 @@ rule Trojan_Win32_CoinMiner_2147982760_5
         (all of ($x*))
 }
 
-rule Trojan_Win32_CoinMiner_2147982760_6
+rule Trojan_Win32_CoinMiner_2147982760_7
 {
     meta:
         author = "defender2yara"
@@ -3685,7 +3710,7 @@ rule Trojan_Win32_CoinMiner_2147982760_6
         (all of ($x*))
 }
 
-rule Trojan_Win32_CoinMiner_2147982760_7
+rule Trojan_Win32_CoinMiner_2147982760_8
 {
     meta:
         author = "defender2yara"

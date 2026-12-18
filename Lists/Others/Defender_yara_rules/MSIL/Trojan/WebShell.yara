@@ -901,3 +901,66 @@ rule Trojan_MSIL_WebShell_MK_2147979238_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_WebShell_GS_2147984674_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/WebShell.GS!MTB"
+        threat_id = "2147984674"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "WebShell"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "120"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "ProcessStartInfo" ascii //weight: 10
+        $x_10_2 = "set_UseShellExecute" ascii //weight: 10
+        $x_10_3 = "set_CreateNoWindow" ascii //weight: 10
+        $x_10_4 = "get_StartInfo" ascii //weight: 10
+        $x_10_5 = "set_RedirectStandardOutput" ascii //weight: 10
+        $x_10_6 = "set_FileName" ascii //weight: 10
+        $x_10_7 = "Concat" ascii //weight: 10
+        $x_10_8 = "get_IsReusable" ascii //weight: 10
+        $x_10_9 = "ProcessRequest" ascii //weight: 10
+        $x_10_10 = "whoami" ascii //weight: 10
+        $x_10_11 = "cmd.exe" ascii //weight: 10
+        $x_10_12 = {03 6f 01 00 00 0a 72 01 00 00 70 6f 02 00 00 0a 0a 06 39 10 00 00 00 06 72 05 00 00 70 28 03 00 00 0a 39 06 00 00 00 72 07 00 00 70 0a 72 05 00 00 70 0b 73 04 00 00 0a 0c 08 6f 05 00 00 0a 72 15 00 00 70 6f 06 00 00 0a 08 6f 05 00 00 0a 72 25 00 00 70 06 28 07 00 00 0a 6f 08 00 00 0a 08 6f 05 00 00 0a 16 6f 09 00 00 0a 08 6f 05 00 00 0a 17 6f 0a 00 00 0a 08 6f 05 00 00 0a 17 6f 0b 00 00 0a 08 6f 05 00 00 0a 17 6f 0c 00 00 0a 08 6f 0d 00 00 0a 26 08 6f 0e 00 00 0a 6f 0f 00 00 0a 08 6f 10 00 00 0a}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_WebShell_GR_2147984675_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/WebShell.GR!MTB"
+        threat_id = "2147984675"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "WebShell"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "92"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = {11 14 11 15 9a 13 13 11 13 6f 0e 00 00 0a 13 16 11 13 6f 24 00 00 0a 11 12 11 16 6f 25 00 00 0a 11 11 17 58 13 11 dd 24 00 00 00 13 17 06 72 df 00 00 70 11 17 6f 26 00 00 0a 72 e9 00 00 70 28 27 00 00 0a 6f 0a 00 00 0a 26 dd 00 00 00 00 11 15 17 58 13 15 11 15 11 14 8e 69 3f a0 ff ff ff 06 1c 8d 08 00 00 01 25 16 72 ed 00 00 70 a2 25 17 11 0b a2 25 18 72 f9 00 00 70 a2 25 19 11 11 8c 09 00 00 01 a2 25 1a 72 0b 01 00 70 a2 25 1b 72 17 01 00 70}  //weight: 1, accuracy: High
+        $x_1_2 = {03 6f 02 00 00 0a 72 01 00 00 70 6f 03 00 00 0a 25 3a 06 00 00 00 26 72 05 00 00 70 6f 04 00 00 0a 0b 07 72 05 00 00 70 28 05 00 00 0a 39 c4 00 00 00 28 06 00 00 0a 0c 06 72 0f 00 00 70 28 07 00 00 0a 72 1b 00 00 70 28 08 00 00 0a 28 09 00 00 0a 6f 0a 00 00 0a 26 06 72 29 00 00 70 28 0b 00 00 0a 6f 0c 00 00 0a 28 0d 00 00 0a 6f 0a 00 00 0a 26 06 1b 8d 08 00 00 01 25 16 72 37 00 00 70 a2 25}  //weight: 1, accuracy: High
+        $x_10_3 = "killed=" ascii //weight: 10
+        $x_10_4 = "GetProcessesByName" ascii //weight: 10
+        $x_10_5 = "Replace" ascii //weight: 10
+        $x_10_6 = "ProcessStartInfo" ascii //weight: 10
+        $x_10_7 = "set_UseShellExecute" ascii //weight: 10
+        $x_10_8 = "ProcessRequest" ascii //weight: 10
+        $x_10_9 = "get_IsReusable" ascii //weight: 10
+        $x_10_10 = "winlogon" ascii //weight: 10
+        $x_10_11 = "w3wp" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

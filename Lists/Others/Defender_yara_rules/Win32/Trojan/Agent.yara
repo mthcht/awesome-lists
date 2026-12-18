@@ -2937,6 +2937,30 @@ rule Trojan_Win32_Agent_PVD_2147745266_0
         (1 of ($x*))
 }
 
+rule Trojan_Win32_Agent_2147764544_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Agent!atmn"
+        threat_id = "2147764544"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Agent"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "40"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "cmd.exe" wide //weight: 10
+        $x_10_2 = {54 00 45 00 4d 00 50 00 3d 00 [0-28] 5c 00 41 00 70 00 70 00 44 00 61 00 74 00 61 00 5c 00 4c 00 6f 00 63 00 61 00 6c 00 5c 00 54 00 65 00 6d 00 70 00 5c 00 68 00 68 00}  //weight: 10, accuracy: Low
+        $x_10_3 = {54 00 4d 00 50 00 3d 00 [0-28] 5c 00 41 00 70 00 70 00 44 00 61 00 74 00 61 00 5c 00 4c 00 6f 00 63 00 61 00 6c 00 5c 00 54 00 65 00 6d 00 70 00 5c 00 68 00 68 00}  //weight: 10, accuracy: Low
+        $x_10_4 = "call" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win32_Agent_AZ_2147787056_0
 {
     meta:

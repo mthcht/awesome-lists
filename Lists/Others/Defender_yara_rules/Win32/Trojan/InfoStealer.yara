@@ -273,3 +273,33 @@ rule Trojan_Win32_InfoStealer_AAD_2147980828_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_InfoStealer_2147984684_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/InfoStealer!atmn"
+        threat_id = "2147984684"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "InfoStealer"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "100"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "Set-ExecutionPolicy" wide //weight: 10
+        $x_10_2 = "-Scope Process" wide //weight: 10
+        $x_10_3 = {2d 00 46 00 6f 00 72 00 63 00 65 00 20 00 24 00 7a 00 69 00 70 00 3d 00 [0-1] 24 00 65 00 6e 00 76 00 3a 00 54 00 45 00 4d 00 50 00 5c 00 6d 00 75 00 6c 00 74 00 69 00 72 00 6f 00 62 00 6c 00 6f 00 78 00 2e 00 7a 00 69 00 70 00}  //weight: 10, accuracy: Low
+        $x_10_4 = "$env:LOCALAPPDATA\\multiroblox" wide //weight: 10
+        $x_10_5 = "Invoke-WebRequest" wide //weight: 10
+        $x_10_6 = "://multiroblox.cc/multiroblox.zip" wide //weight: 10
+        $x_10_7 = "-ErrorAction SilentlyContinue" wide //weight: 10
+        $x_10_8 = "-ItemType Directory" wide //weight: 10
+        $x_10_9 = "-DestinationPath" wide //weight: 10
+        $x_10_10 = "\\scripts\\install.ps1" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
