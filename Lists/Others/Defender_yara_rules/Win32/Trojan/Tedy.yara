@@ -2210,3 +2210,33 @@ rule Trojan_Win32_Tedy_B_2147984253_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Tedy_TF_2147984724_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Tedy.TF!MTB"
+        threat_id = "2147984724"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "14"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "AK2 Launcher" ascii //weight: 1
+        $x_1_2 = "payload decrypt failed" ascii //weight: 1
+        $x_1_3 = "payload invalid after decrypt" ascii //weight: 1
+        $x_1_4 = "MAT.exe" ascii //weight: 1
+        $x_1_5 = "AttackOnline.exe" ascii //weight: 1
+        $x_1_6 = "AK2 shared account file (Launcher_Injection + overlay auto-login)" ascii //weight: 1
+        $x_1_7 = "C:\\MATOnline" ascii //weight: 1
+        $x_2_8 = "C:\\AttackOnline" ascii //weight: 2
+        $x_4_9 = "https://files.smdev168.online/Launcher.exe" ascii //weight: 4
+        $x_1_10 = "Game injection" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

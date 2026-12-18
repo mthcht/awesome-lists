@@ -19512,3 +19512,25 @@ rule Trojan_MSIL_FormBook_PAK_2147984333_0
         (4 of ($x*))
 }
 
+rule Trojan_MSIL_FormBook_MDD_2147984759_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/FormBook.MDD!MTB"
+        threat_id = "2147984759"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "FormBook"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "2"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "41 6C 6C 20 66 65 65 64" wide //weight: 1
+        $x_1_2 = "BurmeseWorkshop" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

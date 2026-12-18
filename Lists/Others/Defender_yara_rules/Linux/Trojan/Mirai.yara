@@ -1286,3 +1286,33 @@ rule Trojan_Linux_Mirai_HBA_2147981794_0
         (all of ($x*))
 }
 
+rule Trojan_Linux_Mirai_BA_2147984732_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Linux/Mirai.BA!MTB"
+        threat_id = "2147984732"
+        type = "Trojan"
+        platform = "Linux: Linux platform"
+        family = "Mirai"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_ELFHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "/tmp/.xmrig" ascii //weight: 1
+        $x_1_2 = "/tmp/.minerd" ascii //weight: 1
+        $x_1_3 = "PAYLOAD raw" ascii //weight: 1
+        $x_1_4 = "parsed wallet=" ascii //weight: 1
+        $x_1_5 = "boatnet" ascii //weight: 1
+        $x_1_6 = "mirai.arm" ascii //weight: 1
+        $x_1_7 = "crypto-miner" ascii //weight: 1
+        $x_1_8 = "payload.sh" ascii //weight: 1
+        $x_1_9 = "run_xmrig" ascii //weight: 1
+        $x_1_10 = "infect.sh" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

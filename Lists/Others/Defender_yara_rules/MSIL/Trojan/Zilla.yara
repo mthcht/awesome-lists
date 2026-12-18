@@ -2993,3 +2993,24 @@ rule Trojan_MSIL_Zilla_ED_2147982954_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Zilla_MDD_2147984760_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Zilla.MDD!MTB"
+        threat_id = "2147984760"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Zilla"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "1"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = {71 00 5a 00 58 00 33 00 33 00 45 00 64 00 66 00 75 00 46 00 42 00 4c 00 35 00 63 00 55 00 67 00 6b 00 54 00 4d 00 2b 00 4b 00 41 00 36 00 72 00 79 00 32 00 6a 00 79 00 56 00 2f 00 2f}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

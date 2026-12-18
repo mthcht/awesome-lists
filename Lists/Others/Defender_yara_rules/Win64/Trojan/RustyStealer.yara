@@ -34,6 +34,27 @@ rule Trojan_Win64_RustyStealer_A_2147912272_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_30_1 = {49 b8 94 1b b6 da b6 79 56 21 4c 03 40 10 49 b9 46 1e 79 22 5e 0d 8a 37 4c 03 48 18 49 ba 8e 3f 1f b2 59 7a 34 e8}  //weight: 30, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_RustyStealer_A_2147912272_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/RustyStealer.A!MTB"
+        threat_id = "2147912272"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "RustyStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "2"
         strings_accuracy = "High"
     strings:
@@ -44,7 +65,7 @@ rule Trojan_Win64_RustyStealer_A_2147912272_0
         (all of ($x*))
 }
 
-rule Trojan_Win64_RustyStealer_A_2147912272_1
+rule Trojan_Win64_RustyStealer_A_2147912272_2
 {
     meta:
         author = "defender2yara"

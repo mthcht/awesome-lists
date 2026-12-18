@@ -7690,3 +7690,25 @@ rule Trojan_MSIL_AsyncRAT_SPPQ_2147981350_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_AsyncRAT_MDD_2147984758_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/AsyncRAT.MDD!MTB"
+        threat_id = "2147984758"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "AsyncRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "2"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = {11 04 16 1a 1e 1f 0c 28 07 00 00 06 11 04 17 1b 1f 09}  //weight: 1, accuracy: High
+        $x_1_2 = "fx_0" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -64,3 +64,29 @@ rule Trojan_MSIL_Purelogs_PGPL_2147962941_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Purelogs_A_2147984766_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Purelogs.A!MTB"
+        threat_id = "2147984766"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Purelogs"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "210"
+        strings_accuracy = "High"
+    strings:
+        $x_60_1 = "+<CollectAndSendAllAsync>d_" ascii //weight: 60
+        $x_50_2 = "+<CreateDemoDiscordAsync>d_" ascii //weight: 50
+        $x_40_3 = "+<CreateDemoCryptoWalletAsync>d_" ascii //weight: 40
+        $x_30_4 = "+<CreateDemoApplicationAsync>d_" ascii //weight: 30
+        $x_20_5 = "+<CreateDemoBrowserDataAsync>d__" ascii //weight: 20
+        $x_10_6 = "+<CreateDemoFileSearchAsync>d__" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -1108,3 +1108,24 @@ rule Trojan_Win64_XWorm_AE_2147984651_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_XWorm_AW_2147984739_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/XWorm.AW!MTB"
+        threat_id = "2147984739"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "XWorm"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {41 89 c8 41 83 e0 1f 44 0f b6 0c 0e 41 30 c1 45 32 0c 10 44 88 0c 0e 44 8d 41 ?? 41 83 e0 1f 44 8d 48 ?? 44 32 4c 0e ?? 45 32 0c 10 44 88 4c 0e ?? 48 83 c1 02 04 3e 49}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

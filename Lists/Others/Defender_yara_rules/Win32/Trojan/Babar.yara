@@ -940,3 +940,31 @@ rule Trojan_Win32_Babar_LR_2147977347_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Babar_AW_2147984740_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Babar.AW!MTB"
+        threat_id = "2147984740"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Babar"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "18"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {8a 04 3e 30 01 41 47 81 e7 ?? ?? ?? ?? 4a 75 ?? 83 ec 04 89 e0 50 6a 20 68 00 5c 07 00 68 00 10 40 00 ff 15}  //weight: 10, accuracy: Low
+        $x_5_2 = "Global\\QB_AGENT_GUARD" ascii //weight: 5
+        $x_5_3 = "Global\\QB_AGENT_MAIN" ascii //weight: 5
+        $x_3_4 = "keylog hook installed" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_10_*) and 1 of ($x_5_*) and 1 of ($x_3_*))) or
+            ((1 of ($x_10_*) and 2 of ($x_5_*))) or
+            (all of ($x*))
+        )
+}
+

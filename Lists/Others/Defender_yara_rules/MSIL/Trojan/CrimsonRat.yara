@@ -306,6 +306,27 @@ rule Trojan_MSIL_CrimsonRat_AB_2147944980_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_CrimsonRat_AB_2147944980_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/CrimsonRat.AB!MTB"
+        threat_id = "2147944980"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "CrimsonRat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "Low"
+    strings:
+        $x_6_1 = {72 01 00 00 70 72 c2 00 00 70 72 c6 00 00 70 28 ?? 00 00 0a 0a 7e 1e 00 00 0a 06 17 6f ?? 00 00 0a 0b 07 7e 03 00 00 04 02 28 ?? 00 00 0a 6f ?? 00 00 0a 0c}  //weight: 6, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_CrimsonRat_AIQB_2147962668_0
 {
     meta:
