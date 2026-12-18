@@ -1699,3 +1699,28 @@ rule Ransom_Win64_FileCoder_J_2147983541_0
         )
 }
 
+rule Ransom_Win64_FileCoder_K_2147984711_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Ransom:Win64/FileCoder.K!AMTB"
+        threat_id = "2147984711"
+        type = "Ransom"
+        platform = "Win64: Windows 64-bit platform"
+        family = "FileCoder"
+        severity = "Critical"
+        info = "AMTB: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "keybrowserssteal" ascii //weight: 1
+        $x_1_2 = "system_infosteal" ascii //weight: 1
+        $x_1_3 = "screenshotsteal" ascii //weight: 1
+        $x_1_4 = "Ran4Steal.pdb" ascii //weight: 1
+        $x_1_5 = "encryptionenabledinject" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

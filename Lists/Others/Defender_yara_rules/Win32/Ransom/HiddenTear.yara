@@ -130,3 +130,28 @@ rule Ransom_Win32_HiddenTear_GG_2147753784_0
         (all of ($x*))
 }
 
+rule Ransom_Win32_HiddenTear_A_2147984712_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Ransom:Win32/HiddenTear.A!AMTB"
+        threat_id = "2147984712"
+        type = "Ransom"
+        platform = "Win32: Windows 32-bit platform"
+        family = "HiddenTear"
+        severity = "Critical"
+        info = "AMTB: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = ".LOCKED" ascii //weight: 1
+        $x_1_2 = "hacked_sound.mp3" ascii //weight: 1
+        $x_1_3 = "EncryptDocuments" ascii //weight: 1
+        $x_1_4 = "DestroyMBRAndBIOS" ascii //weight: 1
+        $x_1_5 = "RegistryKill" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
