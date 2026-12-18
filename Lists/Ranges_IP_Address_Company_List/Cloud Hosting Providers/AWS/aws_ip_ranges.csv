@@ -3760,6 +3760,7 @@ dest_ip,metadata_region,metadata_service,metadata_network_border_group
 52.93.178.145/32,us-west-1,AMAZON,us-west-1
 52.93.193.192/32,ca-central-1,AMAZON,ca-central-1
 52.219.220.0/23,us-west-1,AMAZON,us-west-1
+64.27.3.0/24,us-west-2,AMAZON,us-west-2
 69.107.3.176/29,us-east-1,AMAZON,us-east-1
 72.44.32.0/19,us-east-1,AMAZON,us-east-1
 104.255.59.239/32,ap-southeast-6,AMAZON,ap-southeast-6
@@ -3803,7 +3804,6 @@ dest_ip,metadata_region,metadata_service,metadata_network_border_group
 69.107.7.96/29,us-east-1,AMAZON,us-east-1
 76.223.170.0/28,ca-west-1,AMAZON,ca-west-1
 150.222.102.0/24,us-west-2,AMAZON,us-west-2
-1.178.86.0/24,ap-southeast-3,AMAZON,ap-southeast-3
 1.178.172.0/23,GLOBAL,AMAZON,GLOBAL
 3.2.106.0/24,us-west-2,AMAZON,us-west-2
 3.4.12.2/32,ap-southeast-2,AMAZON,ap-southeast-2
@@ -4121,6 +4121,7 @@ dest_ip,metadata_region,metadata_service,metadata_network_border_group
 54.222.92.0/22,cn-north-1,AMAZON,cn-north-1
 54.239.192.0/19,GLOBAL,AMAZON,GLOBAL
 56.240.0.0/16,eu-central-2,AMAZON,eu-central-2
+64.27.10.0/24,us-west-2,AMAZON,us-west-2-lax-1
 98.130.0.0/16,ap-south-2,AMAZON,ap-south-2
 99.82.162.0/24,eu-west-1,AMAZON,eu-west-1
 104.255.57.167/32,us-east-2,AMAZON,us-east-2
@@ -8233,6 +8234,7 @@ dest_ip,metadata_region,metadata_service,metadata_network_border_group
 51.92.0.0/16,eu-south-2,EC2,eu-south-2
 52.60.0.0/16,ca-central-1,EC2,ca-central-1
 52.78.0.0/16,ap-northeast-2,EC2,ap-northeast-2
+64.27.3.0/24,us-west-2,EC2,us-west-2
 72.44.32.0/19,us-east-1,EC2,us-east-1
 216.244.48.0/20,ap-northeast-1,EC2,ap-northeast-1
 1.178.26.0/24,ca-west-1,EC2,ca-west-1
@@ -8249,7 +8251,6 @@ dest_ip,metadata_region,metadata_service,metadata_network_border_group
 35.55.22.0/24,eu-west-3,EC2,eu-west-3
 51.74.128.0/18,eusc-de-east-1,EC2,eusc-de-east-1
 54.194.0.0/15,eu-west-1,EC2,eu-west-1
-1.178.86.0/24,ap-southeast-3,EC2,ap-southeast-3
 3.2.106.0/24,us-west-2,EC2,us-west-2
 15.129.80.0/22,eu-west-1,EC2,eu-west-1
 35.50.232.0/24,ap-south-1,EC2,ap-south-1
@@ -8355,6 +8356,7 @@ dest_ip,metadata_region,metadata_service,metadata_network_border_group
 35.50.209.0/24,me-south-1,EC2,me-south-1
 52.62.0.0/15,ap-southeast-2,EC2,ap-southeast-2
 52.94.249.224/28,me-central-1,EC2,me-central-1
+64.27.10.0/24,us-west-2,EC2,us-west-2-lax-1
 98.130.0.0/16,ap-south-2,EC2,ap-south-2
 184.32.0.0/14,us-west-2,EC2,us-west-2
 16.50.0.0/15,ap-southeast-4,EC2,ap-southeast-4
