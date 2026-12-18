@@ -1084,3 +1084,27 @@ rule Trojan_Win64_XWorm_AR_2147983566_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_XWorm_AE_2147984651_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/XWorm.AE!MTB"
+        threat_id = "2147984651"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "XWorm"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "11"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {32 14 08 0f b6 d2 66 89 54 45 ?? 48 ff c0 48 83 f8}  //weight: 5, accuracy: Low
+        $x_2_2 = "BCryptDecrypt" ascii //weight: 2
+        $x_3_3 = "ZeroForge\\zlog.txt" ascii //weight: 3
+        $x_1_4 = "quasar rat" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

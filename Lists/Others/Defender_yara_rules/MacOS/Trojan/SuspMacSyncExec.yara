@@ -75,3 +75,27 @@ rule Trojan_MacOS_SuspMacSyncExec_A_2147960172_0
         (all of ($x*))
 }
 
+rule Trojan_MacOS_SuspMacSyncExec_C_2147984667_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MacOS/SuspMacSyncExec.C"
+        threat_id = "2147984667"
+        type = "Trojan"
+        platform = "MacOS: "
+        family = "SuspMacSyncExec"
+        severity = "Critical"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "sysctl -n hw.memsize" wide //weight: 10
+        $x_10_2 = {2d 00 2d 00 63 00 6f 00 6e 00 6e 00 65 00 63 00 74 00 2d 00 74 00 69 00 6d 00 65 00 6f 00 75 00 74 00 [0-21] 2d 00 2d 00 6d 00 61 00 78 00 2d 00 74 00 69 00 6d 00 65 00 [0-21] 70 00 6f 00 73 00 74 00}  //weight: 10, accuracy: Low
+        $x_10_3 = "user:" wide //weight: 10
+        $x_10_4 = "BuildID:" wide //weight: 10
+        $x_10_5 = {2f 00 64 00 65 00 76 00 2f 00 6e 00 75 00 6c 00 6c 00 [0-64] 28 00 70 00 72 00 69 00 6e 00 74 00 66 00}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -903,13 +903,34 @@ rule Trojan_Win64_DLLHijack_MK_2147976437_0
         threshold = "35"
         strings_accuracy = "High"
     strings:
-        $x_35_1 = {8b 44 24 1c 48 8b 4c 24 08 48 8b 14 24 4c 8b 44 24 10 4c 63 c8 47 8a 04 08 41 89 c1 41 83 e1 0f 4d 63 c9 46 32 04 0a 48 63 d0 44 88 04 11 83 c0 01 83 f8 0a}  //weight: 35, accuracy: High
+        $x_35_1 = {0f b7 01 41 0f b6 50 01 48 83 c1 02 49 83 c0 02 49 83 c1 02 30 e2 41 32 40 fe c1 e2 08 0f b6 c0 09 d0 66 41 89 41 fe 4c 39 d1}  //weight: 35, accuracy: High
     condition:
         (filesize < 20MB) and
         (all of ($x*))
 }
 
 rule Trojan_Win64_DLLHijack_MK_2147976437_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/DLLHijack.MK!MTB"
+        threat_id = "2147976437"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "DLLHijack"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_35_1 = {8b 44 24 1c 48 8b 4c 24 08 48 8b 14 24 4c 8b 44 24 10 4c 63 c8 47 8a 04 08 41 89 c1 41 83 e1 0f 4d 63 c9 46 32 04 0a 48 63 d0 44 88 04 11 83 c0 01 83 f8 0a}  //weight: 35, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_DLLHijack_MK_2147976437_2
 {
     meta:
         author = "defender2yara"
@@ -931,7 +952,7 @@ rule Trojan_Win64_DLLHijack_MK_2147976437_1
         (all of ($x*))
 }
 
-rule Trojan_Win64_DLLHijack_MK_2147976437_2
+rule Trojan_Win64_DLLHijack_MK_2147976437_3
 {
     meta:
         author = "defender2yara"
@@ -953,7 +974,7 @@ rule Trojan_Win64_DLLHijack_MK_2147976437_2
         (all of ($x*))
 }
 
-rule Trojan_Win64_DLLHijack_MK_2147976437_3
+rule Trojan_Win64_DLLHijack_MK_2147976437_4
 {
     meta:
         author = "defender2yara"
@@ -975,7 +996,7 @@ rule Trojan_Win64_DLLHijack_MK_2147976437_3
         (all of ($x*))
 }
 
-rule Trojan_Win64_DLLHijack_MK_2147976437_4
+rule Trojan_Win64_DLLHijack_MK_2147976437_5
 {
     meta:
         author = "defender2yara"
@@ -996,7 +1017,7 @@ rule Trojan_Win64_DLLHijack_MK_2147976437_4
         (all of ($x*))
 }
 
-rule Trojan_Win64_DLLHijack_MK_2147976437_5
+rule Trojan_Win64_DLLHijack_MK_2147976437_6
 {
     meta:
         author = "defender2yara"
@@ -1017,7 +1038,7 @@ rule Trojan_Win64_DLLHijack_MK_2147976437_5
         (all of ($x*))
 }
 
-rule Trojan_Win64_DLLHijack_MK_2147976437_6
+rule Trojan_Win64_DLLHijack_MK_2147976437_7
 {
     meta:
         author = "defender2yara"
@@ -1039,7 +1060,7 @@ rule Trojan_Win64_DLLHijack_MK_2147976437_6
         (all of ($x*))
 }
 
-rule Trojan_Win64_DLLHijack_MK_2147976437_7
+rule Trojan_Win64_DLLHijack_MK_2147976437_8
 {
     meta:
         author = "defender2yara"
@@ -1061,7 +1082,7 @@ rule Trojan_Win64_DLLHijack_MK_2147976437_7
         (all of ($x*))
 }
 
-rule Trojan_Win64_DLLHijack_MK_2147976437_8
+rule Trojan_Win64_DLLHijack_MK_2147976437_9
 {
     meta:
         author = "defender2yara"

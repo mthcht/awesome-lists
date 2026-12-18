@@ -167,3 +167,25 @@ rule Trojan_Win64_Sdum_AHC_2147961568_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Sdum_PD_2147984642_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Sdum.PD!MTB"
+        threat_id = "2147984642"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Sdum"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = {41 89 c1 41 81 f1 92 69 38 34 45 89 0c 10 05 f7 d9 ae ab 49 83 c0 04 49 81 f8 00 01 00 00 75 e0}  //weight: 3, accuracy: High
+        $x_2_2 = {e5 29 e5 6e 5b 86 1b 27 62 87 58 a8 67 c6 1c e0 e2 32 4e 9f 7c 63 98 cf 44 8b 92 aa 4b e6 24 f3 d8 14 11 0c c3 cb bc 0a 49 6f 62 2c a4 b4 a0 8b e2 67 51 23 18 53 cb 61 0b 30 14 1e 0d a9 44 39}  //weight: 2, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

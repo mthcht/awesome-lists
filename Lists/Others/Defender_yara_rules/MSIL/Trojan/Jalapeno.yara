@@ -895,6 +895,29 @@ rule Trojan_MSIL_Jalapeno_AS_2147923705_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = {0a 16 0b 2b 11 06 07 06 07 91 20 85 00 00 00 61 d2 9c 07 17 58 0b 07 06 8e 69 32 e9 06 2a}  //weight: 5, accuracy: High
+        $x_2_2 = "CreateDecryptor" ascii //weight: 2
+        $x_3_3 = "ZeroForge" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Jalapeno_AS_2147923705_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Jalapeno.AS!MTB"
+        threat_id = "2147923705"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Jalapeno"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "5"
         strings_accuracy = "Low"
     strings:

@@ -8663,7 +8663,7 @@ rule Trojan_Win64_Lazy_PL_2147980357_0
         threshold = "5"
         strings_accuracy = "Low"
     strings:
-        $x_5_1 = {48 83 e1 07 75 [0-31] 48 c1 ef ?? 49 33 f8 49 0f af ?? ?? ?? ?? 49 c1 ?? 16 4c 33 ?? c1 e1 03 [0-6] 48 d3 ef 42 30 3c 0e 49 ff c1 4d ?? ?? 75}  //weight: 5, accuracy: Low
+        $x_5_1 = {48 83 e1 07 75 [0-31] 48 c1 ef ?? ?? ?? ?? 49 0f af ?? ?? ?? ?? 49 c1 ?? ?? 4c 33 ?? c1 e1 03 [0-6] 48 d3 ef 42 30 3c ?? 49 ff ?? 4d ?? ?? 75}  //weight: 5, accuracy: Low
     condition:
         (filesize < 20MB) and
         (all of ($x*))

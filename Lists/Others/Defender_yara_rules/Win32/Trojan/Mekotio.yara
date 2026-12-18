@@ -91,3 +91,24 @@ rule Trojan_Win32_Mekotio_GR_2147983723_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Mekotio_GS_2147984666_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Mekotio.GS!MTB"
+        threat_id = "2147984666"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Mekotio"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {f7 ea c1 fa 04 8b c2 c1 e8 1f 03 c2 8b 55 e4 0f be c0 8a ca 6b c0 31 2a c8 80 c1 37 32 4c 15 c0 88 4c 15 c0 42 89 55 e4 83 fa 0d 7c}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

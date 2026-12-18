@@ -91,23 +91,22 @@ rule Worm_Win32_IISNemes_GBC_2147984511_0
         threshold = "7"
         strings_accuracy = "Low"
     strings:
-        $x_2_1 = "site.cliudbet.com" ascii //weight: 2
+        $x_2_1 = "cliudbet.com" ascii //weight: 2
         $x_1_2 = "/iispost.php" ascii //weight: 1
         $x_1_3 = "/images/SyncHost.exe" ascii //weight: 1
         $x_2_4 = "nrastar.com" ascii //weight: 2
         $x_1_5 = "ASP.NETWebAdminFiles/default.aspx" ascii //weight: 1
         $x_3_6 = "User-Agent: autohunt/1.0" ascii //weight: 3
-        $x_3_7 = {66 0f 6f 05 ?? ?? ?? ?? 66 0f 7f 85 ?? ?? ?? ?? 0f 28 0d ?? ?? ?? ?? 0f 11 08 0f 28 05 ?? ?? ?? ?? 0f 11 40 10 0f 28 0d ?? ?? ?? ?? 0f 11 48 20 0f 28 05 ?? ?? ?? ?? 0f 11 40 30 0f 28 0d ?? ?? ?? ?? 0f 11 48 40 0f b7 05 ?? ?? ?? ?? 66 89 41 50 c6 41 52 00}  //weight: 3, accuracy: Low
-        $x_3_8 = {f2 0f 10 05 ?? ?? ?? ?? 48 8d 0d ?? ?? ?? ?? 8b 05 ?? ?? ?? ?? f2 0f 11 05 ?? ?? ?? ?? 89 05 ?? ?? ?? ?? e9 ?? ?? ?? ?? cc cc cc cc cc cc cc cc}  //weight: 3, accuracy: Low
+        $x_2_7 = {66 0f 6f 05 ?? ?? ?? ?? 66 0f 7f 85 ?? ?? ?? ?? 0f 28 0d ?? ?? ?? ?? 0f 11 08 0f 28 05 ?? ?? ?? ?? 0f 11 40 10 0f 28 0d ?? ?? ?? ?? 0f 11 48 20 0f 28 05 ?? ?? ?? ?? 0f 11 40 30 0f 28 0d ?? ?? ?? ?? 0f 11 48 40 0f b7 05 ?? ?? ?? ?? 66 89 41 50 c6 41 52 00}  //weight: 2, accuracy: Low
+        $x_2_8 = {f2 0f 10 05 ?? ?? ?? ?? 48 8d 0d ?? ?? ?? ?? 8b 05 ?? ?? ?? ?? f2 0f 11 05 ?? ?? ?? ?? 89 05 ?? ?? ?? ?? e9 ?? ?? ?? ?? cc cc cc cc cc cc cc cc}  //weight: 2, accuracy: Low
     condition:
         (filesize < 20MB) and
         (
             ((2 of ($x_2_*) and 3 of ($x_1_*))) or
+            ((3 of ($x_2_*) and 1 of ($x_1_*))) or
+            ((4 of ($x_2_*))) or
             ((1 of ($x_3_*) and 1 of ($x_2_*) and 2 of ($x_1_*))) or
             ((1 of ($x_3_*) and 2 of ($x_2_*))) or
-            ((2 of ($x_3_*) and 1 of ($x_1_*))) or
-            ((2 of ($x_3_*) and 1 of ($x_2_*))) or
-            ((3 of ($x_3_*))) or
             (all of ($x*))
         )
 }
@@ -173,5 +172,36 @@ rule Worm_Win32_IISNemes_D_2147984538_0
     condition:
         (filesize < 20MB) and
         (all of ($x*))
+}
+
+rule Worm_Win32_IISNemes_GBD_2147984664_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Worm:Win32/IISNemes.GBD"
+        threat_id = "2147984664"
+        type = "Worm"
+        platform = "Win32: Windows 32-bit platform"
+        family = "IISNemes"
+        severity = "Critical"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "Low"
+    strings:
+        $x_6_1 = {0f 11 07 0f 28 0d ?? ?? ?? ?? 0f 11 4f 10 0f 28 05 ?? ?? ?? ?? 0f 11 47 20 0f 28 0d ?? ?? ?? ?? 0f 11 4f 30 0f b7 05 ?? ?? ?? ?? 66 89 47 40 0f b6 05 ?? ?? ?? ?? 88 47 42 48 8d 4f 43 4d 8b c4 49 8b d7 e8 ?? ?? ?? ?? c6 04 37 00}  //weight: 6, accuracy: Low
+        $x_1_2 = "/c start /b powershell -nop -w hidden -enc " ascii //weight: 1
+        $x_3_3 = "User-Agent: autohunt/1.0" ascii //weight: 3
+        $x_3_4 = "Global\\AutoHuntSlot" ascii //weight: 3
+        $x_1_5 = "ASP.NETWebAdminFiles/default.aspx" ascii //weight: 1
+        $x_3_6 = "jiancai008.com" ascii //weight: 3
+        $x_3_7 = "zhzy999.net" ascii //weight: 3
+        $x_3_8 = "trustx.cc" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (
+            ((3 of ($x_3_*))) or
+            ((1 of ($x_6_*) and 1 of ($x_3_*))) or
+            (all of ($x*))
+        )
 }
 

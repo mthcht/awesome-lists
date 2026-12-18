@@ -640,6 +640,28 @@ rule Trojan_Win64_Mikey_GNN_2147935234_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Mikey_AE_2147942105_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Mikey.AE!MTB"
+        threat_id = "2147942105"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Mikey"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "15"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {41 8a 00 8d 0c 3a 42 30 04 21 ff c2 49 ff c0 3b d3 72}  //weight: 10, accuracy: High
+        $x_5_2 = {48 8d 54 24 ?? 48 03 d7 48 ff c7 41 8a 04 11 34 ?? 88 02 49 3b f8 7c}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Mikey_MZL_2147942170_0
 {
     meta:

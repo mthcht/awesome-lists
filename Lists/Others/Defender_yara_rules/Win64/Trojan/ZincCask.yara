@@ -335,3 +335,55 @@ rule Trojan_Win64_ZincCask_YBS_2147984451_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_ZincCask_KN_2147984640_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ZincCask.KN!MTB"
+        threat_id = "2147984640"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ZincCask"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = "LLD PDB" ascii //weight: 1
+        $x_1_2 = "IsDebuggerPresent" ascii //weight: 1
+        $x_1_3 = "IsProcessorFeaturePresent" ascii //weight: 1
+        $x_1_4 = {30 0a 48 ff c2 48 c1 c1}  //weight: 1, accuracy: High
+        $x_2_5 = {13 49 ff c3 48 c1 c2 ?? 4d 89 c1 4c 39 d8 4c 0f 44}  //weight: 2, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_ZincCask_LN_2147984649_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ZincCask.LN!MTB"
+        threat_id = "2147984649"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ZincCask"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "8"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = "LLD PDB" ascii //weight: 1
+        $x_1_2 = "IsDebuggerPresent" ascii //weight: 1
+        $x_1_3 = "IsProcessorFeaturePresent" ascii //weight: 1
+        $x_1_4 = {30 11 48 ff c1 48 c1 c2 38}  //weight: 1, accuracy: High
+        $x_2_5 = {48 8b 03 48 85 c0 74 09 e8 ?? ?? 00 00 84 c0 74 09 48 83 c3 10 48 3b de 75 e6}  //weight: 2, accuracy: Low
+        $x_1_6 = {30 0a 48 ff c2 48 c1 c1 38}  //weight: 1, accuracy: High
+        $x_1_7 = {4c 4c 44 20 50 44 42 2e 01 00 00 00 [0-31] 2e 70 64 62 00}  //weight: 1, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

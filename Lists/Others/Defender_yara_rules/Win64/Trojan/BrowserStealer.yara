@@ -136,3 +136,35 @@ rule Trojan_Win64_BrowserStealer_SB_2147984335_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_BrowserStealer_GX_2147984643_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/BrowserStealer.GX!MTB"
+        threat_id = "2147984643"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "BrowserStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = ".wdf_cfg" ascii //weight: 1
+        $x_1_2 = "cmd.exe /c ping 127.0.0.1 -n 2 >nul & del /f /q " ascii //weight: 1
+        $x_2_3 = "Global\\OvAgent_" ascii //weight: 2
+        $x_1_4 = "apphostsvc.exe" ascii //weight: 1
+        $x_2_5 = "process_kill" ascii //weight: 2
+        $x_2_6 = "process_suspend" ascii //weight: 2
+        $x_2_7 = "keylog_start" ascii //weight: 2
+        $x_2_8 = "keylog_stop" ascii //weight: 2
+        $x_2_9 = "discord_token_result" ascii //weight: 2
+        $x_1_10 = "logins.json" ascii //weight: 1
+        $x_2_11 = "\\discordptb\\Local Storage\\leveldb" ascii //weight: 2
+        $x_2_12 = "Thread.Sleep(rng.Next" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

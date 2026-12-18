@@ -9979,9 +9979,8 @@ rule Trojan_Win64_AbuseCommBack_ZZ_2147984485_0
         threshold = "1"
         strings_accuracy = "Low"
     strings:
-        $x_1_1 = {3c 00 70 00 3e 00 30 40 40 00 3c 00 2f 00 70 00 3e 00}  //weight: 1, accuracy: Low
-        $x_1_2 = {5c 00 74 00 6f 00 78 00 5c 00 61 00 76 00 61 00 74 00 61 00 72 00 73 00 5c 00 30 40 40 00 2e 00 70 00 6e 00 67 00}  //weight: 1, accuracy: Low
-        $x_1_3 = {f8 25 b0 1e 93 9f 4f 55 76 a2 f9 5f 62 56 5b 0c 68 96 5c 9e d3 47 6e c4 ee 06 9b cd 3b 93 a7 72 40 00}  //weight: 1, accuracy: Low
+        $x_1_1 = {5c 00 74 00 6f 00 78 00 5c 00 61 00 76 00 61 00 74 00 61 00 72 00 73 00 5c 00 30 40 40 00 2e 00 70 00 6e 00 67 00}  //weight: 1, accuracy: Low
+        $x_1_2 = {f8 25 b0 1e 93 9f 4f 55 76 a2 f9 5f 62 56 5b 0c 68 96 5c 9e d3 47 6e c4 ee 06 9b cd 3b 93 a7 72 40 00}  //weight: 1, accuracy: Low
     condition:
         (filesize < 20MB) and
         (1 of ($x*))
