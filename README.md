@@ -336,6 +336,7 @@ I regularly update most of these lists after each tool i analyze in my [detectio
   - [urlvoid](https://www.urlvoid.com)
   - [urldna.io](https://urldna.io/)
   - [url checkphish](https://checkphish.bolster.ai/)
+  - [Scanify (URL, file and IP check)](https://scanify.to/)
   - [ipvoid](https://www.ipvoid.com/)
   - [mxtoolbox](https://mxtoolbox.com/NetworkTools.aspx)
   - [mxtoolbox mail header](https://mxtoolbox.com/EmailHeaders.aspx)
