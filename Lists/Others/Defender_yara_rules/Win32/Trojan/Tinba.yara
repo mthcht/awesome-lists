@@ -787,3 +787,25 @@ rule Trojan_Win32_Tinba_BAA_2147963249_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Tinba_A_2147984697_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Tinba.A!MTB"
+        threat_id = "2147984697"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Tinba"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "15"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {b8 a5 41 1a a4 f7 e7 8b c7 2b c2 d1 e8 03 c2 c1 e8 05 6b c0 27 8d 4b 6c 32 0c 37 8b d7 80 f1 6c 2b d0 88 0c 37 88 8c 14 90 00 00 00 83 fb 64}  //weight: 10, accuracy: High
+        $x_5_2 = {89 9c 24 3c 01 00 00 ff 15 ?? ?? ?? ?? 33 c9 c7 84 24 90 00 00 00 48 65 61 00}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

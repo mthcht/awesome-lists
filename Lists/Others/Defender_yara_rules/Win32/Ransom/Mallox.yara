@@ -53,3 +53,27 @@ rule Ransom_Win32_Mallox_DA_2147918847_0
         (all of ($x*))
 }
 
+rule Ransom_Win32_Mallox_A_2147984707_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Ransom:Win32/Mallox.A"
+        threat_id = "2147984707"
+        type = "Ransom"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Mallox"
+        severity = "Critical"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = {21 00 21 00 21 00 52 00 45 00 41 00 44 00 5f 00 4d 00 45 00 5f 00 54 00 4f 00 5f 00 52 00 45 00 53 00 54 00 4f 00 52 00 45 00 21 00 21 00 21 00 2e 00 74 00 78 00 74 00 00 00}  //weight: 1, accuracy: High
+        $x_1_2 = {5f 00 68 00 6f 00 73 00 74 00 6b 00 65 00 79 00 2e 00 64 00 61 00 74 00 00 00}  //weight: 1, accuracy: High
+        $x_1_3 = {2e 00 6c 00 6f 00 63 00 6b 00 65 00 64 00 00 00}  //weight: 1, accuracy: High
+        $x_1_4 = "delete shadows /all /quiet" wide //weight: 1
+        $x_1_5 = "YOUR DATA HAS BEEN ENCRYPTED" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

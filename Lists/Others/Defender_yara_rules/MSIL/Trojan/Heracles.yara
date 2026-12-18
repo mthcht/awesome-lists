@@ -26,6 +26,29 @@ rule Trojan_MSIL_Heracles_DY_2147793171_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Heracles_N_2147831510_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Heracles.N!MTB"
+        threat_id = "2147831510"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Heracles"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {a2 25 17 72 ?? ?? ?? ?? a2 25 18 05 a2 28 0f 00 00 06 28 0c 00 00 06}  //weight: 10, accuracy: Low
+        $x_1_2 = "DriverManager" ascii //weight: 1
+        $x_1_3 = "DeleteDriver" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_Heracles_RS_2147833674_0
 {
     meta:

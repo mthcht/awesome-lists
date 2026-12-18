@@ -490,3 +490,25 @@ rule Trojan_Win64_AsyncRAT_BQ_2147981067_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_AsyncRAT_AE_2147984701_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/AsyncRAT.AE!MTB"
+        threat_id = "2147984701"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "AsyncRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {0f b6 44 24 ?? 8b 4d ?? 32 d0 0f b6 44 24 ?? 22 ca 32 c1 43 88 04 32 48 8b 45 ?? 4c 03 d0 e9}  //weight: 5, accuracy: Low
+        $x_5_2 = {34 1b 88 04 11 48 8d 49 01 0f b6 01 84 c0 75}  //weight: 5, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
