@@ -657,6 +657,7 @@ I regularly update most of these lists after each tool i analyze in my [detectio
   - [Malware Analysis - AzakaSekai](https://www.youtube.com/@AzakaSekai)
   - [CTI - bushidotoken](https://youtube.com/@bushidotoken)
   - [CTI - @TLP_R3D](https://www.youtube.com/@TLP_R3D)
+  - [News - CSN CyberSecurity News (live 24/7)](https://www.youtube.com/@CyberSecurityNewsNetwork/live)
   - [Windows Internal - @mrexodia](https://www.youtube.com/@mrexodia)
   - [!!! Exploitation - ippsec](https://www.youtube.com/@ippsec)
   - [Exploitation - flangvik](https://youtube.com/@flangvik?si=vVShvHdg3QCLrHJf)
