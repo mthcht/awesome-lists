@@ -324,6 +324,7 @@ I regularly update most of these lists after each tool i analyze in my [detectio
   - [Onyphe](https://www.onyphe.io/)
   - [haveibeenpwned](https://haveibeenpwned.com/)
   - [leakcheck.io](leakcheck.io)
+  - [VantaPrism Cybercrime Intelligence (infostealer exposure check)](https://vantaprism.io/threat-report)
   - [Censys](https://search.censys.io/)
   - [cybergordon (URL reputation check)](https://cybergordon.com/)
   - [threatminer](https://www.threatminer.org/)
