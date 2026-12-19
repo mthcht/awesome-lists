@@ -22,3 +22,30 @@ rule Trojan_Win64_Disabler_PAHR_2147979802_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Disabler_ARA_2147982817_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Disabler.ARA!MTB"
+        threat_id = "2147982817"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Disabler"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "90"
+        strings_accuracy = "High"
+    strings:
+        $x_40_1 = "powershell" wide //weight: 40
+        $x_5_2 = "Bypass -EncodedCommand" wide //weight: 5
+        $x_10_3 = "\\AppData\\Local\\Temp" wide //weight: 10
+        $x_5_4 = "Invoke-CimMethod" wide //weight: 5
+        $x_10_5 = "root/Microsoft/Windows/Defender" wide //weight: 10
+        $x_10_6 = "MSFT_MpPreference" wide //weight: 10
+        $x_10_7 = "ExclusionPath" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

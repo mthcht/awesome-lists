@@ -692,3 +692,24 @@ rule Trojan_Win32_ValleyRAT_JG_2147984228_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_ValleyRAT_OG_2147984774_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ValleyRAT.OG!MTB"
+        threat_id = "2147984774"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ValleyRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_7_1 = "src\\vctools\\VC7Libs\\Ship\\medialab_audio_3a_license\\Release\\medialab_audio_3a_license.pdb" ascii //weight: 7
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

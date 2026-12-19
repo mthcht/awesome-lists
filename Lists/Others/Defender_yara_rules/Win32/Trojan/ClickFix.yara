@@ -13849,8 +13849,12 @@ rule Trojan_Win32_ClickFix_PM_2147969759_0
         $x_1_4 = "Expand-Archive" wide //weight: 1
         $x_1_5 = "Start-Process" wide //weight: 1
         $x_1_6 = "Invoke-WebRequest" wide //weight: 1
+        $n_200_7 = "$__copilotsuccess" wide //weight: -200
+        $n_200_8 = "$__copilotcommandfinished" wide //weight: -200
+        $n_200_9 = "smoke-test location" wide //weight: -200
     condition:
         (filesize < 20MB) and
+        (not (any of ($n*))) and
         (all of ($x*))
 }
 
