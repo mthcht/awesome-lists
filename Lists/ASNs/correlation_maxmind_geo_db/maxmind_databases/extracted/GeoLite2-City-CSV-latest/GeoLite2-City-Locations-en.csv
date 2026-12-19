@@ -764,6 +764,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 294245,en,AS,Asia,IL,Israel,JM,Jerusalem,,,"Mevaseret Zion",,Asia/Jerusalem,0
 294303,en,AS,Asia,IL,Israel,M,"Central District",,,"Mazkeret Batya",,Asia/Jerusalem,0
 294321,en,AS,Asia,IL,Israel,Z,"Northern District",,,Mash`had,,Asia/Jerusalem,0
+294373,en,AS,Asia,IL,Israel,Z,"Northern District",,,"Majd el Kurūm",,Asia/Jerusalem,0
 294387,en,AS,Asia,IL,Israel,Z,"Northern District",,,Maghār,,Asia/Jerusalem,0
 294389,en,AS,Asia,IL,Israel,D,"Southern District",,,Magen,,Asia/Jerusalem,0
 294396,en,AS,Asia,IL,Israel,M,"Central District",,,Ma'barot,,Asia/Jerusalem,0
@@ -1702,7 +1703,6 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 500299,en,EU,Europe,RU,Russia,MO,"Mordoviya Republic",,,Ruzayevka,,Europe/Moscow,0
 500303,en,EU,Europe,RU,Russia,MOS,"Moscow Oblast",,,Ruza,,Europe/Moscow,0
 500477,en,EU,Europe,RU,Russia,VOR,"Voronezh Oblast",,,"Russkaya Buylovka",,Europe/Moscow,0
-500896,en,EU,Europe,RU,Russia,STA,"Stavropol Kray",,,Rozovka,,Europe/Moscow,0
 500907,en,EU,Europe,RU,Russia,ROS,"Rostov Oblast",,,Rozhok,,Europe/Moscow,0
 501127,en,EU,Europe,RU,Russia,BEL,"Belgorod Oblast",,,Roven'ki,,Europe/Moscow,0
 501165,en,EU,Europe,RU,Russia,ROS,"Rostov Oblast",,,,,Europe/Moscow,0
@@ -2155,7 +2155,6 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 567434,en,EU,Europe,RU,Russia,PER,"Perm Krai",,,Chusovoy,,Asia/Yekaterinburg,0
 567721,en,EU,Europe,RU,Russia,BA,"Bashkortostan Republic",,,Chukadytamak,,Asia/Yekaterinburg,0
 567774,en,EU,Europe,RU,Russia,NGR,"Novgorod Oblast",,,Chudovo,,Europe/Moscow,0
-567902,en,EU,Europe,RU,Russia,NIZ,"Nizhny Novgorod Oblast",,,Chkalovsk,,Europe/Moscow,0
 567983,en,EU,Europe,RU,Russia,ROS,"Rostov Oblast",,,Chistopol'ye,,Europe/Moscow,0
 567990,en,EU,Europe,RU,Russia,TA,"Tatarstan Republic",,,Chistopol',,Europe/Moscow,0
 568595,en,EU,Europe,RU,Russia,KGD,"Kaliningrad Oblast",,,Chernyakhovsk,,Europe/Kaliningrad,0
@@ -2252,7 +2251,6 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 582432,en,EU,Europe,RU,Russia,TA,"Tatarstan Republic",,,Al'met'yevsk,,Europe/Moscow,0
 582609,en,EU,Europe,RU,Russia,TAM,"Tambov Oblast",,,Al'fa,,Europe/Moscow,0
 582750,en,EU,Europe,RU,Russia,TUL,"Tula Oblast",,,Aleksin,,Europe/Moscow,0
-582846,en,EU,Europe,RU,Russia,MOS,"Moscow Oblast",,,Alekseyevka,,Europe/Moscow,0
 582956,en,EU,Europe,RU,Russia,BEL,"Belgorod Oblast",,,Alexeyevka,,Europe/Moscow,0
 582993,en,EU,Europe,RU,Russia,STA,"Stavropol Kray",,,Aleksandrovskoye,,Europe/Moscow,0
 583041,en,EU,Europe,RU,Russia,PER,"Perm Krai",,,Aleksandrovsk,,Asia/Yekaterinburg,0
@@ -2495,6 +2493,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 610611,en,AS,Asia,KZ,Kazakhstan,15,Aktobe,,,Aktobe,,Asia/Aqtobe,0
 610612,en,AS,Asia,KZ,Kazakhstan,47,Mangystau,,,Aktau,,Asia/Aqtau,0
 610613,en,AS,Asia,KZ,Kazakhstan,27,"West Kazakhstan",,,Aksay,,Asia/Oral,0
+610688,en,AS,Asia,KZ,Kazakhstan,15,Aktobe,,,,,Asia/Aqtobe,0
 610824,en,AS,Asia,GE,Georgia,SZ,"Samegrelo and Zemo Svaneti",,,Zugdidi,,Asia/Tbilisi,0
 610864,en,AS,Asia,GE,Georgia,IM,Imereti,,,Zestaponi,,Asia/Tbilisi,0
 611219,en,AS,Asia,GE,Georgia,IM,Imereti,,,Vani,,Asia/Tbilisi,0
@@ -7112,6 +7111,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 1277100,en,AS,Asia,IN,India,WB,"West Bengal",,,Bārākpur,,Asia/Kolkata,0
 1277157,en,AS,Asia,IN,India,UP,"Uttar Pradesh",,,"Bāra Bankī",,Asia/Kolkata,0
 1277159,en,AS,Asia,IN,India,UP,"Uttar Pradesh",,,Barabanki,,Asia/Kolkata,0
+1277183,en,AS,Asia,IN,India,AP,"Andhra Pradesh",,,Bāpatla,,Asia/Kolkata,0
 1277201,en,AS,Asia,IN,India,KA,Karnataka,,,Bantvāl,,Asia/Kolkata,0
 1277214,en,AS,Asia,IN,India,RJ,Rajasthan,,,Bānswāra,,Asia/Kolkata,0
 1277264,en,AS,Asia,IN,India,WB,"West Bengal",,,Bānkura,,Asia/Kolkata,0
@@ -7904,6 +7904,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 1537162,en,AS,Asia,KZ,Kazakhstan,19,"Almaty Region",,,,,Asia/Almaty,0
 1537750,en,EU,Europe,RU,Russia,KYA,"Krasnoyarsk Krai",,,Altay,,Asia/Krasnoyarsk,0
 1537939,en,AS,Asia,KZ,Kazakhstan,11,Aqmola,,,Stepnogorsk,,Asia/Almaty,0
+1538230,en,AS,Asia,UZ,Uzbekistan,NW,"Navoiy Region",,,Zarafshan,,Asia/Samarkand,0
 1538311,en,AS,Asia,TJ,Tajikistan,SU,Sughd,,,Buston,,Asia/Dushanbe,0
 1538317,en,AS,Asia,KZ,Kazakhstan,71,Astana,,,,,Asia/Almaty,0
 1538634,en,EU,Europe,RU,Russia,CHE,"Chelyabinsk Oblast",,,Ozersk,,Asia/Yekaterinburg,0
@@ -8271,6 +8272,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 1627342,en,AS,Asia,ID,Indonesia,RI,Riau,,,"Siak Sri Indrapura",,Asia/Jakarta,0
 1627443,en,AS,Asia,ID,Indonesia,KT,"Central Kalimantan",,,"Seruyan Regency",,Asia/Pontianak,0
 1627549,en,AS,Asia,ID,Indonesia,BT,Banten,,,Serang,,Asia/Jakarta,0
+1627631,en,AS,Asia,ID,Indonesia,JT,"Central Java",,,Sepakung,,Asia/Jakarta,0
 1627752,en,AS,Asia,ID,Indonesia,JK,Jakarta,,,Senayan,,Asia/Jakarta,0
 1627841,en,AS,Asia,ID,Indonesia,JI,"East Java",,,Semen,,Asia/Jakarta,0
 1627896,en,AS,Asia,ID,Indonesia,JT,"Central Java",,,Semarang,,Asia/Jakarta,0
@@ -12634,7 +12636,6 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 1904560,en,AS,Asia,VN,Vietnam,SG,"Ho Chi Minh",,,"Quận Bảy",,Asia/Ho_Chi_Minh,0
 1904618,en,AS,Asia,LA,Laos,VT,"Vientiane Prefecture",,,,,Asia/Vientiane,0
 1904859,en,AS,Asia,VN,Vietnam,46,"Tiền Giang",,,"Tân Phước District",,Asia/Ho_Chi_Minh,0
-1904987,en,AS,Asia,VN,Vietnam,72,"Đăk Nông Province",,,,,Asia/Ho_Chi_Minh,0
 1905086,en,AS,Asia,VN,Vietnam,HP,Haiphong,,,"Lê Chân District",,Asia/Bangkok,0
 1905096,en,AS,Asia,VN,Vietnam,HP,Haiphong,,,"Huyện Cát Hải",,Asia/Bangkok,0
 1905121,en,AS,Asia,VN,Vietnam,HN,Hanoi,,,"Ba Đình District",,Asia/Bangkok,0
@@ -14721,7 +14722,6 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 2208032,en,OC,Oceania,NZ,"New Zealand",BOP,"Bay of Plenty",,,Tauranga,,Pacific/Auckland,0
 2208041,en,OC,Oceania,NZ,"New Zealand",BOP,"Bay of Plenty",,,"Mount Maunganui",,Pacific/Auckland,0
 2208091,en,OC,Oceania,NZ,"New Zealand",TKI,"Taranaki Region",,,Waitara,,Pacific/Auckland,0
-2208242,en,OC,Oceania,NZ,"New Zealand",OTA,Otago,,,Milton,,Pacific/Auckland,0
 2208245,en,OC,Oceania,NZ,"New Zealand",OTA,Otago,,,Kaitangata,,Pacific/Auckland,0
 2208248,en,OC,Oceania,NZ,"New Zealand",OTA,Otago,,,Balclutha,,Pacific/Auckland,0
 2208265,en,OC,Oceania,VU,Vanuatu,MAP,Malampa,,,,,Pacific/Efate,0
@@ -15945,6 +15945,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 2514709,en,EU,Europe,ES,Spain,MC,Murcia,MU,Murcia,"Los Garres",,Europe/Madrid,1
 2514747,en,EU,Europe,ES,Spain,AN,Andalusia,SE,Seville,"Los Corrales",,Europe/Madrid,1
 2514824,en,EU,Europe,ES,Spain,AN,Andalusia,CA,Cadiz,"Los Barrios",,Europe/Madrid,1
+2514837,en,EU,Europe,ES,Spain,MC,Murcia,MU,Murcia,"Banos y Mendigo",,Europe/Madrid,1
 2514868,en,EU,Europe,ES,Spain,MC,Murcia,MU,Murcia,"Los Alcázares",,Europe/Madrid,1
 2514883,en,EU,Europe,ES,Spain,MC,Murcia,MU,Murcia,Lorquí,,Europe/Madrid,1
 2514887,en,EU,Europe,ES,Spain,VC,Valencia,V,Valencia,Loriguilla,,Europe/Madrid,1
@@ -16062,6 +16063,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 2516656,en,EU,Europe,ES,Spain,VC,Valencia,A,Alicante,"Hondón de las Nieves",,Europe/Madrid,1
 2516695,en,EU,Europe,ES,Spain,AN,Andalusia,CO,Cordoba,"Hinojosa del Duque",,Europe/Madrid,1
 2516697,en,EU,Europe,ES,Spain,AN,Andalusia,H,Huelva,Hinojos,,Europe/Madrid,1
+2516700,en,EU,Europe,ES,Spain,AN,Andalusia,J,Jaen,Hinojares,,Europe/Madrid,1
 2516723,en,EU,Europe,ES,Spain,EX,Extremadura,BA,Badajoz,"Higuera la Real",,Europe/Madrid,1
 2516728,en,EU,Europe,ES,Spain,EX,Extremadura,BA,Badajoz,"Higuera de Vargas",,Europe/Madrid,1
 2516773,en,EU,Europe,ES,Spain,AN,Andalusia,SE,Seville,Herrera,,Europe/Madrid,1
@@ -16111,6 +16113,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 2517595,en,EU,Europe,ES,Spain,AN,Andalusia,MA,Malaga,Fuengirola,,Europe/Madrid,1
 2517611,en,EU,Europe,ES,Spain,CN,"Canary Islands",TF,"Santa Cruz de Tenerife",Frontera,,Atlantic/Canary,1
 2517618,en,EU,Europe,ES,Spain,AN,Andalusia,MA,Malaga,Frigiliana,,Europe/Madrid,1
+2517641,en,EU,Europe,ES,Spain,AN,Andalusia,GR,Granada,Freila,,Europe/Madrid,1
 2517643,en,EU,Europe,ES,Spain,EX,Extremadura,BA,Badajoz,"Fregenal de la Sierra",,Europe/Madrid,1
 2517675,en,EU,Europe,ES,Spain,VC,Valencia,V,Valencia,Foios,,Europe/Madrid,1
 2517679,en,EU,Europe,ES,Spain,MC,Murcia,MU,Murcia,Fortuna,,Europe/Madrid,1
@@ -16143,7 +16146,6 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 2518494,en,EU,Europe,ES,Spain,AN,Andalusia,AL,Almeria,"El Ejido",,Europe/Madrid,1
 2518505,en,EU,Europe,ES,Spain,VC,Valencia,A,Alicante,Elda,,Europe/Madrid,1
 2518521,en,EU,Europe,ES,Spain,AN,Andalusia,SE,Seville,"El Coronil",,Europe/Madrid,1
-2518555,en,EU,Europe,ES,Spain,CM,"Castille-La Mancha",AB,Albacete,"Elche de la Sierra",,Europe/Madrid,1
 2518559,en,EU,Europe,ES,Spain,VC,Valencia,A,Alicante,Elche,,Europe/Madrid,1
 2518568,en,EU,Europe,ES,Spain,AN,Andalusia,AL,Almeria,"El Chaparral Alto",,Europe/Madrid,1
 2518575,en,EU,Europe,ES,Spain,AN,Andalusia,H,Huelva,"El Cerro de Andévalo",,Europe/Madrid,1
@@ -16597,6 +16599,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 2523955,en,EU,Europe,IT,Italy,78,Calabria,CS,"Province of Cosenza",Orsomarso,,Europe/Rome,1
 2523964,en,EU,Europe,IT,Italy,88,Sardinia,OR,"Province of Oristano",Oristano,,Europe/Rome,1
 2523998,en,EU,Europe,IT,Italy,82,Sicily,SR,"Province of Syracuse",Noto,,Europe/Rome,1
+2523999,en,EU,Europe,IT,Italy,78,Calabria,CS,"Province of Cosenza",Nola,,Europe/Rome,1
 2524004,en,EU,Europe,IT,Italy,82,Sicily,EN,"Province of Enna",Nissoria,,Europe/Rome,1
 2524006,en,EU,Europe,IT,Italy,82,Sicily,CL,"Province of Caltanissetta",Niscemi,,Europe/Rome,1
 2524010,en,EU,Europe,IT,Italy,82,Sicily,CT,Catania,Nicolosi,,Europe/Rome,1
@@ -18793,6 +18796,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 2645724,en,EU,Europe,GB,"United Kingdom",ENG,England,WOR,Worcestershire,Kidderminster,,Europe/London,0
 2645726,en,EU,Europe,GB,"United Kingdom",ENG,England,GRE,Greenwich,Kidbrooke,,Europe/London,0
 2645728,en,EU,Europe,GB,"United Kingdom",ENG,England,LEC,Leicestershire,"Kibworth Harcourt",,Europe/London,0
+2645733,en,EU,Europe,GB,"United Kingdom",ENG,England,BAS,"Bath and North East Somerset",Keynsham,,Europe/London,0
 2645753,en,EU,Europe,GB,"United Kingdom",ENG,England,NNH,"North Northamptonshire",Kettering,,Europe/London,0
 2645756,en,EU,Europe,GB,"United Kingdom",ENG,England,CMA,Cumbria,Keswick,,Europe/London,0
 2645758,en,EU,Europe,GB,"United Kingdom",ENG,England,BRY,Bromley,Keston,,Europe/London,0
@@ -32775,6 +32779,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 3011506,en,EU,Europe,FR,France,BRE,Brittany,56,Morbihan,Kervignac,,Europe/Paris,1
 3011686,en,EU,Europe,FR,France,BRE,Brittany,29,Finistère,Kerlouan,,Europe/Paris,1
 3011964,en,EU,Europe,FR,France,GES,"Grand Est",68,Haut-Rhin,Kembs,,Europe/Paris,1
+3011969,en,EU,Europe,FR,France,GES,"Grand Est",68,Haut-Rhin,Kaysersberg,,Europe/Paris,1
 3011977,en,EU,Europe,FR,France,GES,"Grand Est",57,Moselle,Kalhausen,,Europe/Paris,1
 3011978,en,EU,Europe,FR,France,IDF,Île-de-France,78,Yvelines,Juziers,,Europe/Paris,1
 3011988,en,EU,Europe,FR,France,IDF,Île-de-France,91,Essonne,Juvisy-sur-Orge,,Europe/Paris,1
@@ -36675,6 +36680,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 3078286,en,EU,Europe,CZ,Czechia,72,Zlín,721,"Kroměříž District","Bystřice pod Hostýnem",,Europe/Prague,1
 3078288,en,EU,Europe,CZ,Czechia,63,Vysocina,635,"Žďár nad Sázavou District","Bystřice nad Pernštejnem",,Europe/Prague,1
 3078301,en,EU,Europe,CZ,Czechia,80,"Moravian-Silesian Region",802,"Okres Frýdek-Místek",Bystřice,,Europe/Prague,1
+3078308,en,EU,Europe,CZ,Czechia,64,"South Moravian",642,"Město Brno",Brno-Bystrc,,Europe/Prague,1
 3078309,en,EU,Europe,CZ,Czechia,42,"Ústí nad Labem Region",426,"Teplice District",Bystřany,,Europe/Prague,1
 3078316,en,EU,Europe,CZ,Czechia,53,"Pardubice Region",532,"Pardubice District",Býšť,,Europe/Prague,1
 3078349,en,EU,Europe,CZ,Czechia,20,"Central Bohemia",204,"Okres Kolín",Býchory,,Europe/Prague,1
@@ -39980,6 +39986,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 3172483,en,EU,Europe,IT,Italy,36,"Friuli Venezia Giulia",TS,"Province of Trieste",Muggia,,Europe/Rome,1
 3172494,en,EU,Europe,IT,Italy,34,Veneto,VR,"Province of Verona",Mozzecane,,Europe/Rome,1
 3172495,en,EU,Europe,IT,Italy,25,Lombardy,CO,"Province of Como",Mozzate,,Europe/Rome,1
+3172496,en,EU,Europe,IT,Italy,25,Lombardy,BG,"Province of Bergamo",Mozzanica,,Europe/Rome,1
 3172499,en,EU,Europe,IT,Italy,75,Apulia,TA,"Province of Taranto",Mottola,,Europe/Rome,1
 3172508,en,EU,Europe,IT,Italy,34,Veneto,TV,"Province of Treviso","Motta di Livenza",,Europe/Rome,1
 3172511,en,EU,Europe,IT,Italy,25,Lombardy,CR,"Province of Cremona","Motta Baluffi",,Europe/Rome,1
@@ -47663,6 +47670,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 3668572,en,SA,"South America",CO,Colombia,CAU,"Cauca Department",,,"Santander de Quilichao",,America/Bogota,0
 3668578,en,SA,"South America",CO,Colombia,SAN,"Santander Department",,,,,America/Bogota,0
 3668605,en,SA,"South America",CO,Colombia,MAG,"Magdalena Department",,,"Santa Marta",,America/Bogota,0
+3668895,en,SA,"South America",CO,Colombia,ANT,Antioquia,,,"Santa Bárbara",,America/Bogota,0
 3669011,en,SA,"South America",CO,Colombia,ANT,Antioquia,,,"San Roque",,America/Bogota,0
 3669087,en,SA,"South America",CO,Colombia,ANT,Antioquia,,,"San Pedro de Urabá",,America/Bogota,0
 3669138,en,SA,"South America",CO,Colombia,ANT,Antioquia,,,"San Pedro",,America/Bogota,0
@@ -49544,6 +49552,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 4025575,en,NA,"North America",MX,Mexico,MIC,Michoacán,,,"Lázaro Cárdenas",,America/Mexico_City,0
 4025994,en,NA,"North America",MX,Mexico,MIC,Michoacán,,,"Coahuayana de Hidalgo",,America/Mexico_City,0
 4026082,en,NA,"North America",MX,Mexico,MIC,Michoacán,,,"Lázaro Cárdenas",,America/Mexico_City,0
+4027664,en,NA,"North America",MX,Mexico,GRO,Guerrero,,,"Las Ventanas",,America/Mexico_City,0
 4029310,en,NA,"North America",MX,Mexico,NAY,Nayarit,,,"San Vicente",,America/Bahia_Banderas,0
 4029634,en,NA,"North America",MX,Mexico,QUE,Querétaro,,,Bravo,,America/Mexico_City,0
 4029694,en,NA,"North America",MX,Mexico,QUE,Querétaro,,,"Rancho Largo",,America/Mexico_City,0
@@ -52828,6 +52837,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 4373409,en,NA,"North America",US,"United States",MD,Maryland,,,"White Hall",512,America/New_York,0
 4373426,en,NA,"North America",US,"United States",MD,Maryland,,,"White Marsh",512,America/New_York,0
 4373465,en,NA,"North America",US,"United States",MD,Maryland,,,"White Plains",511,America/New_York,0
+4373500,en,NA,"North America",US,"United States",MD,Maryland,,,Whiteford,512,America/New_York,0
 4373647,en,NA,"North America",US,"United States",MD,Maryland,,,Willards,576,America/New_York,0
 4373719,en,NA,"North America",US,"United States",MD,Maryland,,,Williamsport,511,America/New_York,0
 4373861,en,NA,"North America",US,"United States",MD,Maryland,,,"Windsor Mill",512,America/New_York,0
@@ -52858,7 +52868,6 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 4375817,en,NA,"North America",US,"United States",MO,Missouri,,,Barnett,604,America/Chicago,0
 4375832,en,NA,"North America",US,"United States",MO,Missouri,,,Barnhart,609,America/Chicago,0
 4375950,en,NA,"North America",US,"United States",MO,Missouri,,,"Bates City",616,America/Chicago,0
-4375979,en,NA,"North America",US,"United States",MO,Missouri,,,Battlefield,619,America/Chicago,0
 4376185,en,NA,"North America",US,"United States",MO,Missouri,,,Beaufort,609,America/Chicago,0
 4376432,en,NA,"North America",US,"United States",MO,Missouri,,,Belle,604,America/Chicago,0
 4376482,en,NA,"North America",US,"United States",MO,Missouri,,,Belton,616,America/Chicago,0
@@ -58738,6 +58747,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 4924243,en,NA,"North America",US,"United States",IN,Indiana,,,"North Liberty",588,America/Indiana/Indianapolis,0
 4924246,en,NA,"North America",US,"United States",IN,Indiana,,,"North Manchester",509,America/Indiana/Indianapolis,0
 4924273,en,NA,"North America",US,"United States",IN,Indiana,,,"North Webster",588,America/Indiana/Indianapolis,0
+4924522,en,NA,"North America",US,"United States",IN,Indiana,,,Orestes,527,America/Indiana/Indianapolis,0
 4924526,en,NA,"North America",US,"United States",IN,Indiana,,,Orland,563,America/Indiana/Indianapolis,0
 4924538,en,NA,"North America",US,"United States",IN,Indiana,,,Osceola,588,America/Indiana/Indianapolis,0
 4924543,en,NA,"North America",US,"United States",IN,Indiana,,,Ossian,509,America/Indiana/Indianapolis,0
@@ -60557,7 +60567,6 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 5049721,en,NA,"North America",US,"United States",MN,Minnesota,,,Taopi,611,America/Chicago,0
 5049737,en,NA,"North America",US,"United States",MN,Minnesota,,,Taunton,725,America/Chicago,0
 5049970,en,NA,"North America",US,"United States",MN,Minnesota,,,"Thief River Falls",724,America/Chicago,0
-5050174,en,NA,"North America",US,"United States",MN,Minnesota,,,Tofte,676,America/Chicago,0
 5050253,en,NA,"North America",US,"United States",MN,Minnesota,,,Tower,676,America/Chicago,0
 5050290,en,NA,"North America",US,"United States",MN,Minnesota,,,Tracy,613,America/Chicago,0
 5050544,en,NA,"North America",US,"United States",MN,Minnesota,,,Trimont,737,America/Chicago,0
@@ -66261,7 +66270,6 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 5523369,en,NA,"North America",US,"United States",TX,Texas,,,"Horizon City",765,America/Denver,0
 5523659,en,NA,"North America",US,"United States",TX,Texas,,,Idalou,651,America/Chicago,0
 5523683,en,NA,"North America",US,"United States",TX,Texas,,,Imperial,633,America/Chicago,0
-5524202,en,NA,"North America",US,"United States",TX,Texas,,,Justiceburg,651,America/Chicago,0
 5524527,en,NA,"North America",US,"United States",TX,Texas,,,Kermit,633,America/Chicago,0
 5524613,en,NA,"North America",US,"United States",TX,Texas,,,Knickerbocker,661,America/Chicago,0
 5524849,en,NA,"North America",US,"United States",TX,Texas,,,Lamesa,651,America/Chicago,0
@@ -68862,6 +68870,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 6064704,en,NA,"North America",CA,Canada,QC,Quebec,,,Malartic,,America/Toronto,0
 6064804,en,NA,"North America",CA,Canada,AB,Alberta,,,Mallaig,,America/Edmonton,0
 6064966,en,NA,"North America",CA,Canada,ON,Ontario,,,Malton,,America/Toronto,0
+6065088,en,NA,"North America",CA,Canada,QC,Quebec,,,Mandeville,,America/Toronto,0
 6065171,en,NA,"North America",CA,Canada,MB,Manitoba,,,,,America/Winnipeg,0
 6065191,en,NA,"North America",CA,Canada,MB,Manitoba,,,Manitou,,America/Winnipeg,0
 6065253,en,NA,"North America",CA,Canada,ON,Ontario,,,Manitouwadge,,America/Toronto,0
@@ -69759,7 +69768,6 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 6231794,en,OC,Oceania,NZ,"New Zealand",AUK,Auckland,,,"Browns Bay",,Pacific/Auckland,0
 6232008,en,OC,Oceania,NZ,"New Zealand",AUK,Auckland,,,Papatoetoe,,Pacific/Auckland,0
 6232063,en,OC,Oceania,NZ,"New Zealand",AUK,Auckland,,,Wiri,,Pacific/Auckland,0
-6232075,en,OC,Oceania,NZ,"New Zealand",AUK,Auckland,,,"Botany Downs",,Pacific/Auckland,0
 6232082,en,OC,Oceania,NZ,"New Zealand",AUK,Auckland,,,Pakuranga,,Pacific/Auckland,0
 6232141,en,OC,Oceania,NZ,"New Zealand",AUK,Auckland,,,"Beach Haven",,Pacific/Auckland,0
 6232212,en,OC,Oceania,NZ,"New Zealand",AUK,Auckland,,,Onehunga,,Pacific/Auckland,0
@@ -70118,6 +70126,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 6317638,en,SA,"South America",BR,Brazil,GO,Goiás,,,"Montes Claros de Goiás",,America/Sao_Paulo,0
 6317656,en,SA,"South America",BR,Brazil,RS,"Rio Grande do Sul",,,"Morro Redondo",,America/Sao_Paulo,0
 6317664,en,SA,"South America",BR,Brazil,MS,"Mato Grosso do Sul",,,"Mundo Novo",,America/Campo_Grande,0
+6317682,en,SA,"South America",BR,Brazil,MA,Maranhão,,,"Nina Rodrigues",,America/Fortaleza,0
 6317683,en,SA,"South America",BR,Brazil,MG,"Minas Gerais",,,Ninheira,,America/Sao_Paulo,0
 6317689,en,SA,"South America",BR,Brazil,SE,Sergipe,,,"Nossa Senhora Aparecida",,America/Maceio,0
 6317704,en,SA,"South America",BR,Brazil,MS,"Mato Grosso do Sul",,,"Nova Alvorada do Sul",,America/Campo_Grande,0
@@ -71119,6 +71128,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 6558928,en,EU,Europe,DE,Germany,BY,Bavaria,,,"Töging a.Inn",,Europe/Berlin,1
 6558998,en,EU,Europe,DE,Germany,BY,Bavaria,,,"Bischofsheim i.d.Rhön",,Europe/Berlin,1
 6559039,en,EU,Europe,DE,Germany,BY,Bavaria,,,"Lechbruck am See",,Europe/Berlin,1
+6559066,en,EU,Europe,DE,Germany,NI,"Lower Saxony",,,"Wennigsen (Deister)",,Europe/Berlin,1
 6559097,en,EU,Europe,DE,Germany,NW,"North Rhine-Westphalia",,,"Langenfeld (Rheinland)",,Europe/Berlin,1
 6559098,en,EU,Europe,DE,Germany,NW,"North Rhine-Westphalia",,,"Voerde (Niederrhein)",,Europe/Berlin,1
 6559099,en,EU,Europe,DE,Germany,NW,"North Rhine-Westphalia",,,"Stolberg (Rhld.)",,Europe/Berlin,1
@@ -72097,7 +72107,6 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 7290252,en,EU,Europe,DE,Germany,BE,"State of Berlin",,,Spandau,,Europe/Berlin,1
 7290285,en,EU,Europe,NO,Norway,46,Vestland,,,Leikanger,,Europe/Oslo,0
 7290286,en,EU,Europe,NO,Norway,19,Troms,,,Bardu,,Europe/Oslo,0
-7290400,en,EU,Europe,DE,Germany,HE,Hesse,,,"Airport Frankfurt Main",,Europe/Berlin,1
 7290410,en,NA,"North America",CA,Canada,QC,Quebec,,,"Les Éboulements",,America/Toronto,0
 7290434,en,EU,Europe,GB,"United Kingdom",ENG,England,WOR,Worcestershire,Malvern,,Europe/London,0
 7290466,en,AS,Asia,PH,Philippines,00,"Metro Manila",,,Pasig,,Asia/Manila,0
@@ -73399,6 +73408,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 8425962,en,EU,Europe,PL,Poland,02,"Lower Silesia",,,Kuźniki,,Europe/Warsaw,1
 8425965,en,EU,Europe,PL,Poland,02,"Lower Silesia",,,"Nowy Dwór",,Europe/Warsaw,1
 8426426,en,NA,"North America",CA,Canada,ON,Ontario,,,Arkona,,America/Toronto,0
+8428041,en,EU,Europe,GR,Greece,M,Crete,,,Pazinós,,Europe/Athens,1
 8428283,en,AS,Asia,IL,Israel,M,"Central District",,,Shoham,,Asia/Jerusalem,0
 8428480,en,AS,Asia,IL,Israel,M,"Central District",,,El'ad,,Asia/Jerusalem,0
 8428616,en,AS,Asia,CN,China,SD,Shandong,,,Wanjia,,Asia/Shanghai,0
@@ -73817,6 +73827,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 8593832,en,NA,"North America",CA,Canada,ON,Ontario,,,Magnetawan,,America/Toronto,0
 8593833,en,NA,"North America",CA,Canada,ON,Ontario,,,Orono,,America/Toronto,0
 8593835,en,NA,"North America",CA,Canada,ON,Ontario,,,"Providence Bay",,America/Toronto,0
+8593866,en,EU,Europe,DE,Germany,NW,"North Rhine-Westphalia",,,Ehrenfeld,,Europe/Berlin,1
 8594670,en,AS,Asia,CN,China,GD,Guangdong,,,Xingning,,Asia/Shanghai,0
 8594709,en,AS,Asia,VN,Vietnam,43,"Bà Rịa–Vũng Tàu Province",,,"Thanh Pho Ba Ria",,Asia/Ho_Chi_Minh,0
 8595948,en,AS,Asia,VN,Vietnam,13,"Quảng Ninh",,,"Quảng Hà",,Asia/Bangkok,0
@@ -74332,7 +74343,6 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 9537097,en,EU,Europe,NO,Norway,15,"Møre og Romsdal",,,Gjerdsvika,,Europe/Oslo,0
 9537277,en,EU,Europe,NO,Norway,02,Akershus,,,Lunner,,Europe/Oslo,0
 9537847,en,EU,Europe,NO,Norway,02,Akershus,,,Bjørnemyrdalen,,Europe/Oslo,0
-9538747,en,OC,Oceania,NZ,"New Zealand",MBH,Marlborough,,,Otaki,,Pacific/Auckland,0
 9538860,en,EU,Europe,JE,Jersey,,,,,"St Peter",,Europe/Jersey,0
 9541389,en,AS,Asia,TR,Türkiye,31,Hatay,,,Defne,,Europe/Istanbul,0
 9548074,en,AS,Asia,TR,Türkiye,41,Kocaeli,,,Başiskele,,Europe/Istanbul,0
@@ -74725,6 +74735,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 10317729,en,AS,Asia,JP,Japan,40,Fukuoka,,,Kikugaoka,,Asia/Tokyo,0
 10317760,en,AS,Asia,JP,Japan,40,Fukuoka,,,Wakahisachō,,Asia/Tokyo,0
 10317761,en,AS,Asia,JP,Japan,40,Fukuoka,,,Jindenchō,,Asia/Tokyo,0
+10318805,en,AS,Asia,IN,India,HR,Haryana,,,Kālka,,Asia/Kolkata,0
 10318836,en,AS,Asia,JP,Japan,40,Fukuoka,,,Higashihatamachi,,Asia/Tokyo,0
 10318837,en,AS,Asia,JP,Japan,40,Fukuoka,,,Nishizonomachi,,Asia/Tokyo,0
 10318899,en,AS,Asia,JP,Japan,40,Fukuoka,,,Higashifutajima,,Asia/Tokyo,0
@@ -77310,6 +77321,7 @@ geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_na
 13629332,en,EU,Europe,DE,Germany,BB,Brandenburg,,,Siedlung,,Europe/Berlin,1
 13631317,en,OC,Oceania,NZ,"New Zealand",AUK,Auckland,,,"Wairau Valley",,Pacific/Chatham,0
 13631341,en,OC,Oceania,NZ,"New Zealand",AUK,Auckland,,,Rosedale,,Pacific/Auckland,0
+13640765,en,EU,Europe,DE,Germany,NI,"Lower Saxony",,,Rosengarten,,Europe/Berlin,1
 13645522,en,AS,Asia,IN,India,GA,Goa,,,Porvorim,,Asia/Kolkata,0
 13664897,en,AN,Antarctica,AQ,Antarctica,,,,,"McMurdo Station",,Antarctica/McMurdo,0
 13680022,en,AS,Asia,VN,Vietnam,HN,Hanoi,,,"Phú Thương",,Asia/Bangkok,0
