@@ -4893,3 +4893,28 @@ rule Trojan_Win32_Amadey_KYX_2147974570_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Amadey_2147984806_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Amadey!atmn"
+        threat_id = "2147984806"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Amadey"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "uTYtaBma.exe" wide //weight: 10
+        $x_10_2 = "-aoa" wide //weight: 10
+        $x_10_3 = "-bso0" wide //weight: 10
+        $x_10_4 = {2d 00 62 00 73 00 70 00 31 00 20 00 [0-1] 43 00 3a 00 5c 00 66 00 6e 00 5a 00 6f 00 6e 00 73 00 30 00 5c 00 43 00 74 00 54 00 56 00 55 00 54 00 72 00 52 00 2e 00 7a 00 69 00 70 00}  //weight: 10, accuracy: Low
+        $x_10_5 = {2d 00 70 00 44 00 62 00 6c 00 32 00 79 00 39 00 79 00 75 00 20 00 2d 00 6f 00 [0-1] 43 00 3a 00 5c 00 66 00 6e 00 5a 00 6f 00 6e 00 73 00 30 00}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

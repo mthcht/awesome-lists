@@ -10,6 +10,31 @@ rule Trojan_Win32_ravartar_2147983012_0
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "cscript" wide //weight: 10
+        $x_10_2 = "//nologo" wide //weight: 10
+        $x_10_3 = "\\popup.vbs" wide //weight: 10
+        $x_10_4 = "confirm" wide //weight: 10
+        $x_10_5 = "?????????????????" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_ravartar_2147983012_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ravartar!atmn"
+        threat_id = "2147983012"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ravartar"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
         threshold = "60"
         strings_accuracy = "Low"
     strings:
@@ -24,7 +49,7 @@ rule Trojan_Win32_ravartar_2147983012_0
         (all of ($x*))
 }
 
-rule Trojan_Win32_ravartar_2147983012_1
+rule Trojan_Win32_ravartar_2147983012_2
 {
     meta:
         author = "defender2yara"
@@ -49,7 +74,7 @@ rule Trojan_Win32_ravartar_2147983012_1
         (all of ($x*))
 }
 
-rule Trojan_Win32_ravartar_2147983012_2
+rule Trojan_Win32_ravartar_2147983012_3
 {
     meta:
         author = "defender2yara"
