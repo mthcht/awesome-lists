@@ -545,3 +545,27 @@ rule Trojan_Win32_Khalesi_A_2147980092_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Khalesi_2147984793_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Khalesi!atmn"
+        threat_id = "2147984793"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Khalesi"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "DS_PROXY_MODE" ascii //weight: 3
+        $x_3_2 = "agent_win exception: %s" ascii //weight: 3
+        $x_2_3 = "antiav: amsi IAT hooked" ascii //weight: 2
+        $x_2_4 = "persist: task cmd drift '%s' (want %s)" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

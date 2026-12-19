@@ -45,3 +45,25 @@ rule Trojan_Win64_SquidLoader_PS_2147977624_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_SquidLoader_KP_2147984800_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/SquidLoader.KP!MTB"
+        threat_id = "2147984800"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "SquidLoader"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "2"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = {41 89 c6 41 c1 ee ?? 41 81 e6 ?? ?? ?? ?? 45 8b 34 16 47 33 34 ac 0f b6 c4 45 2b 34 80 45 03 34 89 eb}  //weight: 1, accuracy: Low
+        $x_1_2 = {0f b6 8c 04 ?? ?? ?? ?? 41 30 0c 02 48 ff c0 48 39 c6 75}  //weight: 1, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

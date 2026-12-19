@@ -1153,3 +1153,27 @@ rule Trojan_Win32_Doina_AN_2147984308_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Doina_2147984785_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Doina!atmn"
+        threat_id = "2147984785"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Doina"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "ds_stealth_apply" ascii //weight: 3
+        $x_3_2 = "ds_persist_install" ascii //weight: 3
+        $x_2_3 = "COMMAND_UPDATE_SERVER" ascii //weight: 2
+        $x_2_4 = "DS_PSK" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

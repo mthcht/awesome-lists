@@ -430,3 +430,28 @@ rule Trojan_Win32_VidarStealer_ZB_2147956458_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_VidarStealer_2147984783_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/VidarStealer!atmn"
+        threat_id = "2147984783"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "VidarStealer"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "11"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "BrowserData/BrowserPasswords.txt" ascii //weight: 3
+        $x_2_2 = "TelegramData/tdata.zip" ascii //weight: 2
+        $x_2_3 = "DiscordTokens.txt" ascii //weight: 2
+        $x_2_4 = "DesktopExodus/Exodus.zip" ascii //weight: 2
+        $x_2_5 = "testkeyloggerpath" wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

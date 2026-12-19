@@ -63,3 +63,24 @@ rule Trojan_Win64_WardenStealer_MK_2147984351_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_WardenStealer_WP_2147984799_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/WardenStealer.WP!MTB"
+        threat_id = "2147984799"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "WardenStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "1"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = {4c 8b c2 49 c1 e8 ?? 4c 33 c2 4d 0f af c1 4d 8b d0 49 c1 ea ?? 4d 33 d0 c1 e1 ?? 4d 8b c2 49 d3 e8 46 30 04 1e 49 ff c3 4d 39 fb 75}  //weight: 1, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

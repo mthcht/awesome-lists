@@ -360,3 +360,28 @@ rule HackTool_Win64_Mimikatz_AMTB_2147959658_0
         (1 of ($x*))
 }
 
+rule HackTool_Win64_Mimikatz_2147984794_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "HackTool:Win64/Mimikatz!atmn"
+        threat_id = "2147984794"
+        type = "HackTool"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Mimikatz"
+        severity = "High"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "sekurlsa" wide //weight: 3
+        $x_3_2 = "logonPasswords" wide //weight: 3
+        $x_2_3 = "lsadump" wide //weight: 2
+        $x_2_4 = "I_NetServerTrustPasswordsGet" ascii //weight: 2
+        $x_2_5 = "Kerberos-Newer-Keys" wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

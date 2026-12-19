@@ -445,3 +445,27 @@ rule Trojan_Win64_Disco_B_2147980030_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Disco_2147984795_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Disco!atmn"
+        threat_id = "2147984795"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Disco"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "salagin biri admin perm werdi log gel" ascii //weight: 3
+        $x_3_2 = "browser/firefox/cookies.txt" ascii //weight: 3
+        $x_2_3 = "https://ptb.discord.com/api/webhooks/" ascii //weight: 2
+        $x_2_4 = "sexychecker.pdb" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

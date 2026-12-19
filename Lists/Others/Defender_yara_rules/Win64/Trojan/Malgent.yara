@@ -106,6 +106,55 @@ rule Trojan_Win64_Malgent_2147983769_0
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "aether::abe::payload::2026::x0r" ascii //weight: 3
+        $x_3_2 = "wallets: extensions start" ascii //weight: 3
+        $x_2_3 = "NSS init failed - raw files kept" ascii //weight: 2
+        $x_2_4 = "RuntimeBrokerSvc.exe" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Malgent_2147983769_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Malgent!atmn"
+        threat_id = "2147983769"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Malgent"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "[c] TdataScanRequest" ascii //weight: 3
+        $x_3_2 = "[tdata] not all transferred, skipping delete" ascii //weight: 3
+        $x_2_3 = "[c] AUTOMATION AudioScanRequest" ascii //weight: 2
+        $x_2_4 = "ExplorerCache.dat" ascii //weight: 2
+        $x_2_5 = "[main] persistence reasserted" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Malgent_2147983769_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Malgent!atmn"
+        threat_id = "2147983769"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Malgent"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "11"
         strings_accuracy = "High"
     strings:

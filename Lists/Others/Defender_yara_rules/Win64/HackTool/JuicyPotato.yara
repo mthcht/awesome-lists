@@ -48,3 +48,27 @@ rule HackTool_Win64_JuicyPotato_LK_2147838812_0
         (all of ($x*))
 }
 
+rule HackTool_Win64_JuicyPotato_2147984790_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "HackTool:Win64/JuicyPotato!atmn"
+        threat_id = "2147984790"
+        type = "HackTool"
+        platform = "Win64: Windows 64-bit platform"
+        family = "JuicyPotato"
+        severity = "High"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "SweetPotato.exe" ascii //weight: 3
+        $x_3_2 = "PrintSpoofer" ascii //weight: 3
+        $x_2_3 = "EfsRpc" ascii //weight: 2
+        $x_2_4 = "PipeStreamImpersonationWorker" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -87,3 +87,28 @@ rule Trojan_Win64_CoinStealer_2147983770_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_CoinStealer_2147983770_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/CoinStealer!atmn"
+        threat_id = "2147983770"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "CoinStealer"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "bnz" wide //weight: 3
+        $x_3_2 = "decrypted_logins.txt" wide //weight: 3
+        $x_2_3 = "BrowserFactory" ascii //weight: 2
+        $x_2_4 = "SELECT origin_url,username_value,password_value FROM logins" wide //weight: 2
+        $x_2_5 = "tokens.txt" wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

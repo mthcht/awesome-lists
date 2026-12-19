@@ -90,3 +90,28 @@ rule Trojan_Win32_Disco_CVN_2147982832_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Disco_2147984786_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Disco!atmn"
+        threat_id = "2147984786"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Disco"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "RavenStub" ascii //weight: 3
+        $x_3_2 = "TelegramSendDocument" ascii //weight: 3
+        $x_2_3 = "WriteWallets" ascii //weight: 2
+        $x_2_4 = "UniqPasswords" ascii //weight: 2
+        $x_2_5 = "DiscordTokens" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
