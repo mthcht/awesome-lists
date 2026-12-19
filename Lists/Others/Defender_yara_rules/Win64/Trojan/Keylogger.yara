@@ -346,6 +346,32 @@ rule Trojan_Win64_Keylogger_LR_2147968428_3
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "21"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "logs/%Y-%m-%d__%H-%M-%S.log" ascii //weight: 1
+        $x_2_2 = "password[:\\s]+(\\S+)" ascii //weight: 2
+        $x_3_3 = "] **SSN DETECTED**:" ascii //weight: 3
+        $x_4_4 = "] **CREDIT CARD DETECTED**:" ascii //weight: 4
+        $x_5_5 = "] **PASSWORD CAPTURED**:" ascii //weight: 5
+        $x_6_6 = "%Y-%m-%dT%X" ascii //weight: 6
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Keylogger_LR_2147968428_4
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Keylogger.LR!MTB"
+        threat_id = "2147968428"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Keylogger"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "28"
         strings_accuracy = "High"
     strings:
