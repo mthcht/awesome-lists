@@ -1,5 +1,5 @@
 fuzzer,domain,dns_a,dns_aaaa,dns_mx,dns_ns
-*original,crowdstrike.com,23.212.248.16,2600:1408:c400:11::17cd:6b47,mxa-00206402.gslb.pphosted.com,ns1.crowdstrike.com
+*original,crowdstrike.com,104.96.163.212,2600:140a:1000:b::b81e:9644,mxa-00206402.gslb.pphosted.com,ns1.crowdstrike.com
 addition,crowdstrike0.com,,,,
 addition,crowdstrike1.com,,,,
 addition,crowdstrike2.com,,,,
@@ -4091,6 +4091,7 @@ homoglyph,xn--crowdstrkc-vne.com,,,,
 homoglyph,xn--crowdstrkc-vtb.com,,,,
 homoglyph,xn--crowdstrke-28a.com,,,,
 homoglyph,xn--crowdstrke-39c.com,,,,
+homoglyph,xn--crowdstrke-4ub.com,,,,ns-1109.awsdns-10.org
 homoglyph,xn--crowdstrke-5v3e.com,,,,
 homoglyph,xn--crowdstrke-6ne.com,,,,
 homoglyph,xn--crowdstrke-7yb.com,,,,
@@ -4101,10 +4102,9 @@ homoglyph,xn--crowdstrke-h0b.com,,,,
 homoglyph,xn--crowdstrke-ioe.com,,,,
 homoglyph,xn--crowdstrke-iub.com,,,,
 homoglyph,xn--crowdstrke-lyb.com,,,,
-homoglyph,xn--crowdstrke-r8a.com,15.197.148.33,,,ns55.domaincontrol.com
-homoglyph,xn--crowdstrke-4ub.com,,,,ns-1109.awsdns-10.org
 homoglyph,xn--crowdstrke-msb.com,,,,
 homoglyph,xn--crowdstrke-ntd.com,,,,
+homoglyph,xn--crowdstrke-r8a.com,15.197.148.33,,,ns55.domaincontrol.com
 homoglyph,xn--crowdstrke-sw3e.com,,,,
 homoglyph,xn--crowdstrke-toe.com,,,,
 homoglyph,xn--crowdstrke-vne.com,,,,
@@ -7601,8 +7601,8 @@ hyphenation,crowdst-rike.com,,,inbound-smtp.us-east-1.amazonaws.com,a1-214.akam.
 hyphenation,crowdstr-ike.com,,,inbound-smtp.us-east-1.amazonaws.com,a1-214.akam.net
 hyphenation,crowdstri-ke.com,,,inbound-smtp.us-east-1.amazonaws.com,a1-214.akam.net
 hyphenation,crowdstrik-e.com,,,inbound-smtp.us-east-1.amazonaws.com,a1-214.akam.net
+insertion,crowdstrilke.com,104.96.163.198,2600:140a:1000:b::b81e:9648,,n2-a1.aka-ns.net
 insertion,crowdstriike.com,165.160.13.20,,custmx.cscdns.net,dns1.cscdns.net
-insertion,crowdstrilke.com,23.212.251.78,2600:1408:c400:11::17cd:6b45,,n2-a1.aka-ns.net
 insertion,c4rowdstrike.com,,,inbound-smtp.us-east-1.amazonaws.com,a1-214.akam.net
 insertion,c5rowdstrike.com,,,inbound-smtp.us-east-1.amazonaws.com,a1-214.akam.net
 insertion,cdrowdstrike.com,,,inbound-smtp.us-east-1.amazonaws.com,a1-214.akam.net
@@ -7710,7 +7710,7 @@ insertion,dcrowdstrike.com,,,,
 insertion,fcrowdstrike.com,,,,
 insertion,vcrowdstrike.com,,,,
 insertion,xcrowdstrike.com,,,,
-omission,crowdstrik.com,23.212.248.14,2600:1408:c400:11::17cd:6b46,inbound-smtp.us-east-1.amazonaws.com,n2-a1.aka-ns.net
+omission,crowdstrik.com,184.30.150.115,2600:140a:1000:b::b81e:964b,inbound-smtp.us-east-1.amazonaws.com,n2-a1.aka-ns.net
 omission,crwdstrike.com,8.8.8.8,,mail.crwdstrike.com,dns1.registrar-servers.com
 omission,cowdstrike.com,,,inbound-smtp.us-east-1.amazonaws.com,a1-214.akam.net
 omission,crodstrike.com,,,inbound-smtp.us-east-1.amazonaws.com,a1-214.akam.net
@@ -7788,13 +7788,13 @@ replacement,xrowdstrike.com,,,inbound-smtp.us-east-1.amazonaws.com,a1-214.akam.n
 subdomain,c.rowdstrike.com,,,,
 subdomain,cr.owdstrike.com,,,,
 subdomain,cro.wdstrike.com,,,,
+subdomain,crowdst.rike.com,!ServFail,!ServFail,,!ServFail
 subdomain,crow.dstrike.com,13.223.25.84,2600:1f18:4ae:c605:dd5d:b838:5816:d7fb,,nsg1.namebrightdns.com
 subdomain,crowd.strike.com,,,,
-subdomain,crowdst.rike.com,!ServFail,!ServFail,,!ServFail
 subdomain,crowds.trike.com,64.190.63.222,,localhost,ns1.sedoparking.com
 subdomain,crowdstr.ike.com,,,,
 subdomain,crowdstri.ke.com,,,,
-transposition,crowdstriek.com,23.212.251.202,2600:1408:c400:11::17cd:6b44,,n2-a1.aka-ns.net
+transposition,crowdstriek.com,184.30.150.114,2600:140a:1000:b::b81e:9647,,n2-a1.aka-ns.net
 transposition,corwdstrike.com,,,,n2-a1.aka-ns.net
 transposition,crodwstrike.com,,,inbound-smtp.us-east-1.amazonaws.com,a1-214.akam.net
 transposition,crowdsrtike.com,,,inbound-smtp.us-east-1.amazonaws.com,a1-214.akam.net
