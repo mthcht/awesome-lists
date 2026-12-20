@@ -1211,3 +1211,29 @@ rule Trojan_Win32_ValleyRat_EW_2147984192_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_ValleyRat_AAN_2147984843_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ValleyRat.AAN!AMTB"
+        threat_id = "2147984843"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ValleyRat"
+        severity = "Critical"
+        info = "AMTB: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "@echo off" ascii //weight: 1
+        $x_1_2 = "WangWang_Block_out_" wide //weight: 1
+        $x_1_3 = "netsh.exe advfirewall firewall delete rule name=\"WangWang_Allow_RDP_3389" wide //weight: 1
+        $x_1_4 = "netsh.exe advfirewall firewall delete rule name=\"WangWang_NetGuard_Allow_Controller_Out" wide //weight: 1
+        $x_1_5 = "%s\\shell\\open\\command" wide //weight: 1
+        $x_1_6 = "UdstHijackEnabled" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
