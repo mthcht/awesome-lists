@@ -9729,3 +9729,28 @@ rule Trojan_Win64_Tedy_AY_2147983807_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Tedy_PAG_2147984854_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Tedy.PAG!MTB"
+        threat_id = "2147984854"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = {98 5c e4 7e 0a 25 49 bb 1f b8 24 b8 be 91 7b a2 53 9c 91 ac}  //weight: 1, accuracy: High
+        $x_1_2 = "GetEnvironmentVariableW" ascii //weight: 1
+        $x_1_3 = "FindResourceW" ascii //weight: 1
+        $x_1_4 = "VirtualProtect" ascii //weight: 1
+        $x_1_5 = "WriteFile" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -550,3 +550,33 @@ rule Trojan_Win64_InfoStealer_AAE_2147984415_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_InfoStealer_PAK_2147984853_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/InfoStealer.PAK!MTB"
+        threat_id = "2147984853"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "InfoStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "ram_mb=" ascii //weight: 1
+        $x_1_2 = "SELECT host_key, name, encrypted_value FROM cookies" ascii //weight: 1
+        $x_1_3 = "nkbihfbeogaeaoehlefnkodbefgpgknn" ascii //weight: 1
+        $x_1_4 = "hnfanknocfeofbddgcijnmhnfnkdnaad" ascii //weight: 1
+        $x_1_5 = "json/?fields=countryCode" ascii //weight: 1
+        $x_1_6 = "webhooks/1580509885026672702/LfJVlU4ljYfemrBabxpHO4Dqwal7AckRZg702KhJ_3eNh6YpHmeGBv-moGp7ipW_se5O" ascii //weight: 1
+        $x_1_7 = ".zip.part" ascii //weight: 1
+        $x_1_8 = "/sendDocument" ascii //weight: 1
+        $x_1_9 = "%LOCALAPPDATA%\\Microsoft\\OneAuth" ascii //weight: 1
+        $x_1_10 = "gwinsqlite3.dll" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
