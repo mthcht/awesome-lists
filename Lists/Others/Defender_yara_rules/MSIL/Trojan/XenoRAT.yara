@@ -300,3 +300,26 @@ rule Trojan_MSIL_XenoRAT_SX_2147965413_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_XenoRAT_ZU_2147984876_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/XenoRAT.ZU!MTB"
+        threat_id = "2147984876"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "XenoRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "Low"
+    strings:
+        $x_4_1 = {28 12 00 00 0a 28 ?? 00 00 0a 13 10 12 10 72 ?? 00 00 70 28 ?? 00 00 0a 72 ?? 00 00 70 28 ?? 00 00 0a 28 ?? 00 00 0a 13 0a 11 0a 11 07 28 ?? 00 00 0a 00 11 0a 28 ?? 00 00 0a 13 0b 11 0b 6f ?? 00 00 0a 13 0c 11 0c 14 28 ?? 00 00 0a}  //weight: 4, accuracy: Low
+        $x_3_2 = {11 04 11 05 16 11 06 6f ?? 00 00 0a 00 09 11 05 16 11 05 8e 69 6f ?? 00 00 0a 25 13 06 16 fe 02 13 0f 11 0f}  //weight: 3, accuracy: Low
+        $x_2_3 = {00 11 08 17 6f ?? 00 00 0a 00 11 08 18 6f ?? 00 00 0a 00 11 08 6f ?? 00 00 0a 13 09 00 11 09 08 16 08 8e 69 6f ?? 00 00 0a 13 07 00}  //weight: 2, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

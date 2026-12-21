@@ -653,3 +653,26 @@ rule Trojan_Win64_DonutLoader_AD_2147982963_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_DonutLoader_AT_2147984892_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/DonutLoader.AT!MTB"
+        threat_id = "2147984892"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "DonutLoader"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = {49 83 c0 01 05 ?? ?? ?? ?? 89 c1 c1 e9 10 89 ca 48 69 d2 ?? ?? ?? ?? 48 c1 ea 23 8d 14 d2 c1 e2 02 29 d1 41 0f b6 14 09 41 88 50 ff 4d 39 d0}  //weight: 1, accuracy: Low
+        $x_2_2 = {41 89 d4 41 83 e4 03 01 c8 46 8b bc a4 ?? ?? ?? ?? 41 01 d7 81 ea ?? ?? ?? ?? 44 31 f8 41 01 c0 44 89 c0 45 89 c4 41 c1 ec 05 c1 e0 04 44 31 e0 41 89 d4 41 c1 ec 0b 44 01 c0 41 83 e4 03}  //weight: 2, accuracy: Low
+        $x_3_3 = {49 89 c1 4c 89 e1 4c 8d 05 cd 6e 04 00 48 89 84 24 ?? ?? ?? ?? ?? ?? ?? ?? ?? 4c 8d 94 24 00 03 00 00 4d 89 e1 4c 8d 05 c8 6e 04 00 4c 89 d1 ba 00 01 00 00 4c 89 94 24 ?? ?? ?? ?? ?? ?? ?? ?? ?? 48 89 7c 24 20 ba 00 02 00 00 4c 89 e9}  //weight: 3, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

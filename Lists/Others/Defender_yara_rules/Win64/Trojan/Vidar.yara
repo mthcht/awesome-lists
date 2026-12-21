@@ -6605,3 +6605,25 @@ rule Trojan_Win64_Vidar_TSP_2147984730_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Vidar_HZ_2147984875_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Vidar.HZ!MTB"
+        threat_id = "2147984875"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Vidar"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = {48 c1 e8 0f 48 8b 8c 24 c0 00 00 00 48 33 c8 48 8b c1 48 89 84 24 c0 00 00 00 48 8b 84 24 c0 00 00 00 48 89 84 24 d8 01 00 00 33 c0 e9}  //weight: 5, accuracy: High
+        $x_5_2 = {33 c8 8b c1 89 44 24 70 8b 44 24 70 89 84 24 44 01 00 00 48 63 44 24 58 44 8b 84 84 e8 01 00 00 33 d2 b9 10 00 00 00 ff 94 24 30 01 00 00 48 89 84 24 a8 00 00 00 48 83 bc 24 a8 00 00 00 00 75}  //weight: 5, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

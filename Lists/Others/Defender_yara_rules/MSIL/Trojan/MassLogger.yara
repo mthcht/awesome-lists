@@ -1867,3 +1867,32 @@ rule Trojan_MSIL_MassLogger_AV_2147982702_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_MassLogger_TG_2147984873_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/MassLogger.TG!MTB"
+        threat_id = "2147984873"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "MassLogger"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "11"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = "\"AA'CkOvuFN" ascii //weight: 2
+        $x_2_2 = "F68D2BF9EEC2A04C0FE98AA9FCBBC46E9EA4BAE3954569D6EABCECD67694F8D9" ascii //weight: 2
+        $x_1_3 = "GetUserGeoID" ascii //weight: 1
+        $x_1_4 = "BeginInvoke" ascii //weight: 1
+        $x_1_5 = "FromBase64String" ascii //weight: 1
+        $x_1_6 = "MemoryStream" ascii //weight: 1
+        $x_1_7 = "bytesWritten" ascii //weight: 1
+        $x_1_8 = "BitConverter" ascii //weight: 1
+        $x_1_9 = "$47A3BA70-6D48-4C88-B7C3-D8EB45C775F9" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

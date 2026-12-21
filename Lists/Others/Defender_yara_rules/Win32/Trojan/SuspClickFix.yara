@@ -1263,7 +1263,7 @@ rule Trojan_Win32_SuspClickFix_AC_2147984339_0
         severity = "Critical"
         signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
         threshold = "14"
-        strings_accuracy = "High"
+        strings_accuracy = "Low"
     strings:
         $x_5_1 = {5c 00 53 00 79 00 73 00 74 00 65 00 6d 00 33 00 32 00 5c 00 6d 00 73 00 69 00 65 00 78 00 65 00 63 00 2e 00 65 00 78 00 65 00 00 00}  //weight: 5, accuracy: High
         $x_5_2 = " http" wide //weight: 5
@@ -1271,8 +1271,13 @@ rule Trojan_Win32_SuspClickFix_AC_2147984339_0
         $x_1_4 = " /qn" wide //weight: 1
         $x_1_5 = " SUBID=" wide //weight: 1
         $x_1_6 = " CID=" wide //weight: 1
+        $x_2_7 = {20 00 2f 00 71 00 6e 00 20 00 [0-32] 3d 00 [0-96] 20 00 [0-32] 3d 00}  //weight: 2, accuracy: Low
     condition:
         (filesize < 20MB) and
-        (all of ($x*))
+        (
+            ((2 of ($x_5_*) and 4 of ($x_1_*))) or
+            ((2 of ($x_5_*) and 1 of ($x_2_*) and 2 of ($x_1_*))) or
+            (all of ($x*))
+        )
 }
 
