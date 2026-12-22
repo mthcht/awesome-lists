@@ -9754,3 +9754,47 @@ rule Trojan_Win64_Tedy_PAG_2147984854_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Tedy_DM_2147984909_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Tedy.DM!MTB"
+        threat_id = "2147984909"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "4"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "sfsqofsjqjfsqdnsqnfdsqoif" ascii //weight: 1
+        $x_1_2 = {4d 8b c8 4c 8b c2 8b d1 33 c9}  //weight: 1, accuracy: High
+        $x_2_3 = "CallNextHookEx" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Tedy_CV_2147984911_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Tedy.CV!MTB"
+        threat_id = "2147984911"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {41 0f b6 c8 42 0f b6 0c 29 43 30 0c 07 41 8d 48 01 0f b6 c9 42 0f b6 0c 29 43 30 4c 07 01 49 83 c0 02 4c 39 c0 75}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

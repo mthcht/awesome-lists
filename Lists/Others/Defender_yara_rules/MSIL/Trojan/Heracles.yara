@@ -12022,6 +12022,28 @@ rule Trojan_MSIL_Heracles_AC_2147979857_1
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Heracles_AC_2147979857_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Heracles.AC!MTB"
+        threat_id = "2147979857"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Heracles"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "Low"
+    strings:
+        $x_4_1 = {09 07 16 07 8e 69 6f ?? 00 00 0a 13 04 06 02 8e 69 33 06 11 04 13 06 de 42 02 8e 69 ?? ?? ?? ?? ?? 13 05 11 04 16 11 05 16 11 04 8e 69 28 ?? 00 00 0a 02 06 11 05 06 02 8e 69 06 59 28 ?? 00 00 0a 11 05 13 06 de 14}  //weight: 4, accuracy: Low
+        $x_3_2 = "OwnBinStub.exe" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_Heracles_D_2147980180_0
 {
     meta:

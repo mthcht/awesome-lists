@@ -252,6 +252,31 @@ rule Trojan_Win32_AutoInject_C_2147923359_1
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_AUTOITHSTR_EXT"
         threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "( BINARY ( BINARYTOSTRING ( \"0x0030007800340038003800390034004300320034003000380034003800" ascii //weight: 1
+        $x_1_2 = "( BINARY ( BINARYTOSTRING ( \"0x003000780035003500350033003300310043003000350030003500300038003" ascii //weight: 1
+        $x_1_3 = "DLLCALL ( BINARYTOSTRING ( \"0x00670064006900330032002E0064006C006C\" , 3 )" ascii //weight: 1
+        $x_1_4 = "BINARYTOSTRING ( \"0x0062006F006F006C\" , 3 )" ascii //weight: 1
+        $x_1_5 = "BINARYTOSTRING ( \"0x00770070006100720061006D\" , 3 ) , BINARYTOSTRING ( \"0x007300740072007500630074002A\" , 3 ) )" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_AutoInject_C_2147923359_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/AutoInject.C!MTB"
+        threat_id = "2147923359"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "AutoInject"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_AUTOITHSTR_EXT"
+        threshold = "5"
         strings_accuracy = "Low"
     strings:
         $x_1_1 = {53 00 54 00 52 00 49 00 4e 00 47 00 20 00 28 00 20 00 48 00 45 00 58 00 20 00 28 00 20 00 24 00 [0-15] 20 00 5b 00 20 00 24 00 49 00 20 00 5d 00 20 00 2c 00 20 00 32 00 20 00 29 00 20 00 29 00}  //weight: 1, accuracy: Low

@@ -42,6 +42,35 @@ rule Trojan_Win64_VallyRAT_TN_2147979843_0
         threshold = "10"
         strings_accuracy = "High"
     strings:
+        $x_1_1 = "Failed to write shellcode to file" ascii //weight: 1
+        $x_2_2 = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run" ascii //weight: 2
+        $x_1_3 = "SeLoadDriverPrivilege" ascii //weight: 1
+        $x_1_4 = "cmd.exe /c" ascii //weight: 1
+        $x_1_5 = "atlTraceSecurity" ascii //weight: 1
+        $x_1_6 = "Software\\Classes\\CLSID" ascii //weight: 1
+        $x_1_7 = "[WARN] CreateEnvironmentBlock:" ascii //weight: 1
+        $x_1_8 = "CreateToolhelp32Snapshot" ascii //weight: 1
+        $x_1_9 = "Unable to initialize critical section in CAtlBaseModule" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_VallyRAT_TN_2147979843_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/VallyRAT.TN!MTB"
+        threat_id = "2147979843"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "VallyRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
         $x_1_1 = "Shell\\Manage\\command" ascii //weight: 1
         $x_1_2 = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System" ascii //weight: 1
         $x_1_3 = "Elevation:Administrator!new:" ascii //weight: 1

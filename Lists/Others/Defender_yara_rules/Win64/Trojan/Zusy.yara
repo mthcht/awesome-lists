@@ -1709,6 +1709,27 @@ rule Trojan_Win64_Zusy_GTP_2147932370_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Zusy_AL_2147932448_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Zusy.AL!MTB"
+        threat_id = "2147932448"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Zusy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {48 83 c2 01 48 83 c1 01 83 f0 ?? 88 41 ?? 0f b6 02 84 c0 75}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Zusy_GNE_2147933011_0
 {
     meta:
@@ -3329,6 +3350,28 @@ rule Trojan_Win64_Zusy_MKA_2147952621_0
         strings_accuracy = "High"
     strings:
         $x_25_1 = {48 89 44 24 40 0f 57 c0 0f 11 03 48 89 73 10 48 c7 43 18 0f 00 00 00 c6 03 00 c7 44 24 30 01}  //weight: 25, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Zusy_MKA_2147952621_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Zusy.MKA!MTB"
+        threat_id = "2147952621"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Zusy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {0f b6 4c 05 d7 48 8d 14 18 30 0c 17 48 ff c0 49 3b c0}  //weight: 20, accuracy: High
+        $x_15_2 = {f3 0f 7e 44 05 d7 48 8d 0c 18 f3 0f 7e 0c 0f 48 83 c0 08 0f 57 c8 66 0f d6 0c 0f 48 3b c2 72 e0}  //weight: 15, accuracy: High
     condition:
         (filesize < 20MB) and
         (all of ($x*))

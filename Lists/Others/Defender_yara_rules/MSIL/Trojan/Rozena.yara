@@ -3451,3 +3451,24 @@ rule Trojan_MSIL_Rozena_AB_2147984613_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Rozena_SRF_2147984929_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Rozena.SRF!MTB"
+        threat_id = "2147984929"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Rozena"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "3"
+        strings_accuracy = "Low"
+    strings:
+        $x_3_1 = {03 16 9a 28 ?? 00 00 06 03 17 9a 28 ?? 00 00 06 0a 06 02 8e 69 1f 40 12 01 28 ?? 00 00 06 26 02 16 06 02 8e 69 28 ?? 00 00 0a 06 02 8e 69 07 12 02 28 ?? 00 00 06 26 de 03 26 de 00}  //weight: 3, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
