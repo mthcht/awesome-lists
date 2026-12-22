@@ -19,3 +19,27 @@ rule Trojan_Win64_VShell_LVK_2147970046_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_VShell_2147985009_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/VShell!atmn"
+        threat_id = "2147985009"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "VShell"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "11"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = "api.lelele.kdns.fr" ascii //weight: 5
+        $x_2_2 = "/payload.bin" ascii //weight: 2
+        $x_2_3 = "NtCreateSection" ascii //weight: 2
+        $x_2_4 = "NtMapViewOfSection" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -469,3 +469,28 @@ rule Trojan_Win64_Disco_2147984795_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Disco_2147984795_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Disco!atmn"
+        threat_id = "2147984795"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Disco"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "stage:discord-rich-ok" ascii //weight: 3
+        $x_3_2 = "stage:tokens-ok" ascii //weight: 3
+        $x_2_3 = "Discord MFA Token" ascii //weight: 2
+        $x_3_4 = "schtasks /create /f /sc daily /st 09:00 /tn \"%s_daily\" /tr \"%s\" >nul 2>&1" ascii //weight: 3
+        $x_1_5 = "GitHub Server Token" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

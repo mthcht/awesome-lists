@@ -471,3 +471,26 @@ rule Trojan_Win64_BypassUAC_AR_2147983891_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_BypassUAC_AJ_2147984986_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/BypassUAC.AJ!MTB"
+        threat_id = "2147984986"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "BypassUAC"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_8_1 = {80 30 aa ff c1 48 8d 40 ?? 3b 4c 24 60 72}  //weight: 8, accuracy: Low
+        $x_10_2 = {48 8d 45 28 48 83 7d 40 ?? 48 0f 47 45 28 80 34 08 ?? 48 ff c1 48 3b 4d 38 72}  //weight: 10, accuracy: Low
+        $x_2_3 = "injector\\x64\\Release\\injector.pdb" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

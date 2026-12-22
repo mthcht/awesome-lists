@@ -166,6 +166,37 @@ rule Trojan_Win32_HijackSQLServer_A_2147984488_0
         $x_20_5 = "wget.exe" wide //weight: 20
         $x_20_6 = "mshta.exe" wide //weight: 20
         $x_20_7 = "bitsadmin.exe" wide //weight: 20
+        $x_20_8 = "msiexec.exe" wide //weight: 20
+        $x_20_9 = "schtasks.exe" wide //weight: 20
+        $x_20_10 = "wevtutil.exe" wide //weight: 20
+        $x_20_11 = "whoami.exe" wide //weight: 20
+        $x_20_12 = "\\net.exe" wide //weight: 20
+        $x_20_13 = "reg.exe" wide //weight: 20
+        $x_20_14 = "net1.exe" wide //weight: 20
+        $x_20_15 = "nslookup.exe" wide //weight: 20
+        $x_20_16 = "wmic.exe" wide //weight: 20
+        $x_20_17 = "cscript.exe" wide //weight: 20
+        $x_20_18 = "wscript.exe" wide //weight: 20
+        $x_20_19 = "arp.exe" wide //weight: 20
+        $x_20_20 = "installutil.exe" wide //weight: 20
+        $x_20_21 = "netstat.exe" wide //weight: 20
+        $x_20_22 = "forfiles.exe" wide //weight: 20
+        $x_20_23 = "winrs.exe" wide //weight: 20
+        $x_20_24 = "xcopy.exe" wide //weight: 20
+        $x_20_25 = "robocopy.exe" wide //weight: 20
+        $x_20_26 = "netsh.exe" wide //weight: 20
+        $x_20_27 = "rundll32.exe" wide //weight: 20
+        $x_20_28 = "rar.exe" wide //weight: 20
+        $x_20_29 = "tasklist.exe" wide //weight: 20
+        $x_20_30 = "7z.exe" wide //weight: 20
+        $x_20_31 = "vssadmin.exe" wide //weight: 20
+        $x_20_32 = "-accepteula" wide //weight: 20
+        $x_20_33 = "wscript.shell" wide //weight: 20
+        $x_20_34 = "runas.exe" wide //weight: 20
+        $x_20_35 = "credwiz.exe" wide //weight: 20
+        $x_20_36 = "qwinsta.exe" wide //weight: 20
+        $x_20_37 = "quser.exe" wide //weight: 20
+        $x_20_38 = {63 00 6f 00 6d 00 73 00 76 00 63 00 73 00 2e 00 64 00 6c 00 6c 00 [0-16] 6d 00 69 00 6e 00 69 00 64 00 75 00 6d 00 70 00}  //weight: 20, accuracy: Low
     condition:
         (filesize < 20MB) and
         (1 of ($x*))

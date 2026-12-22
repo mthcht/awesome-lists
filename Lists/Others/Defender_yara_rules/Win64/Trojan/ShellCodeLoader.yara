@@ -153,3 +153,25 @@ rule Trojan_Win64_ShellCodeLoader_MK_2147982210_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_ShellCodeLoader_AR_2147984987_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ShellCodeLoader.AR!MTB"
+        threat_id = "2147984987"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ShellCodeLoader"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "3"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = {41 ff c2 44 0f b6 d8 43 0f b6 54 0b 08 8d 04 13 0f b6 d8 42 8a 44 0b 08 43 88 44 0b 08 42 88 54 0b 08 43 0f b6 4c 0b 08 48 03 d1 0f b6 ca 42 8a 54 09 08 30 14 2e 41 8b f2 49 3b f0}  //weight: 2, accuracy: High
+        $x_1_2 = {41 8b 12 49 03 d0 45 33 db 8a 02 48 ff c2 41 c1 cb 0d 0f be c0 44 03 d8 8a 02 84 c0 75 ed 44 3b de 74 27 ff c1}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

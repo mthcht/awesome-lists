@@ -884,3 +884,27 @@ rule Trojan_Win32_AsyncRAT_2147982334_5
         )
 }
 
+rule Trojan_Win32_AsyncRAT_2147982334_6
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/AsyncRAT!atmn"
+        threat_id = "2147982334"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "AsyncRAT"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "crypter did not fill the placeholders" ascii //weight: 3
+        $x_3_2 = "\\Microsoft\\Windows\\Scheduled\\Maintenance_51C841" ascii //weight: 3
+        $x_3_3 = "defender: MpCmdRun NOT found (C:\\Program Files\\Windows Defender\\MpCmdRun.exe and \\Platform\\*\\MpCmdRun.exe)" ascii //weight: 3
+        $x_3_4 = "schtasks /Create: cErr=%v cOut=%s" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

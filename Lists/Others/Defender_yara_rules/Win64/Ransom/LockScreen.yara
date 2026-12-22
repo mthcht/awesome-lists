@@ -75,3 +75,27 @@ rule Ransom_Win64_LockScreen_LRI_2147971854_0
         (all of ($x*))
 }
 
+rule Ransom_Win64_LockScreen_2147985005_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Ransom:Win64/LockScreen!atmn"
+        threat_id = "2147985005"
+        type = "Ransom"
+        platform = "Win64: Windows 64-bit platform"
+        family = "LockScreen"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "11"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "All files on Desktop have been locked with .fbi extension" wide //weight: 3
+        $x_3_2 = "Enter the official authorization key to unlock your system." wide //weight: 3
+        $x_3_3 = "FBI Ransomware" wide //weight: 3
+        $x_2_4 = "LockerProp" wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -6566,6 +6566,27 @@ rule Trojan_MSIL_XWorm_AS_2147977185_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_6_1 = {1f 32 0a 06 28 1e 03 00 06 28 37 00 00 0a 0b 07 74 56 00 00 1b 28 51 01 00 06 00 de 1d 25 28 30 00 00 0a 0c 00 08 6f 4f 02 00 0a}  //weight: 6, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_XWorm_AS_2147977185_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/XWorm.AS!MTB"
+        threat_id = "2147977185"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "XWorm"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "7"
         strings_accuracy = "Low"
     strings:

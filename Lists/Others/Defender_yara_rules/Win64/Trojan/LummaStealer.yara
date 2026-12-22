@@ -2402,6 +2402,32 @@ rule Trojan_Win64_LummaStealer_AR_2147952486_1
         (all of ($x*))
 }
 
+rule Trojan_Win64_LummaStealer_AR_2147952486_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/LummaStealer.AR!MTB"
+        threat_id = "2147952486"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "LummaStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_3_1 = {49 89 c5 49 8b 0e 45 89 e6 4c 89 fa e8 ?? ?? ?? ?? 48 8b 0e 48 89 fa e8 ?? ?? ?? ?? 4d 85 ed 0f 84}  //weight: 3, accuracy: Low
+        $x_6_2 = "failedelevate: bypass key write failedelevate: no payload exeTITLESCMDLINEIMAGECWDHEADERSDECOY" ascii //weight: 6
+        $x_4_3 = "elevate: runas spawnedelevate: not admin" ascii //weight: 4
+        $x_2_4 = "if($LASTEXITCODE -ne 0){Start-Process -FilePath $t -WindowStyle Hidden}" ascii //weight: 2
+        $x_7_5 = "Executed from a hidden temp fileExecuted from an encrypted temp" ascii //weight: 7
+        $x_8_6 = "[IO.File]::WriteAllBytes($env:MSEDGE_RP,$p)" ascii //weight: 8
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_LummaStealer_PGLR_2147952611_0
 {
     meta:

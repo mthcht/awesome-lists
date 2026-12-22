@@ -762,3 +762,30 @@ rule Trojan_Win64_RustyStealer_NB_2147980223_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_RustyStealer_2147985014_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/RustyStealer!atmn"
+        threat_id = "2147985014"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "RustyStealer"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "--rig-id miner" ascii //weight: 3
+        $x_3_2 = "schtasks/create/tndl/tr\"C:\\Program Files\\Internet Explorer\\dl.bat\"/sconlogon/RUsystem" ascii //weight: 3
+        $x_1_3 = "\\AppData\\Local\\Microsoft\\Windows\\Caches\\svchost.exe" ascii //weight: 1
+        $x_1_4 = "Add-MpPreference -ExclusionPath" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((2 of ($x_3_*) and 1 of ($x_1_*))) or
+            (all of ($x*))
+        )
+}
+

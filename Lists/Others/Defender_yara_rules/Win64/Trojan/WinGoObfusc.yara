@@ -125,3 +125,36 @@ rule Trojan_Win64_WinGoObfusc_EX_2147984375_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_WinGoObfusc_EY_2147984382_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/WinGoObfusc.EY!MTB"
+        threat_id = "2147984382"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "WinGoObfusc"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "14"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "main.shellExists" ascii //weight: 1
+        $x_1_2 = "main.resolveShellOrder" ascii //weight: 1
+        $x_1_3 = "main.shellConfig.command" ascii //weight: 1
+        $x_1_4 = "main.findShell" ascii //weight: 1
+        $x_1_5 = "main.resolveWindowsShell" ascii //weight: 1
+        $x_1_6 = "main.windowsGitRoots" ascii //weight: 1
+        $x_1_7 = "main.windowsCommandOutput" ascii //weight: 1
+        $x_1_8 = "main.windowsExecutablePaths" ascii //weight: 1
+        $x_1_9 = "main.usableWindowsBash" ascii //weight: 1
+        $x_1_10 = "main.windowsBashConfig" ascii //weight: 1
+        $x_1_11 = "main.newTaskOutput" ascii //weight: 1
+        $x_1_12 = "main.decode" ascii //weight: 1
+        $x_2_13 = "8Fpo6ZHRGVWNZATFReRZ/U878fYkbNgGxfeaLmDQe/lWa1sigR8vdpzhea30JU/-gfQx-PhvEfQxXa_RYyz" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

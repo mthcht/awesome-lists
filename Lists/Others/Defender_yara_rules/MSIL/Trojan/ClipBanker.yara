@@ -4963,3 +4963,27 @@ rule Trojan_MSIL_ClipBanker_KK_2147977615_1
         (all of ($x*))
 }
 
+rule Trojan_MSIL_ClipBanker_TH_2147984994_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/ClipBanker.TH!MTB"
+        threat_id = "2147984994"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "ClipBanker"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = {07 08 06 02 08 58 91 04 d2 61 08 20 ff 00 00 00 5f d2 61 d2 9c 08 17 58 0c 08 03 32 e3}  //weight: 2, accuracy: High
+        $x_2_2 = {06 06 1f 0d 62 61 0a 06 06 1d 63 17 6a 60 61 0a 07 19 6a 5a 06 58 0b 08 17 58 0c 08 02 1d 5f 32 df}  //weight: 2, accuracy: High
+        $x_1_3 = "FromBase64String" ascii //weight: 1
+        $x_1_4 = "updater_pro" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -6693,3 +6693,28 @@ rule Trojan_Win64_Vidar_MKD_2147984931_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Vidar_2147985008_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Vidar!atmn"
+        threat_id = "2147985008"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Vidar"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "13"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "BISNLHTL~QMTFHOR" ascii //weight: 3
+        $x_3_2 = "O@[LOFQvYE\\N@GZ" ascii //weight: 3
+        $x_3_3 = "UEX@DREhQ^[RD" ascii //weight: 3
+        $x_3_4 = "\\Network\\Cookies" ascii //weight: 3
+        $x_1_5 = "WARNING: MALWARE!" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -1263,3 +1263,27 @@ rule Trojan_Win32_ShellcodeRunner_AR_2147983676_1
         (all of ($x*))
 }
 
+rule Trojan_Win32_ShellcodeRunner_FE_2147984990_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ShellcodeRunner.FE!MTB"
+        threat_id = "2147984990"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ShellcodeRunner"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "Low"
+    strings:
+        $x_4_1 = {8b 45 08 8b 80 ?? ?? ?? ?? 83 f8 3f 76 ?? 8b 45 08 89 04 24 e8 ?? ?? ?? ?? 8b 55 0c 8b 45 f8 01 d0 0f b6 18 8b 45 08 8b 80 ?? ?? ?? ?? 8d 48 01 8b 55 08 89 8a ?? ?? ?? ?? 8b 55 08 0f b6 4c 02 40 8b 55 10 8b 45 f8 01 d0 31 cb 89 da 88 10 83 45 f8 01 8b 45 f8 3b 45 14 72}  //weight: 4, accuracy: Low
+        $x_1_2 = ".dat" ascii //weight: 1
+        $x_1_3 = "VirtualProtect failed with code 0x%x" ascii //weight: 1
+        $x_1_4 = "out of range, targeting %p" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

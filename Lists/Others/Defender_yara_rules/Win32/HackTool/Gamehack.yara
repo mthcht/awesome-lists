@@ -67,3 +67,27 @@ rule HackTool_Win32_Gamehack_MD_2147788160_0
         (all of ($x*))
 }
 
+rule HackTool_Win32_Gamehack_2147985007_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "HackTool:Win32/Gamehack!atmn"
+        threat_id = "2147985007"
+        type = "HackTool"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Gamehack"
+        severity = "High"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "11"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "VIP PlayStory" ascii //weight: 3
+        $x_3_2 = "haha.ifhmodule.com/Pointblank/PlayStory/dlls.php" ascii //weight: 3
+        $x_3_3 = "[PROCESS INJECTION]" ascii //weight: 3
+        $x_2_4 = "Sukses Inject" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

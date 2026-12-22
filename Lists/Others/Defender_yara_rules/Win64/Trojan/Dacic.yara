@@ -1209,3 +1209,26 @@ rule Trojan_Win64_Dacic_AS_2147981807_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Dacic_2147985012_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Dacic!atmn"
+        threat_id = "2147985012"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Dacic"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "PROTOCOL__TASK_TYPE__STEALER_GRAB_CREDENTIALS" ascii //weight: 3
+        $x_3_2 = "PROTOCOL__TASK_TYPE__STEALER_GRAB_COOKIES" ascii //weight: 3
+        $x_3_3 = "PROTOCOL__REPORT_TYPE__WALLET_THEFT_EXECUTE" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (2 of ($x*))
+}
+

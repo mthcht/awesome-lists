@@ -927,6 +927,36 @@ rule Trojan_Win64_Yogi_2147982333_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Yogi_2147982333_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Yogi!atmn"
+        threat_id = "2147982333"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Yogi"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "15"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "chgport.exe" wide //weight: 3
+        $x_3_2 = "g_module_open_utf8" ascii //weight: 3
+        $x_3_3 = "Debugger detected!" ascii //weight: 3
+        $x_3_4 = "WriteProcessMemory" ascii //weight: 3
+        $x_3_5 = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run" wide //weight: 3
+        $x_1_6 = "ChgUpSvc" wide //weight: 1
+        $x_1_7 = "schtasks /create /tn \"ChgUpdate\" /tr \"%s\" /sc daily /st 09:00 /f" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((5 of ($x_3_*))) or
+            (all of ($x*))
+        )
+}
+
 rule Trojan_Win64_Yogi_AR_2147982462_0
 {
     meta:
@@ -1239,6 +1269,34 @@ rule Trojan_Win64_Yogi_BC_2147984184_0
         $x_3_1 = {0f b6 08 32 4c 24 0f 41 88 09 48 83 c0 01 49 83 c1 01 48 39 d0 75}  //weight: 3, accuracy: High
         $x_1_2 = "encrypted_key" ascii //weight: 1
         $x_1_3 = "credit_cards" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Yogi_SP_2147985000_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Yogi.SP!MTB"
+        threat_id = "2147985000"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Yogi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "8"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "beacon" ascii //weight: 1
+        $x_1_2 = "hello\",\"host" ascii //weight: 1
+        $x_1_3 = "no keystrokes yet" ascii //weight: 1
+        $x_1_4 = "shot.png" ascii //weight: 1
+        $x_1_5 = "reverse shell ->" ascii //weight: 1
+        $x_1_6 = "payload.exe" ascii //weight: 1
+        $x_1_7 = "set_monitor: switching..." ascii //weight: 1
+        $x_1_8 = "kind\":\"creds\",\"out" ascii //weight: 1
     condition:
         (filesize < 20MB) and
         (all of ($x*))
