@@ -2,7 +2,7 @@
     "name": "AzureSecurityCenter.EastUS2",
     "id": "AzureSecurityCenter.EastUS2",
     "properties": {
-        "changeNumber": 4,
+        "changeNumber": 5,
         "region": "eastus2",
         "regionId": 33,
         "platform": "Azure",
@@ -16,7 +16,11 @@
             "130.213.128.0/24",
             "130.213.129.0/25",
             "130.213.129.128/27",
-            "135.237.168.0/24"
+            "135.237.168.0/24",
+            "172.151.132.128/27",
+            "172.151.132.160/29",
+            "172.176.17.40/29",
+            "172.176.17.64/27"
         ],
         "networkFeatures": null
     }

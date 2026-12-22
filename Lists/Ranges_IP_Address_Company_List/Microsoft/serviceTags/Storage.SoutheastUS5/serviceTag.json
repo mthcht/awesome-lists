@@ -2,7 +2,7 @@
     "name": "Storage.SoutheastUS5",
     "id": "Storage.SoutheastUS5",
     "properties": {
-        "changeNumber": 1,
+        "changeNumber": 2,
         "region": "southeastus5",
         "regionId": 106,
         "platform": "Azure",
@@ -14,9 +14,12 @@
             "20.153.93.0/24",
             "57.150.246.0/23",
             "57.150.248.0/24",
+            "57.163.130.0/23",
+            "57.163.132.0/23",
             "135.130.8.0/23",
             "135.130.14.0/23",
             "135.130.76.0/23",
+            "145.190.215.0/24",
             "2603:1030:1503::/48"
         ],
         "networkFeatures": [

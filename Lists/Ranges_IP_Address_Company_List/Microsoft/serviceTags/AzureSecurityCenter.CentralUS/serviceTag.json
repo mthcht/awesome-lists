@@ -2,12 +2,16 @@
     "name": "AzureSecurityCenter.CentralUS",
     "id": "AzureSecurityCenter.CentralUS",
     "properties": {
-        "changeNumber": 5,
+        "changeNumber": 6,
         "region": "centralus",
         "regionId": 31,
         "platform": "Azure",
         "systemService": "AzureSecurityCenter",
         "addressPrefixes": [
+            "9.132.115.72/29",
+            "9.132.115.96/27",
+            "9.132.118.8/29",
+            "9.132.118.64/27",
             "20.15.210.128/26",
             "20.44.10.224/27",
             "130.131.135.64/27",

@@ -2,12 +2,13 @@
     "name": "AzureCloud.chilec",
     "id": "AzureCloud.chilec",
     "properties": {
-        "changeNumber": 28,
+        "changeNumber": 29,
         "region": "chilec",
         "regionId": 10,
         "platform": "Azure",
         "systemService": "",
         "addressPrefixes": [
+            "9.140.0.0/17",
             "20.20.32.128/25",
             "20.20.88.0/24",
             "20.20.89.0/27",
