@@ -21,3 +21,25 @@ rule Trojan_Win32_Casbanerio_GX_2147984767_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Casbanerio_GU_2147984953_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Casbanerio.GU!MTB"
+        threat_id = "2147984953"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Casbanerio"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {32 00 10 65 75 42 36 34 00 10 f0 55 5f 54 52 56 49 53 00 10 e4 41 64 76}  //weight: 5, accuracy: High
+        $x_5_2 = {08 29 1c f7 92 cd 24 48 73 f3 24 6c aa d8 04 82 40 a0 ?? ?? ?? ?? fd 9c 8f ec 87 fb 17 fc 2b f8 5f 23 58 4d 77 e0}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

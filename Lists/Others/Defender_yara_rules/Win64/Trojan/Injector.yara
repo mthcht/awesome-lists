@@ -1515,3 +1515,25 @@ rule Trojan_Win64_Injector_AJ_2147982562_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Injector_E_2147984947_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Injector.E!MTB"
+        threat_id = "2147984947"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Injector"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {f3 0f 6f 84 08 18 f4 00 00 0f 57 05 ?? ?? ?? ?? f3 0f 7f 44 04 40 48 83 c0 10 48 83 f8 20}  //weight: 20, accuracy: Low
+        $x_10_2 = {8a 0a 49 8b c1 83 e0 0f 4c 03 ce 42 8a 84 18 80 f3 00 00 32 c1 88 02 48 03 d6 4c 2b d6}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

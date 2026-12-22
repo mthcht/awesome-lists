@@ -127,6 +127,31 @@ rule Trojan_Win64_DiskWriter_A_2147980174_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "8"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = "[+] INFECTED %ls" ascii //weight: 2
+        $x_2_2 = "[+] bcdboot.exe backup %ls" ascii //weight: 2
+        $x_2_3 = "[+] UEFI bootkit installed, but HelloGuard NOT created" ascii //weight: 2
+        $x_1_4 = "Monitor service installed + RUNNING (verified)" ascii //weight: 1
+        $x_1_5 = "] BootOrder: HelloBoot only" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_DiskWriter_A_2147980174_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/DiskWriter.A!MTB"
+        threat_id = "2147980174"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "DiskWriter"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "6"
         strings_accuracy = "High"
     strings:

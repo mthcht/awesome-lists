@@ -1011,3 +1011,41 @@ rule Trojan_MSIL_Lausivloader_YR_2147982791_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Lausivloader_NZ_2147984952_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Lausivloader.NZ!MTB"
+        threat_id = "2147984952"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Lausivloader"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "24"
+        strings_accuracy = "High"
+    strings:
+        $x_4_1 = "ExecutarMetodoVAI" ascii //weight: 4
+        $x_2_2 = "nomedoarquivo" ascii //weight: 2
+        $x_2_3 = "caminhovbs" ascii //weight: 2
+        $x_2_4 = {65 78 74 65 6e c3 a7 61 6f 00}  //weight: 2, accuracy: High
+        $x_1_5 = "VirtualMachineDetector" ascii //weight: 1
+        $x_1_6 = "Wow64SetThreadContext_API" ascii //weight: 1
+        $x_1_7 = "CreateDecryptor" ascii //weight: 1
+        $x_1_8 = "RegisterTaskDefinition" ascii //weight: 1
+        $x_1_9 = "VirtualAllocEx" ascii //weight: 1
+        $x_1_10 = "WriteProcessMemory" ascii //weight: 1
+        $x_1_11 = "SetThreadContext" ascii //weight: 1
+        $x_1_12 = "GetThreadContext" ascii //weight: 1
+        $x_1_13 = "ResumeThread" ascii //weight: 1
+        $x_1_14 = "CloseHandle" ascii //weight: 1
+        $x_1_15 = "FromBase64String" ascii //weight: 1
+        $x_1_16 = "ResourceA" ascii //weight: 1
+        $x_1_17 = "get_UserName" ascii //weight: 1
+        $x_1_18 = "Microsoft.Win32.TaskScheduler.dll" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

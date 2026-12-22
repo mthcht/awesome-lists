@@ -622,3 +622,25 @@ rule Trojan_MSIL_Disco_B_2147984117_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Disco_C_2147984946_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Disco.C!MTB"
+        threat_id = "2147984946"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Disco"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {28 31 00 00 0a 26 03 72 ?? ?? ?? 70 6f 64 00 00 0a 03 72 ?? ?? ?? 70 6f 64 00 00 0a 28 70 00 00 0a 28 71 00 00 0a}  //weight: 20, accuracy: Low
+        $x_10_2 = {11 2f 11 30 9a 13 16 11 16 28 7b 00 00 0a 13 17 11 17 72 ?? ?? ?? 70 28 7c 00 00 0a 6f 7d 00 00 0a 13 31}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

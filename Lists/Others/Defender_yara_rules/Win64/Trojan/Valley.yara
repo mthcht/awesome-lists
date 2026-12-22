@@ -257,3 +257,26 @@ rule Trojan_Win64_Valley_KK_2147981862_2
         (all of ($x*))
 }
 
+rule Trojan_Win64_Valley_KK_2147981862_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Valley.KK!MTB"
+        threat_id = "2147981862"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Valley"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "23"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {42 0f b7 84 31 30 05 04 00 66 83 f0 4b 66 89 44 39 20 48 83 c1 02 48 83 f9 10 7c}  //weight: 20, accuracy: High
+        $x_2_2 = "\\wallet_unlock.log" wide //weight: 2
+        $x_1_3 = "\\IndexedDB\\chrome-extension_" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

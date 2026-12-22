@@ -816,6 +816,27 @@ rule TrojanDropper_AndroidOS_Banker_KK_2147983668_0
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_DEXHSTR_EXT"
         threshold = "20"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {71 10 a2 06 01 00 0c 05 54 50 13 03 1a 02 f7 08 6e 20 79 03 20 00 0c 00 62 02 40 01 54 55 15 03 54 52 40 02 54 53 42 02 54 55 43 02 71 30 6c 03 32 05 0c 05 54 11 84 02 6e 30 76 03 01 05 0c 05}  //weight: 20, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule TrojanDropper_AndroidOS_Banker_KK_2147983668_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "TrojanDropper:AndroidOS/Banker.KK!MTB"
+        threat_id = "2147983668"
+        type = "TrojanDropper"
+        platform = "AndroidOS: Android operating system"
+        family = "Banker"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_DEXHSTR_EXT"
+        threshold = "20"
         strings_accuracy = "Low"
     strings:
         $x_20_1 = {d8 06 01 10 91 03 03 06 23 34 ?? 00 12 07 71 53 ?? ?? 60 74 1a 00 ?? 00 71 10 ?? ?? 00 00 0c 00 22 06 ?? 00 62 08 ?? 00 1a 09 ?? 00 70 30 ?? ?? 86 09 22 08 ?? 00 70 20 ?? ?? 58 00 12 29 6e 40 ?? ?? 90 86 6e 20 ?? ?? 40 00 0c 00 11 00}  //weight: 20, accuracy: Low

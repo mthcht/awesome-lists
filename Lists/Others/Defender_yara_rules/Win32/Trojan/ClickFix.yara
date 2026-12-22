@@ -17437,3 +17437,30 @@ rule Trojan_Win32_ClickFix_PP_2147983728_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_ClickFix_2147984968_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ClickFix!atmn"
+        threat_id = "2147984968"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ClickFix"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "70"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = "powershell" wide //weight: 10
+        $x_10_2 = "-NoP" wide //weight: 10
+        $x_10_3 = "-OutFile" wide //weight: 10
+        $x_10_4 = "://node.elloryai.com/" wide //weight: 10
+        $x_10_5 = {3a 00 54 00 45 00 4d 00 50 00 5c 00 5c 00 [0-15] 2e 00 76 00 62 00 73 00}  //weight: 10, accuracy: Low
+        $x_10_6 = "Start-Process" wide //weight: 10
+        $x_10_7 = "wscript" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

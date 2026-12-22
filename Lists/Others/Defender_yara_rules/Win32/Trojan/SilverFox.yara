@@ -19,3 +19,26 @@ rule Trojan_Win32_SilverFox_MK_2147969898_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_SilverFox_2147984967_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/SilverFox!atmn"
+        threat_id = "2147984967"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "SilverFox"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "://82.23.246.75/" wide //weight: 10
+        $x_10_2 = "-UseBasicParsing" wide //weight: 10
+        $x_10_3 = "$env:APPDATA\\\\Adobe))" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

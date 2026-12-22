@@ -787,6 +787,30 @@ rule Trojan_Win32_Babar_A_2147939497_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Babar_A_2147939497_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Babar.A!MTB"
+        threat_id = "2147939497"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Babar"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = "[+] hcgvde hranwpttw" ascii //weight: 5
+        $x_5_2 = "[+] egbl wdwjsi" ascii //weight: 5
+        $x_5_3 = "[+] phbgoxjyx tmtoe dvvlpe" ascii //weight: 5
+        $x_5_4 = "[+] ywitfy zhbkrni ilypfjh" ascii //weight: 5
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win32_Babar_AB_2147939500_0
 {
     meta:

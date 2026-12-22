@@ -713,3 +713,24 @@ rule Trojan_Win32_ValleyRAT_OG_2147984774_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_ValleyRAT_PG_2147984966_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ValleyRAT.PG!MTB"
+        threat_id = "2147984966"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ValleyRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_7_1 = "dd\\vctools\\vc7libs\\ship\\atlmfc\\src\\msedge_VisualElementsManifest\\Release\\msedge_VisualElementsManifest.pdb" ascii //weight: 7
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

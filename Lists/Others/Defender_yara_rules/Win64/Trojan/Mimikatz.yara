@@ -115,3 +115,28 @@ rule Trojan_Win64_Mimikatz_LR_2147975852_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Mimikatz_A_2147984945_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Mimikatz.A!MTB"
+        threat_id = "2147984945"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Mimikatz"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "Run 'avkill' to neutralize detected security" ascii //weight: 1
+        $x_1_2 = "Run 'ad_attack 0x06' for automated AD compromise" ascii //weight: 1
+        $x_1_3 = "[*] Injection: Early Bird APC" ascii //weight: 1
+        $x_1_4 = "[+] Shellcode executing via Early Bird in PID" ascii //weight: 1
+        $x_1_5 = "[-] Usage: dllinject <pid> + DLL file bytes" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -2897,6 +2897,28 @@ rule Trojan_MSIL_Injector_LR_2147977425_1
         threshold = "30"
         strings_accuracy = "High"
     strings:
+        $x_10_1 = {28 15 00 00 0a 72 63 00 00 70 6f 16 00 00 0a 0a 06 2d 02 de 48 02 18 18 16 73 17 00 00 0a 0b 20 00 40 01 00 8d 1e 00 00 01 0c 2b 09 07 08 16 09 6f 18 00 00 0a 06 08 16 08 8e 69 6f 19 00 00 0a 25 0d 16 30 e7 de 0a 07 2c 06 07 6f 1a 00 00 0a dc de 0a 06 2c 06 06 6f 1a 00 00 0a dc 2a}  //weight: 10, accuracy: High
+        $x_20_2 = {70 28 08 00 00 0a 0b 07 28 03 00 00 06 de 03 26 de 00 07 28 0a 00 00 0a 2d 07 07 73 0b 00 00 0a 7a 72 53 00 00 70 0c 16 0d 2b 50 09 16 31 0c 08 72 55 00 00 70 28 0c 00 00 0a 0c 02 09 9a 13 04 11 04 1f 20 6f 0d 00 00 0a 16 32 22 72 59 00 00 70 11 04 72 59 00 00 70 72 5d 00 00 70 6f 0e 00 00 0a 72 59 00 00 70 28 0f 00 00 0a 13 04 08 11 04 28 0c 00 00 0a 0c 09 17 58 0d 09 02 8e 69 32 aa}  //weight: 20, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Injector_LR_2147977425_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Injector.LR!MTB"
+        threat_id = "2147977425"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Injector"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
         $x_20_1 = {12 01 7b 13 00 00 04 7e 0a 00 00 0a 03 8e 69 20 00 30 00 00 1a 28 02 00 00 06 13 04 11 04 7e 0a 00 00 0a 28 0b 00 00 0a 2c 2b 12 01 7b 13 00 00 04 17 28 08 00 00 06 26 12 01 7b 13 00 00 04 28 05 00 00 06 26 12 01 7b 14 00 00 04 28 05 00 00 06 26 1f fe 2a 12 01 7b 13 00 00 04 11 04 03 03 8e 69 12 05 28 03 00 00 06 2d 2b 12 01 7b 13 00 00 04 17 28 08 00 00 06 26 12 01 7b 13 00 00 04 28 05 00 00 06 26 12 01 7b 14 00 00 04 28 05 00 00 06 26 1f fd 2a 12 01 7b 13 00 00 04 11 04 03 8e 69 1f 20 12 06 28 04 00 00 06 2d 2b 12 01 7b 13 00 00 04 17 28 08 00 00 06 26 12 01}  //weight: 20, accuracy: High
         $x_10_2 = {12 00 fe 15 03 00 00 02 12 00 d0 03 00 00 02 28 07 00 00 0a 28 08 00 00 0a 7d 01 00 00 04 12 00 17 7d 0c 00 00 04 12 00 16 7d 0d 00 00 04 72 01 00 00 70 02 72 01 00 00 70 28 09 00 00 0a 0c 20 0c 00 00 08 0d 14 08 7e 0a 00 00 0a 7e 0a 00 00 0a 16 09 7e 0a 00 00 0a 14 12 00 12 01 28 01 00 00 06 2d 02 15}  //weight: 10, accuracy: High
     condition:
@@ -2904,7 +2926,7 @@ rule Trojan_MSIL_Injector_LR_2147977425_1
         (all of ($x*))
 }
 
-rule Trojan_MSIL_Injector_LR_2147977425_2
+rule Trojan_MSIL_Injector_LR_2147977425_3
 {
     meta:
         author = "defender2yara"

@@ -11841,6 +11841,27 @@ rule Trojan_MSIL_AgentTesla_NV_2147776995_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "14"
+        strings_accuracy = "Low"
+    strings:
+        $x_14_1 = {07 08 02 08 18 5a 18 6f ?? 00 00 0a 1f ?? 28 10 00 00 0a 7e 06 00 00 04 08 7e 06 00 00 04 8e 69 5d 91 61 d2 9c 08 17 58 0c 08 06 32 d3}  //weight: 14, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_AgentTesla_NV_2147776995_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/AgentTesla.NV!MTB"
+        threat_id = "2147776995"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "AgentTesla"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "2"
         strings_accuracy = "Low"
     strings:
@@ -11851,7 +11872,7 @@ rule Trojan_MSIL_AgentTesla_NV_2147776995_0
         (all of ($x*))
 }
 
-rule Trojan_MSIL_AgentTesla_NV_2147776995_1
+rule Trojan_MSIL_AgentTesla_NV_2147776995_2
 {
     meta:
         author = "defender2yara"
