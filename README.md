@@ -285,6 +285,7 @@ I regularly update most of these lists after each tool i analyze in my [detectio
 - [The-Unified-Kill-Chain](https://www.unifiedkillchain.com/assets/The-Unified-Kill-Chain.pdf)
 - [TTP pyramid](https://scythe.io/library/summiting-the-pyramid-of-pain-the-ttp-pyramid)
 - [Pyramid of pain](https://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html)
+- [QuorumProof 2026 MSP Vendor-Failure & Proof Index (open JSON)](https://quorumproof.com/index-2026/)
 - [Cyber Kill chain](https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html)
 - [MITRE D3FEND](https://d3fend.mitre.org/)
 - [MITRE CAPEC](https://capec.mitre.org/)
