@@ -2225,3 +2225,34 @@ rule Trojan_Win64_ClipBanker_PAHZ_2147983785_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_ClipBanker_TI_2147985018_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ClipBanker.TI!MTB"
+        threat_id = "2147985018"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ClipBanker"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "13"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = "bitcoincash:" ascii //weight: 2
+        $x_1_2 = "addr1" ascii //weight: 1
+        $x_1_3 = "GetClipboardData" ascii //weight: 1
+        $x_1_4 = "ClipMonWnd" ascii //weight: 1
+        $x_1_5 = "%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer" ascii //weight: 1
+        $x_1_6 = "\\init.dat" ascii //weight: 1
+        $x_1_7 = "MicrosoftEdgeUpdateTaskMachineCore" ascii //weight: 1
+        $x_1_8 = "schtasks.exe /Create /TN \"" ascii //weight: 1
+        $x_2_9 = "\\\"\" /SC ONLOGON /IT /RL HIGHEST /F /DELAY 0001:00" ascii //weight: 2
+        $x_1_10 = "Global\\Microsoft.Windows.Search.Instance" ascii //weight: 1
+        $x_1_11 = "g%LOCALAPPDATA%\\Temp" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

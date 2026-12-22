@@ -28,3 +28,28 @@ rule Trojan_Win64_CryptBot_LR_2147984251_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_CryptBot_MK_2147985033_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/CryptBot.MK!MTB"
+        threat_id = "2147985033"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "CryptBot"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_15_1 = "Task Manager + Regedit acildi" ascii //weight: 15
+        $x_10_2 = "Task Manager + Regedit kilitlendi" ascii //weight: 10
+        $x_5_3 = "inject: discord bulunamadi" ascii //weight: 5
+        $x_3_4 = "discord injected" ascii //weight: 3
+        $x_2_5 = "keylog hook failed" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -1302,3 +1302,27 @@ rule Trojan_Win64_Yogi_SP_2147985000_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Yogi_G_2147985032_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Yogi.G!MTB"
+        threat_id = "2147985032"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Yogi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "100"
+        strings_accuracy = "High"
+    strings:
+        $x_40_1 = "type\":\"LAN_SCAN\",\"success\":false,\"error\":\"no private LAN interface\"}" ascii //weight: 40
+        $x_30_2 = "type\":\"FM_ZIP_DONE\",\"error\":\"zip already running\",\"success\":false}" ascii //weight: 30
+        $x_20_3 = "type\":\"WEBCAM_SHOT\",\"success\":true,\"streaming\":true}" ascii //weight: 20
+        $x_10_4 = "type\":\"KILL_UAC_OK\",\"success\":true}" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
