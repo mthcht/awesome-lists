@@ -909,6 +909,28 @@ rule Trojan_MSIL_QuasarRat_AQ_2147983483_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
+        $x_2_1 = {6a 58 1f f0 6a 5f 0d 12 04 09 28 ?? 00 00 0a 16 13 05 ?? ?? ?? ?? ?? 11 04 11 05 16 28 ?? 00 00 0a 11 05 17 58 13 05 11 05}  //weight: 2, accuracy: Low
+        $x_3_2 = {11 04 1f 30 20 10 00 10 00 28 ?? 00 00 0a 28 ?? 00 00 06 13 06 11 06 11 04 28 ?? 00 00 06 3a 0b 00 00 00 08 28 ?? 00 00 0a dd ?? 00 00 00 11 04 1f 48 7e ?? 00 00 04 28 ?? 00 00 0a 11 04 1f 70 17 6a 28}  //weight: 3, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_QuasarRat_AQ_2147983483_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/QuasarRat.AQ!MTB"
+        threat_id = "2147983483"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "QuasarRat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "10"
         strings_accuracy = "Low"
     strings:

@@ -1672,3 +1672,30 @@ rule Trojan_Win64_Midie_F_2147984458_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Midie_AE_2147985073_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Midie.AE!MTB"
+        threat_id = "2147985073"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Midie"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "powershell -nop -w hidden -ep bypass -c IEX (New-Object Net.WebClient).DownloadString" ascii //weight: 1
+        $x_1_2 = "WCRYPT PAYLOAD ALIVE (injected)" ascii //weight: 1
+        $x_1_3 = "schtasks /create /tn SystemUpdate /tr" ascii //weight: 1
+        $x_1_4 = "netsh advfirewall set allprofiles state off" ascii //weight: 1
+        $x_1_5 = "bcdedit /set {default} recoveryenabled no" ascii //weight: 1
+        $x_1_6 = "vssadmin delete shadows /all /quiet" ascii //weight: 1
+        $x_1_7 = "crypt_payload_alive.txt" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
