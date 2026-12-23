@@ -7463,3 +7463,25 @@ rule Trojan_MSIL_XWorm_AR_2147984713_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_XWorm_MDD_2147985049_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/XWorm.MDD!MTB"
+        threat_id = "2147985049"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "XWorm"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "2"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = {07 03 6a 58 17 6a 59 03 17 59 66 6a 5f 0c 08 07 03 6a 58 fe 04 16 fe 01}  //weight: 1, accuracy: High
+        $x_1_2 = "EDecimalTextString.Properties" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

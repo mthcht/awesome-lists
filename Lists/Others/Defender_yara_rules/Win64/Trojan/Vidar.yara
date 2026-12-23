@@ -5469,6 +5469,28 @@ rule Trojan_Win64_Vidar_YBS_2147980164_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Vidar_YBS_2147980164_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Vidar.YBS!MTB"
+        threat_id = "2147980164"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Vidar"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "11"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = {0f b6 14 01 c0 c2 ?? 88 14 08 48 ff c1 [0-2] 48 81 f9}  //weight: 1, accuracy: Low
+        $x_10_2 = {0f b6 14 01 48 6b ?? 1d 8d 14 ?? 8d 52 ?? 88 14 08 48 ff c1}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Vidar_YBA_2147980202_0
 {
     meta:

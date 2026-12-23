@@ -1,24 +1,3 @@
-rule Trojan_MSIL_IISNemesLoader_DA_2147984963_0
-{
-    meta:
-        author = "defender2yara"
-        detection_name = "Trojan:MSIL/IISNemesLoader.DA!MTB"
-        threat_id = "2147984963"
-        type = "Trojan"
-        platform = "MSIL: .NET intermediate language scripts"
-        family = "IISNemesLoader"
-        severity = "Critical"
-        info = "MTB: Microsoft Threat Behavior"
-        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
-        threshold = "10"
-        strings_accuracy = "Low"
-    strings:
-        $x_10_1 = {02 08 9a 06 07 6f ?? 00 00 0a 07 02 08 9a 8e 69 58 0b 08 17 58 0c 08 02 16 6f ?? 00 00 0a 3f dd ff ff ff}  //weight: 10, accuracy: Low
-    condition:
-        (filesize < 20MB) and
-        (all of ($x*))
-}
-
 rule Trojan_MSIL_IISNemesLoader_DB_2147984964_0
 {
     meta:

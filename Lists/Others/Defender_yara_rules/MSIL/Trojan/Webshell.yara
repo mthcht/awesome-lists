@@ -696,19 +696,22 @@ rule Trojan_MSIL_Webshell_DAI_2147984974_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
-        threshold = "16"
+        threshold = "66"
         strings_accuracy = "Low"
     strings:
-        $x_10_1 = {65 6e 64 5f 73 75 62 5f 73 75 62 5f [0-4] 5f 5f 5f 63 74 72 6c 5f 5f 5f 63 6f 6e 73 74 5f [0-32] 65 6e 64}  //weight: 10, accuracy: Low
-        $x_10_2 = {65 6e 64 5f 63 6c 61 73 73 5f 73 75 62 5f [0-4] 5f 5f 5f 63 74 72 6c 5f 5f 5f 63 6f 6e 73 74 5f [0-32] 65 6e 64}  //weight: 10, accuracy: Low
-        $x_5_3 = "FastObjectFactory_app_web_" ascii //weight: 5
-        $x_1_4 = "end_class_shared_sub_new" ascii //weight: 1
-        $x_1_5 = "end_sub_shared_sub_new" ascii //weight: 1
+        $x_50_1 = {65 6e 64 5f 73 75 62 5f 73 75 62 5f [0-4] 5f 5f 5f 63 74 72 6c 5f 5f 5f 63 6f 6e 73 74 5f [0-32] 65 6e 64}  //weight: 50, accuracy: Low
+        $x_50_2 = {65 6e 64 5f 63 6c 61 73 73 5f 73 75 62 5f [0-4] 5f 5f 5f 63 74 72 6c 5f 5f 5f 63 6f 6e 73 74 5f [0-32] 65 6e 64}  //weight: 50, accuracy: Low
+        $x_10_3 = "FastObjectFactory_app_web_" ascii //weight: 10
+        $x_5_4 = "end_class_shared_sub_new" ascii //weight: 5
+        $x_5_5 = "end_sub_shared_sub_new" ascii //weight: 5
+        $x_1_6 = "_windows_winsxs_x86_" ascii //weight: 1
+        $x_1_7 = "_windows_winsxs_amd64_" ascii //weight: 1
     condition:
         (filesize < 20MB) and
         (
-            ((1 of ($x_10_*) and 1 of ($x_5_*) and 1 of ($x_1_*))) or
-            ((2 of ($x_10_*))) or
+            ((1 of ($x_50_*) and 1 of ($x_10_*) and 1 of ($x_5_*) and 1 of ($x_1_*))) or
+            ((1 of ($x_50_*) and 1 of ($x_10_*) and 2 of ($x_5_*))) or
+            ((2 of ($x_50_*))) or
             (all of ($x*))
         )
 }

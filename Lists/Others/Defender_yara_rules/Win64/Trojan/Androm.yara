@@ -338,3 +338,28 @@ rule Trojan_Win64_Androm_AB_2147984312_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Androm_B_2147985058_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Androm.B!MTB"
+        threat_id = "2147985058"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Androm"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "14"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {34 5a ff c2 42 88 84 01 ?? ?? ?? ?? 48 8d 49 01 0f be c0 66 41 89 84 48 ?? ?? ?? ?? 42 0f b6 84 01 ?? ?? ?? ?? 84 c0}  //weight: 10, accuracy: Low
+        $x_1_2 = "--payload" ascii //weight: 1
+        $x_1_3 = "--watchdog" ascii //weight: 1
+        $x_1_4 = "--shellcode" ascii //weight: 1
+        $x_1_5 = "--guard" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

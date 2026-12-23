@@ -2647,6 +2647,31 @@ rule Trojan_Win32_Malgent_2147976556_69
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "SysSyncV1" ascii //weight: 3
+        $x_3_2 = "X-Client-Type: stager" ascii //weight: 3
+        $x_3_3 = "Accept: application/x-binary" ascii //weight: 3
+        $x_3_4 = "NtAllocateVirtualMemory" ascii //weight: 3
+        $x_3_5 = "NtCreateThreadEx" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (3 of ($x*))
+}
+
+rule Trojan_Win32_Malgent_2147976556_70
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Malgent!atmn"
+        threat_id = "2147976556"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Malgent"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "16"
         strings_accuracy = "High"
     strings:
@@ -2664,7 +2689,7 @@ rule Trojan_Win32_Malgent_2147976556_69
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_70
+rule Trojan_Win32_Malgent_2147976556_71
 {
     meta:
         author = "defender2yara"
@@ -2690,7 +2715,7 @@ rule Trojan_Win32_Malgent_2147976556_70
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_71
+rule Trojan_Win32_Malgent_2147976556_72
 {
     meta:
         author = "defender2yara"
@@ -2717,7 +2742,7 @@ rule Trojan_Win32_Malgent_2147976556_71
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_72
+rule Trojan_Win32_Malgent_2147976556_73
 {
     meta:
         author = "defender2yara"
@@ -2742,7 +2767,7 @@ rule Trojan_Win32_Malgent_2147976556_72
         (all of ($x*))
 }
 
-rule Trojan_Win32_Malgent_2147976556_73
+rule Trojan_Win32_Malgent_2147976556_74
 {
     meta:
         author = "defender2yara"

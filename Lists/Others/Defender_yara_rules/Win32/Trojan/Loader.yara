@@ -60,3 +60,28 @@ rule Trojan_Win32_Loader_BAA_2147944357_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Loader_AA_2147985063_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Loader.AA!AMTB"
+        threat_id = "2147985063"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Loader"
+        severity = "Critical"
+        info = "AMTB: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "zR[JcZ4" ascii //weight: 3
+        $x_3_2 = "pigeonfoot.da" ascii //weight: 3
+        $x_3_3 = "flziy2.dll" ascii //weight: 3
+        $x_3_4 = {59 53 4b 61 6a 64 64 45 d1 f3 e7 22 95 48 da 7d 03 77 ff e5}  //weight: 3, accuracy: High
+        $x_3_5 = {9d 06 e4 c0 6e a1 d6 45 95 ea 8a f4 f7 04 75 f2 9d c9 c5 8b a0 7a 52 5b 4a 63 5a 34 b7 cb f5}  //weight: 3, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (2 of ($x*))
+}
+

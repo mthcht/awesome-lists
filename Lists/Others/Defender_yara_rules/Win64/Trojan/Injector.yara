@@ -1537,3 +1537,25 @@ rule Trojan_Win64_Injector_E_2147984947_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Injector_YDR_2147985050_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Injector.YDR!MTB"
+        threat_id = "2147985050"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Injector"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "2"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = {0f b6 04 0a 34 5a 88 04 0b 48 ff c1 48 81 f9 80 43 0a 00 72 eb}  //weight: 1, accuracy: High
+        $x_1_2 = {66 0f 6f ca 0f 57 c8 f3 0f 6f 44 0a 10 f3 0f 7f 0c 0b 66 0f 6f ca 0f 57 c8 f3 0f 6f 44 0a 20}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

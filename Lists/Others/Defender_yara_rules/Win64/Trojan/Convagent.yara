@@ -1811,6 +1811,28 @@ rule Trojan_Win64_Convagent_B_2147976969_1
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {0f be c2 6b c8 25 80 c1 27 32 8c 17 ?? ?? ?? ?? 88 4c 14 50 48 ff c2 48 83 fa 0f}  //weight: 20, accuracy: Low
+        $x_10_2 = {bb 02 00 00 00 48 89 b4 24 48 05 00 00 8b d3 48 89 bc 24 50 05 00 00 ff 54 24 78 8b f0 8b f8 c1 ee 1f 40 84 f6}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Convagent_B_2147976969_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Convagent.B!MTB"
+        threat_id = "2147976969"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Convagent"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "100"
         strings_accuracy = "High"
     strings:

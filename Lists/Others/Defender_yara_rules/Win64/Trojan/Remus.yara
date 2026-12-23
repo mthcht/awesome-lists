@@ -811,6 +811,27 @@ rule Trojan_Win64_Remus_YBA_2147981291_0
         threshold = "10"
         strings_accuracy = "Low"
     strings:
+        $x_10_1 = {46 88 1c 12 48 ff c0 48 3d ?? ?? ?? ?? 7d 17 4d 8b 14 c1 45 0f b6 1c 00 49 81 fa}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Remus_YBA_2147981291_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Remus.YBA!MTB"
+        threat_id = "2147981291"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Remus"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
         $x_10_1 = {0f b6 34 10 48 89 c7 48 c1 e7 05 48 29 c7 29 fe 83 c6 ?? 40 88 34 02 48 ff c0 48 3d}  //weight: 10, accuracy: Low
     condition:
         (filesize < 20MB) and
@@ -1229,6 +1250,28 @@ rule Trojan_Win64_Remus_AY_2147984035_0
     strings:
         $x_10_1 = {8a 14 08 80 f2 71 88 54 04 ?? 48 ff c0 48 83 f8}  //weight: 10, accuracy: Low
         $x_5_2 = {41 89 c0 41 83 e0 07 41 89 c1 41 c1 e9 03 4e 63 14 89 49 01 ca 4e 63 0c 8a 49 01 d1 47 8a 0c 08 47 32 0c 10 44 88 4c 04 ?? 48 ff c0 48 83 f8}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Remus_PE_2147985053_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Remus.PE!MTB"
+        threat_id = "2147985053"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Remus"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
+        $x_2_1 = {44 31 df 41 32 3c 14 41 30 3a 41 81 c3 ?? ?? ?? ?? 83 c6 ?? 49 83 c0 ?? 49 ff c2 49 81 f8}  //weight: 2, accuracy: Low
+        $x_3_2 = {0f b6 d2 44 0f b6 14 03 44 32 14 0b 44 32 14 13 89 c8 99 41 f7 ff 41 0f b6 04 14 44 00 c0 44 30 d0 88 04 0b 41 80 c0}  //weight: 3, accuracy: High
     condition:
         (filesize < 20MB) and
         (all of ($x*))

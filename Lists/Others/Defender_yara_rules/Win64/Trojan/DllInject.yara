@@ -682,3 +682,25 @@ rule Trojan_Win64_DllInject_GVVA_2147972083_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_DllInject_YDQ_2147985051_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/DllInject.YDQ!MTB"
+        threat_id = "2147985051"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "DllInject"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {89 c1 48 8b 84 24 40 01 00 00 41 89 cf 42 30 0c 28 49 ff c5 45 89 f4}  //weight: 10, accuracy: High
+        $x_10_2 = {81 84 24 b0 00 00 00 53 d9 84 68 81 84 24 0c 01 00 00 2d ff 37 b3 81 84 24 20 01 00 00 cb 0b c9 76}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
