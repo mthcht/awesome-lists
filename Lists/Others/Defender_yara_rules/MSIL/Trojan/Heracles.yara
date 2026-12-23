@@ -406,6 +406,30 @@ rule Trojan_MSIL_Heracles_AH_2147839028_5
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Heracles_AH_2147839028_6
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Heracles.AH!MTB"
+        threat_id = "2147839028"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Heracles"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "Low"
+    strings:
+        $x_2_1 = {a2 25 1c 72 ?? 02 00 70 a2 28 ?? 00 00 0a 28 ?? 00 00 06 07 20 20 03 00 00 3f 0b 00 00 00 08 20 58 02 00 00 3c 02 00 00 00 16 2a 28}  //weight: 2, accuracy: Low
+        $x_3_2 = {0d 12 03 28 ?? 00 00 0a 1f 0f 6a 58 1f f0 6a 5f 13 04 12 05 11 04 28 ?? 00 00 0a 16 13 06 38 ?? 00 00 00 11 05 11 06 16 28 ?? 00 00 0a 11 06 17 58 13 06 11 06}  //weight: 3, accuracy: Low
+        $x_1_3 = "sandbox detected" ascii //weight: 1
+        $x_1_4 = "lab\\stager_debug.log" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_Heracles_GDI_2147839259_0
 {
     meta:

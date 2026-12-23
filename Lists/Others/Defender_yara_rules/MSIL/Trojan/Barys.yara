@@ -1766,3 +1766,46 @@ rule Trojan_MSIL_Barys_AC_2147984050_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Barys_SXF_2147985153_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Barys.SXF!MTB"
+        threat_id = "2147985153"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Barys"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "4"
+        strings_accuracy = "Low"
+    strings:
+        $x_4_1 = {08 07 02 07 91 7e ?? 00 00 04 07 7e ?? 00 00 04 8e b7 5d 91 61 9c 07 17 d6 0b 07 09 31 e2}  //weight: 4, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Barys_NV_2147985159_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Barys.NV!MTB"
+        threat_id = "2147985159"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Barys"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "17"
+        strings_accuracy = "Low"
+    strings:
+        $x_3_1 = {7e 02 00 00 04 06 7e 02 00 00 04 06 91 06 61 20 ?? 00 00 00 61 d2 9c 06 17 58 0a 06 7e 02 00 00 04 8e 69 fe 04 2d}  //weight: 3, accuracy: Low
+        $x_14_2 = {0d 25 8e 69 08 08 8e 69 09 09 8e 69 28 ?? 00 00 06 13 04 11 04 16 30}  //weight: 14, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

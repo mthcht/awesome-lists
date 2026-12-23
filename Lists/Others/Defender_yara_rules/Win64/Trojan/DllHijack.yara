@@ -1251,27 +1251,6 @@ rule Trojan_Win64_DllHijack_Z_2147973542_0
         (all of ($x*))
 }
 
-rule Trojan_Win64_DllHijack_ZE_2147973545_0
-{
-    meta:
-        author = "defender2yara"
-        detection_name = "Trojan:Win64/DllHijack.ZE!MTB"
-        threat_id = "2147973545"
-        type = "Trojan"
-        platform = "Win64: Windows 64-bit platform"
-        family = "DllHijack"
-        severity = "Critical"
-        info = "MTB: Microsoft Threat Behavior"
-        signature_type = "SIGNATURE_TYPE_PEHSTR"
-        threshold = "1"
-        strings_accuracy = "High"
-    strings:
-        $x_1_1 = {48 83 c4 28 c3 8b 05 ce 81 00 00 85 c0 75 62 8b 05 c4}  //weight: 1, accuracy: High
-    condition:
-        (filesize < 20MB) and
-        (all of ($x*))
-}
-
 rule Trojan_Win64_DllHijack_ZD_2147973546_0
 {
     meta:

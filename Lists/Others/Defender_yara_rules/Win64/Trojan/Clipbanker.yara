@@ -216,3 +216,46 @@ rule Trojan_Win64_Clipbanker_PC_2147977718_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Clipbanker_LR_2147985128_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Clipbanker.LR!MTB"
+        threat_id = "2147985128"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Clipbanker"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {48 b8 95 0a 22 27 b7 c1 7c 51 48 8b ca 48 0f af c8 48 8b c1 49 33 c0 48 c1 e8 1d 48 33 c8 49 33 c8 48 b8 cd 8c 55 ed d7 af 51 ff 48 0f af c8 48 8b c1 48 c1 e8 20 32 c1 0f b6 c8 66 33 4c 54 48 48 8d 45 88}  //weight: 10, accuracy: High
+        $x_20_2 = {b8 98 3a 00 00 89 85 d8 00 00 00 89 85 dc 00 00 00 b8 30 75 00 00 89 85 e0 00 00 00 89 85 e4 00 00 00 45 8b cd 4c 8d 85 d8 00 00 00 33 d2 49 8b ce}  //weight: 20, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Clipbanker_LA_2147985129_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Clipbanker.LA!MTB"
+        threat_id = "2147985129"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Clipbanker"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_30_1 = {48 8b ca 49 0f af cd 48 8b c1 49 33 c0 48 c1 e8 1d 48 33 c8 49 33 c8 49 0f af c9 48 8b c1 48 c1 e8 20 32 c1 0f b6 c8 66 33 4c 54 20 48 8d 44 24 38 4c 39 7d 97 48 0f 47 44 24 38 66 89 0c 50 49 03 d4 48 3b d7}  //weight: 30, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

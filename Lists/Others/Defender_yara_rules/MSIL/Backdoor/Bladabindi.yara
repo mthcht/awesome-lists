@@ -4505,3 +4505,37 @@ rule Backdoor_MSIL_Bladabindi_KK_2147981146_0
         (all of ($x*))
 }
 
+rule Backdoor_MSIL_Bladabindi_AN_2147985158_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Backdoor:MSIL/Bladabindi.AN!MTB"
+        threat_id = "2147985158"
+        type = "Backdoor"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Bladabindi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "14"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = {00 63 61 70 47 65 74 44 72 69 76 65 72 44 65 73 63 72 69 70 74 69 6f 6e 41 00 63 61 70 43 72 65 61 74 65 43 61 70 74 75 72 65 57 69 6e 64 6f 77 41 00 4c 6f 61 64 4c 69 62 72 61 72 79 41 00}  //weight: 5, accuracy: High
+        $x_3_2 = {00 6b 65 79 62 64 5f 65 76 65 6e 74 00 6d 6f 75 73 65 5f 65 76 65 6e 74 00}  //weight: 3, accuracy: High
+        $x_3_3 = {00 67 65 74 5f 53 74 61 6e 64 61 72 64 49 6e 70 75 74 00 73 65 74 5f 52 65 64 69 72 65 63 74 53 74 61 6e 64 61 72 64 49 6e 70 75 74 00 73 65 74 5f 52 65 64 69 72 65 63 74 53 74 61 6e 64 61 72 64 4f 75 74 70 75 74 00}  //weight: 3, accuracy: High
+        $x_1_4 = {00 52 66 63 32 38 39 38 44 65 72 69 76 65 42 79 74 65 73 00}  //weight: 1, accuracy: High
+        $x_1_5 = {00 48 4d 41 43 53 48 41 32 35 36 00}  //weight: 1, accuracy: High
+        $x_1_6 = {00 47 65 74 44 79 6e 61 6d 69 63 49 4c 49 6e 66 6f 00}  //weight: 1, accuracy: High
+        $x_1_7 = {00 73 65 74 5f 45 78 70 65 63 74 31 30 30 43 6f 6e 74 69 6e 75 65 00}  //weight: 1, accuracy: High
+        $x_1_8 = {00 67 65 74 5f 49 73 41 74 74 61 63 68 65 64 00}  //weight: 1, accuracy: High
+        $x_1_9 = {00 58 35 30 39 43 65 72 74 69 66 69 63 61 74 65 32 43 6f 6c 6c 65 63 74 69 6f 6e 00}  //weight: 1, accuracy: High
+        $x_1_10 = {00 67 65 74 5f 4d 61 69 6e 57 69 6e 64 6f 77 54 69 74 6c 65 00}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_5_*) and 1 of ($x_3_*) and 6 of ($x_1_*))) or
+            ((1 of ($x_5_*) and 2 of ($x_3_*) and 3 of ($x_1_*))) or
+            (all of ($x*))
+        )
+}
+

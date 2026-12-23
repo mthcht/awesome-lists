@@ -1880,6 +1880,28 @@ rule Trojan_Win64_Convagent_AZ_2147977201_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_11_1 = {02 c8 32 ca 0f b6 f9 43 0f b6 54 41 ?? 41 0f b6 c0 6b c8 ?? 0f b6 44 24 30 02 c8 32 ca 0f b6 c1 66 c1 e0 ?? 66 0b c7 66 42 89 84 44 ?? ?? ?? ?? 49 ff c0 49 83 f8}  //weight: 11, accuracy: Low
+        $x_9_2 = {33 d2 48 8b c1 49 f7 f4 42 0f b6 04 2a 30 04 0b 48 ff c1 48 3b ce 72}  //weight: 9, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Convagent_AZ_2147977201_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Convagent.AZ!MTB"
+        threat_id = "2147977201"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Convagent"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "60"
         strings_accuracy = "High"
     strings:
@@ -2030,6 +2052,28 @@ rule Trojan_Win64_Convagent_AR_2147980992_0
     strings:
         $x_5_1 = {44 0f b6 c1 45 0f b6 04 30 45 30 04 0e 48 ff c1 48 39 c8 75}  //weight: 5, accuracy: High
         $x_5_2 = "p1=%s|o1=%d|hb=%d|fz=%s|lk=1" ascii //weight: 5
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Convagent_AR_2147980992_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Convagent.AR!MTB"
+        threat_id = "2147980992"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Convagent"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_11_1 = {41 32 0c 78 0f b6 d1 40 0f b6 c7 6b c8 ?? 8a 44 24 30 02 c8 41 32 4c 78 ?? 0f b6 c1 66 c1 e0 ?? 66 0b c2 66 89 84 7c ?? ?? ?? ?? 48 ff c7 48 83 ff}  //weight: 11, accuracy: Low
+        $x_9_2 = {33 d2 48 8b c1 48 f7 74 24 40 8a 04 1a 30 04 0f 48 ff c1 48 3b ce 72}  //weight: 9, accuracy: High
     condition:
         (filesize < 20MB) and
         (all of ($x*))

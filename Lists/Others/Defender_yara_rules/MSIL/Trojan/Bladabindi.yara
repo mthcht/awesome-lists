@@ -1849,6 +1849,28 @@ rule Trojan_MSIL_Bladabindi_NV_2147820300_2
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "11"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {06 08 03 07 17 28 ?? 01 00 0a 28 ?? 01 00 0a 61 28 ?? 01 00 0a 28 ?? 00 00 0a 28 ?? 00 00 0a 0a 07 17 58 b5 0b 07 09 31 d7}  //weight: 10, accuracy: Low
+        $x_1_2 = "HacKed" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Bladabindi_NV_2147820300_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Bladabindi.NV!MTB"
+        threat_id = "2147820300"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Bladabindi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "3"
         strings_accuracy = "Low"
     strings:
@@ -5257,6 +5279,32 @@ rule Trojan_MSIL_Bladabindi_RV_2147984495_0
         $x_2_2 = "capGetDriverDescriptionA" ascii //weight: 2
         $x_2_3 = "avicap32.dll" ascii //weight: 2
         $x_2_4 = "capCreateCaptureWindowA" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Bladabindi_AD_2147985163_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Bladabindi.AD!MTB"
+        threat_id = "2147985163"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Bladabindi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "45"
+        strings_accuracy = "High"
+    strings:
+        $x_25_1 = {03 20 a0 00 00 00 2e 7b 03 20 a1 00 00 00 2e 73 03 20 00 00 01 00 2e 6b 03 1f 10 2e 66 03 20 00 00 02 00 2e 5e 03 1f 11 2e 59 03 20 a3 00 00 00 2e 51 03 20 a2 00 00 00 2e 49}  //weight: 25, accuracy: High
+        $x_10_2 = {0b 2b 60 03 1f 20 33 08 72 59 00 00 70 0b 2b 53 03 1f 0d 2e 05 03 1f 0d 33 22 02 7b 13 00 00 04 72 19 04 00 70}  //weight: 10, accuracy: High
+        $x_2_3 = "GetKeyboardState" ascii //weight: 2
+        $x_1_4 = "GetKeyboardLayout" ascii //weight: 1
+        $x_2_5 = "MapVirtualKey" ascii //weight: 2
+        $x_5_6 = "GetAsyncKeyState" ascii //weight: 5
     condition:
         (filesize < 20MB) and
         (all of ($x*))

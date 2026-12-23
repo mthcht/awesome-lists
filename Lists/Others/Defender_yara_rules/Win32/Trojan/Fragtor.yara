@@ -4113,3 +4113,25 @@ rule Trojan_Win32_Fragtor_ULS_2147982223_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Fragtor_LA_2147985130_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Fragtor.LA!MTB"
+        threat_id = "2147985130"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Fragtor"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {0f b7 0a 69 c0 3f 00 01 00 42 03 c1 80 3a 00 75 ?? 89 45 fc 85 c0}  //weight: 20, accuracy: Low
+        $x_10_2 = {81 e2 00 f0 00 00 81 fa 00 30 00 00 75 ?? 8b 55 0c 01 10 8b 41 04 83 e8 08 46 d1 e8 3b f0}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

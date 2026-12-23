@@ -1260,3 +1260,25 @@ rule Trojan_Win32_ValleyRat_FB_2147984884_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_ValleyRat_AV_2147985088_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ValleyRat.AV!MTB"
+        threat_id = "2147985088"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ValleyRat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
+        $x_3_1 = {68 e8 f1 00 10 57 a3 70 69 01 10 e8 ?? ?? ?? ?? 8b f0 68 f8 f1 00 10 57 89 35 74 69 01 10 e8 ?? ?? ?? ?? 68 04 f2 00 10 57 a3 78 69 01 10 e8 ?? ?? ?? ?? 83 c4 40 a3 7c 69 01 10 68 14 f2 00 10 57 e8 ?? ?? ?? ?? 68 24 f2 00 10 57 a3 80 69 01 10 e8 ?? ?? ?? ?? 68 38 f2 00 10 57 a3 84 69 01 10 e8}  //weight: 3, accuracy: Low
+        $x_2_2 = {68 5c f3 00 10 ff 15 ?? ?? ?? ?? a3 d4 69 01 10 85 c0 0f 84 98 00 00 00 68 68 f3 00 10 50 ff 15 ?? ?? ?? ?? 85 c0 75 07 a3 48 69 01 10 eb 61 68 84 f3 00 10}  //weight: 2, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

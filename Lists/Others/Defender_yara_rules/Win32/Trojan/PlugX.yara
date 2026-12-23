@@ -196,3 +196,24 @@ rule Trojan_Win32_PlugX_MK_2147972220_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_PlugX_GU_2147985164_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/PlugX.GU!MTB"
+        threat_id = "2147985164"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "PlugX"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {6a 40 68 00 10 00 00 68 6b c3 01 00 6a 00 ff 15 ?? ?? ?? ?? 89 45 fc 8d 54 24 7b 68 6b c3 01 00 68 ?? ?? ?? ?? 50 e8 ?? ?? ?? ?? 83 c4 0c 8d 54 24 7b 60 8d 54 24 7b b8 00 00 00 00 8d 54 24 7b 50 8d 54 24 7b 8b 45 fc 8d 54 24 7b ff d0}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
