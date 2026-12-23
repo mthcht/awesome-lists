@@ -687,3 +687,27 @@ rule Trojan_MSIL_Exnet_C_2147984046_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Exnet_AR_2147985042_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Exnet.AR!MTB"
+        threat_id = "2147985042"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Exnet"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_4_1 = {8e 69 2d 18 17 8d ?? ?? ?? ?? 13 05 11 05 16 7e ?? ?? ?? ?? a2 11 05 80 ?? 00 00 04 7e ?? ?? ?? ?? 8e 69 17 33 36}  //weight: 4, accuracy: Low
+        $x_8_2 = "rat-agent-keylog.cs" ascii //weight: 8
+        $x_2_3 = "IgnoreWarnings; [KeyLogSource]::Main()" ascii //weight: 2
+        $x_6_4 = "<CmdPs>b__c" ascii //weight: 6
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

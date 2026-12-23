@@ -6208,6 +6208,28 @@ rule Trojan_MSIL_AgentTesla_TA_2147764993_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_8_1 = {02 02 7b 26 00 00 04 11 00 02 7b 27 00 00 04 5b 11 00 02 7b 27 00 00 04 5d 6f ?? 00 00 0a 7d 2a 00 00 04 38 b4 ff ff ff 11 00 02 7b 29 00 00 04 fe 01 16 fe 01 13 04 38 70 00 00 00 38 30 00 00 00 38 2e 00 00 00 02 02}  //weight: 8, accuracy: Low
+        $x_2_2 = "GetPixel" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_AgentTesla_TA_2147764993_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/AgentTesla.TA!MTB"
+        threat_id = "2147764993"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "AgentTesla"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "12"
         strings_accuracy = "Low"
     strings:

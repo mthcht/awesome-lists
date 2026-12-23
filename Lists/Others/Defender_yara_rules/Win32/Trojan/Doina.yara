@@ -1177,3 +1177,30 @@ rule Trojan_Win32_Doina_2147984785_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Doina_ARAX_2147985040_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Doina.ARAX!MTB"
+        threat_id = "2147985040"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Doina"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {8b 5c 24 24 8d 0c c5 00 00 00 00 d3 eb 32 1c 02 88 5c 05 00 83 c0 01 83 d6 00 39 f8 89 f1 1b 4c 24 20 72 dc}  //weight: 10, accuracy: High
+        $x_10_2 = {8b 5c 24 1c 8d 0c c5 00 00 00 00 d3 eb 32 1c 06 88 1c 02 83 c0 01 83 d7 00 39 e8 89 f9 1b 4c 24 18 72 dd}  //weight: 10, accuracy: High
+        $x_2_3 = "NtDelayExecution" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_10_*) and 1 of ($x_2_*))) or
+            ((2 of ($x_10_*))) or
+            (all of ($x*))
+        )
+}
+

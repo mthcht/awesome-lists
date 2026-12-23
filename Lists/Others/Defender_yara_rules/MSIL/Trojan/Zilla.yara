@@ -3014,3 +3014,26 @@ rule Trojan_MSIL_Zilla_MDD_2147984760_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Zilla_AR_2147985041_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Zilla.AR!MTB"
+        threat_id = "2147985041"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Zilla"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {04 05 17 59 28 ?? ?? ?? ?? 00 00 11 04 17 58 13 04 11 04 09 8e 69 fe 04 0c 08 2d b5}  //weight: 10, accuracy: Low
+        $x_8_2 = "[Discord token stealer - integrated via dpa.exe]" ascii //weight: 8
+        $x_2_3 = "Key Content\\s*:\\s*(.+)" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
