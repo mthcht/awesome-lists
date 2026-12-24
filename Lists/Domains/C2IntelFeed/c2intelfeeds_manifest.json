@@ -1,6 +1,6 @@
 {
   "branch": "master",
-  "changed_files": 0,
+  "changed_files": 8,
   "downloaded_files": 62,
   "files": [
     {
@@ -23,12 +23,12 @@
     },
     {
       "saved_as": "IPC2s-30day.csv",
-      "saved_sha256": "40a57f85ee81009dc8cf2f4eeb22a7390e940b62a10863dcb6450d3770218257",
-      "saved_size_bytes": 8629,
+      "saved_sha256": "6e46a1d1ea671a4ffd84e1a2fdd5ef94ff5938ca7eb3515c31f607a7184ec9c3",
+      "saved_size_bytes": 8501,
       "source_path": "feeds/IPC2s-30day.csv",
-      "source_sha256": "2c1cd45d59a5ecfdc4534219c618d413a69a4f17b8f38964c267120782aa2d05",
-      "source_size_bytes": 8617,
-      "status": "unchanged"
+      "source_sha256": "a13efc111f21c51d9b28bb7891682d72ac55e8e10a73d55fefd98d56e563995a",
+      "source_size_bytes": 8489,
+      "status": "updated"
     },
     {
       "saved_as": "IPC2s-90day.csv",
@@ -50,12 +50,12 @@
     },
     {
       "saved_as": "IPPortC2s-30day.csv",
-      "saved_sha256": "54a1202c9dd27f767b3062535f44ccbea091f69461176f7f99698497ec59f656",
-      "saved_size_bytes": 12175,
+      "saved_sha256": "61d63cd19940d79a29962244fe621c3da22a7c92f923dbbdc0ea74521014f942",
+      "saved_size_bytes": 11944,
       "source_path": "feeds/IPPortC2s-30day.csv",
-      "source_sha256": "bd74e7cf6d4351d989b64bd7da71a776dd5e3f83885abb14e0896560e729f1f5",
-      "source_size_bytes": 12163,
-      "status": "unchanged"
+      "source_sha256": "9a601905a9b7ac4117fe0dc6586d4ed7d6b3e3705280702783dee80f544517a2",
+      "source_size_bytes": 11932,
+      "status": "updated"
     },
     {
       "saved_as": "IPPortC2s-90day.csv",
@@ -77,21 +77,21 @@
     },
     {
       "saved_as": "domainC2s-30day-filter-abused.csv",
-      "saved_sha256": "70eec1de75a8ef44d6a91e57a4579c90c4f1c8240f365dc1110a3c59fb248de0",
-      "saved_size_bytes": 3822,
+      "saved_sha256": "d44adb7329392e6c6624b1362f2b2598e208a82cab6a8128b7d4520edb804910",
+      "saved_size_bytes": 3715,
       "source_path": "feeds/domainC2s-30day-filter-abused.csv",
-      "source_sha256": "c7f80b2aa6b298bbabb322ec7b332c81245e8b006dd45b9b9c45cb1ec1aaf559",
-      "source_size_bytes": 3810,
-      "status": "unchanged"
+      "source_sha256": "88821591d6507947e8a759c06c63a451a103c5c909d535b530cde907fe0a9a9a",
+      "source_size_bytes": 3703,
+      "status": "updated"
     },
     {
       "saved_as": "domainC2s-30day.csv",
-      "saved_sha256": "ac2b6c2f3f599307d4642a2839ca5567c5a39886e6101b8924f5b113ff0e4306",
-      "saved_size_bytes": 4118,
+      "saved_sha256": "ed02242c589eaaaa22885f3c6cb8f7fffc877f1e78c077cf98118f978a06f80c",
+      "saved_size_bytes": 4011,
       "source_path": "feeds/domainC2s-30day.csv",
-      "source_sha256": "c9c8bf8020197f7d8681781572dcb09c1b57c97a61473b8368ea258a3d88ac28",
-      "source_size_bytes": 4106,
-      "status": "unchanged"
+      "source_sha256": "70badfb2d541d10ac77107f88730e20b483c0f33150dafd72a27c4c4bc124b63",
+      "source_size_bytes": 3999,
+      "status": "updated"
     },
     {
       "saved_as": "domainC2s-90day-filter-abused.csv",
@@ -131,21 +131,21 @@
     },
     {
       "saved_as": "domainC2swithURL-30day-filter-abused.csv",
-      "saved_sha256": "c59186d94f43cbbb11b965a3654afb14fb006b33b1e736d4d3c4355519e76f87",
-      "saved_size_bytes": 4979,
+      "saved_sha256": "61e7fbc8a8efed473b52503e0a7761cc4392829268ba7ada26a801829286b13a",
+      "saved_size_bytes": 4844,
       "source_path": "feeds/domainC2swithURL-30day-filter-abused.csv",
-      "source_sha256": "5e77e767d8461c97de29111fdff7611daadbd3e6bba7788b662d52362a970857",
-      "source_size_bytes": 4967,
-      "status": "unchanged"
+      "source_sha256": "9d5ad99aefe8aa27bf5989077e387d0e666e0d24961a0ca59a76b0758b7dfaf9",
+      "source_size_bytes": 4832,
+      "status": "updated"
     },
     {
       "saved_as": "domainC2swithURL-30day.csv",
-      "saved_sha256": "395a919019fd7d77a3e66b4f5486c01a0313811ef763fca05ebe0ca282385ae7",
-      "saved_size_bytes": 5331,
+      "saved_sha256": "6ecdd2bd9df6bac75ea452d3c595e48a55888532335ea1e835e3ac7b28ba66df",
+      "saved_size_bytes": 5196,
       "source_path": "feeds/domainC2swithURL-30day.csv",
-      "source_sha256": "8ad2e7a38a4ab4b212f2bf48d38eee32d8e442b025da210030810a3170f3a73d",
-      "source_size_bytes": 5319,
-      "status": "unchanged"
+      "source_sha256": "648cc216ba48fa065fcc676dcaef6990ecd4dee84f33e33b1274552995a7c4f8",
+      "source_size_bytes": 5184,
+      "status": "updated"
     },
     {
       "saved_as": "domainC2swithURL-90day-filter-abused.csv",
@@ -185,21 +185,21 @@
     },
     {
       "saved_as": "domainC2swithURLwithIP-30day-filter-abused.csv",
-      "saved_sha256": "3e4d1ddab306fa29aee58ba03f46932111bbbeb39e558648da9a7bf0a4e6e27b",
-      "saved_size_bytes": 6033,
+      "saved_sha256": "ce74d3be164d0bd3b0517673e26ea3370d57199f891e78006d45ffc46f209321",
+      "saved_size_bytes": 5871,
       "source_path": "feeds/domainC2swithURLwithIP-30day-filter-abused.csv",
-      "source_sha256": "d4ed558345f1e3247a57ae88e5362a7a59f2b2a036defca70a8d6ebf50f144f4",
-      "source_size_bytes": 6021,
-      "status": "unchanged"
+      "source_sha256": "d16bc77e8251b61ac6573ec21c524a254a42164db21957877a8c6e5abd3e5372",
+      "source_size_bytes": 5859,
+      "status": "updated"
     },
     {
       "saved_as": "domainC2swithURLwithIP-30day.csv",
-      "saved_sha256": "e88c05932a854edf56538e2cf70e2192a2b5e22a6c7b3286ec26d55b7ee011eb",
-      "saved_size_bytes": 6455,
+      "saved_sha256": "511223c3b2d97abc14d53da9da9a4916997dcbf6c35276d3df471c0d7846f4f2",
+      "saved_size_bytes": 6293,
       "source_path": "feeds/domainC2swithURLwithIP-30day.csv",
-      "source_sha256": "776fffa085d2de6718a9938ae37e31b1bead838a87f1c2df03a9effb0ad5084c",
-      "source_size_bytes": 6443,
-      "status": "unchanged"
+      "source_sha256": "94d6824b34a3dce6b6d3d1e9d47a8af06047d7f7b656b13470332b8bdd6e0e7d",
+      "source_size_bytes": 6281,
+      "status": "updated"
     },
     {
       "saved_as": "domainC2swithURLwithIP-90day-filter-abused.csv",
@@ -564,5 +564,5 @@
   ],
   "source": "drb-ra/C2IntelFeeds",
   "source_dir": "feeds",
-  "updated_at_utc": "2026-12-24T17:01:21+00:00"
+  "updated_at_utc": "2026-12-24T18:01:39+00:00"
 }
