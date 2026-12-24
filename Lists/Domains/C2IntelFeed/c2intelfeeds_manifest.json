@@ -1,6 +1,6 @@
 {
   "branch": "master",
-  "changed_files": 8,
+  "changed_files": 0,
   "downloaded_files": 62,
   "files": [
     {
@@ -28,7 +28,7 @@
       "source_path": "feeds/IPC2s-30day.csv",
       "source_sha256": "a13efc111f21c51d9b28bb7891682d72ac55e8e10a73d55fefd98d56e563995a",
       "source_size_bytes": 8489,
-      "status": "updated"
+      "status": "unchanged"
     },
     {
       "saved_as": "IPC2s-90day.csv",
@@ -55,7 +55,7 @@
       "source_path": "feeds/IPPortC2s-30day.csv",
       "source_sha256": "9a601905a9b7ac4117fe0dc6586d4ed7d6b3e3705280702783dee80f544517a2",
       "source_size_bytes": 11932,
-      "status": "updated"
+      "status": "unchanged"
     },
     {
       "saved_as": "IPPortC2s-90day.csv",
@@ -82,7 +82,7 @@
       "source_path": "feeds/domainC2s-30day-filter-abused.csv",
       "source_sha256": "88821591d6507947e8a759c06c63a451a103c5c909d535b530cde907fe0a9a9a",
       "source_size_bytes": 3703,
-      "status": "updated"
+      "status": "unchanged"
     },
     {
       "saved_as": "domainC2s-30day.csv",
@@ -91,7 +91,7 @@
       "source_path": "feeds/domainC2s-30day.csv",
       "source_sha256": "70badfb2d541d10ac77107f88730e20b483c0f33150dafd72a27c4c4bc124b63",
       "source_size_bytes": 3999,
-      "status": "updated"
+      "status": "unchanged"
     },
     {
       "saved_as": "domainC2s-90day-filter-abused.csv",
@@ -136,7 +136,7 @@
       "source_path": "feeds/domainC2swithURL-30day-filter-abused.csv",
       "source_sha256": "9d5ad99aefe8aa27bf5989077e387d0e666e0d24961a0ca59a76b0758b7dfaf9",
       "source_size_bytes": 4832,
-      "status": "updated"
+      "status": "unchanged"
     },
     {
       "saved_as": "domainC2swithURL-30day.csv",
@@ -145,7 +145,7 @@
       "source_path": "feeds/domainC2swithURL-30day.csv",
       "source_sha256": "648cc216ba48fa065fcc676dcaef6990ecd4dee84f33e33b1274552995a7c4f8",
       "source_size_bytes": 5184,
-      "status": "updated"
+      "status": "unchanged"
     },
     {
       "saved_as": "domainC2swithURL-90day-filter-abused.csv",
@@ -190,7 +190,7 @@
       "source_path": "feeds/domainC2swithURLwithIP-30day-filter-abused.csv",
       "source_sha256": "d16bc77e8251b61ac6573ec21c524a254a42164db21957877a8c6e5abd3e5372",
       "source_size_bytes": 5859,
-      "status": "updated"
+      "status": "unchanged"
     },
     {
       "saved_as": "domainC2swithURLwithIP-30day.csv",
@@ -199,7 +199,7 @@
       "source_path": "feeds/domainC2swithURLwithIP-30day.csv",
       "source_sha256": "94d6824b34a3dce6b6d3d1e9d47a8af06047d7f7b656b13470332b8bdd6e0e7d",
       "source_size_bytes": 6281,
-      "status": "updated"
+      "status": "unchanged"
     },
     {
       "saved_as": "domainC2swithURLwithIP-90day-filter-abused.csv",
@@ -564,5 +564,5 @@
   ],
   "source": "drb-ra/C2IntelFeeds",
   "source_dir": "feeds",
-  "updated_at_utc": "2026-12-24T18:01:39+00:00"
+  "updated_at_utc": "2026-12-24T19:01:12+00:00"
 }
