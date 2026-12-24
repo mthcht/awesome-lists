@@ -68,3 +68,25 @@ rule Trojan_MSIL_PureRAT_YYZ_2147975276_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_PureRAT_BV_2147985241_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/PureRAT.BV!MTB"
+        threat_id = "2147985241"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "PureRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "3"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = {11 05 73 19 00 00 0a 73 8b 00 00 06 13 0d 16 13 16 38 23 00 00 00 11 0d 6f 8f 00 00 06 13 17 11 0d 6f 8f 00 00 06 13 18 11 04 11 17 11 18 6f 3b 00 00 0a 11 16 17 58 13 16 11 16 11 0c 3f d4 ff ff ff}  //weight: 2, accuracy: High
+        $x_1_2 = "Invoke" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

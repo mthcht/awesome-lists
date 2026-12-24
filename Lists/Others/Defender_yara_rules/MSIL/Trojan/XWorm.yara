@@ -7507,3 +7507,46 @@ rule Trojan_MSIL_XWorm_FF_2147985093_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_XWorm_AT_2147985233_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/XWorm.AT!MTB"
+        threat_id = "2147985233"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "XWorm"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_6_1 = {13 04 02 28 08 00 00 0a 0b 1c 13 09 38 c2 fe ff ff 11 04 75 3e 00 00 01 07 75 03 00 00 1b 16 07 75 03 00 00 1b 8e b7 6f e1 00 00 0a 28 23 01 00 06 0d 1d 13 09 38 99 fe ff ff}  //weight: 6, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_XWorm_AU_2147985234_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/XWorm.AU!MTB"
+        threat_id = "2147985234"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "XWorm"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "Low"
+    strings:
+        $x_6_1 = {1d 13 09 38 1c ff ff ff 06 75 9d 00 00 01 11 05 75 03 00 00 1b 20 ba 03 00 00 20 99 03 00 00 28 ?? 00 00 2b 06 75 9d 00 00 01 18 20 c3 02 00 00 20 a4 02 00 00 28 ?? 00 00 2b 1f 0b 13 09 38 e1 fe ff ff 06 74 9d 00 00 01 20 92 01 00 00 20 df 01 00 00 28 ?? 00 00 2b 13 04 02 28 ?? 00 00 0a 0b 1e}  //weight: 6, accuracy: Low
+        $x_6_2 = {18 20 93 02 00 00 20 b0 02 00 00 28 4d 00 00 2b 1e 13 09 38 e3 fe ff ff 06 75 9d 00 00 01 20 fd 01 00 00 20 c5 01 00 00 28 4e 00 00 2b 13 04 02 28 35 00 00 0a 0b 1c 13 09 38 bd fe ff ff 11 04 75 28 00 00 01 07 75 07 00 00 1b 16 07 75 07 00 00 1b 8e b7}  //weight: 6, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (1 of ($x*))
+}
+

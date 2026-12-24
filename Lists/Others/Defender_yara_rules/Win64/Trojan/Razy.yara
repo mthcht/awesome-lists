@@ -165,6 +165,28 @@ rule Trojan_Win64_Razy_A_2147980491_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Razy_A_2147980491_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Razy.A!MTB"
+        threat_id = "2147980491"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Razy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "Low"
+    strings:
+        $x_30_1 = {4f 8b 14 d1 45 8b 0c 10 44 33 c8 47 89 8c 02 ?? 00 00 00 05 ?? ?? ?? ?? ff c1 49 83 c0 ?? 83 f9 ?? 76}  //weight: 30, accuracy: Low
+        $x_20_2 = {4f 8b 04 c2 44 0f b6 14 11 41 30 c2 45 88 94 08 ?? 00 00 00 04 ?? 48 ff c1 83 f9 ?? 76}  //weight: 20, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Razy_AC_2147981148_0
 {
     meta:
@@ -232,6 +254,28 @@ rule Trojan_Win64_Razy_BA_2147981662_0
 }
 
 rule Trojan_Win64_Razy_B_2147982628_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Razy.B!MTB"
+        threat_id = "2147982628"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Razy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "Low"
+    strings:
+        $x_30_1 = {49 8b de 48 c1 e3 ?? 48 8b 44 24 50 4d 8d 24 1a 35 ?? ?? ?? ?? 8b e8 4c 01 d5 49 8b 42}  //weight: 30, accuracy: Low
+        $x_20_2 = {45 89 cd 41 81 c7 ?? ?? 00 00 41 81 f5 ?? ?? ?? ?? 45 0b fd 81 e2 ?? ?? 00 00 41 81 ed 00 ?? ?? ?? 41 09 d5 4c 3b b4 ?? ?? ?? 00 00 49 8b cc}  //weight: 20, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Razy_B_2147982628_1
 {
     meta:
         author = "defender2yara"
