@@ -1415,6 +1415,33 @@ rule Trojan_Win64_Zusy_D_2147927563_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Zusy_D_2147927563_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Zusy.D!MTB"
+        threat_id = "2147927563"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Zusy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "/screenshot - take and send screenshot" ascii //weight: 1
+        $x_1_2 = "/url <link> - open URL in browser" ascii //weight: 1
+        $x_1_3 = "/keys <combo> - simulate key combo" ascii //weight: 1
+        $x_1_4 = "/reboot - reboot PC" ascii //weight: 1
+        $x_1_5 = "/shutdown - shutdown PC" ascii //weight: 1
+        $x_1_6 = "/demon - trigger BSOD" ascii //weight: 1
+        $x_1_7 = "/download <url> - download file" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Zusy_YAC_2147927681_0
 {
     meta:

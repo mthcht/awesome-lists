@@ -653,6 +653,28 @@ rule Trojan_Win64_Injector_MK_2147967634_1
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {41 8a c1 41 8d 49 c5 02 c0 02 c8 42 32 4c 0a 01 42 88 0c 0a 49 ff c1 4d 3b c8}  //weight: 20, accuracy: High
+        $x_15_2 = {41 0f b7 c1 6b c8 07 b8 ff 3a 00 00 66 2b c8 66 42 33 4c 4a 02 66 42 89 0c 4a 49 ff c1 4d 3b c8}  //weight: 15, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Injector_MK_2147967634_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Injector.MK!MTB"
+        threat_id = "2147967634"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Injector"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "30"
         strings_accuracy = "Low"
     strings:
@@ -662,7 +684,7 @@ rule Trojan_Win64_Injector_MK_2147967634_1
         (all of ($x*))
 }
 
-rule Trojan_Win64_Injector_MK_2147967634_2
+rule Trojan_Win64_Injector_MK_2147967634_3
 {
     meta:
         author = "defender2yara"
@@ -1554,6 +1576,30 @@ rule Trojan_Win64_Injector_YDR_2147985050_0
     strings:
         $x_1_1 = {0f b6 04 0a 34 5a 88 04 0b 48 ff c1 48 81 f9 80 43 0a 00 72 eb}  //weight: 1, accuracy: High
         $x_1_2 = {66 0f 6f ca 0f 57 c8 f3 0f 6f 44 0a 10 f3 0f 7f 0c 0b 66 0f 6f ca 0f 57 c8 f3 0f 6f 44 0a 20}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Injector_F_2147985191_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Injector.F!MTB"
+        threat_id = "2147985191"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Injector"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "4"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "mcmp_ghost.dll" ascii //weight: 1
+        $x_1_2 = "[+] Successfully downloaded" ascii //weight: 1
+        $x_1_3 = "[+] Injection Successful" ascii //weight: 1
+        $x_1_4 = "MCMP Ghost Injector" ascii //weight: 1
     condition:
         (filesize < 20MB) and
         (all of ($x*))
