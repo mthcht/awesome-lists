@@ -8563,6 +8563,28 @@ rule Trojan_MSIL_AgentTesla_SZ_2147771869_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_AgentTesla_SZ_2147771869_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/AgentTesla.SZ!MTB"
+        threat_id = "2147771869"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "AgentTesla"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "2"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = {20 a8 61 00 00 28 1e 00 00 0a 7e 1f 00 00 0a 20 69 25 7b 1f 20 e2 3b ad 5b 20 e5 17 50 5e 28 09 00 00 06 20 01 00 00 00 6f 20 00 00 0a fe 0e 00 00 fe 0c 00 00 28 21 00 00 0a 28 22 00 00 0a 20 8e 50 c4 1e 20 e2 3b ad 5b 20 bf 17 50 5e 28 09 00 00 06 6f 23 00 00 0a 28 21 00 00 0a 6f 24 00 00 0a 6f 25 00 00 0a 28 0d 00 00 06 2a 38 22 00 00 00 20 22 f2 c4 f3 20 17 cb 4a ed 59 20 bb 47 bb 1c 61}  //weight: 1, accuracy: High
+        $x_1_2 = "Debugger Detected" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_AgentTesla_VPL_2147772033_0
 {
     meta:
