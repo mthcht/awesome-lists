@@ -150,3 +150,27 @@ rule Trojan_Win32_ConnectWise_2147982569_5
         (all of ($x*))
 }
 
+rule Trojan_Win32_ConnectWise_2147982569_6
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ConnectWise!atmn"
+        threat_id = "2147982569"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ConnectWise"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "Security update for Adobe Flash Player" wide //weight: 3
+        $x_3_2 = "C:\\Program Files\\ScreenConnect Client\\SystemCheck.msi" wide //weight: 3
+        $x_3_3 = "start \"ScreenConnect ClientService\"" wide //weight: 3
+        $x_1_4 = "\" /qn /norestart INSTALLDIR=\"" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

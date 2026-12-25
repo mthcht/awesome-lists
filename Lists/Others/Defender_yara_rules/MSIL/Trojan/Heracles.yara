@@ -12102,6 +12102,37 @@ rule Trojan_MSIL_Heracles_LR_2147980244_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "66"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "Please check if you entered correct email address!" ascii //weight: 1
+        $x_2_2 = "This Username is already taken" ascii //weight: 2
+        $x_3_3 = "New user has been created" ascii //weight: 3
+        $x_4_4 = "Passwords does not match!" ascii //weight: 4
+        $x_5_5 = "You entered wrong code. Please try again!" ascii //weight: 5
+        $x_6_6 = "Your order has been saved" ascii //weight: 6
+        $x_7_7 = "Review has been saved!" ascii //weight: 7
+        $x_8_8 = "Review on this order already exists" ascii //weight: 8
+        $x_9_9 = "Please fill in all fields!" ascii //weight: 9
+        $x_10_10 = "You have reached max number of People" ascii //weight: 10
+        $x_11_11 = "#NoneInjection#" ascii //weight: 11
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Heracles_LR_2147980244_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Heracles.LR!MTB"
+        threat_id = "2147980244"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Heracles"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "30"
         strings_accuracy = "High"
     strings:
@@ -12515,6 +12546,28 @@ rule Trojan_MSIL_Heracles_FA_2147984866_0
         $x_1_2 = "_payload.exe" ascii //weight: 1
         $x_1_3 = "embedded payload missing" ascii //weight: 1
         $x_1_4 = "ExtractPayload" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Heracles_O_2147985299_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Heracles.O!MTB"
+        threat_id = "2147985299"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Heracles"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "25"
+        strings_accuracy = "High"
+    strings:
+        $x_15_1 = {73 4b 00 00 0a 73 4c 00 00 0a 0d 09 17 6f 2e 00 00 0a 09 08 6f 4d 00 00 0a}  //weight: 15, accuracy: High
+        $x_10_2 = {1a 6f 32 00 00 0a 02 06 16 06 8e 69 6f 32 00 00 0a 02 6f 33 00 00 0a}  //weight: 10, accuracy: High
     condition:
         (filesize < 20MB) and
         (all of ($x*))

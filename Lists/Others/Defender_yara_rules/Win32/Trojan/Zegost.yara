@@ -338,3 +338,32 @@ rule Trojan_Win32_Zegost_SX_2147964478_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Zegost_2147985308_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Zegost!atmn"
+        threat_id = "2147985308"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Zegost"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "11"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = "Global\\ChromeExtensionHost_reenforce" ascii //weight: 2
+        $x_3_2 = "consent: victim at keyboard/mouse - deferring interaction until idle (persisting)" ascii //weight: 3
+        $x_3_3 = "consent: hid popup window %dx%d so the post-enable waits are invisible" ascii //weight: 3
+        $x_3_4 = "/c schtasks /create /f /tn \"%s\" /tr \"%s\" /sc daily /st 00:00 /ri 1 /du 23:59 >nul 2>&1" ascii //weight: 3
+        $x_3_5 = "schtasks /create /f /tn \"%s\" /tr \"%s\" /sc onlogon /rl limited >nul 2>&1" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (
+            ((3 of ($x_3_*) and 1 of ($x_2_*))) or
+            ((4 of ($x_3_*))) or
+            (all of ($x*))
+        )
+}
+

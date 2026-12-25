@@ -494,3 +494,28 @@ rule Trojan_Win64_Disco_2147984795_1
         (all of ($x*))
 }
 
+rule Trojan_Win64_Disco_2147984795_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Disco!atmn"
+        threat_id = "2147984795"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Disco"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "13"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "RobRun.exe" ascii //weight: 3
+        $x_3_2 = "SELECT origin_url, username_value, password_value FROM logins" ascii //weight: 3
+        $x_3_3 = " Discord tokens:</b>" ascii //weight: 3
+        $x_3_4 = "/Nitty123/sdfgsdkfghd/releases/download/yes/xmrig.exe" wide //weight: 3
+        $x_1_5 = "schtasks /create /tn \"MicrosoftEdgeUpdateTaskUser\" /tr \"\\\"" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

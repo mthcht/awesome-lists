@@ -303,3 +303,28 @@ rule Trojan_Win32_InfoStealer_2147984684_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_InfoStealer_2147984684_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/InfoStealer!atmn"
+        threat_id = "2147984684"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "InfoStealer"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "13"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "DUPLEX_C2_HOST=" wide //weight: 3
+        $x_3_2 = "HandleStealCommand" ascii //weight: 3
+        $x_3_3 = "steal|status|started" wide //weight: 3
+        $x_2_4 = "Discord/Tokens.txt" wide //weight: 2
+        $x_2_5 = "SELECT host_key, name, encrypted_value, path, expires_utc, is_secure FROM cookies LIMIT 2000" wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

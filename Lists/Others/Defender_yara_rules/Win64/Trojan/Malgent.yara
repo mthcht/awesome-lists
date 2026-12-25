@@ -105,6 +105,31 @@ rule Trojan_Win64_Malgent_2147983769_0
         family = "Malgent"
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "15"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "SELECT origin_url,username_value,password_value FROM logins" wide //weight: 3
+        $x_3_2 = "SELECT host,name,value FROM moz_cookies" wide //weight: 3
+        $x_3_3 = "decrypted_logins.txt" wide //weight: 3
+        $x_3_4 = "clipboard.txt" wide //weight: 3
+        $x_3_5 = "dump.zip" wide //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Malgent_2147983769_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Malgent!atmn"
+        threat_id = "2147983769"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Malgent"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "10"
         strings_accuracy = "High"
@@ -118,7 +143,31 @@ rule Trojan_Win64_Malgent_2147983769_0
         (all of ($x*))
 }
 
-rule Trojan_Win64_Malgent_2147983769_1
+rule Trojan_Win64_Malgent_2147983769_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Malgent!atmn"
+        threat_id = "2147983769"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Malgent"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "http://158.220.82.63:9000/photo.png" wide //weight: 3
+        $x_3_2 = "VirtualProtect" wide //weight: 3
+        $x_3_3 = "WaitForSingleObject" wide //weight: 3
+        $x_3_4 = "dropper.exe" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Malgent_2147983769_3
 {
     meta:
         author = "defender2yara"
@@ -143,7 +192,7 @@ rule Trojan_Win64_Malgent_2147983769_1
         (all of ($x*))
 }
 
-rule Trojan_Win64_Malgent_2147983769_2
+rule Trojan_Win64_Malgent_2147983769_4
 {
     meta:
         author = "defender2yara"

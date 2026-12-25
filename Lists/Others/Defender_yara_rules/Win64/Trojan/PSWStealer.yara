@@ -21,6 +21,29 @@ rule Trojan_Win64_PSWStealer_GNN_2147813279_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_PSWStealer_PMX_2147974777_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/PSWStealer.PMX!MTB"
+        threat_id = "2147974777"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "PSWStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "3"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "CoCreate 0x%08lx 0x%08lx" ascii //weight: 1
+        $x_1_2 = "ph_in.bin" ascii //weight: 1
+        $x_1_3 = "Decrypt 0x%08lx err=%lu" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_PSWStealer_ARAF_2147975404_0
 {
     meta:
@@ -61,6 +84,30 @@ rule Trojan_Win64_PSWStealer_ARAC_2147975778_0
     condition:
         (filesize < 20MB) and
         (all of ($x*))
+}
+
+rule Trojan_Win64_PSWStealer_AMX_2147977163_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/PSWStealer.AMX!MTB"
+        threat_id = "2147977163"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "PSWStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "3"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "webcam" ascii //weight: 1
+        $x_1_2 = "Interesting Files" ascii //weight: 1
+        $x_1_3 = "SELECT displayName FROM AntiVirusProduct" wide //weight: 1
+        $x_1_4 = "%s%s_%04d%02d%02d_%02d%02d%02d.zip" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (3 of ($x*))
 }
 
 rule Trojan_Win64_PSWStealer_BMX_2147977165_0

@@ -20,3 +20,57 @@ rule TrojanDownloader_Win64_Malgent_NITB_2147941841_0
         (all of ($x*))
 }
 
+rule TrojanDownloader_Win64_Malgent_2147985317_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "TrojanDownloader:Win64/Malgent!atmn"
+        threat_id = "2147985317"
+        type = "TrojanDownloader"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Malgent"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "158.220.82.63:9000/photo.png" wide //weight: 3
+        $x_3_2 = "FOLIAGE_SKIP" wide //weight: 3
+        $x_1_3 = "VirtualProtect" wide //weight: 1
+        $x_1_4 = "CreateThread" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((2 of ($x_3_*) and 1 of ($x_1_*))) or
+            (all of ($x*))
+        )
+}
+
+rule TrojanDownloader_Win64_Malgent_2147985317_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "TrojanDownloader:Win64/Malgent!atmn"
+        threat_id = "2147985317"
+        type = "TrojanDownloader"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Malgent"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "103.45.134.208:7878/aspnet_client/loot/acy.exe" ascii //weight: 3
+        $x_3_2 = "\\_r.bat" ascii //weight: 3
+        $x_1_3 = "cmd.exe /c \"\"" ascii //weight: 1
+        $x_1_4 = "CreateProcessA" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((2 of ($x_3_*) and 1 of ($x_1_*))) or
+            (all of ($x*))
+        )
+}
+

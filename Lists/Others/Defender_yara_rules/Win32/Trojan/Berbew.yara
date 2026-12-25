@@ -63,3 +63,28 @@ rule Trojan_Win32_Berbew_RPY_2147898900_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Berbew_2147985311_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Berbew!atmn"
+        threat_id = "2147985311"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Berbew"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "X-okRecv11" ascii //weight: 3
+        $x_2_2 = "xIEPo$ter" ascii //weight: 2
+        $x_2_3 = "220 Hello padonok!" ascii //weight: 2
+        $x_2_4 = "%s\\ccct32.dat" ascii //weight: 2
+        $x_1_5 = "FormSuggest PW Ask" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

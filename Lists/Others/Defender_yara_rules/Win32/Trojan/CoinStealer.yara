@@ -225,3 +225,28 @@ rule Trojan_Win32_CoinStealer_BA_2147978321_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_CoinStealer_2147985309_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/CoinStealer!atmn"
+        threat_id = "2147985309"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "CoinStealer"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "SendSeedPhrasesAsync" ascii //weight: 3
+        $x_2_2 = "Ledger.Views.SeedPhrasesForm.resources" ascii //weight: 2
+        $x_2_3 = "Incorrect seed phrases. Check it out and try again." wide //weight: 2
+        $x_2_4 = "{\"mnemonic\": \"" wide //weight: 2
+        $x_1_5 = "\", \"branchId\": " wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -8861,3 +8861,27 @@ rule Trojan_Win32_LummaStealer_VA_2147978546_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_LummaStealer_2147985305_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/LummaStealer!atmn"
+        threat_id = "2147985305"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "LummaStealer"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "3"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "main.(*Rttvvxwdgtgcepxz).kcxwglhbhpxplxdcd" ascii //weight: 1
+        $x_1_2 = "main.selovvirrwlvbormiegvj" ascii //weight: 1
+        $x_1_3 = "main.eqomxftokfrvdynhbzyje" ascii //weight: 1
+        $x_1_4 = "main.dvtuxmmvfrxkoggukpztr" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (3 of ($x*))
+}
+

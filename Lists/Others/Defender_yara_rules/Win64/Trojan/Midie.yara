@@ -1699,3 +1699,25 @@ rule Trojan_Win64_Midie_AE_2147985073_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Midie_G_2147985300_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Midie.G!MTB"
+        threat_id = "2147985300"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Midie"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {41 b8 40 00 00 00 48 8b cb ff 15 ?? ?? ?? ?? c6 03 c3 4c 8d 4c 24 28 44 8b 44 24 28 ba 01 00 00 00 48 8b cb ff 15 ?? ?? ?? ?? ff 15 44 2b 00 00 41 b8 01 00 00 00 48 8b d3 48 8b c8 ff 15}  //weight: 10, accuracy: Low
+        $x_2_2 = "Initializing Cobalt" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

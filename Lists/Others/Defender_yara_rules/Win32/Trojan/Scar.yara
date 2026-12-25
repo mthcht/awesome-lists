@@ -477,3 +477,28 @@ rule Trojan_Win32_Scar_ASA_2147944134_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Scar_2147985315_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Scar!atmn"
+        threat_id = "2147985315"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Scar"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "update.buhdoc.com" wide //weight: 3
+        $x_3_2 = "/api/v1/update" wide //weight: 3
+        $x_3_3 = "/dl/a8596bd2ce21f37d/a.exe" wide //weight: 3
+        $x_3_4 = "X-Client-Token: %s" ascii //weight: 3
+        $x_3_5 = "msupd.exe" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (3 of ($x*))
+}
+

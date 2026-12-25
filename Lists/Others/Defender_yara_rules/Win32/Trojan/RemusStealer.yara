@@ -121,6 +121,37 @@ rule Trojan_Win32_RemusStealer_2147978811_2
         (all of ($x*))
 }
 
+rule Trojan_Win32_RemusStealer_2147978811_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/RemusStealer!atmn"
+        threat_id = "2147978811"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "RemusStealer"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "%stemp_%08x_%08x.bin" ascii //weight: 3
+        $x_3_2 = "taskkill.exe /im cmd.exe /f 2>nul" ascii //weight: 3
+        $x_2_3 = "powershell.exe -Command Get-Service" ascii //weight: 2
+        $x_2_4 = "wmic process list > nul 2>&1" ascii //weight: 2
+        $x_2_5 = "sfc /scannow > nul 2>&1" ascii //weight: 2
+        $x_1_6 = "cmd.exe /c echo test" ascii //weight: 1
+        $x_1_7 = "95.164.53.193:5001/uos.bin" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((2 of ($x_3_*) and 2 of ($x_2_*) and 2 of ($x_1_*))) or
+            ((2 of ($x_3_*) and 3 of ($x_2_*))) or
+            (all of ($x*))
+        )
+}
+
 rule Trojan_Win32_RemusStealer_M_2147981725_0
 {
     meta:

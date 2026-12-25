@@ -256,3 +256,30 @@ rule Ransom_Win64_Mallox_DA_2147984532_0
         (all of ($x*))
 }
 
+rule Ransom_Win64_Mallox_2147985312_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Ransom:Win64/Mallox!atmn"
+        threat_id = "2147985312"
+        type = "Ransom"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Mallox"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "RECOVERY INFORMATION.txt" wide //weight: 1
+        $x_5_2 = "block device header file is exists, please rename and backup it and re-run again." wide //weight: 5
+        $x_3_3 = "Error init target key" wide //weight: 3
+        $x_4_4 = "Error on change pos, total performed: " wide //weight: 4
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_5_*) and 1 of ($x_4_*) and 1 of ($x_3_*))) or
+            (all of ($x*))
+        )
+}
+
