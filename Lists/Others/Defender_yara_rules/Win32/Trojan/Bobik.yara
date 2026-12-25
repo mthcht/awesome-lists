@@ -179,3 +179,29 @@ rule Trojan_Win32_Bobik_ARR_2147971382_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Bobik_2147985330_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Bobik!atmn"
+        threat_id = "2147985330"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Bobik"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "14"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "n0x_abe.key" wide //weight: 3
+        $x_3_2 = "n0x_agent.dll" wide //weight: 3
+        $x_2_3 = "{\"browser_version\":\"\",\"extraction_complete\":" wide //weight: 2
+        $x_1_4 = "passwords.json" wide //weight: 1
+        $x_3_5 = "https://api.telegram.org/bot@@N0X_TOKEN@@/sendDocument" wide //weight: 3
+        $x_2_6 = "----N0XBoundary9c41" wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

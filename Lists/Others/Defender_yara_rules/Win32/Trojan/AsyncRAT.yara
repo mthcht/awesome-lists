@@ -925,6 +925,59 @@ rule Trojan_Win32_AsyncRAT_2147982334_7
         family = "AsyncRAT"
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "Tvyalner.xsd" wide //weight: 3
+        $x_3_2 = "StockTicker.Properties.Resources.resources" ascii //weight: 3
+        $x_2_3 = "F_Patmutyun" wide //weight: 2
+        $x_2_4 = "NORUTYUN: Shukan Tatanvum e!" wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_AsyncRAT_2147982334_8
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/AsyncRAT!atmn"
+        threat_id = "2147982334"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "AsyncRAT"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "13"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "HellOX.Agent.Plugins" ascii //weight: 3
+        $x_3_2 = "HellOX.Agent.Helper" ascii //weight: 3
+        $x_3_3 = "HellOX.Agent.exe" ascii //weight: 3
+        $x_2_4 = "DownloadAndExecuteInternal" ascii //weight: 2
+        $x_2_5 = "Unknown MessagePack type: 0x{0:X2}" wide //weight: 2
+        $x_2_6 = "LaunchProcessInActiveUserSession" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (
+            ((3 of ($x_3_*) and 2 of ($x_2_*))) or
+            (all of ($x*))
+        )
+}
+
+rule Trojan_Win32_AsyncRAT_2147982334_9
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/AsyncRAT!atmn"
+        threat_id = "2147982334"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "AsyncRAT"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "12"
         strings_accuracy = "High"

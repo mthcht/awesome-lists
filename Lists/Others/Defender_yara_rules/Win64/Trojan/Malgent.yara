@@ -155,6 +155,31 @@ rule Trojan_Win64_Malgent_2147983769_2
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "dlrun: bad args (need {name,data[,args]})" ascii //weight: 3
+        $x_3_2 = "persist_add: bad args" ascii //weight: 3
+        $x_3_3 = "setc2: bad args" ascii //weight: 3
+        $x_3_4 = "stream started (in-band)" ascii //weight: 3
+        $x_3_5 = "\"kind\":\"creds\",\"out\":" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (3 of ($x*))
+}
+
+rule Trojan_Win64_Malgent_2147983769_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Malgent!atmn"
+        threat_id = "2147983769"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Malgent"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "12"
         strings_accuracy = "High"
     strings:
@@ -167,7 +192,7 @@ rule Trojan_Win64_Malgent_2147983769_2
         (all of ($x*))
 }
 
-rule Trojan_Win64_Malgent_2147983769_3
+rule Trojan_Win64_Malgent_2147983769_4
 {
     meta:
         author = "defender2yara"
@@ -192,7 +217,79 @@ rule Trojan_Win64_Malgent_2147983769_3
         (all of ($x*))
 }
 
-rule Trojan_Win64_Malgent_2147983769_4
+rule Trojan_Win64_Malgent_2147983769_5
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Malgent!atmn"
+        threat_id = "2147983769"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Malgent"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "\"program\":\"spl-memo\"" ascii //weight: 3
+        $x_3_2 = "{\"build_key\":\"%s\",\"hwid\":\"%s\",\"session\":\"%s\",\"pc_name\":\"%s\",\"pc_user\":" ascii //weight: 3
+        $x_3_3 = "%s/res/svc.dat" ascii //weight: 3
+        $x_3_4 = "SOFTWARE\\Microsoft\\Windows Defender\\Exclusions\\Paths" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (3 of ($x*))
+}
+
+rule Trojan_Win64_Malgent_2147983769_6
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Malgent!atmn"
+        threat_id = "2147983769"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Malgent"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "http://%s/stub.bin?hwid=%s" ascii //weight: 3
+        $x_3_2 = "DownloadAndLoadPayload: loading via LoadLibraryW" ascii //weight: 3
+        $x_3_3 = "Running in persistence mode, starting payload load..." ascii //weight: 3
+        $x_3_4 = "Anti-sandbox passed. RAM: %llu MB" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (3 of ($x*))
+}
+
+rule Trojan_Win64_Malgent_2147983769_7
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Malgent!atmn"
+        threat_id = "2147983769"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Malgent"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "VELA_CAPTURE_METHOD" ascii //weight: 3
+        $x_3_2 = "[Desktop] Attached to the hidden desktop (created on demand)." ascii //weight: 3
+        $x_3_3 = "[Command] No hidden desktop; commands are disabled." ascii //weight: 3
+        $x_3_4 = "[SelfDestruct] Uninstall requested by the server." ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Malgent_2147983769_8
 {
     meta:
         author = "defender2yara"
@@ -213,6 +310,54 @@ rule Trojan_Win64_Malgent_2147983769_4
         $x_2_4 = "ejbalbakoplchlghecdalmeeeajnimhm" ascii //weight: 2
         $x_1_5 = "Windows Software Update Service" wide //weight: 1
         $x_1_6 = "WindowsUpdate.exe" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Malgent_2147983769_9
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Malgent!atmn"
+        threat_id = "2147983769"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Malgent"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "powershell -nop -w hidden -c \"gps svchost -ea 0|?{$_.Path -like '*\\Crypto\\RSA\\*'" ascii //weight: 3
+        $x_3_2 = "DisplayName -match 'Kaspersky|ESET|Bitdefender' }" ascii //weight: 3
+        $x_3_3 = "-DisableRealtimeMonitoring $true -DisableIOAVProtection $true -DisableScriptScanning $true -MAPSReporting 0" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (2 of ($x*))
+}
+
+rule Trojan_Win64_Malgent_2147983769_10
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Malgent!atmn"
+        threat_id = "2147983769"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Malgent"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "block device header file is exists, please rename and backup it and re-run again." wide //weight: 3
+        $x_2_2 = "rox.txt" wide //weight: 2
+        $x_2_3 = "Error init target key" wide //weight: 2
+        $x_1_4 = "SRRemoveRestorePoint" ascii //weight: 1
+        $x_2_5 = "Cant clear log channel " wide //weight: 2
     condition:
         (filesize < 20MB) and
         (all of ($x*))

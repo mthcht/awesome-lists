@@ -25,3 +25,27 @@ rule Trojan_Win32_MoonriseRAT_AMTB_2147963916_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_MoonriseRAT_2147985331_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/MoonriseRAT!atmn"
+        threat_id = "2147985331"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "MoonriseRAT"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "webcam_framewebcam_errorstealer_data (encrypted)" ascii //weight: 3
+        $x_3_2 = "file_uploadedfile_executedstealer_errorhandler_error" ascii //weight: 3
+        $x_2_3 = "ShellHost.exe" ascii //weight: 2
+        $x_1_4 = "exodus.wallet" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

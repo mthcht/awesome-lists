@@ -40,3 +40,27 @@ rule Trojan_Win32_VenomRat_RPX_2147902375_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_VenomRat_2147985333_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/VenomRat!atmn"
+        threat_id = "2147985333"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "VenomRat"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "DataLogs_keylog_offline.txt" wide //weight: 3
+        $x_2_2 = "OfflineKeylog sending...." wide //weight: 2
+        $x_2_3 = "HVNC_REPLY_MESSAGE" ascii //weight: 2
+        $x_2_4 = "KeylogMutexString" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

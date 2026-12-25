@@ -1146,3 +1146,32 @@ rule Trojan_Win64_Amadey_MK_2147982824_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Amadey_2147985337_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Amadey!atmn"
+        threat_id = "2147985337"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Amadey"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "15"
+        strings_accuracy = "High"
+    strings:
+        $x_4_1 = "STEALERDLL.dll" ascii //weight: 4
+        $x_3_2 = "web|Firefox|" ascii //weight: 3
+        $x_3_3 = "im|Pidgin|" ascii //weight: 3
+        $x_3_4 = "ssh|WinSCP|" ascii //weight: 3
+        $x_2_5 = "Monero\\wallets\\" ascii //weight: 2
+        $x_1_6 = "powershell -Command Compress-Archive -Path '" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_4_*) and 3 of ($x_3_*) and 1 of ($x_2_*))) or
+            (all of ($x*))
+        )
+}
+

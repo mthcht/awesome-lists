@@ -1771,3 +1771,28 @@ rule Trojan_Win32_Formbook_2147983235_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Formbook_2147983235_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Formbook!atmn"
+        threat_id = "2147983235"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Formbook"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "NORUTYUN: Shukan Tatanvum e!" wide //weight: 3
+        $x_3_2 = "Tvyalner.xsd" wide //weight: 3
+        $x_2_3 = "F_Patmutyun" wide //weight: 2
+        $x_2_4 = "StockTicker.Properties.Resources" wide //weight: 2
+        $x_2_5 = "Portfeli Arjek:" wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

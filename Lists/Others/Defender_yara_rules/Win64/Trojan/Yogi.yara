@@ -960,6 +960,29 @@ rule Trojan_Win64_Yogi_2147982333_1
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "Usage: miner.exe [options]" ascii //weight: 3
+        $x_3_2 = "Pool login rejected: check pool address / wallet" ascii //weight: 3
+        $x_3_3 = "MSR mod skipped: run as Administrator with WinRing0x64.sys next to the exe" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Yogi_2147982333_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Yogi!atmn"
+        threat_id = "2147982333"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Yogi"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "15"
         strings_accuracy = "High"
     strings:

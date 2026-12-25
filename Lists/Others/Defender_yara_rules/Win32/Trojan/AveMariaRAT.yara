@@ -189,3 +189,27 @@ rule Trojan_Win32_AveMariaRAT_PABD_2147892092_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_AveMariaRAT_2147985322_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/AveMariaRAT!atmn"
+        threat_id = "2147985322"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "AveMariaRAT"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "Tm Server Incorporation" ascii //weight: 3
+        $x_2_2 = "Important system32 file" ascii //weight: 2
+        $x_1_3 = "server.Resources.resources" ascii //weight: 1
+        $x_1_4 = "server1.exe" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

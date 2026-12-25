@@ -9912,3 +9912,27 @@ rule Trojan_Win64_Tedy_BW_2147985264_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Tedy_2147985339_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Tedy!atmn"
+        threat_id = "2147985339"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "[run] ERROR: png.dat missing (place next to dbgeng.dll)" ascii //weight: 3
+        $x_3_2 = "Phase 3 : Resolving SSNs (Hell's Gate)..." ascii //weight: 3
+        $x_3_3 = "Phase 9 : Checking payload encryption..." ascii //weight: 3
+        $x_3_4 = "[run] shellcode returned (unexpected if payload is OK)" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

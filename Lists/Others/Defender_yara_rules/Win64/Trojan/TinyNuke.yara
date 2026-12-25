@@ -20,3 +20,27 @@ rule Trojan_Win64_TinyNuke_LR_2147982268_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_TinyNuke_2147985345_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/TinyNuke!atmn"
+        threat_id = "2147985345"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "TinyNuke"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "VELA_BROWSER_PROFILE" ascii //weight: 3
+        $x_3_2 = "[Shell] Failed to assign cmd.exe to the hidden desktop job." ascii //weight: 3
+        $x_3_3 = "\\vela_client.exe" ascii //weight: 3
+        $x_3_4 = "[SelfDestruct] Uninstall requested by the server." ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (3 of ($x*))
+}
+

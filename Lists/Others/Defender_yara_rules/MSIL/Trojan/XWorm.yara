@@ -6961,6 +6961,27 @@ rule Trojan_MSIL_XWorm_AW_2147980279_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_XWorm_AW_2147980279_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/XWorm.AW!MTB"
+        threat_id = "2147980279"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "XWorm"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "Low"
+    strings:
+        $x_6_1 = {72 6b 0f 00 70 28 ?? 00 00 06 28 ?? 00 00 06 0c 08 8e 69 13 04 12 04 28 ?? 00 00 0a 72 67 0f 00 70 28 ?? 00 00 0a 13 05 12 05 28 ?? 00 00 0a 28 ?? 00 00 0a 28 ?? 00 00 06 0d 07 09 16 09 8e 69 6f ?? 00 00 0a 00 07 08 16 08 8e 69 6f ?? 00 00 0a 00 7e 15 00 00 04 15 17 6f ?? 00 00 0a 26 7e 15 00 00 04 07 6f ?? 00 00 0a 16 07 6f ?? 00 00 0a 69 16 6f ?? 00 00 0a 26 28}  //weight: 6, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_XWorm_SJ_2147980312_0
 {
     meta:
@@ -7199,6 +7220,27 @@ rule Trojan_MSIL_XWorm_AP_2147981859_0
 }
 
 rule Trojan_MSIL_XWorm_AV_2147982198_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/XWorm.AV!MTB"
+        threat_id = "2147982198"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "XWorm"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_6_1 = {02 28 13 00 00 0a 0b 16 13 09 38 b7 fe ff ff 11 04 75 89 00 00 01 07 75 03 00 00 1b 16 07 74 03 00 00 1b 8e b7 6f e2 00 00 0a 28 23 01 00 06 0d 1b 13 09 38 8e fe ff ff}  //weight: 6, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_XWorm_AV_2147982198_1
 {
     meta:
         author = "defender2yara"

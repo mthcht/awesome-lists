@@ -250,3 +250,28 @@ rule Trojan_Win32_CoinStealer_2147985309_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_CoinStealer_2147985309_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/CoinStealer!atmn"
+        threat_id = "2147985309"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "CoinStealer"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "N0XStealer.lib.System.Memory.dll" ascii //weight: 3
+        $x_3_2 = "GrabAndSend" ascii //weight: 3
+        $x_2_3 = "StartKeylogger" ascii //weight: 2
+        $x_2_4 = "GrabWallets" ascii //weight: 2
+        $x_2_5 = "/grab complete: {0} file(s) from {1}" wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

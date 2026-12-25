@@ -457,6 +457,31 @@ rule Trojan_Win64_Disco_2147984795_0
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "HVNC_TAKEOVER=1" ascii //weight: 3
+        $x_3_2 = "agent-hvnc.lock" ascii //weight: 3
+        $x_3_3 = "SeedsKeys.txt" ascii //weight: 3
+        $x_3_4 = "Telegram/tdata/" ascii //weight: 3
+        $x_3_5 = "/CreditCards.txt" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (3 of ($x*))
+}
+
+rule Trojan_Win64_Disco_2147984795_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Disco!atmn"
+        threat_id = "2147984795"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Disco"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "10"
         strings_accuracy = "High"
     strings:
@@ -469,7 +494,7 @@ rule Trojan_Win64_Disco_2147984795_0
         (all of ($x*))
 }
 
-rule Trojan_Win64_Disco_2147984795_1
+rule Trojan_Win64_Disco_2147984795_2
 {
     meta:
         author = "defender2yara"
@@ -494,7 +519,32 @@ rule Trojan_Win64_Disco_2147984795_1
         (all of ($x*))
 }
 
-rule Trojan_Win64_Disco_2147984795_2
+rule Trojan_Win64_Disco_2147984795_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Disco!atmn"
+        threat_id = "2147984795"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Disco"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "collectDiscord,collectTdata,tdataDeepSearch,collectSteam,SyncSteamProfile,collectCookies" ascii //weight: 3
+        $x_3_2 = "ARCHANGEL | NEW LOG" ascii //weight: 3
+        $x_3_3 = "steam/steam_tokens.txt" ascii //weight: 3
+        $x_3_4 = "{\"id\":1,\"method\":\"Network.getAllCookies\",\"params\":{}}" ascii //weight: 3
+        $x_3_5 = "app_bound_encrypted_key" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (3 of ($x*))
+}
+
+rule Trojan_Win64_Disco_2147984795_4
 {
     meta:
         author = "defender2yara"

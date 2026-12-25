@@ -653,6 +653,34 @@ rule Trojan_Win32_XWorm_2147978810_1
         (all of ($x*))
 }
 
+rule Trojan_Win32_XWorm_2147978810_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/XWorm!atmn"
+        threat_id = "2147978810"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "XWorm"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "RPF:UrsnifDLL" ascii //weight: 3
+        $x_3_2 = "schtasks /create /tn \"SecurityHealthService\" /tr \"%s\" /sc minute /mo 5 /f" ascii //weight: 3
+        $x_2_3 = "%sfipyAlhp.dll" ascii //weight: 2
+        $x_2_4 = "PhoneExperienceHost.exe" ascii //weight: 2
+        $x_2_5 = "WebViewRuntime" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (
+            ((2 of ($x_3_*) and 2 of ($x_2_*))) or
+            (all of ($x*))
+        )
+}
+
 rule Trojan_Win32_XWorm_B_2147979837_0
 {
     meta:

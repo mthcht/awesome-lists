@@ -1747,6 +1747,32 @@ rule Trojan_Win32_Tedy_2147976553_1
         (all of ($x*))
 }
 
+rule Trojan_Win32_Tedy_2147976553_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Tedy!atmn"
+        threat_id = "2147976553"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "16"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "agent/communication.(*HTTPClient).SetEncryptionKey" ascii //weight: 3
+        $x_3_2 = "main.(*Agent).executeTask" ascii //weight: 3
+        $x_3_3 = "main.(*Agent).submitTaskResult" ascii //weight: 3
+        $x_2_4 = "main.hideAgent" ascii //weight: 2
+        $x_2_5 = "main.releasePDFFile" ascii //weight: 2
+        $x_3_6 = "http://www.yangon.it.com:8080" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win32_Tedy_FVN_2147976618_0
 {
     meta:

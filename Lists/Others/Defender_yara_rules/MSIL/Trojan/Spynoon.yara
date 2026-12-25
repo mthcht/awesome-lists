@@ -2941,3 +2941,26 @@ rule Trojan_MSIL_Spynoon_ES_2147983993_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Spynoon_FJ_2147985361_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Spynoon.FJ!MTB"
+        threat_id = "2147985361"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Spynoon"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "Low"
+    strings:
+        $x_4_1 = {60 00 00 0a 0a 06 28 ?? 00 00 06 6f ?? 00 00 0a 06 28 ?? 00 00 06 6f ?? 00 00 0a 06 06 6f ?? 00 00 0a 06 6f ?? 00 00 0a 6f ?? 00 00 0a 0b 02 73 ?? 00 00 0a 0c 08 07 16 73 ?? 00 00 0a 0d 73 ?? 00 00 0a 13 04 09 11 04 6f ?? 00 00 0a 11 04 6f ?? 00 00 0a 13 05 de 2a}  //weight: 4, accuracy: Low
+        $x_2_2 = {02 09 11 05 58 91 03 11 05 91 2e 05 16 13 04 2b 0b 11 05 17 58 13 05 11 05 08 32 e4 11 04 2c 07 06 09 6f ?? 00 00 0a 09 17 58 0d 09 07 08 59 31 c7}  //weight: 2, accuracy: Low
+        $x_1_3 = "CreateDecryptor" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

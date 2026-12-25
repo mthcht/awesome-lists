@@ -163,3 +163,27 @@ rule Trojan_Win32_RustyStealer_2147978812_4
         (all of ($x*))
 }
 
+rule Trojan_Win32_RustyStealer_2147978812_5
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/RustyStealer!atmn"
+        threat_id = "2147978812"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "RustyStealer"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "X-Client-Token: %s" ascii //weight: 3
+        $x_3_2 = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) PWSH" ascii //weight: 3
+        $x_3_3 = "update.buhdoc.com" wide //weight: 3
+        $x_3_4 = "/dl/a8596bd2ce21f37d/a.exe" wide //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (3 of ($x*))
+}
+

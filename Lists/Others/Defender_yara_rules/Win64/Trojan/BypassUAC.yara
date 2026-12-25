@@ -447,6 +447,30 @@ rule Trojan_Win64_BypassUAC_2147983771_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_BypassUAC_2147983771_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/BypassUAC!atmn"
+        threat_id = "2147983771"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "BypassUAC"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "usage: attach a document with caption /upload <destination>" ascii //weight: 3
+        $x_3_2 = "elevated process started, but registry restoration failed" ascii //weight: 3
+        $x_2_3 = "Telegram returned no file path" ascii //weight: 2
+        $x_2_4 = "rat/1" wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_BypassUAC_AR_2147983891_0
 {
     meta:

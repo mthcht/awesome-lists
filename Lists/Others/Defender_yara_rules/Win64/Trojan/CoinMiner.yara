@@ -1775,3 +1775,30 @@ rule Trojan_Win64_CoinMiner_AK_2147984350_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_CoinMiner_2147985350_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/CoinMiner!atmn"
+        threat_id = "2147985350"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "CoinMiner"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "http://dl.ouex.com/xm4z.dat" wide //weight: 3
+        $x_1_2 = "gbl24 start pid" wide //weight: 1
+        $x_1_3 = "imports dlls" wide //weight: 1
+        $x_3_4 = "--log-file=C:\\Windows\\Temp\\xm.log --print-time 5" wide //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (
+            ((2 of ($x_3_*) and 1 of ($x_1_*))) or
+            (all of ($x*))
+        )
+}
+
