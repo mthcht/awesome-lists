@@ -1176,6 +1176,30 @@ rule Trojan_MSIL_Keylogger_KK_2147965819_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_4_1 = "RAT online" wide //weight: 4
+        $x_3_2 = "ShowJumpscare" ascii //weight: 3
+        $x_2_3 = "CaptureScreenshot" ascii //weight: 2
+        $x_1_4 = "<0>__Keylogger" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Keylogger_KK_2147965819_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Keylogger.KK!MTB"
+        threat_id = "2147965819"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Keylogger"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "15"
         strings_accuracy = "High"
     strings:
@@ -1189,7 +1213,7 @@ rule Trojan_MSIL_Keylogger_KK_2147965819_0
         (all of ($x*))
 }
 
-rule Trojan_MSIL_Keylogger_KK_2147965819_1
+rule Trojan_MSIL_Keylogger_KK_2147965819_2
 {
     meta:
         author = "defender2yara"
@@ -1214,7 +1238,7 @@ rule Trojan_MSIL_Keylogger_KK_2147965819_1
         (all of ($x*))
 }
 
-rule Trojan_MSIL_Keylogger_KK_2147965819_2
+rule Trojan_MSIL_Keylogger_KK_2147965819_3
 {
     meta:
         author = "defender2yara"

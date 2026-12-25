@@ -71,3 +71,28 @@ rule TrojanDownloader_Win64_Yogi_C_2147985030_0
         (8 of ($x*))
 }
 
+rule TrojanDownloader_Win64_Yogi_KK_2147985253_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "TrojanDownloader:Win64/Yogi.KK!MTB"
+        threat_id = "2147985253"
+        type = "TrojanDownloader"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Yogi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "15"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {4c 39 da 74 ?? 48 81 f9 00 10 00 00 73 ?? 42 0f b6 34 18 66 41 89 34 48 48 ff c1 49 89 09 49 ff c3 eb}  //weight: 20, accuracy: Low
+        $x_10_2 = "209.99.186.174" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_20_*))) or
+            (all of ($x*))
+        )
+}
+

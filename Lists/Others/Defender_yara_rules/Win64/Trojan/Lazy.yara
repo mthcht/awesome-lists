@@ -949,6 +949,29 @@ rule Trojan_Win64_Lazy_AV_2147905831_1
         (all of ($x*))
 }
 
+rule Trojan_Win64_Lazy_AV_2147905831_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Lazy.AV!MTB"
+        threat_id = "2147905831"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Lazy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {49 39 c5 74 ?? 8a 8c 04 ?? ?? ?? ?? 41 30 0c 04 48 ff c0 eb}  //weight: 5, accuracy: Low
+        $x_4_2 = {48 83 f8 05 74 ?? 42 8a 0c 30 42 32 0c 18 88 8c 04 ?? ?? ?? ?? 48 ff c0 eb}  //weight: 4, accuracy: Low
+        $x_1_3 = "Hook Triggered" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Lazy_AE_2147906062_0
 {
     meta:

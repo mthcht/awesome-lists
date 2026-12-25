@@ -90,3 +90,24 @@ rule Trojan_Win64_Cometer_A_2147982626_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Cometer_AV_2147985267_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Cometer.AV!MTB"
+        threat_id = "2147985267"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Cometer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {0f b6 14 06 83 f2 5a 88 54 05 00 48 83 c0 01 39 d8 72 ?? 4c 63 65 3c 41 b9 40 00 00 00 41 b8 00 30 00 00 31 c9 49 01 ec 41 8b 54 24}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -495,3 +495,32 @@ rule Worm_Win32_Phorpiex_AT_497919_0
         )
 }
 
+rule Worm_Win32_Phorpiex_KK_501608_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Worm:Win32/Phorpiex.KK!MTB"
+        threat_id = "501608"
+        type = "Worm"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Phorpiex"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "45"
+        strings_accuracy = "Low"
+    strings:
+        $x_9_1 = {68 00 74 00 74 00 70 00 3a 00 2f 00 2f 00 [0-30] 2f 00 78 00 6d 00 72 00 6c 00 61 00 73 00 74 00 2e 00 65 00 78 00 65 00}  //weight: 9, accuracy: Low
+        $x_8_2 = {68 00 74 00 74 00 70 00 3a 00 2f 00 2f 00 [0-30] 2f 00 78 00 6d 00 72 00 67 00 65 00 74 00 2e 00 65 00 78 00 65 00}  //weight: 8, accuracy: Low
+        $x_7_3 = "%s\\ozfovuddkqep\\rdrtfcgrjzjy.exe" wide //weight: 7
+        $x_6_4 = "Software\\Microsoft\\Windows\\CurrentVersion\\Run\\" wide //weight: 6
+        $x_5_5 = "%s\\%d%d.exe" wide //weight: 5
+        $x_4_6 = "%TEMP%" wide //weight: 4
+        $x_3_7 = "%appdata%" wide //weight: 3
+        $x_2_8 = "%SYSTEMDRIVE%" wide //weight: 2
+        $x_1_9 = "%programdata%" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

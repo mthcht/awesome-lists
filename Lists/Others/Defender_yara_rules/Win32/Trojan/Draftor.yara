@@ -119,6 +119,32 @@ rule Trojan_Win32_Draftor_KK_2147978619_2
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "21"
+        strings_accuracy = "High"
+    strings:
+        $x_6_1 = "DRY beacon SKIPPED" ascii //weight: 6
+        $x_5_2 = "DRY persist SKIPPED" ascii //weight: 5
+        $x_4_3 = "/zq_ep.zq" ascii //weight: 4
+        $x_3_4 = "/zq_rep" ascii //weight: 3
+        $x_2_5 = "bs_p.exe" ascii //weight: 2
+        $x_1_6 = "lrelay_p.exe" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_Draftor_KK_2147978619_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Draftor.KK!MTB"
+        threat_id = "2147978619"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Draftor"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "6"
         strings_accuracy = "High"
     strings:

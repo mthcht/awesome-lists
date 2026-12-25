@@ -3347,6 +3347,31 @@ rule Trojan_Win64_Zusy_MK_2147952544_3
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_15_1 = "VulnerableDriverBlocklistEnable" ascii //weight: 15
+        $x_10_2 = "DisableBehaviorMonitoring" ascii //weight: 10
+        $x_5_3 = "DisableOnAccessProtection" ascii //weight: 5
+        $x_3_4 = "DisableBlockAtFirstSeen" ascii //weight: 3
+        $x_2_5 = "Global\\krita_elevated" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Zusy_MK_2147952544_4
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Zusy.MK!MTB"
+        threat_id = "2147952544"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Zusy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "25"
         strings_accuracy = "Low"
     strings:

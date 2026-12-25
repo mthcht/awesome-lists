@@ -1111,6 +1111,28 @@ rule Trojan_Win64_Injector_MKA_2147972731_0
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "35"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {45 30 54 18 0a 41 89 c2 48 ff c3 48 83 fb ?? ?? ?? 41 c6 40 09 01 49 83 c0 0a 31 c9 ba 01}  //weight: 20, accuracy: Low
+        $x_15_2 = {41 0f b6 6c 18 0a 40 30 cd 41 88 6c 18 0a 41 ff c2 45 89 10 44 39 d1}  //weight: 15, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Injector_MKA_2147972731_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Injector.MKA!MTB"
+        threat_id = "2147972731"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Injector"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
         strings_accuracy = "High"
     strings:
         $x_20_1 = {41 0f b6 07 41 0f b6 4f 01 c1 e0 10 c1 e1 08 09 c8 41 0f b6 4f 02 09 c8 49 83 fd 04}  //weight: 20, accuracy: High

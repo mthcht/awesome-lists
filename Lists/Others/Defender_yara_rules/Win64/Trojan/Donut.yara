@@ -498,3 +498,24 @@ rule Trojan_Win64_Donut_AZ_2147983309_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Donut_DM_2147985262_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Donut.DM!MTB"
+        threat_id = "2147985262"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Donut"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "1"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = {41 0f 44 d0 48 8d 0c d1 48 8b 04 08 48 b9 5d 44 e3 6d b7 a2 c0 bd 48 01 c8 ff e0}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

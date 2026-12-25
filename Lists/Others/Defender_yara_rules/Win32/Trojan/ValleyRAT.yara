@@ -755,3 +755,26 @@ rule Trojan_Win32_ValleyRAT_PG_2147984966_1
         (all of ($x*))
 }
 
+rule Trojan_Win32_ValleyRAT_GZ_2147985263_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ValleyRAT.GZ!MTB"
+        threat_id = "2147985263"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ValleyRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "3"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = {45 0f b6 34 7b 41 8d 6e bf 45 8d 7e 20 40 80 fd 1a 41 0f b6 ef 41 0f 43 ee 41 89 f6 41 c1 e6 05 41 01 f6 40 0f b6 f5 44 31 f6 45 0f b6 74 7b 02 41 8d 6e bf 45 8d 7e 20 40 80 fd 1a 41 0f b6 ef 41 0f 43 ee 41 89 f6 41 c1 e6 05 41 01 f6 40 0f b6 f5 44 31 f6 48 83 c7 02 48 39 fb 75 a2}  //weight: 1, accuracy: High
+        $x_1_2 = "InjectDumpForHungInput_ExportThunk" ascii //weight: 1
+        $x_1_3 = "GetInstallDetailsPayload" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

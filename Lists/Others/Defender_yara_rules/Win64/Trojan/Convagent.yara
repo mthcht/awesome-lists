@@ -1143,6 +1143,28 @@ rule Trojan_Win64_Convagent_KK_2147957569_2
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {49 ff c4 45 8d 4d bf 45 89 eb 41 80 cb 20 41 80 f9 1a 45 0f b6 cd 45 0f b6 db 45 0f 43 d9 45 0f b6 cb 44 31 cd 69 ed 93 01 00 01}  //weight: 20, accuracy: High
+        $x_10_2 = "wincfg.exe" wide //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Convagent_KK_2147957569_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Convagent.KK!MTB"
+        threat_id = "2147957569"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Convagent"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "20"
         strings_accuracy = "High"
     strings:
@@ -1152,7 +1174,7 @@ rule Trojan_Win64_Convagent_KK_2147957569_2
         (all of ($x*))
 }
 
-rule Trojan_Win64_Convagent_KK_2147957569_3
+rule Trojan_Win64_Convagent_KK_2147957569_4
 {
     meta:
         author = "defender2yara"
@@ -1173,7 +1195,7 @@ rule Trojan_Win64_Convagent_KK_2147957569_3
         (all of ($x*))
 }
 
-rule Trojan_Win64_Convagent_KK_2147957569_4
+rule Trojan_Win64_Convagent_KK_2147957569_5
 {
     meta:
         author = "defender2yara"
@@ -1196,7 +1218,7 @@ rule Trojan_Win64_Convagent_KK_2147957569_4
         (all of ($x*))
 }
 
-rule Trojan_Win64_Convagent_KK_2147957569_5
+rule Trojan_Win64_Convagent_KK_2147957569_6
 {
     meta:
         author = "defender2yara"
@@ -1219,7 +1241,7 @@ rule Trojan_Win64_Convagent_KK_2147957569_5
         (all of ($x*))
 }
 
-rule Trojan_Win64_Convagent_KK_2147957569_6
+rule Trojan_Win64_Convagent_KK_2147957569_7
 {
     meta:
         author = "defender2yara"
@@ -1242,7 +1264,7 @@ rule Trojan_Win64_Convagent_KK_2147957569_6
         (all of ($x*))
 }
 
-rule Trojan_Win64_Convagent_KK_2147957569_7
+rule Trojan_Win64_Convagent_KK_2147957569_8
 {
     meta:
         author = "defender2yara"
@@ -1266,7 +1288,7 @@ rule Trojan_Win64_Convagent_KK_2147957569_7
         (all of ($x*))
 }
 
-rule Trojan_Win64_Convagent_KK_2147957569_8
+rule Trojan_Win64_Convagent_KK_2147957569_9
 {
     meta:
         author = "defender2yara"

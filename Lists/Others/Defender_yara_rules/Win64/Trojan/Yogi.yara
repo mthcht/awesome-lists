@@ -608,6 +608,27 @@ rule Trojan_Win64_Yogi_MK_2147981552_0
         threshold = "35"
         strings_accuracy = "Low"
     strings:
+        $x_35_1 = {44 0f b6 44 08 fd 41 31 d0 41 69 d0 ?? ?? ?? ?? 44 0f b6 44 08 fe 41 31 d0 45 69 c0 ?? ?? ?? ?? 0f b6 54 08 ff 44 31 c2}  //weight: 35, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Yogi_MK_2147981552_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Yogi.MK!MTB"
+        threat_id = "2147981552"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Yogi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "Low"
+    strings:
         $x_20_1 = {4c 31 c1 48 d3 e2 ?? ?? 80 f1 01 49 b8 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 4d 31 c8 f6 c1 01 4c 0f 45 c2 4c 09 c0 41 0f b6 52 02}  //weight: 20, accuracy: Low
         $x_15_2 = {41 0f b6 02 48 b9 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 48 31 d1 48 d3 e0}  //weight: 15, accuracy: Low
     condition:
@@ -615,7 +636,7 @@ rule Trojan_Win64_Yogi_MK_2147981552_0
         (all of ($x*))
 }
 
-rule Trojan_Win64_Yogi_MK_2147981552_1
+rule Trojan_Win64_Yogi_MK_2147981552_2
 {
     meta:
         author = "defender2yara"
@@ -637,7 +658,7 @@ rule Trojan_Win64_Yogi_MK_2147981552_1
         (all of ($x*))
 }
 
-rule Trojan_Win64_Yogi_MK_2147981552_2
+rule Trojan_Win64_Yogi_MK_2147981552_3
 {
     meta:
         author = "defender2yara"
@@ -662,7 +683,7 @@ rule Trojan_Win64_Yogi_MK_2147981552_2
         (all of ($x*))
 }
 
-rule Trojan_Win64_Yogi_MK_2147981552_3
+rule Trojan_Win64_Yogi_MK_2147981552_4
 {
     meta:
         author = "defender2yara"

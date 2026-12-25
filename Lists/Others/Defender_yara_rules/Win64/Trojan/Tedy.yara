@@ -9884,3 +9884,31 @@ rule Trojan_Win64_Tedy_AV_2147985162_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Tedy_BW_2147985264_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Tedy.BW!MTB"
+        threat_id = "2147985264"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "13"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = "AmsiOpenSession" ascii //weight: 2
+        $x_2_2 = "AmsiScanBuffer" ascii //weight: 2
+        $x_2_3 = "%ws\\%ws\\%ws\\%ws.dll" ascii //weight: 2
+        $x_3_4 = "PowerChell" ascii //weight: 3
+        $x_1_5 = "FindFirstFileW" ascii //weight: 1
+        $x_1_6 = "AppDomain->Load_3" ascii //weight: 1
+        $x_1_7 = "MethodInfo->Invoke_3" ascii //weight: 1
+        $x_1_8 = "VirtualProtectEx" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

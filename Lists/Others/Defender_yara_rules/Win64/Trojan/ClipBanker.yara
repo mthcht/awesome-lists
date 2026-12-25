@@ -1550,6 +1550,29 @@ rule Trojan_Win64_ClipBanker_KK_2147958202_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "23"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {89 ca 83 e2 03 0f b6 14 10 32 54 08 04 0f be d2 66 89 54 4c ?? 48 ff c1 48 83 f9 67}  //weight: 20, accuracy: Low
+        $x_2_2 = "GetClipboardSequenceNumber" ascii //weight: 2
+        $x_1_3 = "GetClipboardData" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_ClipBanker_KK_2147958202_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ClipBanker.KK!MTB"
+        threat_id = "2147958202"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ClipBanker"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "30"
         strings_accuracy = "High"
     strings:

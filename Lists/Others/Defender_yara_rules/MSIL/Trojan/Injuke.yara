@@ -3850,3 +3850,24 @@ rule Trojan_MSIL_Injuke_WL_2147981488_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Injuke_FH_2147985245_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Injuke.FH!MTB"
+        threat_id = "2147985245"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Injuke"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {fe 04 16 fe 01 0c 08 2c 08 00 03 16 52 16 0d 2b 74 02 7b ?? 00 00 04 19 5b 0a 02 7b ?? 00 00 04 19 5d 0b 06 02 7b ?? 00 00 04 fe 01 16 fe 01 13 04 11 04 2c 2a 00 02 02 7b ?? 00 00 04 06 02 7b ?? 00 00 04 5b 06 02 7b ?? 00 00 04 5d 6f ?? 00 00 0a 7d ?? 00 00 04 02 06 7d ?? 00 00 04 00 03 7e ?? 00 00 04 07 9a 02 7b ?? 00 00 04 6f ?? 00 00 0a 52 02 02 7b ?? 00 00 04 17 58 7d ?? 00 00 04 17 0d 2b 00 09 2a}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -4584,3 +4584,25 @@ rule Trojan_Win64_ShellcodeRunner_TV_2147984048_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_ShellcodeRunner_AZ_2147985266_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ShellcodeRunner.AZ!MTB"
+        threat_id = "2147985266"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ShellcodeRunner"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_11_1 = {89 c1 c1 e9 ?? 41 32 0c 12 41 88 0c 11 48 83 c2 ?? 4c 39 c2 75}  //weight: 11, accuracy: Low
+        $x_9_2 = {0f b6 c0 0f b6 44 04 ?? 30 01 48 83 c1 ?? 49 39 c9 75}  //weight: 9, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

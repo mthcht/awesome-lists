@@ -425,6 +425,28 @@ rule Trojan_Win64_DllHijack_KK_2147951029_1
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {44 8d 40 fc 42 81 34 01 91 3f c4 6b 41 89 c0 83 c0 04 39 c2}  //weight: 20, accuracy: High
+        $x_10_2 = {49 89 c0 41 83 e0 03 47 0f b6 04 01 44 30 04 01 48 83 c0 01 39 d0}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_DllHijack_KK_2147951029_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/DllHijack.KK!MTB"
+        threat_id = "2147951029"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "DllHijack"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "20"
         strings_accuracy = "High"
     strings:
@@ -434,7 +456,7 @@ rule Trojan_Win64_DllHijack_KK_2147951029_1
         (all of ($x*))
 }
 
-rule Trojan_Win64_DllHijack_KK_2147951029_2
+rule Trojan_Win64_DllHijack_KK_2147951029_3
 {
     meta:
         author = "defender2yara"
@@ -460,7 +482,7 @@ rule Trojan_Win64_DllHijack_KK_2147951029_2
         )
 }
 
-rule Trojan_Win64_DllHijack_KK_2147951029_3
+rule Trojan_Win64_DllHijack_KK_2147951029_4
 {
     meta:
         author = "defender2yara"
@@ -482,7 +504,7 @@ rule Trojan_Win64_DllHijack_KK_2147951029_3
         (all of ($x*))
 }
 
-rule Trojan_Win64_DllHijack_KK_2147951029_4
+rule Trojan_Win64_DllHijack_KK_2147951029_5
 {
     meta:
         author = "defender2yara"

@@ -1484,3 +1484,24 @@ rule Trojan_MSIL_Mardom_EU_2147984113_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Mardom_TC_2147985251_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Mardom.TC!MTB"
+        threat_id = "2147985251"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Mardom"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {16 26 06 8e 69 20 10 00 00 00 59 8d ?? 00 00 01 0b 16 13 04 38 1b 00 00 00 07 11 04 06 11 04 20 10 00 00 00 58 91 20 f9 00 00 00 61 d2 9c 11 04 17 58 13 04 11 04 07 8e 69 3f db ff ff ff 17 3a 02 00 00 00 16 26}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
