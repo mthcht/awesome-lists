@@ -1204,3 +1204,24 @@ rule Trojan_Win32_Doina_ARAX_2147985040_0
         )
 }
 
+rule Trojan_Win32_Doina_A_2147985384_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Doina.A!MTB"
+        threat_id = "2147985384"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Doina"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_30_1 = {0f be 08 8d 41 d0 3c ?? 77 ?? b8 ?? ?? ?? ?? 39 f0 b8 ?? ?? ?? ?? 19 f8 72 ?? b8 ?? 00 00 00 6b df ?? 83 e9 ?? f7 e6 01 da 89 cb c1 fb ?? 01 c1 11 d3 89 ce ff 85 94 ?? ?? ?? 89 df eb}  //weight: 30, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

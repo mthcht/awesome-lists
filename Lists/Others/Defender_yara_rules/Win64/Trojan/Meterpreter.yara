@@ -998,3 +998,24 @@ rule Trojan_Win64_Meterpreter_AA_2147980847_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Meterpreter_E_2147985386_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Meterpreter.E!MTB"
+        threat_id = "2147985386"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Meterpreter"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_30_1 = {48 8b 55 f8 48 8b 45 10 48 01 d0 0f b6 00 83 f0 ?? 89 c1 48 8b 55 f8 48 8b 45 18 48 01 d0 89 ca 88 10 48 8b 45 f8 48 83 c0}  //weight: 30, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

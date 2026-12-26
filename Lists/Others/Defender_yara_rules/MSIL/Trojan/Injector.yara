@@ -555,6 +555,28 @@ rule Trojan_MSIL_Injector_M_2147767568_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Injector_K_2147768917_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Injector.K!MTB"
+        threat_id = "2147768917"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Injector"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {02 11 17 11 08 11 09 11 19 28 26 00 00 06 12 0a 7b 25 00 00 04 11 18 11 17 11 17 8e 69 12 1a 28 06 00 00 06}  //weight: 20, accuracy: High
+        $x_10_2 = {09 11 04 16 11 05 6f 0a 00 00 0a 08 11 04 16 11 04 8e 69 6f 0b 00 00 0a 25 13 05 16 3d df ff ff ff}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_Injector_MK_2147771659_0
 {
     meta:
@@ -3356,6 +3378,27 @@ rule Trojan_MSIL_Injector_I_2147984487_0
     strings:
         $x_15_1 = {28 03 00 00 06 13 0a 1f 30 8d 12 00 00 01 13 0b 12 08 7b 3b 00 00 04 11 0a 11 0b 1f 30 28 13 00 00 0a 12 0c 28 02 00 00 06}  //weight: 15, accuracy: High
         $x_10_2 = {12 12 7e 0f 00 00 0a 7e 0f 00 00 0a 12 13 17 16 1f 20 28 0a 00 00 06}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Injector_J_2147985389_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Injector.J!MTB"
+        threat_id = "2147985389"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Injector"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "1"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = {11 05 11 06 28 09 00 00 06 2d 02 16 2a 0f 00 7b 05 00 00 04 12 00 7b 3b 00 00 04 1f 10 6a 58 28 15 00 00 0a 12 08 28 17 00 00 0a 28 18 00 00 0a 1e 12 09 28 0e 00 00 06}  //weight: 1, accuracy: High
     condition:
         (filesize < 20MB) and
         (all of ($x*))

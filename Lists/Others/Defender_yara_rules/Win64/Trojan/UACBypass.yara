@@ -161,3 +161,25 @@ rule Trojan_Win64_UACBypass_MK_2147980843_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_UACBypass_B_2147985387_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/UACBypass.B!MTB"
+        threat_id = "2147985387"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "UACBypass"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "Low"
+    strings:
+        $x_30_1 = {8b 03 41 8b c8 83 e1 ?? 41 ff c0 c1 e1 ?? d3 e8 66 41 33 04 11 66 89 02 49 03 d5 44 3b 43 ?? 7c}  //weight: 30, accuracy: Low
+        $x_20_2 = {41 8a c8 41 8b c4 80 e1 ?? 49 ff c0 c0 e1 ?? d3 e8 66 41 33 04 17 66 89 02 49 03 d5 4c 3b c3 72}  //weight: 20, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -5363,3 +5363,32 @@ rule Trojan_MSIL_Bladabindi_H_2147985297_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Bladabindi_I_2147985383_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Bladabindi.I!MTB"
+        threat_id = "2147985383"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Bladabindi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = {68 00 74 00 74 00 70 00 73 00 3a 00 2f 00 2f 00 64 00 69 00 73 00 63 00 6f 00 72 00 64 00 2e 00 63 00 6f 00 6d 00 2f 00 61 00 70 00 69 00 2f 00 77 00 65 00 62 00 68 00 6f 00 6f 00 6b 00 73 00 2f}  //weight: 1, accuracy: High
+        $x_1_2 = "Clipboard" ascii //weight: 1
+        $x_1_3 = "get_MachineName" ascii //weight: 1
+        $x_1_4 = "get_UserName" ascii //weight: 1
+        $x_1_5 = "get_ProcessName" ascii //weight: 1
+        $x_1_6 = "set_UseShellExecute" ascii //weight: 1
+        $x_1_7 = "get_Is64BitOperatingSystem" ascii //weight: 1
+        $x_1_8 = "get_AllScreens" ascii //weight: 1
+        $x_1_9 = "Stealer.exe" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
