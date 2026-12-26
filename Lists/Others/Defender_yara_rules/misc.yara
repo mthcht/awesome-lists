@@ -694,12 +694,12 @@ rule _PseudoThreat_c00009ba_0
         (2 of ($x*))
 }
 
-rule _PseudoThreat_c0000ab0_0
+rule _PseudoThreat_c0000aae_0
 {
     meta:
         author = "defender2yara"
-        detection_name = "!PseudoThreat_c0000ab0"
-        threat_id = "3221228208"
+        detection_name = "!PseudoThreat_c0000aae"
+        threat_id = "3221228206"
         severity = "7"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "3"
@@ -37993,6 +37993,23 @@ rule __do_exhaustivehstr_64bit_rescan_32
         detection_name = "!#do_exhaustivehstr_64bit_rescan"
         threat_id = "1879049400"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "2"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = {00 49 6e 76 61 6c 69 64 20 6b 65 79 20 64 61 74 61 20 28 74 6f 6f 20 73 6d 61 6c 6c 29 00}  //weight: 1, accuracy: High
+        $x_1_2 = {00 4b 65 79 20 6e 6f 74 20 66 6f 75 6e 64 3a 20 00}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule __do_exhaustivehstr_64bit_rescan_33
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "!#do_exhaustivehstr_64bit_rescan"
+        threat_id = "1879049400"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "3"
         strings_accuracy = "High"
     strings:
@@ -38004,7 +38021,7 @@ rule __do_exhaustivehstr_64bit_rescan_32
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_33
+rule __do_exhaustivehstr_64bit_rescan_34
 {
     meta:
         author = "defender2yara"
@@ -38022,7 +38039,7 @@ rule __do_exhaustivehstr_64bit_rescan_33
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_34
+rule __do_exhaustivehstr_64bit_rescan_35
 {
     meta:
         author = "defender2yara"
@@ -38038,7 +38055,7 @@ rule __do_exhaustivehstr_64bit_rescan_34
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_35
+rule __do_exhaustivehstr_64bit_rescan_36
 {
     meta:
         author = "defender2yara"
@@ -38056,7 +38073,7 @@ rule __do_exhaustivehstr_64bit_rescan_35
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_36
+rule __do_exhaustivehstr_64bit_rescan_37
 {
     meta:
         author = "defender2yara"
@@ -38072,7 +38089,7 @@ rule __do_exhaustivehstr_64bit_rescan_36
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_37
+rule __do_exhaustivehstr_64bit_rescan_38
 {
     meta:
         author = "defender2yara"
@@ -38089,7 +38106,7 @@ rule __do_exhaustivehstr_64bit_rescan_37
         (1 of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_38
+rule __do_exhaustivehstr_64bit_rescan_39
 {
     meta:
         author = "defender2yara"
@@ -38107,7 +38124,7 @@ rule __do_exhaustivehstr_64bit_rescan_38
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_39
+rule __do_exhaustivehstr_64bit_rescan_40
 {
     meta:
         author = "defender2yara"
@@ -38124,7 +38141,7 @@ rule __do_exhaustivehstr_64bit_rescan_39
         (1 of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_40
+rule __do_exhaustivehstr_64bit_rescan_41
 {
     meta:
         author = "defender2yara"
@@ -38141,7 +38158,7 @@ rule __do_exhaustivehstr_64bit_rescan_40
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_41
+rule __do_exhaustivehstr_64bit_rescan_42
 {
     meta:
         author = "defender2yara"
@@ -38158,7 +38175,7 @@ rule __do_exhaustivehstr_64bit_rescan_41
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_42
+rule __do_exhaustivehstr_64bit_rescan_43
 {
     meta:
         author = "defender2yara"
@@ -38176,7 +38193,7 @@ rule __do_exhaustivehstr_64bit_rescan_42
         (1 of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_43
+rule __do_exhaustivehstr_64bit_rescan_44
 {
     meta:
         author = "defender2yara"
@@ -38195,7 +38212,7 @@ rule __do_exhaustivehstr_64bit_rescan_43
         (3 of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_44
+rule __do_exhaustivehstr_64bit_rescan_45
 {
     meta:
         author = "defender2yara"
@@ -38212,7 +38229,7 @@ rule __do_exhaustivehstr_64bit_rescan_44
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_45
+rule __do_exhaustivehstr_64bit_rescan_46
 {
     meta:
         author = "defender2yara"
@@ -38234,7 +38251,7 @@ rule __do_exhaustivehstr_64bit_rescan_45
         )
 }
 
-rule __do_exhaustivehstr_64bit_rescan_46
+rule __do_exhaustivehstr_64bit_rescan_47
 {
     meta:
         author = "defender2yara"
@@ -38250,7 +38267,7 @@ rule __do_exhaustivehstr_64bit_rescan_46
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_47
+rule __do_exhaustivehstr_64bit_rescan_48
 {
     meta:
         author = "defender2yara"
@@ -38269,7 +38286,7 @@ rule __do_exhaustivehstr_64bit_rescan_47
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_48
+rule __do_exhaustivehstr_64bit_rescan_49
 {
     meta:
         author = "defender2yara"
@@ -38288,7 +38305,7 @@ rule __do_exhaustivehstr_64bit_rescan_48
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_49
+rule __do_exhaustivehstr_64bit_rescan_50
 {
     meta:
         author = "defender2yara"
@@ -38308,7 +38325,7 @@ rule __do_exhaustivehstr_64bit_rescan_49
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_50
+rule __do_exhaustivehstr_64bit_rescan_51
 {
     meta:
         author = "defender2yara"
@@ -38325,7 +38342,7 @@ rule __do_exhaustivehstr_64bit_rescan_50
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_51
+rule __do_exhaustivehstr_64bit_rescan_52
 {
     meta:
         author = "defender2yara"
@@ -38343,7 +38360,7 @@ rule __do_exhaustivehstr_64bit_rescan_51
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_52
+rule __do_exhaustivehstr_64bit_rescan_53
 {
     meta:
         author = "defender2yara"
@@ -38359,7 +38376,7 @@ rule __do_exhaustivehstr_64bit_rescan_52
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_53
+rule __do_exhaustivehstr_64bit_rescan_54
 {
     meta:
         author = "defender2yara"
@@ -38378,7 +38395,7 @@ rule __do_exhaustivehstr_64bit_rescan_53
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_54
+rule __do_exhaustivehstr_64bit_rescan_55
 {
     meta:
         author = "defender2yara"
@@ -38395,7 +38412,7 @@ rule __do_exhaustivehstr_64bit_rescan_54
         (1 of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_55
+rule __do_exhaustivehstr_64bit_rescan_56
 {
     meta:
         author = "defender2yara"
@@ -38411,7 +38428,7 @@ rule __do_exhaustivehstr_64bit_rescan_55
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_56
+rule __do_exhaustivehstr_64bit_rescan_57
 {
     meta:
         author = "defender2yara"
@@ -38430,7 +38447,7 @@ rule __do_exhaustivehstr_64bit_rescan_56
         (3 of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_57
+rule __do_exhaustivehstr_64bit_rescan_58
 {
     meta:
         author = "defender2yara"
@@ -38447,7 +38464,7 @@ rule __do_exhaustivehstr_64bit_rescan_57
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_58
+rule __do_exhaustivehstr_64bit_rescan_59
 {
     meta:
         author = "defender2yara"
@@ -38466,7 +38483,7 @@ rule __do_exhaustivehstr_64bit_rescan_58
         (1 of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_59
+rule __do_exhaustivehstr_64bit_rescan_60
 {
     meta:
         author = "defender2yara"
@@ -38484,7 +38501,7 @@ rule __do_exhaustivehstr_64bit_rescan_59
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_60
+rule __do_exhaustivehstr_64bit_rescan_61
 {
     meta:
         author = "defender2yara"
@@ -38503,7 +38520,7 @@ rule __do_exhaustivehstr_64bit_rescan_60
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_61
+rule __do_exhaustivehstr_64bit_rescan_62
 {
     meta:
         author = "defender2yara"
@@ -38519,7 +38536,7 @@ rule __do_exhaustivehstr_64bit_rescan_61
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_62
+rule __do_exhaustivehstr_64bit_rescan_63
 {
     meta:
         author = "defender2yara"
@@ -38537,7 +38554,7 @@ rule __do_exhaustivehstr_64bit_rescan_62
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_63
+rule __do_exhaustivehstr_64bit_rescan_64
 {
     meta:
         author = "defender2yara"
@@ -38557,7 +38574,7 @@ rule __do_exhaustivehstr_64bit_rescan_63
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_64
+rule __do_exhaustivehstr_64bit_rescan_65
 {
     meta:
         author = "defender2yara"
@@ -38580,7 +38597,7 @@ rule __do_exhaustivehstr_64bit_rescan_64
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_65
+rule __do_exhaustivehstr_64bit_rescan_66
 {
     meta:
         author = "defender2yara"
@@ -38603,7 +38620,7 @@ rule __do_exhaustivehstr_64bit_rescan_65
         )
 }
 
-rule __do_exhaustivehstr_64bit_rescan_66
+rule __do_exhaustivehstr_64bit_rescan_67
 {
     meta:
         author = "defender2yara"
@@ -38620,7 +38637,7 @@ rule __do_exhaustivehstr_64bit_rescan_66
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_67
+rule __do_exhaustivehstr_64bit_rescan_68
 {
     meta:
         author = "defender2yara"
@@ -38638,7 +38655,7 @@ rule __do_exhaustivehstr_64bit_rescan_67
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_68
+rule __do_exhaustivehstr_64bit_rescan_69
 {
     meta:
         author = "defender2yara"
@@ -38657,7 +38674,7 @@ rule __do_exhaustivehstr_64bit_rescan_68
         (3 of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_69
+rule __do_exhaustivehstr_64bit_rescan_70
 {
     meta:
         author = "defender2yara"
@@ -38676,7 +38693,7 @@ rule __do_exhaustivehstr_64bit_rescan_69
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_70
+rule __do_exhaustivehstr_64bit_rescan_71
 {
     meta:
         author = "defender2yara"
@@ -38692,7 +38709,7 @@ rule __do_exhaustivehstr_64bit_rescan_70
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_71
+rule __do_exhaustivehstr_64bit_rescan_72
 {
     meta:
         author = "defender2yara"
@@ -38710,7 +38727,7 @@ rule __do_exhaustivehstr_64bit_rescan_71
         (1 of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_72
+rule __do_exhaustivehstr_64bit_rescan_73
 {
     meta:
         author = "defender2yara"
@@ -38730,7 +38747,7 @@ rule __do_exhaustivehstr_64bit_rescan_72
         (all of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_73
+rule __do_exhaustivehstr_64bit_rescan_74
 {
     meta:
         author = "defender2yara"
@@ -38751,7 +38768,7 @@ rule __do_exhaustivehstr_64bit_rescan_73
         (3 of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_74
+rule __do_exhaustivehstr_64bit_rescan_75
 {
     meta:
         author = "defender2yara"
@@ -38772,7 +38789,7 @@ rule __do_exhaustivehstr_64bit_rescan_74
         (1 of ($x*))
 }
 
-rule __do_exhaustivehstr_64bit_rescan_75
+rule __do_exhaustivehstr_64bit_rescan_76
 {
     meta:
         author = "defender2yara"
@@ -38809,7 +38826,7 @@ rule __do_exhaustivehstr_64bit_rescan_75
         )
 }
 
-rule __do_exhaustivehstr_64bit_rescan_76
+rule __do_exhaustivehstr_64bit_rescan_77
 {
     meta:
         author = "defender2yara"
