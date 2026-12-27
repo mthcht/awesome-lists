@@ -1306,6 +1306,28 @@ rule Trojan_MSIL_QuasarRAT_BM_2147984856_0
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "4"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = {06 07 8f 22 00 00 01 25 71 22 00 00 01 7e 0c 00 00 04 07 7e 0c 00 00 04 8e 69 5d 91 61 d2 81 22 00 00 01 07 17 58 0b 07 06 8e 69 32 d3}  //weight: 2, accuracy: High
+        $x_2_2 = "payload.bin" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_QuasarRAT_BM_2147984856_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/QuasarRAT.BM!MTB"
+        threat_id = "2147984856"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "QuasarRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "4"
         strings_accuracy = "Low"
     strings:
         $x_2_1 = {07 11 05 8f ?? 00 00 01 25 47 7e 02 00 00 04 11 05 7e 02 00 00 04 8e 69 5d 91 61 d2 52 11 05 17 58 13 05 11 05 07 8e 69 32 d6}  //weight: 2, accuracy: Low
