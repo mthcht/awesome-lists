@@ -4555,6 +4555,29 @@ rule Trojan_MSIL_AsyncRAT_AZ_2147906531_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_AsyncRAT_AZ_2147906531_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/AsyncRAT.AZ!MTB"
+        threat_id = "2147906531"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "AsyncRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {06 07 06 07 91 07 1f 2f 5a 1f 4b 58 d2 61 d2 9c 07 17 58 0b 07 06 8e 69 32 e6}  //weight: 10, accuracy: High
+        $x_6_2 = "Iw7dqHQMSrunm1IzENy5IlgF9OeWVjyrxIdzKADxpo8Ea7yA0S58TZvhMAdnvI7bLn9JnvgxR1LFj6RvGT3L8T5pXNe" ascii //weight: 6
+        $x_4_3 = "GBXPrHBXF/Gfv0gzDcGuY10exZ+eSDHrxJFNAxrsv5lFLt/dlWUsG82OU0Ux" ascii //weight: 4
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_AsyncRAT_AX_2147906569_0
 {
     meta:

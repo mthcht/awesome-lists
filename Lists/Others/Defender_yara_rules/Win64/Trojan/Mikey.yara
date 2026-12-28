@@ -3185,3 +3185,25 @@ rule Trojan_Win64_Mikey_BV_2147984494_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Mikey_AZ_2147985454_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Mikey.AZ!MTB"
+        threat_id = "2147985454"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Mikey"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "15"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {41 0f be c1 41 ff c1 6b c8 07 80 c1 5a 42 32 0c 02 88 0a 48 ff c2 45 3b cb}  //weight: 10, accuracy: High
+        $x_5_2 = {8d 04 1e 03 f7 8b c8 42 8a 04 20 41 32 00 4c 03 c7 42 88 04 29 3b f2 72}  //weight: 5, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

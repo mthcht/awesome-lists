@@ -19581,3 +19581,32 @@ rule Trojan_MSIL_FormBook_PAM_2147985261_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_FormBook_TK_2147985433_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/FormBook.TK!MTB"
+        threat_id = "2147985433"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "FormBook"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "11"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "HexStringToByteArray" ascii //weight: 1
+        $x_1_2 = "txtChuyenKhoa" ascii //weight: 1
+        $x_2_3 = "frmDangKyLichKham_Load" ascii //weight: 2
+        $x_1_4 = "DLPK.Gui.frmDangKy.resources" ascii //weight: 1
+        $x_2_5 = "DLPK.frmMain.resources" ascii //weight: 2
+        $x_1_6 = "Invoke" ascii //weight: 1
+        $x_1_7 = "$2dc86fee-fad0-4aac-b226-edee4489b488" ascii //weight: 1
+        $x_1_8 = "FFFF______4_______3____9A5D4" ascii //weight: 1
+        $x_1_9 = "pnl_danhsachBSCK" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

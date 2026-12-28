@@ -180,3 +180,25 @@ rule Trojan_Win64_PSWStealer_ARAX_2147985139_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_PSWStealer_NP_2147985435_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/PSWStealer.NP!MTB"
+        threat_id = "2147985435"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "PSWStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "4"
+        strings_accuracy = "Low"
+    strings:
+        $x_2_1 = {81 f9 13 17 d2 92 74 ?? 81 f9 b0 29 a3 d7 74 ?? 81 f9 ff 2f 1f f1 74 ?? 81 f9 7f 56 44 f4 74 ?? 81 f9 6a b4 8f 4a}  //weight: 2, accuracy: Low
+        $x_2_2 = {89 c2 c1 c2 05 31 d0 ba 6f 18 60 e5 eb ?? 69 c0 4b 35 2e 47 ba 80 79 5b 05 eb ?? f7 d0 ba cf 7f e7 23 31 d1}  //weight: 2, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

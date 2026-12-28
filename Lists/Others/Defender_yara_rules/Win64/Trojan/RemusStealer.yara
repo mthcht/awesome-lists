@@ -461,3 +461,24 @@ rule Trojan_Win64_RemusStealer_ARAX_2147985296_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_RemusStealer_CA_2147985438_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/RemusStealer.CA!MTB"
+        threat_id = "2147985438"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "RemusStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = {42 4d 53 52 01 00 00 00 00 00 00 00 00 00 00 00 84 1b 10 48 d3 fa f7 e2 c3 c8 3d a2 25 d6 13 74 d6 23 e3 19 69 0f 33 ea 7a 6b be 35 2b f2 ec f8 15 9d 47 3c 55 73 8e 22 e2 2f e7 77 36 75 77 4b 05 ca d6 43}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

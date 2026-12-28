@@ -3262,3 +3262,25 @@ rule Trojan_Win64_LummaStealer_A_2147982873_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_LummaStealer_AZ_2147985453_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/LummaStealer.AZ!MTB"
+        threat_id = "2147985453"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "LummaStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_4_1 = {41 31 dc 41 21 cc 44 31 e3 41 31 de b9 ?? ?? ?? ?? 41 21 ce 44 89 f1 c1 e1 ?? 44 31 d9 41 31 de 01 d2 31 c2 01 ed}  //weight: 4, accuracy: Low
+        $x_16_2 = {41 8a 0c 06 8d 51 9f 80 fa ?? 0f 92 c2 c0 e2 ?? 30 ca 42 88 14 3e 49 ff c7 48 ff c0 48 39 c7 75}  //weight: 16, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
