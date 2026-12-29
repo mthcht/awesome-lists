@@ -6086,6 +6086,29 @@ rule Trojan_MSIL_Zusy_NV_2147985157_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "High"
+    strings:
+        $x_14_1 = {07 08 06 08 91 03 61 d1 9d 08 17 58 0c 08 06 8e 69 32 ed}  //weight: 14, accuracy: High
+        $x_3_2 = "VBoxService.exe" ascii //weight: 3
+        $x_3_3 = "VBoxMouse.sys" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Zusy_NV_2147985157_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Zusy.NV!MTB"
+        threat_id = "2147985157"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Zusy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "30"
         strings_accuracy = "High"
     strings:

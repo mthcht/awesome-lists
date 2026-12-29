@@ -5392,3 +5392,24 @@ rule Trojan_MSIL_Bladabindi_I_2147985383_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Bladabindi_ZV_2147985501_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Bladabindi.ZV!MTB"
+        threat_id = "2147985501"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Bladabindi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "14"
+        strings_accuracy = "High"
+    strings:
+        $x_14_1 = {09 11 06 09 11 06 93 03 61 d1 9d 11 06 17 58 13 06 11 06 09 8e 69 32 e8}  //weight: 14, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -9945,3 +9945,25 @@ rule Trojan_Win64_Tedy_LA_2147985485_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Tedy_GV_2147985498_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Tedy.GV!MTB"
+        threat_id = "2147985498"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "Low"
+    strings:
+        $x_4_1 = {0f b6 4c 24 ?? 48 83 c2 01 32 4a ff 49 83 c0 01 41 88 48 ?? 4c 39 ca 75}  //weight: 4, accuracy: Low
+        $x_3_2 = {0f b6 54 24 ?? 30 10 48 83 c0 01 48 39 c8 75}  //weight: 3, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

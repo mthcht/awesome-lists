@@ -367,6 +367,31 @@ rule Trojan_Win64_Mikey_ASJ_2147922823_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Mikey_GV_2147922829_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Mikey.GV!MTB"
+        threat_id = "2147922829"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Mikey"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "15"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "dir_watch.dll" ascii //weight: 3
+        $x_3_2 = "cmdvrt32.dll" ascii //weight: 3
+        $x_3_3 = "sbiedll.dll" ascii //weight: 3
+        $x_3_4 = "api_log.dll" ascii //weight: 3
+        $x_3_5 = "wpespy.dll" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Mikey_NE_2147923487_0
 {
     meta:
