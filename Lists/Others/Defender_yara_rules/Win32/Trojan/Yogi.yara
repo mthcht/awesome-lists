@@ -225,6 +225,28 @@ rule Trojan_Win32_Yogi_LA_2147985131_0
         threshold = "30"
         strings_accuracy = "Low"
     strings:
+        $x_20_1 = {88 4c 34 1c 46 83 fe 08 7c ?? 8b 4c 24 1c 33 f6 8b 44 24 20 8b d7 0f a4 d6 0a c1 e2 0a 0b d7 0f a4 d6 0a c1 e2 0a 0b d7 0f a4 d6 0a c1 e2 0a 0b d7 2b cb}  //weight: 20, accuracy: Low
+        $x_10_2 = {8a 54 34 1c 8a ca 32 c8 b0 c0 2a 44 24 14 2a c3}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_Yogi_LA_2147985131_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Yogi.LA!MTB"
+        threat_id = "2147985131"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Yogi"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
         $x_20_1 = {41 8a 0c 06 8d 51 9f 80 fa 1a 0f 92 c2 c0 e2 05 30 ca 42 88 14 3e 49 ff c7 48 ff c0 48 39 c7}  //weight: 20, accuracy: High
         $x_10_2 = {8b 54 24 28 0f b6 44 24 2c 48 c1 e0 20 48 09 d0 48 39 e8 75 ?? 0f 29 74 24 40 83 64 24 4f 00 41 b8 13 00 00 00 48 89 d9}  //weight: 10, accuracy: Low
     condition:

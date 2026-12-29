@@ -17465,3 +17465,33 @@ rule Trojan_Win32_ClickFix_2147984968_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_ClickFix_NP_2147985468_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/ClickFix.NP!MTB"
+        threat_id = "2147985468"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "ClickFix"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_CMDHSTR_EXT"
+        threshold = "1101"
+        strings_accuracy = "High"
+    strings:
+        $x_1000_1 = "curl" wide //weight: 1000
+        $x_100_2 = "\\appdata\\local\\temp\\" wide //weight: 100
+        $x_100_3 = "\\windows\\temp\\" wide //weight: 100
+        $x_100_4 = "%temp%\\" wide //weight: 100
+        $x_100_5 = "%tmp%\\" wide //weight: 100
+        $x_1_6 = ".ps1" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_1000_*) and 1 of ($x_100_*) and 1 of ($x_1_*))) or
+            ((1 of ($x_1000_*) and 2 of ($x_100_*))) or
+            (all of ($x*))
+        )
+}
+

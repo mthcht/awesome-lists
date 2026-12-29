@@ -4918,3 +4918,25 @@ rule Trojan_Win32_Amadey_2147984806_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Amadey_LA_2147985484_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Amadey.LA!MTB"
+        threat_id = "2147985484"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Amadey"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {83 c4 04 c6 45 fc 23 8d 45 c0 89 a5 5c ff ff ff 8b cc 50}  //weight: 20, accuracy: High
+        $x_10_2 = {c7 85 48 ff ff ff 00 00 00 00 c7 85 4c ff ff ff 0f 00 00 00 c6 85 38 ff ff ff 00 8b 95 34 ff ff ff c6 45 fc 2f 83 fa 10 72 ?? 8b 8d 20 ff ff ff 42 8b c1 81 fa 00 10 00 00}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

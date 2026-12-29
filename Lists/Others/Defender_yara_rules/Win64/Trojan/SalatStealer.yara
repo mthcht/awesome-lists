@@ -639,3 +639,48 @@ rule Trojan_Win64_SalatStealer_B_2147984765_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_SalatStealer_AZ_2147985470_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/SalatStealer.AZ!MTB"
+        threat_id = "2147985470"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "SalatStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {0d 66 19 00 41 8d ?? 01 05 5f f3 6e 3c c1 e8 18 42 30 04 ?? 41 69 ?? a9 5c 38 17 45 69 ?? 95 0a 49 af 05 32 29 50 47 c1 e8 18 41 81 ?? e9 f6 cc d1 30 04 0b 41 8d ?? 02 41 8b ?? 41 83 ?? 03 c1 e8 18 30 04 0b 41 81}  //weight: 5, accuracy: Low
+        $x_1_2 = "TCGTCGTCG" ascii //weight: 1
+        $x_1_3 = "VMwareVMware" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_SalatStealer_PS_2147985479_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/SalatStealer.PS!MTB"
+        threat_id = "2147985479"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "SalatStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_4_1 = {0f b6 c8 44 8d 0c 28 44 6b c1 7d 8b c8 83 e1 1f 0f b6 14 0e 41 2a d0 43 30 14 0a 44 8d 48 01 41 81 f9 00 00 02 00 73}  //weight: 4, accuracy: High
+        $x_6_2 = {69 d1 4a 12 00 00 41 83 e1 1f 0f b6 c8 44 03 c0 81 c2 bb 84 00 00 89 54 24 18 6b d1 7d 42 0f b6 0c 0e 2a ca 80 e9 7d 43 30 0c 02 83 c0 02 8d 4b 04 41 3b cb 0f 86}  //weight: 6, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

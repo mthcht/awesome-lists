@@ -363,3 +363,28 @@ rule Trojan_Win64_Androm_B_2147985058_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Androm_MK_2147985488_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Androm.MK!MTB"
+        threat_id = "2147985488"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Androm"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_15_1 = "ETWDEEPPROVIDERSAMSIAMSI_LOADAMSI_HARDHOOKS" ascii //weight: 15
+        $x_10_2 = "Remove-Item -LiteralPath $env:MSEDGE_RP -Force -ErrorAction SilentlyContinue" ascii //weight: 10
+        $x_5_3 = "XANOX_H2_FRAMESPRI * HTTP/2.0" ascii //weight: 5
+        $x_3_4 = "-DisableScriptScanning $true" ascii //weight: 3
+        $x_2_5 = "-DisableRealtimeMonitoring $true" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

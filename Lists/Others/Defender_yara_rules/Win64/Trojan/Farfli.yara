@@ -444,6 +444,29 @@ rule Trojan_Win64_Farfli_MK_2147956839_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {48 81 ec 40 01 00 00 48 8b 05 38 c2 02 00 48 33 c4 48 89 84 24 30 01 00 00 80 39 00 48 8b d9}  //weight: 20, accuracy: High
+        $x_10_2 = "Local\\SRKbDedupS" ascii //weight: 10
+        $x_5_3 = "OfflineKeylogStopSignal" ascii //weight: 5
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Farfli_MK_2147956839_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Farfli.MK!MTB"
+        threat_id = "2147956839"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Farfli"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "20"
         strings_accuracy = "Low"
     strings:
@@ -1004,6 +1027,28 @@ rule Trojan_Win64_Farfli_AS_2147982256_0
         strings_accuracy = "Low"
     strings:
         $x_10_1 = {4a 8d 0c 03 49 8b c0 83 e0 ?? 0f b6 04 10 32 04 31 88 01 49 ff c0 4c 3b c7 72 ?? 80 3b 4d 0f 85 ?? ?? ?? ?? 80 7b 01 5a 0f 85}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Farfli_LA_2147985482_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Farfli.LA!MTB"
+        threat_id = "2147985482"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Farfli"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {8d 47 b7 ff c7 48 8d 52 01 32 42 ff 41 88 84 10 6f 03 00 00 83 ff 20 7c ?? 41 b9 02 00 00 00 48 8d 91 90 03 00 00 33 c9 45 8d 41 0e}  //weight: 20, accuracy: Low
+        $x_10_2 = {42 0f b6 84 07 c0 69 02 00 8d 4a b7 ff c2 32 c1 48 8d 7f 01 88 44 3c 2f 83 fa 10}  //weight: 10, accuracy: High
     condition:
         (filesize < 20MB) and
         (all of ($x*))

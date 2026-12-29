@@ -9915,3 +9915,33 @@ rule Trojan_Win64_Tedy_2147985339_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Tedy_LA_2147985485_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Tedy.LA!MTB"
+        threat_id = "2147985485"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "55"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "] Error while loading input driver file, NTSTATUS (0x%lX)" ascii //weight: 1
+        $x_2_2 = "[+] Resolving kernel import for input driver" ascii //weight: 2
+        $x_3_3 = "] Cannot write payload to the registry, abort" ascii //weight: 3
+        $x_4_4 = "KDUSetupShellCode" ascii //weight: 4
+        $x_5_5 = "[+] Victim driver map attempt %lu of %lu" ascii //weight: 5
+        $x_6_6 = "[+] Victim driver loaded, handle %p" ascii //weight: 6
+        $x_7_7 = "[+] Run shellcode" ascii //weight: 7
+        $x_8_8 = "] Shellcode did not trigger the event within two seconds." ascii //weight: 8
+        $x_9_9 = "] Error building the ready event handle, abort" ascii //weight: 9
+        $x_10_10 = "[+] Process with PID %llu opened (PROCESS_QUERY_LIMITED_INFORMATION)" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

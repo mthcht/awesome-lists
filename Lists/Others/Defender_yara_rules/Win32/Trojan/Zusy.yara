@@ -9421,6 +9421,28 @@ rule Trojan_Win32_Zusy_LR_2147964864_2
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {f7 f1 c7 44 24 18 a7 0b a4 bf 8d 4a 01 d3 ce 8b 4c 24 18 c7 44 24 18 fe 01 1e 8d 0f af f3 bb fe 00 00 00 c7 44 24 18 59 b8 45 53 8b 54 24 18 c7 44 24 18 94 8f 03 ab 8b 44 24 18}  //weight: 20, accuracy: High
+        $x_10_2 = {31 d2 8b 74 24 18 c7 44 24 18 02 b9 4e 15 8b 44 24 18 c7 44 24 18 95 60 cb e5 89 44 24 14 c7 44 24 18 4e e6 97 82 c7 44 24 18 bd 6a 6c d4 8b 5c 24 18 c7 44 24 18 af 70 69 81 c7 44 24 18 a5 df 9f d6 2b 74 24 18 c7 44 24 18 45 fd 6d 04 c7 44 24 18 23 1a 57 f2 8b 44 24 18 c7 44 24 18 d3 7e 46 a0}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_Zusy_LR_2147964864_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Zusy.LR!MTB"
+        threat_id = "2147964864"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Zusy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "25"
         strings_accuracy = "Low"
     strings:

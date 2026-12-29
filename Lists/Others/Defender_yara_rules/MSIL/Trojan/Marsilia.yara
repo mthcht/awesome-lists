@@ -1870,3 +1870,25 @@ rule Trojan_MSIL_Marsilia_C_2147982715_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Marsilia_D_2147985486_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Marsilia.D!MTB"
+        threat_id = "2147985486"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Marsilia"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {11 05 11 07 11 10 28 02 00 00 06 26 11 0d 72 c7 00 00 70 28 21 00 00 0a 13 11 11 11 28 20 00 00 0a}  //weight: 20, accuracy: High
+        $x_10_2 = {6f 1d 00 00 0a a2 09 07 11 04 94 58 0d 00 11 04 17 58 13 04}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

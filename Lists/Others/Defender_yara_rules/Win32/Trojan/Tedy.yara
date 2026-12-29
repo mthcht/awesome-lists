@@ -2287,3 +2287,29 @@ rule Trojan_Win32_Tedy_TF_2147984724_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Tedy_LA_2147985483_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Tedy.LA!MTB"
+        threat_id = "2147985483"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "21"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "[%ld-%ld-%ld %ld:%ld:%ld %ld]" ascii //weight: 1
+        $x_2_2 = "open infile[%s] fail and error no(%u)." ascii //weight: 2
+        $x_3_3 = "open outfile[%s] fail and error no(%u)." ascii //weight: 3
+        $x_4_4 = "failed, errno(%u), file(%s)." ascii //weight: 4
+        $x_5_5 = "[CreateDir] err code %d." ascii //weight: 5
+        $x_6_6 = "file is [%s]" ascii //weight: 6
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

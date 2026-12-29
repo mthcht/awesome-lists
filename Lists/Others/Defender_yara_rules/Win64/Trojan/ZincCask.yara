@@ -520,3 +520,52 @@ rule Trojan_Win64_ZincCask_TN_2147985443_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_ZincCask_MV_2147985459_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ZincCask.MV!MTB"
+        threat_id = "2147985459"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ZincCask"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "8"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = {48 01 c2 4c 8b c2 49 c1 e8 18 4c 33 c2 4d 0f af c2 4d 8b d8 49 c1 eb 1c 4d 31 c3 c1 e1 03 80 f1 38 4d 8b c3 49 d3 e8 46 30 04 0e 49 ff c1 4d 3b cc 75}  //weight: 5, accuracy: High
+        $x_1_2 = "LLD PDB" ascii //weight: 1
+        $x_1_3 = "IsDebuggerPresent" ascii //weight: 1
+        $x_1_4 = "IsProcessorFeaturePresent" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_ZincCask_PV_2147985460_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ZincCask.PV!MTB"
+        threat_id = "2147985460"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ZincCask"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "13"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {45 31 c0 44 8b 0d fd b2 0c 00 65 4c 8b 14 25 58 00 00 00 4f 8b 0c ca 4d 8b 14 08 49 01 c2 4f 89 94 01 08 00 00 00 4c 01 d8 ff c2 49 83 e8 f8 83 fa 06 76 cf}  //weight: 5, accuracy: High
+        $x_5_2 = {48 8b 14 d1 66 89 82 ?? ?? ?? ?? 66 b8 25 ?? 35 53 6d 00 00 66 89 82 ?? 00 00 00 66 b8 ef df 35 ab c3 00 00 66 89 82 60 00 00 00 b0 48 34 a7 88 82 62 00 00 00 c6 82 63 00 00 00 01}  //weight: 5, accuracy: Low
+        $x_1_3 = "LLD PDB" ascii //weight: 1
+        $x_1_4 = "IsDebuggerPresent" ascii //weight: 1
+        $x_1_5 = "IsProcessorFeaturePresent" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

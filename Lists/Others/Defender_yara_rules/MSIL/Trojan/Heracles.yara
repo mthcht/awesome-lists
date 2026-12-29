@@ -12594,3 +12594,24 @@ rule Trojan_MSIL_Heracles_O_2147985299_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Heracles_P_2147985487_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Heracles.P!MTB"
+        threat_id = "2147985487"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Heracles"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "1"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = {11 0c 16 11 07 28 29 00 00 0a 11 0c 09 11 0b 28 ?? ?? ?? ?? 13 0c 28 ?? ?? ?? ?? 28 ?? ?? ?? ?? 11 0c 28 2a 00 00 0a 13 0d 11 0d 6f 2b 00 00 0a}  //weight: 1, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
