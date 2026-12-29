@@ -1445,3 +1445,28 @@ rule Trojan_MSIL_NjRAT_AL_2147982835_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_NjRAT_TL_2147985510_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/NjRAT.TL!MTB"
+        threat_id = "2147985510"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "NjRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "8"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "DownloadString" ascii //weight: 1
+        $x_1_2 = "FromBase64String" ascii //weight: 1
+        $x_1_3 = "$aa156a52-0165-436e-b31c-f5647e58820a" ascii //weight: 1
+        $x_1_4 = "coreinitx64.Resources" ascii //weight: 1
+        $x_4_5 = "https://ininimim.edgeone.cool/exe/yes/exp40.txt" ascii //weight: 4
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
