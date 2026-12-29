@@ -753,6 +753,7 @@ I regularly update most of these lists after each tool i analyze in my [detectio
  - Constructing Defense [constructingdefense.com](https://course.constructingdefense.com/constructing-defense)
  - SANS: [SANS555](https://www.sans.org/cyber-security-courses/siem-with-tactical-analytics/)
  - Xintra: [Attacking and Defending Azure M365](https://training.xintra.org/attacking-and-defending-azure-m365)
+ - [Cybersecurity Roadmap](https://github.com/virtualtradrs/cybersecurity-roadmap) - free 8-stage learning path into SOC and blue-team roles
   
  - Challenges:
    - Splunk Boss Of The SOC - [BOTS](https://bots.splunk.com/)
