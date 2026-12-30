@@ -10032,6 +10032,34 @@ rule Trojan_Win32_Zusy_YDQ_2147974139_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Zusy_2147980101_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Zusy!atmn"
+        threat_id = "2147980101"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Zusy"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "MsEdgeLogger_LG" wide //weight: 3
+        $x_3_2 = "/api/receive/keylog" wide //weight: 3
+        $x_3_3 = "pork-relay.xyz" wide //weight: 3
+        $x_1_4 = "X-Tracking-ID" wide //weight: 1
+        $x_1_5 = "SetWindowsHookEx" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((3 of ($x_3_*) and 1 of ($x_1_*))) or
+            (all of ($x*))
+        )
+}
+
 rule Trojan_Win32_Zusy_G_2147982797_0
 {
     meta:

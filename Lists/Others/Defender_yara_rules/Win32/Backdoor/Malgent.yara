@@ -22,3 +22,33 @@ rule Backdoor_Win32_Malgent_2147985349_0
         (all of ($x*))
 }
 
+rule Backdoor_Win32_Malgent_2147985349_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Backdoor:Win32/Malgent!atmn"
+        threat_id = "2147985349"
+        type = "Backdoor"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Malgent"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "11"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "Befunde_Praxisviewer.pdf.exe" ascii //weight: 3
+        $x_3_2 = "/rat/poll?h=" wide //weight: 3
+        $x_3_3 = "/rat/result" wide //weight: 3
+        $x_1_4 = "UploadData" ascii //weight: 1
+        $x_1_5 = "UploadString" ascii //weight: 1
+        $x_1_6 = "ShowPdf" ascii //weight: 1
+        $x_1_7 = "lastBc" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((3 of ($x_3_*) and 2 of ($x_1_*))) or
+            (all of ($x*))
+        )
+}
+

@@ -1,0 +1,22 @@
+rule VirTool_Win64_Remejesz_A_2147985620_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "VirTool:Win64/Remejesz.A"
+        threat_id = "2147985620"
+        type = "VirTool"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Remejesz"
+        severity = "Critical"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "3"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = {89 74 24 20 33 d2 33 c9 ff ?? ?? ?? ?? ?? 48 8b f8 ?? ?? 4d 85 ff ?? ?? ?? ?? ?? ?? 49 8b d7 ?? ?? ?? ?? ?? ?? ?? e8 ?? ?? ?? ?? ?? ?? ?? ?? ?? 48 89 74 24 28 ?? ?? ?? ?? ?? ?? ?? 89 74 24 20 33 d2 33 c9 ff}  //weight: 1, accuracy: Low
+        $x_1_2 = {41 b9 04 00 00 00 48 89 44 24 30 ?? ?? ?? ?? c7 44 24 28 01 00 00 00 45 33 c0 33 c9 48 89 5c 24 20 ff ?? ?? ?? ?? ?? 83 3d}  //weight: 1, accuracy: Low
+        $x_1_3 = {48 89 74 24 50 ba 01 00 00 00 48 89 74 24 48 33 c9 ff ?? ?? ?? ?? ?? 48 8b 4c 24 48 ?? ?? ?? ?? ?? 45 33 c0 ba 12 10 00 00 ff}  //weight: 1, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

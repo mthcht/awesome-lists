@@ -9,6 +9,30 @@ rule Trojan_MSIL_AsyncRat_MK_2147784756_0
         family = "AsyncRat"
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "20"
+        strings_accuracy = "High"
+    strings:
+        $x_10_1 = "YOUR FILES ARE ENCRYPTED BY ASYNCRAT!" wide //weight: 10
+        $x_5_2 = "AMSI_ETW_Bypass_Patch" wide //weight: 5
+        $x_3_3 = "AsyncRAT_C2_Level3_2026" wide //weight: 3
+        $x_2_4 = "Steal_Chrome_Cookies_Wallets" wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_AsyncRat_MK_2147784756_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/AsyncRat.MK!MTB"
+        threat_id = "2147784756"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "AsyncRat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "35"
         strings_accuracy = "High"
@@ -23,7 +47,7 @@ rule Trojan_MSIL_AsyncRat_MK_2147784756_0
         (all of ($x*))
 }
 
-rule Trojan_MSIL_AsyncRat_MK_2147784756_1
+rule Trojan_MSIL_AsyncRat_MK_2147784756_2
 {
     meta:
         author = "defender2yara"
@@ -51,7 +75,7 @@ rule Trojan_MSIL_AsyncRat_MK_2147784756_1
         (all of ($x*))
 }
 
-rule Trojan_MSIL_AsyncRat_MK_2147784756_2
+rule Trojan_MSIL_AsyncRat_MK_2147784756_3
 {
     meta:
         author = "defender2yara"

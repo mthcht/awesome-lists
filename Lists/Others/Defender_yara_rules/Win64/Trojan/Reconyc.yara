@@ -122,3 +122,26 @@ rule Trojan_Win64_Reconyc_AB_2147977426_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Reconyc_2147985586_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Reconyc!atmn"
+        threat_id = "2147985586"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Reconyc"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "WindowsCryptoSvc" ascii //weight: 3
+        $x_3_2 = "powershell -nop -w hidden -c \"gps svchost,spoolsv -ea 0|?{$_.Path -like '*\\Crypto\\RSA\\*'}|Stop-Process -Force\" >nul 2>&1" ascii //weight: 3
+        $x_3_3 = "Get-Service | ? { $_.DisplayName -match 'Kaspersky|ESET|Bitdefender|Avast|AVG|Norton" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (2 of ($x*))
+}
+

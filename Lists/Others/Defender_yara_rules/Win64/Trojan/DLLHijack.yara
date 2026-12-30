@@ -1032,27 +1032,6 @@ rule Trojan_Win64_DLLHijack_MK_2147976437_6
         threshold = "35"
         strings_accuracy = "High"
     strings:
-        $x_35_1 = {48 8b 85 c8 04 00 00 48 8d 4c 24 50 48 89 85 e8 00 00 00 33 d2 48 8d 85 c8 04 00 00 41 b8 98 00 00 00 48 83 c0 08 48 89 85 88 00 00 00 e8 45 9e 01 00 48 8b 85 c8 04 00 00 48 89 44 24 60 c7 44 24 50 15 00 00 40 c7 44 24 54 01}  //weight: 35, accuracy: High
-    condition:
-        (filesize < 20MB) and
-        (all of ($x*))
-}
-
-rule Trojan_Win64_DLLHijack_MK_2147976437_7
-{
-    meta:
-        author = "defender2yara"
-        detection_name = "Trojan:Win64/DLLHijack.MK!MTB"
-        threat_id = "2147976437"
-        type = "Trojan"
-        platform = "Win64: Windows 64-bit platform"
-        family = "DLLHijack"
-        severity = "Critical"
-        info = "MTB: Microsoft Threat Behavior"
-        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
-        threshold = "35"
-        strings_accuracy = "High"
-    strings:
         $x_20_1 = {49 8d 50 04 48 89 95 38 08 00 00 45 0f b6 58 03 41 83 e2 07 41 c1 e2 12 41 c1 e1 06 41 83 e3 3f 45 09 cb 45 09 d3 45 89 d9}  //weight: 20, accuracy: High
         $x_15_2 = {41 8a 0c 00 8d 51 bf 80 fa 1a 0f 92 c2 c0 e2 05 08 ca 88 14 1f 48 ff c3 48 ff c0 49 39 c4}  //weight: 15, accuracy: High
     condition:
@@ -1060,7 +1039,7 @@ rule Trojan_Win64_DLLHijack_MK_2147976437_7
         (all of ($x*))
 }
 
-rule Trojan_Win64_DLLHijack_MK_2147976437_8
+rule Trojan_Win64_DLLHijack_MK_2147976437_7
 {
     meta:
         author = "defender2yara"
@@ -1082,7 +1061,7 @@ rule Trojan_Win64_DLLHijack_MK_2147976437_8
         (all of ($x*))
 }
 
-rule Trojan_Win64_DLLHijack_MK_2147976437_9
+rule Trojan_Win64_DLLHijack_MK_2147976437_8
 {
     meta:
         author = "defender2yara"

@@ -569,3 +569,40 @@ rule Trojan_Win32_Khalesi_2147984793_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Khalesi_A_2147985522_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Khalesi.A!AMTB"
+        threat_id = "2147985522"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Khalesi"
+        severity = "Critical"
+        info = "AMTB: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "24"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "PhotoFrame.scr" ascii //weight: 3
+        $x_3_2 = "ds_stealth_apply" ascii //weight: 3
+        $x_3_3 = "ds_persist_install" ascii //weight: 3
+        $x_3_4 = "===== dsh-agent log open =====" ascii //weight: 3
+        $x_3_5 = "%sdsh-agent-%lu.log" ascii //weight: 3
+        $x_2_6 = "HWBP Dr0-3" ascii //weight: 2
+        $x_2_7 = "DsHostEntry" ascii //weight: 2
+        $x_2_8 = "wscript-host.cmd" ascii //weight: 2
+        $x_2_9 = "DS_PSK" ascii //weight: 2
+        $x_2_10 = "DS_PROXY_MODE" ascii //weight: 2
+        $x_1_11 = "agent_win.dll" ascii //weight: 1
+        $x_1_12 = "agent_win.dmp" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((4 of ($x_3_*) and 5 of ($x_2_*) and 2 of ($x_1_*))) or
+            ((5 of ($x_3_*) and 4 of ($x_2_*) and 1 of ($x_1_*))) or
+            ((5 of ($x_3_*) and 5 of ($x_2_*))) or
+            (all of ($x*))
+        )
+}
+

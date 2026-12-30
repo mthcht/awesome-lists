@@ -131,6 +131,53 @@ rule Trojan_Win64_Malgent_2147983769_1
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "qc2/implant" ascii //weight: 3
+        $x_3_2 = "beacon seconds" ascii //weight: 3
+        $x_1_3 = "public_key" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Malgent_2147983769_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Malgent!atmn"
+        threat_id = "2147983769"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Malgent"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "/pivot-c2/beacon.go" ascii //weight: 3
+        $x_3_2 = "main.selfDestruct" ascii //weight: 3
+        $x_3_3 = "main.getUpdates" ascii //weight: 3
+        $x_1_4 = "main.sendChunked" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Malgent_2147983769_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Malgent!atmn"
+        threat_id = "2147983769"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Malgent"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "10"
         strings_accuracy = "High"
     strings:
@@ -143,7 +190,7 @@ rule Trojan_Win64_Malgent_2147983769_1
         (all of ($x*))
 }
 
-rule Trojan_Win64_Malgent_2147983769_2
+rule Trojan_Win64_Malgent_2147983769_4
 {
     meta:
         author = "defender2yara"
@@ -168,7 +215,7 @@ rule Trojan_Win64_Malgent_2147983769_2
         (3 of ($x*))
 }
 
-rule Trojan_Win64_Malgent_2147983769_3
+rule Trojan_Win64_Malgent_2147983769_5
 {
     meta:
         author = "defender2yara"
@@ -192,7 +239,7 @@ rule Trojan_Win64_Malgent_2147983769_3
         (all of ($x*))
 }
 
-rule Trojan_Win64_Malgent_2147983769_4
+rule Trojan_Win64_Malgent_2147983769_6
 {
     meta:
         author = "defender2yara"
@@ -217,7 +264,7 @@ rule Trojan_Win64_Malgent_2147983769_4
         (all of ($x*))
 }
 
-rule Trojan_Win64_Malgent_2147983769_5
+rule Trojan_Win64_Malgent_2147983769_7
 {
     meta:
         author = "defender2yara"
@@ -241,7 +288,7 @@ rule Trojan_Win64_Malgent_2147983769_5
         (3 of ($x*))
 }
 
-rule Trojan_Win64_Malgent_2147983769_6
+rule Trojan_Win64_Malgent_2147983769_8
 {
     meta:
         author = "defender2yara"
@@ -265,7 +312,7 @@ rule Trojan_Win64_Malgent_2147983769_6
         (3 of ($x*))
 }
 
-rule Trojan_Win64_Malgent_2147983769_7
+rule Trojan_Win64_Malgent_2147983769_9
 {
     meta:
         author = "defender2yara"
@@ -289,7 +336,7 @@ rule Trojan_Win64_Malgent_2147983769_7
         (all of ($x*))
 }
 
-rule Trojan_Win64_Malgent_2147983769_8
+rule Trojan_Win64_Malgent_2147983769_10
 {
     meta:
         author = "defender2yara"
@@ -315,7 +362,7 @@ rule Trojan_Win64_Malgent_2147983769_8
         (all of ($x*))
 }
 
-rule Trojan_Win64_Malgent_2147983769_9
+rule Trojan_Win64_Malgent_2147983769_11
 {
     meta:
         author = "defender2yara"
@@ -338,7 +385,7 @@ rule Trojan_Win64_Malgent_2147983769_9
         (2 of ($x*))
 }
 
-rule Trojan_Win64_Malgent_2147983769_10
+rule Trojan_Win64_Malgent_2147983769_12
 {
     meta:
         author = "defender2yara"
@@ -361,5 +408,38 @@ rule Trojan_Win64_Malgent_2147983769_10
     condition:
         (filesize < 20MB) and
         (all of ($x*))
+}
+
+rule Trojan_Win64_Malgent_2147983769_13
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Malgent!atmn"
+        threat_id = "2147983769"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Malgent"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "11"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "docs by extension (.kdbx .env .ovpn .rdp .pfx .pem .wallet), <=5 MB each, budget 60 MB" ascii //weight: 3
+        $x_3_2 = "enDll: stale -> rewrite" ascii //weight: 3
+        $x_3_3 = "SELECT password_value FROM logins WHERE length(password_value)>40 LIMIT 8" ascii //weight: 3
+        $x_3_4 = "UpdateServ9f1ef8" wide //weight: 3
+        $x_3_5 = "SysTraybeab0c" wide //weight: 3
+        $x_1_6 = "grab/0.1" wide //weight: 1
+        $x_1_7 = "grab_dll.dll" wide //weight: 1
+        $x_1_8 = "\\WireGuard\\Configurations" wide //weight: 1
+        $x_1_9 = "Ethereum\\keystore" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((3 of ($x_3_*) and 2 of ($x_1_*))) or
+            ((4 of ($x_3_*))) or
+            (all of ($x*))
+        )
 }
 

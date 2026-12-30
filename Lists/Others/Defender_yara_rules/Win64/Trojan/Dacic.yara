@@ -807,6 +807,29 @@ rule Trojan_Win64_Dacic_MK_2147966029_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Dacic_MK_2147966029_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Dacic.MK!MTB"
+        threat_id = "2147966029"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Dacic"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {69 c9 6d 4e c6 41 81 c1 39 30 00 00 89 ca 81 e2 ff 0f 00 00 8d 54 17 08 41 89 c8 41 c1 e8 10 44 30 04 16 83 e8 01}  //weight: 20, accuracy: High
+        $x_10_2 = {89 c8 35 37 21 c0 71 41 89 c1 41 c1 e1 0d 44 31 c8 41 89 c1 41 c1 e9 11 44 31 c8 41 89 c1 41 c1 e1 05 44 31 c8 41 32 04 12 41 88 04 10 48 83 c2 01 81 e9 4f 86 c8 61 48 39 da}  //weight: 10, accuracy: High
+        $x_5_3 = "58efc16570945fde8369c72760bbfd74" wide //weight: 5
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Dacic_SXB_2147966825_0
 {
     meta:

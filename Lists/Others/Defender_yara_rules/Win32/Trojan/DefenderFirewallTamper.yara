@@ -42,6 +42,7 @@ rule Trojan_Win32_DefenderFirewallTamper_B_2147841407_0
         $x_10_5 = {61 00 63 00 74 00 69 00 6f 00 6e 00 [0-16] 62 00 6c 00 6f 00 63 00 6b 00}  //weight: 10, accuracy: Low
         $n_100_6 = "SELECT PathName FROM Win32_Service Where Name='bth monitor'" wide //weight: -100
         $n_100_7 = {4d 00 73 00 53 00 65 00 6e 00 73 00 65 00 2e 00 65 00 78 00 65 00 [0-5] 2d 00 44 00 69 00 72 00 65 00 63 00 74 00 69 00 6f 00 6e 00 20 00 4f 00 75 00 74 00 62 00 6f 00 75 00 6e 00 64 00 20 00 2d 00 41 00 63 00 74 00 69 00 6f 00 6e 00 20 00 41 00 6c 00 6c 00 6f 00 77 00}  //weight: -100, accuracy: Low
+        $n_100_8 = "if(@(Get-Service -Name Sense,WinDefend,MpsSvc,BFE,vmms,Winmgmt,RpcSs | Where-Object Status -ne 'Running').Count){exit 13}" ascii //weight: -100
     condition:
         (filesize < 20MB) and
         (not (any of ($n*))) and

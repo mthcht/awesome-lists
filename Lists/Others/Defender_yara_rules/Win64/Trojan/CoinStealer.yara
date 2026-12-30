@@ -99,6 +99,30 @@ rule Trojan_Win64_CoinStealer_2147983770_1
         severity = "Critical"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "[WALLET] exodus: wallet folder grabbed" ascii //weight: 3
+        $x_3_2 = "[RIOT] live session token grabbed via lockfile" ascii //weight: 3
+        $x_2_3 = "[TOKEN] discord: no token, leveldb copied" ascii //weight: 2
+        $x_2_4 = "TDATA_telegram_" wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_CoinStealer_2147983770_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/CoinStealer!atmn"
+        threat_id = "2147983770"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "CoinStealer"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "12"
         strings_accuracy = "High"
     strings:

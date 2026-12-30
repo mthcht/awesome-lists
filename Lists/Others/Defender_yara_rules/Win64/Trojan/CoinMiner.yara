@@ -1802,3 +1802,27 @@ rule Trojan_Win64_CoinMiner_2147985350_0
         )
 }
 
+rule Trojan_Win64_CoinMiner_2147985350_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/CoinMiner!atmn"
+        threat_id = "2147985350"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "CoinMiner"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "High"
+    strings:
+        $x_4_1 = "chrome-scan-bridge" ascii //weight: 4
+        $x_3_2 = "Usage: chrome -start [OPTIONS]" ascii //weight: 3
+        $x_3_3 = "wallet requires an integer from 1 to %zu" ascii //weight: 3
+        $x_2_4 = "CHROME_MSR_DRIVER" wide //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

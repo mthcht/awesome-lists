@@ -1756,6 +1756,30 @@ rule Trojan_Win32_Stealer_A_2147984231_0
         family = "Stealer"
         severity = "Critical"
         info = "AMTB: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "7"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = "[steal] browser %s done: creds=%d cookies=%d" ascii //weight: 2
+        $x_2_2 = "[steal] keylog hook installed" ascii //weight: 2
+        $x_2_3 = "[steal] wallet CRACKED pw='%s' (%d base / %d variants tried)" ascii //weight: 2
+        $x_1_4 = "[steal] abe: v20 decrypt channel up via pid=%lu %s" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_Stealer_A_2147984231_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Stealer.A!AMTB"
+        threat_id = "2147984231"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Stealer"
+        severity = "Critical"
+        info = "AMTB: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "9"
         strings_accuracy = "High"

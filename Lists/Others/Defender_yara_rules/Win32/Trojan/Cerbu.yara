@@ -346,3 +346,33 @@ rule Trojan_Win32_Cerbu_GV_2147984725_0
         (1 of ($x*))
 }
 
+rule Trojan_Win32_Cerbu_2147985595_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Cerbu!atmn"
+        threat_id = "2147985595"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Cerbu"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "11"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "MSOfficeAgent_MS" wide //weight: 3
+        $x_3_2 = "/api/receive/cred" wide //weight: 3
+        $x_3_3 = "harvest.stamp" wide //weight: 3
+        $x_1_4 = "HarvestCreds" ascii //weight: 1
+        $x_1_5 = "HarvestFiles" ascii //weight: 1
+        $x_1_6 = "launcher_msa_credentials.bin" wide //weight: 1
+        $x_1_7 = "labymod_accounts.json" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((3 of ($x_3_*) and 2 of ($x_1_*))) or
+            (all of ($x*))
+        )
+}
+

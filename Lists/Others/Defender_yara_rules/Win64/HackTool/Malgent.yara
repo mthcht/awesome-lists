@@ -10,6 +10,35 @@ rule HackTool_Win64_Malgent_2147985006_0
         severity = "High"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "11"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "\\\\.\\VantaDrv" wide //weight: 3
+        $x_3_2 = "api.pulsestat.bond" wide //weight: 3
+        $x_3_3 = "VANTA_API" wide //weight: 3
+        $x_1_4 = "BiosToolCommonDriver.sys" wide //weight: 1
+        $x_1_5 = "--force-map" wide //weight: 1
+        $x_1_6 = "Vanta loader" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((3 of ($x_3_*) and 2 of ($x_1_*))) or
+            (all of ($x*))
+        )
+}
+
+rule HackTool_Win64_Malgent_2147985006_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "HackTool:Win64/Malgent!atmn"
+        threat_id = "2147985006"
+        type = "HackTool"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Malgent"
+        severity = "High"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
         threshold = "9"
         strings_accuracy = "High"
     strings:
@@ -22,7 +51,31 @@ rule HackTool_Win64_Malgent_2147985006_0
         (3 of ($x*))
 }
 
-rule HackTool_Win64_Malgent_2147985006_1
+rule HackTool_Win64_Malgent_2147985006_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "HackTool:Win64/Malgent!atmn"
+        threat_id = "2147985006"
+        type = "HackTool"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Malgent"
+        severity = "High"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "WpnUserService_%05X" wide //weight: 3
+        $x_3_2 = "\\\\.\\pipe\\%ls\\pipe\\spoolss" wide //weight: 3
+        $x_3_3 = "warning: SeImpersonatePrivilege not available" wide //weight: 3
+        $x_3_4 = "timeout waiting for spooler" wide //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (3 of ($x*))
+}
+
+rule HackTool_Win64_Malgent_2147985006_3
 {
     meta:
         author = "defender2yara"
@@ -46,7 +99,31 @@ rule HackTool_Win64_Malgent_2147985006_1
         (all of ($x*))
 }
 
-rule HackTool_Win64_Malgent_2147985006_2
+rule HackTool_Win64_Malgent_2147985006_4
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "HackTool:Win64/Malgent!atmn"
+        threat_id = "2147985006"
+        type = "HackTool"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Malgent"
+        severity = "High"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "hvnc_hook.log" wide //weight: 3
+        $x_3_2 = "Local\\hvnc_shared" wide //weight: 3
+        $x_3_3 = "hvnc_fg_new.dll" ascii //weight: 3
+        $x_3_4 = "trust: hooks OK" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (3 of ($x*))
+}
+
+rule HackTool_Win64_Malgent_2147985006_5
 {
     meta:
         author = "defender2yara"
@@ -70,7 +147,7 @@ rule HackTool_Win64_Malgent_2147985006_2
         (all of ($x*))
 }
 
-rule HackTool_Win64_Malgent_2147985006_3
+rule HackTool_Win64_Malgent_2147985006_6
 {
     meta:
         author = "defender2yara"
@@ -94,7 +171,7 @@ rule HackTool_Win64_Malgent_2147985006_3
         (all of ($x*))
 }
 
-rule HackTool_Win64_Malgent_2147985006_4
+rule HackTool_Win64_Malgent_2147985006_7
 {
     meta:
         author = "defender2yara"

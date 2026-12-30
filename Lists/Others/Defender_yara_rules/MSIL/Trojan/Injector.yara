@@ -3404,3 +3404,24 @@ rule Trojan_MSIL_Injector_J_2147985389_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Injector_L_2147985545_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Injector.L!MTB"
+        threat_id = "2147985545"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Injector"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "1"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = {8e 69 12 19 28 08 00 00 06 2c 08 11 19 11 16 8e 69 2e 0b 72 b4 02 00 70 73 1e 00 00 0a 7a 12 17 28 25 00 00 0a 11 06 6e 58 13 1a 11 05 2c 10 11 14 20 80 00 00 00 11 1a 28 2b 00 00 0a}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

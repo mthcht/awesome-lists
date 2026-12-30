@@ -130,3 +130,28 @@ rule Backdoor_Win64_AdaptixC2_GS_2147984359_0
         (all of ($x*))
 }
 
+rule Backdoor_Win64_AdaptixC2_A_2147985623_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Backdoor:Win64/AdaptixC2.A"
+        threat_id = "2147985623"
+        type = "Backdoor"
+        platform = "Win64: Windows 64-bit platform"
+        family = "AdaptixC2"
+        severity = "Critical"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "9"
+        strings_accuracy = "Low"
+    strings:
+        $x_6_1 = {80 38 00 74 ?? e8 ?? ?? ?? ?? 48 89 d9 49 89 c4 e8 ?? ?? ?? ?? 41 8b 94 24 00 01 00 00 49 89 d9 4c 89 e1 48 89 44 24 20 4c 8d 05 ?? ?? ?? ?? e8 ?? ?? ?? ?? ff 15 ?? ?? ?? ?? 49 89 d8 31 d2 48 89 c1 ff 15}  //weight: 6, accuracy: Low
+        $x_3_2 = "P2P_LINK|" ascii //weight: 3
+        $x_3_3 = "[-] Only x64 BOFs supported" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_6_*) and 1 of ($x_3_*))) or
+            (all of ($x*))
+        )
+}
+

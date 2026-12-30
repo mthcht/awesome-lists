@@ -14,7 +14,7 @@ rule Worm_Win64_IISNemesTask_A_2147984681_0
     strings:
         $x_1_1 = "schtasks.exe /create" wide //weight: 1
         $x_1_2 = "WinDefendUpdate" wide //weight: 1
-        $x_1_3 = "Windows\\Temp\\heal.bat" wide //weight: 1
+        $x_1_3 = "heal.bat" wide //weight: 1
     condition:
         (filesize < 20MB) and
         (all of ($x*))
