@@ -1002,6 +1002,74 @@ rule Trojan_Win64_Dacic_KK_2147978330_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {45 69 c0 6d 4e c6 41 41 81 c0 39 30 00 00 41 8b c8 c1 e9 10 88 4c 15 b0 48 ff c2 48 81 fa 00 02 00 00 75}  //weight: 20, accuracy: High
+        $x_10_2 = "venom.bank" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Dacic_KK_2147978330_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Dacic.KK!MTB"
+        threat_id = "2147978330"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Dacic"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {45 69 c0 6d 4e c6 41 41 81 c0 39 30 00 00 41 8b c8 c1 e9 10 88 4c 15 c0 48 ff c2 48 81 fa 00 02 00 00 75}  //weight: 20, accuracy: High
+        $x_10_2 = "venom.bank" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Dacic_KK_2147978330_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Dacic.KK!MTB"
+        threat_id = "2147978330"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Dacic"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "26"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {45 69 c0 6d 4e c6 41 41 81 c0 39 30 00 00 41 8b c0 c1 e8 10 42 30 04 0a 48 ff c2 48 3b d6 7c}  //weight: 20, accuracy: High
+        $x_3_2 = "venom.bank" ascii //weight: 3
+        $x_2_3 = "%s\\venomlog.txt" ascii //weight: 2
+        $x_1_4 = "%s\\v%lu.exe" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Dacic_KK_2147978330_3
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Dacic.KK!MTB"
+        threat_id = "2147978330"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Dacic"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "35"
         strings_accuracy = "High"
     strings:
@@ -1013,7 +1081,7 @@ rule Trojan_Win64_Dacic_KK_2147978330_0
         (all of ($x*))
 }
 
-rule Trojan_Win64_Dacic_KK_2147978330_1
+rule Trojan_Win64_Dacic_KK_2147978330_4
 {
     meta:
         author = "defender2yara"
@@ -1036,7 +1104,7 @@ rule Trojan_Win64_Dacic_KK_2147978330_1
         (all of ($x*))
 }
 
-rule Trojan_Win64_Dacic_KK_2147978330_2
+rule Trojan_Win64_Dacic_KK_2147978330_5
 {
     meta:
         author = "defender2yara"
@@ -1253,5 +1321,53 @@ rule Trojan_Win64_Dacic_2147985012_0
     condition:
         (filesize < 20MB) and
         (2 of ($x*))
+}
+
+rule Trojan_Win64_Dacic_Y_2147985659_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Dacic.Y!MTB"
+        threat_id = "2147985659"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Dacic"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "100"
+        strings_accuracy = "Low"
+    strings:
+        $x_40_1 = {48 01 d2 8b 40 ?? 48 01 ca 0f b7 04 02 48 8d 04 81 42 8b 14 00 48 01 ca eb}  //weight: 40, accuracy: Low
+        $x_30_2 = "run_stealer_zip" ascii //weight: 30
+        $x_20_3 = "clipper_start" ascii //weight: 20
+        $x_10_4 = "clipper_stop" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Dacic_Z_2147985677_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Dacic.Z!MTB"
+        threat_id = "2147985677"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Dacic"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "100"
+        strings_accuracy = "High"
+    strings:
+        $x_40_1 = "OK|keylog already running" ascii //weight: 40
+        $x_30_2 = "OK|unpersisted" ascii //weight: 30
+        $x_20_3 = "OK|spreader already running" ascii //weight: 20
+        $x_10_4 = "ERR|usage KILLSWITCH <1..1440 minutes>" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
 }
 

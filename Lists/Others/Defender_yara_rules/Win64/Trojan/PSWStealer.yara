@@ -202,3 +202,24 @@ rule Trojan_Win64_PSWStealer_NP_2147985435_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_PSWStealer_PAIA_2147985637_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/PSWStealer.PAIA.!MTB"
+        threat_id = "2147985637"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "PSWStealer"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_5_1 = {4d 8b c8 48 2b d7 4a 8d 0c 37 49 2b d6 8a 04 0a 30 01 48 ff c1 49 83 e9 01 75}  //weight: 5, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

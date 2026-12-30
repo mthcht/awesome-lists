@@ -19,6 +19,27 @@ rule Trojan_Win32_Remus_YDQ_2147985229_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Remus_YDQ_2147985229_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Remus.YDQ!MTB"
+        threat_id = "2147985229"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Remus"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {44 88 04 30 48 ff c3 48 81 fb ?? ?? ?? ?? 7d 17 48 8b 34 da 44 0f b6 04 0b 48 81 fe}  //weight: 20, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win32_Remus_YDY_2147985230_0
 {
     meta:

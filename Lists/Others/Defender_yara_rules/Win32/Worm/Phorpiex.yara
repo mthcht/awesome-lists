@@ -507,6 +507,28 @@ rule Worm_Win32_Phorpiex_KK_501608_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {8b 4d f8 8b 55 08 0f b7 04 4a 8b 4d f8 8b 55 fc 0f b7 0c 4a 3b c1 74 04}  //weight: 20, accuracy: High
+        $x_10_2 = {68 00 74 00 74 00 70 00 3a 00 2f 00 2f 00 38 00 35 00 2e 00 32 00 33 00 39 00 2e 00 31 00 34 00 37 00 2e 00 34 00 32 00 2f}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Worm_Win32_Phorpiex_KK_501608_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Worm:Win32/Phorpiex.KK!MTB"
+        threat_id = "501608"
+        type = "Worm"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Phorpiex"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "45"
         strings_accuracy = "Low"
     strings:

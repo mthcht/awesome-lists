@@ -1049,3 +1049,65 @@ rule Trojan_MSIL_Lausivloader_NZ_2147984952_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Lausivloader_PT_2147985657_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Lausivloader.PT!MTB"
+        threat_id = "2147985657"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Lausivloader"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {00 14 11 0a 7e ?? 00 00 0a 7e ?? 00 00 0a 17 1a 7e ?? 00 00 0a 11 0b 11 06 11 07}  //weight: 5, accuracy: Low
+        $x_2_2 = "This assembly is protected by an unregistered version of Eziriz's \".NET Reactor\"! This assembly won't further work" ascii //weight: 2
+        $x_1_3 = "Provides a single assembly wrapper for the Windows Task Scheduler" ascii //weight: 1
+        $x_1_4 = "CreateDecryptor" ascii //weight: 1
+        $x_1_5 = "VirtualAllocEx" ascii //weight: 1
+        $x_1_6 = "WriteProcessMemory" ascii //weight: 1
+        $x_1_7 = "get_UserName" ascii //weight: 1
+        $x_1_8 = "ZwUnmapViewOfSection" ascii //weight: 1
+        $x_1_9 = "SetThreadContext" ascii //weight: 1
+        $x_1_10 = "GetThreadContext" ascii //weight: 1
+        $x_1_11 = "ResumeThread" ascii //weight: 1
+        $x_1_12 = "CloseHandle" ascii //weight: 1
+        $x_1_13 = "FromBase64String" ascii //weight: 1
+        $x_1_14 = "ResourceA" ascii //weight: 1
+        $x_1_15 = "Microsoft.Win32.TaskScheduler.dll" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Lausivloader_ET_2147985676_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Lausivloader.ET!MTB"
+        threat_id = "2147985676"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Lausivloader"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "13"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = {08 09 02 09 91 06 09 07 5d 91 61 d2 9c 11 06}  //weight: 3, accuracy: High
+        $x_2_2 = "abba.dat" ascii //weight: 2
+        $x_2_3 = "stub.exe" ascii //weight: 2
+        $x_2_4 = "wada.dat" ascii //weight: 2
+        $x_2_5 = "installer.exe" ascii //weight: 2
+        $x_1_6 = "https://ipinfo.io/country" ascii //weight: 1
+        $x_1_7 = "WriteAllBytes" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

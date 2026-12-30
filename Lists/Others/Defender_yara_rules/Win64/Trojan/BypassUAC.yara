@@ -255,6 +255,30 @@ rule Trojan_Win64_BypassUAC_A_2147977633_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_BypassUAC_A_2147977633_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/BypassUAC.A!MTB"
+        threat_id = "2147977633"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "BypassUAC"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "100"
+        strings_accuracy = "High"
+    strings:
+        $x_40_1 = "[telegram] tdata scanned (key_datas included; portable if no passcode)" ascii //weight: 40
+        $x_30_2 = "[messaging] whatsapp/slack/signal scanned" ascii //weight: 30
+        $x_20_3 = "[email] thunderbird profiles scanned" ascii //weight: 20
+        $x_10_4 = "**[wallet-mem]** seeds/keys from running wallets:" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_BypassUAC_PAHM_2147977724_0
 {
     meta:

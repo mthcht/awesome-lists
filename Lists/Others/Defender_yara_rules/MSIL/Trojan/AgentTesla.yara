@@ -14426,6 +14426,27 @@ rule Trojan_MSIL_AgentTesla_AHE_2147779177_0
         )
 }
 
+rule Trojan_MSIL_AgentTesla_TJ_2147779182_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/AgentTesla.TJ!MTB"
+        threat_id = "2147779182"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "AgentTesla"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {13 0c 02 11 0c 11 0b 6f ?? ?? 00 0a 13 05 11 09 13 06 11 08 2c 17 11 08 17 2e 09 12 05 28 ?? ?? 00 0a 2b 10 12 05 28 ?? ?? 00 0a 2b 07 12 05 28 ?? ?? 00 0a 13 0a 04 11 0a}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_AgentTesla_DY_2147779332_0
 {
     meta:

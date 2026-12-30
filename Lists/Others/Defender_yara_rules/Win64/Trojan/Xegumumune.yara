@@ -34,6 +34,28 @@ rule Trojan_Win64_Xegumumune_MK_2147966745_0
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "35"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {8b cf 40 0f b6 c7 83 e1 07 49 8b d0 c1 e1 03 ff c7 48 d3 ea 69 c8 9d 00 00 00 32 d1 88 16 48 ff c6 83 ff 10}  //weight: 20, accuracy: High
+        $x_15_2 = {8b c2 03 d3 83 e0 0f 42 8a 84 ?? ?? ?? ?? ?? 30 01 48 03 cb 41 3b d6}  //weight: 15, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Xegumumune_MK_2147966745_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Xegumumune.MK!MTB"
+        threat_id = "2147966745"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Xegumumune"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
         strings_accuracy = "High"
     strings:
         $x_20_1 = {44 0f b6 c8 4c 8b c6 41 c1 e1 10 8b d5 49 83 c9 01 48 8b cf 49 8b c1 48 0d 00 00 00 c0 81 fd 01 01 00 00 4c 0f 44 c8 ff 15}  //weight: 20, accuracy: High

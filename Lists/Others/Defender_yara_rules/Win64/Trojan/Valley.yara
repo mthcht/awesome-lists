@@ -55,8 +55,7 @@ rule Trojan_Win64_Valley_MK_2147979421_2
         threshold = "35"
         strings_accuracy = "High"
     strings:
-        $x_20_1 = {48 8b 4d a7 48 8b 7d 9f 48 2b cf 48 b8 a3 8b 2e ba e8 a2 8b 2e 48 f7 e9 4c 8b fa 49 c1 ff 05 49 8b c7 48 c1 e8 3f 4c 03 f8}  //weight: 20, accuracy: High
-        $x_15_2 = "ClipboardWinBackend" wide //weight: 15
+        $x_35_1 = {85 b4 f5 ff ff 7b 76 55 5f c7 85 b8 f5 ff ff 21 6a 57 57 c7 85 bc f5 ff ff 2e 00 64 00 c7 85 c0 f5 ff ff 6c 00 6c 00 c7 85 c4 f5 ff ff 5f 00 62 00 c7 85 c8 f5 ff ff 69 00 6e}  //weight: 35, accuracy: High
     condition:
         (filesize < 20MB) and
         (all of ($x*))
@@ -77,13 +76,35 @@ rule Trojan_Win64_Valley_MK_2147979421_3
         threshold = "35"
         strings_accuracy = "High"
     strings:
-        $x_35_1 = {41 0f b6 0c 2e 4d 8d 5b 01 4c 8b 03 b8 dd 47 70 1f f7 e1 8b c1 45 8b ca 2b c2 d1 e8 03 c2 c1 e8 08 69 c0 c8 01 00 00 2b c8 b8 cd cc cc cc 41 f7 e2 80 c1 36 48 8d 45 01 43 30 4c 03 ff 33 ed c1 ea 03 41 ff c2 8d 0c 92 03 c9 44 3b c9 48 0f 45 e8 44 3b d6}  //weight: 35, accuracy: High
+        $x_20_1 = {48 8b 4d a7 48 8b 7d 9f 48 2b cf 48 b8 a3 8b 2e ba e8 a2 8b 2e 48 f7 e9 4c 8b fa 49 c1 ff 05 49 8b c7 48 c1 e8 3f 4c 03 f8}  //weight: 20, accuracy: High
+        $x_15_2 = "ClipboardWinBackend" wide //weight: 15
     condition:
         (filesize < 20MB) and
         (all of ($x*))
 }
 
 rule Trojan_Win64_Valley_MK_2147979421_4
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Valley.MK!MTB"
+        threat_id = "2147979421"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Valley"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "35"
+        strings_accuracy = "High"
+    strings:
+        $x_35_1 = {41 0f b6 0c 2e 4d 8d 5b 01 4c 8b 03 b8 dd 47 70 1f f7 e1 8b c1 45 8b ca 2b c2 d1 e8 03 c2 c1 e8 08 69 c0 c8 01 00 00 2b c8 b8 cd cc cc cc 41 f7 e2 80 c1 36 48 8d 45 01 43 30 4c 03 ff 33 ed c1 ea 03 41 ff c2 8d 0c 92 03 c9 44 3b c9 48 0f 45 e8 44 3b d6}  //weight: 35, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Valley_MK_2147979421_5
 {
     meta:
         author = "defender2yara"
@@ -204,6 +225,28 @@ rule Trojan_Win64_Valley_KK_2147981862_0
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {c6 45 b7 5a 8b ce 48 8d 1d ?? ?? ?? ?? 0f 1f 00 0f b6 45 b7 32 84 19 ?? ?? ?? ?? 0f b6 c0 66 89 44 4d c7 48 ff c1}  //weight: 20, accuracy: Low
+        $x_10_2 = {a7 3c 91 4e d2 18 7b f0 55 c4 2a 89 e1 36 6d b8}  //weight: 10, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Valley_KK_2147981862_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Valley.KK!MTB"
+        threat_id = "2147981862"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Valley"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
         strings_accuracy = "High"
     strings:
         $x_20_1 = {41 0f b6 3c 72 8d 5f bf 8d 6f 20 80 fb 1a 40 0f b6 dd 0f 43 df 41 6b fb 21 44 0f b6 db 41 31 fb 48 ff c6}  //weight: 20, accuracy: High
@@ -213,7 +256,7 @@ rule Trojan_Win64_Valley_KK_2147981862_0
         (all of ($x*))
 }
 
-rule Trojan_Win64_Valley_KK_2147981862_1
+rule Trojan_Win64_Valley_KK_2147981862_2
 {
     meta:
         author = "defender2yara"
@@ -235,7 +278,7 @@ rule Trojan_Win64_Valley_KK_2147981862_1
         (all of ($x*))
 }
 
-rule Trojan_Win64_Valley_KK_2147981862_2
+rule Trojan_Win64_Valley_KK_2147981862_3
 {
     meta:
         author = "defender2yara"
@@ -257,7 +300,7 @@ rule Trojan_Win64_Valley_KK_2147981862_2
         (all of ($x*))
 }
 
-rule Trojan_Win64_Valley_KK_2147981862_3
+rule Trojan_Win64_Valley_KK_2147981862_4
 {
     meta:
         author = "defender2yara"

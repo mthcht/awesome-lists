@@ -40,3 +40,27 @@ rule TrojanDownloader_Win64_Convagent_ARA_2147917675_1
         (all of ($x*))
 }
 
+rule TrojanDownloader_Win64_Convagent_KK_2147985647_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "TrojanDownloader:Win64/Convagent.KK!MTB"
+        threat_id = "2147985647"
+        type = "TrojanDownloader"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Convagent"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "26"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {48 89 5c 24 38 48 89 4c 24 30 48 89 9d 90 0d 00 00 48 89 5c 24 28 48 89 85 b8 0d 00 00 48 89 44 24 20}  //weight: 20, accuracy: High
+        $x_3_2 = "b9mspwefOV2NSHH8+NzBZbhnddgeYCJRnQtPZpQMHUg=" ascii //weight: 3
+        $x_2_3 = "-Commandpowershell.exe/ccmd.exeresult" ascii //weight: 2
+        $x_1_4 = "/tasks/" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

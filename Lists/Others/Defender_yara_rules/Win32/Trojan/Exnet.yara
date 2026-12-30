@@ -40,3 +40,24 @@ rule Trojan_Win32_Exnet_YBT_2147983872_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Exnet_YBS_2147985674_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Exnet.YBS!MTB"
+        threat_id = "2147985674"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Exnet"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {f5 e6 b2 58 ?? ?? ?? 03 b5 00 bd ?? ?? ?? 66 a2 0b 45 ?? ?? ?? 36 70 6e 1b ?? ?? ?? e6 e9 3f c8}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

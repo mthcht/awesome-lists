@@ -3291,3 +3291,26 @@ rule Trojan_MSIL_Tedy_NV_2147985155_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Tedy_TU_2147985656_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Tedy.TU!MTB"
+        threat_id = "2147985656"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_4_1 = {1f 16 8d 2a 00 00 01 13 1e 11 1e 16 1f 4e 9d 11 1e 17 1f 74 9d 11 1e 18 1f 53 9d 11 1e 19 1f 65 9d 11 1e 1a 1f 74 9d 11 1e 1b 1f 49 9d 11 1e 1c 1f 6e 9d 11 1e 1d 1f 66 9d 11 1e 1e 1f 6f 9d 11 1e 1f 09 1f 72 9d 11 1e 1f 0a 1f 6d 9d 11 1e 1f 0b 1f 61 9d 11 1e 1f 0c 1f 74 9d 11 1e 1f 0d 1f 69 9d 11 1e 1f 0e 1f 6f 9d 11 1e 1f 0f 1f 6e 9d 11 1e 1f 10 1f 54 9d 11 1e 1f 11 1f 68 9d 11 1e 1f 12 1f 72 9d 11 1e 1f 13 1f 65 9d 11 1e 1f 14 1f 61 9d 11 1e 1f 15 1f 64 9d 11 1e 73 28 00 00 0a}  //weight: 4, accuracy: High
+        $x_3_2 = {07 1f 0f 8d 2a 00 00 01 13 06 11 06 16 1f 41 9d 11 06 17 1f 6d 9d 11 06 18 1f 73 9d 11 06 19 1f 69 9d 11 06 1a 1f 4f 9d 11 06 1b 1f 70 9d 11 06 1c 1f 65 9d 11 06 1d 1f 6e 9d 11 06 1e 1f 53 9d 11 06 1f 09 1f 65 9d 11 06 1f 0a 1f 73 9d 11 06 1f 0b 1f 73 9d 11 06 1f 0c 1f 69 9d 11 06 1f 0d 1f 6f 9d 11 06 1f 0e 1f 6e 9d 11 06}  //weight: 3, accuracy: High
+        $x_3_3 = {1f 0d 8d 2a 00 00 01 13 06 11 06 16 1f 45 9d 11 06 17 1f 74 9d 11 06 18 1f 77 9d 11 06 19 1f 45 9d 11 06 1a 1f 76 9d 11 06 1b 1f 65 9d 11 06 1c 1f 6e 9d 11 06 1d 1f 74 9d 11 06 1e 1f 57 9d 11 06 1f 09 1f 72 9d 11 06 1f 0a 1f 69 9d 11 06 1f 0b 1f 74 9d 11 06 1f 0c 1f 65 9d 11 06 73 28 00 00 0a}  //weight: 3, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

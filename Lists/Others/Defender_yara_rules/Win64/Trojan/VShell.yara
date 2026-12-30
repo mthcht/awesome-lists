@@ -43,3 +43,27 @@ rule Trojan_Win64_VShell_2147985009_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_VShell_DO_2147985639_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/VShell.DO!MTB"
+        threat_id = "2147985639"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "VShell"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "4"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "ky_read_file_content" ascii //weight: 1
+        $x_1_2 = "onlyloadinmyself" ascii //weight: 1
+        $x_1_3 = "/check_sig?" ascii //weight: 1
+        $x_1_4 = "ProgramData\\NTKeyFile.txt" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

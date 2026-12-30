@@ -8905,3 +8905,25 @@ rule Trojan_Win64_Lazy_AZ_2147985379_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Lazy_G_2147985679_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Lazy.G!MTB"
+        threat_id = "2147985679"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Lazy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "Low"
+    strings:
+        $x_30_1 = {49 89 c1 41 83 e1 ?? 46 0f b6 1c 0b 44 0f b6 0c 02 45 31 d1 41 83 c2 ?? 45 31 d9 44 88 0c 01 48 83 c0 ?? 4c 39 c0 75}  //weight: 30, accuracy: Low
+        $x_20_2 = {44 31 d1 41 83 c2 ?? 83 e0 ?? 44 09 c8 31 c8 41 88 44 15 00 48 83 c2 ?? 4c 39 f2 75}  //weight: 20, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
