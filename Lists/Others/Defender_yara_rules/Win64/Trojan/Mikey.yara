@@ -2264,6 +2264,28 @@ rule Trojan_Win64_Mikey_LR_2147964559_1
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {8b 53 08 85 d2 0f 84 ?? ?? ?? ?? 33 c9 0f 1f 00 0f b6 04 0b 48 ff c1 41 3a 44 08 ff 75 ?? 48 83 f9 06}  //weight: 20, accuracy: Low
+        $x_10_2 = {41 0f b7 4f 06 ff c7 48 83 c3 28 3b f9 0f 85 ?? ?? ?? ?? 41 0f b7 5f 14 33 ff 48 83 c3 18 49 03 df 66 85 c9}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Mikey_LR_2147964559_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Mikey.LR!MTB"
+        threat_id = "2147964559"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Mikey"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "25"
         strings_accuracy = "High"
     strings:
@@ -2275,7 +2297,7 @@ rule Trojan_Win64_Mikey_LR_2147964559_1
         (all of ($x*))
 }
 
-rule Trojan_Win64_Mikey_LR_2147964559_2
+rule Trojan_Win64_Mikey_LR_2147964559_3
 {
     meta:
         author = "defender2yara"
@@ -2297,7 +2319,7 @@ rule Trojan_Win64_Mikey_LR_2147964559_2
         (all of ($x*))
 }
 
-rule Trojan_Win64_Mikey_LR_2147964559_3
+rule Trojan_Win64_Mikey_LR_2147964559_4
 {
     meta:
         author = "defender2yara"
@@ -2319,7 +2341,7 @@ rule Trojan_Win64_Mikey_LR_2147964559_3
         (all of ($x*))
 }
 
-rule Trojan_Win64_Mikey_LR_2147964559_4
+rule Trojan_Win64_Mikey_LR_2147964559_5
 {
     meta:
         author = "defender2yara"
@@ -2341,7 +2363,7 @@ rule Trojan_Win64_Mikey_LR_2147964559_4
         (all of ($x*))
 }
 
-rule Trojan_Win64_Mikey_LR_2147964559_5
+rule Trojan_Win64_Mikey_LR_2147964559_6
 {
     meta:
         author = "defender2yara"
@@ -2366,7 +2388,7 @@ rule Trojan_Win64_Mikey_LR_2147964559_5
         (all of ($x*))
 }
 
-rule Trojan_Win64_Mikey_LR_2147964559_6
+rule Trojan_Win64_Mikey_LR_2147964559_7
 {
     meta:
         author = "defender2yara"

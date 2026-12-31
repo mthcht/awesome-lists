@@ -8620,6 +8620,33 @@ rule Trojan_Win64_Lazy_D_2147979495_1
         (all of ($x*))
 }
 
+rule Trojan_Win64_Lazy_D_2147979495_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Lazy.D!MTB"
+        threat_id = "2147979495"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Lazy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "11"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = "stealer/discord_tokens.txt" ascii //weight: 2
+        $x_2_2 = "stealer/telegram_tdata.zip" ascii //weight: 2
+        $x_2_3 = "stealer/wifi_keys.txt" ascii //weight: 2
+        $x_2_4 = "stealer/steam_session.txt" ascii //weight: 2
+        $x_1_5 = "\\sysTelemetry\\monitor.log" wide //weight: 1
+        $x_1_6 = "/add & net localgroup administrators" wide //weight: 1
+        $x_1_7 = "\\Login Data" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_Win64_Lazy_E_2147980179_0
 {
     meta:

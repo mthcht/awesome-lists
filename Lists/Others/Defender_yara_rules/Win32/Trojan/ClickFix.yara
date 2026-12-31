@@ -5905,10 +5905,13 @@ rule Trojan_Win32_ClickFix_GLI_2147943965_0
         threshold = "2"
         strings_accuracy = "High"
     strings:
-        $x_1_1 = "powershell" wide //weight: 1
+        $x_1_1 = "powershell.exe" wide //weight: 1
         $x_1_2 = "'i','e','x'" wide //weight: 1
+        $n_100_3 = "codex-runtimes\\codex-primary-runtime" wide //weight: -100
+        $n_100_4 = "format(sql.Identifier(ns,t))).fetchone()" wide //weight: -100
     condition:
         (filesize < 20MB) and
+        (not (any of ($n*))) and
         (all of ($x*))
 }
 
