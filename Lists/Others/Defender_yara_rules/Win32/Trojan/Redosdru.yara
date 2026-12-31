@@ -676,3 +676,25 @@ rule Trojan_Win32_Redosdru_ARU_2147919739_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Redosdru_AU_2147985722_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Redosdru.AU!MTB"
+        threat_id = "2147985722"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Redosdru"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "3"
+        strings_accuracy = "Low"
+    strings:
+        $x_2_1 = {81 ec 0c 01 00 00 c6 85 ?? fe ff ff 4b c6 85 ?? fe ff ff 6f c6 85 ?? fe ff ff 74 c6 85 ?? fe ff ff 68 c6 85 ?? fe ff ff 65 c6 85 ?? fe ff ff 72 c6 85 ?? fe ff ff 35 c6 85 ?? fe ff ff 39 c6 85 ?? fe ff ff 39 c6 85 ?? fe ff ff 00 6a 0a 8d 85 ?? fe ff ff 50 8d 8d}  //weight: 2, accuracy: Low
+        $x_1_2 = {8b 45 f8 83 c0 01 89 45 f8 81 7d f8 00 01 00 00 7d 27 8b 4d 08 03 4d f8 8a 55 f8 88 11 8b 45 f8 33 d2 f7 75 10 8b 45 0c 33 c9 8a 0c 10 8b 55 f8}  //weight: 1, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

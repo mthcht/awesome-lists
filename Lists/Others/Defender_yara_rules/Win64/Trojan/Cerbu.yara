@@ -1031,3 +1031,25 @@ rule Trojan_Win64_Cerbu_BN_2147984910_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Cerbu_AR_2147985728_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Cerbu.AR!MTB"
+        threat_id = "2147985728"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Cerbu"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_11_1 = {41 0f b6 c6 6b c8 ?? 80 c1 ?? 66 83 c1 ?? 66 41 23 ca 66 41 33 0c 11 66 89 0a 49 ff c6 48 8d 52}  //weight: 11, accuracy: Low
+        $x_9_2 = {0f b6 c8 4d 8d 40 ?? 6b d1 0b 48 ff c0 80 c2 ?? 66 83 ea 28 66 41 23 d2 66 43 33 54 01 fe 66 41 89 50 fe 48 83 f8}  //weight: 9, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

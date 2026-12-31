@@ -2139,6 +2139,28 @@ rule Trojan_Win64_Convagent_AR_2147980992_1
         threshold = "20"
         strings_accuracy = "Low"
     strings:
+        $x_11_1 = {45 8b c1 41 0f b6 c1 41 ff c1 6b d0 0d 80 c2 ?? 43 32 14 02 42 88 94 04 ?? ?? ?? ?? 41 83 f9 20 72}  //weight: 11, accuracy: Low
+        $x_9_2 = {41 0f b6 c9 0f b6 14 0c 42 32 14 38 42 88 14 30 48 ff c0 48 3b c3 72}  //weight: 9, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_Convagent_AR_2147980992_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Convagent.AR!MTB"
+        threat_id = "2147980992"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Convagent"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
         $x_11_1 = {41 32 0c 78 0f b6 d1 40 0f b6 c7 6b c8 ?? 8a 44 24 30 02 c8 41 32 4c 78 ?? 0f b6 c1 66 c1 e0 ?? 66 0b c2 66 89 84 7c ?? ?? ?? ?? 48 ff c7 48 83 ff}  //weight: 11, accuracy: Low
         $x_9_2 = {33 d2 48 8b c1 48 f7 74 24 40 8a 04 1a 30 04 0f 48 ff c1 48 3b ce 72}  //weight: 9, accuracy: High
     condition:
