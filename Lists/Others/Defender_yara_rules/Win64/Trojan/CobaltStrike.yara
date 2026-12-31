@@ -710,6 +710,28 @@ rule Trojan_Win64_CobaltStrike_AJ_2147808528_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "20"
+        strings_accuracy = "Low"
+    strings:
+        $x_15_1 = {48 89 c2 83 e2 ?? 41 0f b6 14 10 32 14 01 88 54 05 00 48 83 c0 ?? 48 39 c7 75}  //weight: 15, accuracy: Low
+        $x_5_2 = {48 f7 e9 48 89 c8 48 c1 f8 ?? 48 c1 fa 0a 48 29 c2 48 69 d2 ?? ?? ?? ?? 48 29 d1 81 c1 ?? ?? ?? ?? ff d3 48 8d 0d}  //weight: 5, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win64_CobaltStrike_AJ_2147808528_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/CobaltStrike.AJ!MTB"
+        threat_id = "2147808528"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "CobaltStrike"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "1"
         strings_accuracy = "Low"
     strings:
@@ -719,7 +741,7 @@ rule Trojan_Win64_CobaltStrike_AJ_2147808528_0
         (all of ($x*))
 }
 
-rule Trojan_Win64_CobaltStrike_AJ_2147808528_1
+rule Trojan_Win64_CobaltStrike_AJ_2147808528_2
 {
     meta:
         author = "defender2yara"
@@ -740,7 +762,7 @@ rule Trojan_Win64_CobaltStrike_AJ_2147808528_1
         (all of ($x*))
 }
 
-rule Trojan_Win64_CobaltStrike_AJ_2147808528_2
+rule Trojan_Win64_CobaltStrike_AJ_2147808528_3
 {
     meta:
         author = "defender2yara"

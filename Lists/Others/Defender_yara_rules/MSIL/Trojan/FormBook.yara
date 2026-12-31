@@ -19610,3 +19610,48 @@ rule Trojan_MSIL_FormBook_TK_2147985433_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_FormBook_PAN_2147985695_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/FormBook.PAN!MTB"
+        threat_id = "2147985695"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "FormBook"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "41 6C 6C 20 66 65 65 64" ascii //weight: 1
+        $x_2_2 = {20 00 52 02 00 73}  //weight: 2, accuracy: High
+        $x_2_3 = {2b ff 00 00 00 ff be 01 65 ff 00 fa 04 ff 65 74 66 ff e1 00 73 ff 45 49 00 ff 4c 00 68 ff 67 00 74 ff 72 61 70 ff 78 61 6c ff 11 06 03 ff 12 a1}  //weight: 2, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_FormBook_PAO_2147985696_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/FormBook.PAO!MTB"
+        threat_id = "2147985696"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "FormBook"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = {19 8d 3b 00 00 01 25 16 02 7c 3c 00 00 04 28 7d 00 00 0a 9c 25 17 02 7c 3c 00 00 04 28 7f 00 00 0a 9c 25 18 02 7c 3c 00 00 04 28 80 00 00 0a 9c 0a 20 03 fc 5d b3 20 6c ae b9 8f 61 25 0d 1f 0a 5e}  //weight: 3, accuracy: High
+        $x_2_2 = {93 00 00 00 b2 00 00 00 73}  //weight: 2, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
