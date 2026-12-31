@@ -147,7 +147,6 @@ ip,port,metadata_comment
 122.51.93.94,80,Possible Cobaltstrike C2 IP
 123.207.20.187,443,Possible Cobaltstrike C2 IP
 123.207.20.187,8080,Possible Cobaltstrike C2 IP
-123.207.255.75,18443,Possible Cobaltstrike C2 IP
 124.220.22.82,18443,Possible Cobaltstrike C2 IP
 124.221.32.87,9001,Possible Cobaltstrike C2 IP
 124.222.218.20,2345,Possible Cobaltstrike C2 IP
@@ -219,6 +218,7 @@ ip,port,metadata_comment
 154.39.242.148,8696,Possible Cobaltstrike C2 IP
 154.39.242.153,5896,Possible Cobaltstrike C2 IP
 154.39.242.153,8696,Possible Cobaltstrike C2 IP
+154.83.12.132,53,Possible Cobaltstrike C2 IP
 154.94.228.73,8781,Possible Cobaltstrike C2 IP
 154.94.235.58,80,Possible Cobaltstrike C2 IP
 155.94.170.180,80,Possible Cobaltstrike C2 IP
@@ -254,6 +254,8 @@ ip,port,metadata_comment
 175.178.77.207,443,Possible Cobaltstrike C2 IP
 175.178.98.112,443,Possible Cobaltstrike C2 IP
 177.2.190.56,7765,Possible Cobaltstrike C2 IP
+177.4.37.75,8000,Possible Cobaltstrike C2 IP
+177.4.41.189,8000,Possible Cobaltstrike C2 IP
 179.43.189.17,9443,Possible Cobaltstrike C2 IP
 18.119.116.151,443,Possible Cobaltstrike C2 IP
 183.60.226.2,38080,Possible Cobaltstrike C2 IP
@@ -285,7 +287,6 @@ ip,port,metadata_comment
 212.14.244.222,806,Possible Cobaltstrike C2 IP
 212.14.244.222,808,Possible Cobaltstrike C2 IP
 212.192.12.44,3643,Possible Cobaltstrike C2 IP
-212.43.144.82,443,Possible Cobaltstrike C2 IP
 216.126.224.23,8443,Possible Cobaltstrike C2 IP
 217.60.6.187,443,Possible Cobaltstrike C2 IP
 217.60.6.187,80,Possible Cobaltstrike C2 IP
@@ -303,6 +304,7 @@ ip,port,metadata_comment
 27.71.16.98,443,Possible Cobaltstrike C2 IP
 34.169.71.114,4041,Possible Cobaltstrike C2 IP
 35.182.254.92,443,Possible Cobaltstrike C2 IP
+35.72.246.56,53,Possible Cobaltstrike C2 IP
 36.111.166.231,9443,Possible Cobaltstrike C2 IP
 36.140.162.173,4433,Possible Cobaltstrike C2 IP
 36.140.162.173,8088,Possible Cobaltstrike C2 IP
@@ -317,9 +319,9 @@ ip,port,metadata_comment
 38.38.250.99,5800,Possible Cobaltstrike C2 IP
 38.38.251.33,58443,Possible Cobaltstrike C2 IP
 38.49.57.15,443,Possible Cobaltstrike C2 IP
+38.54.112.234,53,Possible Cobaltstrike C2 IP
 38.54.15.243,443,Possible Cobaltstrike C2 IP
 38.55.99.179,8082,Possible Cobaltstrike C2 IP
-38.76.190.209,8090,Possible Cobaltstrike C2 IP
 38.76.190.87,8090,Possible Cobaltstrike C2 IP
 38.76.194.131,10000,Possible Cobaltstrike C2 IP
 38.85.201.33,4646,Possible Cobaltstrike C2 IP
@@ -345,6 +347,8 @@ ip,port,metadata_comment
 42.193.221.173,443,Possible Cobaltstrike C2 IP
 42.193.225.10,443,Possible Cobaltstrike C2 IP
 42.194.154.53,443,Possible Cobaltstrike C2 IP
+43.103.36.121,8080,Possible Cobaltstrike C2 IP
+43.103.36.121,8443,Possible Cobaltstrike C2 IP
 43.133.248.198,5443,Possible Cobaltstrike C2 IP
 43.134.7.96,80,Possible Cobaltstrike C2 IP
 43.134.7.96,8083,Possible Cobaltstrike C2 IP
@@ -366,10 +370,12 @@ ip,port,metadata_comment
 43.167.177.224,7778,Possible Cobaltstrike C2 IP
 43.167.221.204,81,Possible Cobaltstrike C2 IP
 43.201.53.65,8888,Possible Cobaltstrike C2 IP
+43.203.2.65,53,Possible Cobaltstrike C2 IP
 45.115.236.152,37232,Possible Cobaltstrike C2 IP
 45.115.236.152,442,Possible Cobaltstrike C2 IP
 45.143.203.10,443,Possible Cobaltstrike C2 IP
 45.143.203.10,80,Possible Cobaltstrike C2 IP
+45.154.12.150,53,Possible Cobaltstrike C2 IP
 45.204.207.207,443,Possible Cobaltstrike C2 IP
 45.227.253.132,43765,Possible Cobaltstrike C2 IP
 45.227.253.132,45333,Possible Cobaltstrike C2 IP
@@ -400,7 +406,9 @@ ip,port,metadata_comment
 47.121.137.8,80,Possible Cobaltstrike C2 IP
 47.121.29.60,80,Possible Cobaltstrike C2 IP
 47.123.2.19,443,Possible Cobaltstrike C2 IP
+47.129.2.130,53,Possible Cobaltstrike C2 IP
 47.236.149.142,46832,Possible Cobaltstrike C2 IP
+47.236.159.248,53,Possible Cobaltstrike C2 IP
 47.239.109.26,443,Possible Cobaltstrike C2 IP
 47.242.129.79,10999,Possible Cobaltstrike C2 IP
 47.242.129.79,12096,Possible Cobaltstrike C2 IP
@@ -423,7 +431,6 @@ ip,port,metadata_comment
 47.98.165.119,4321,Possible Cobaltstrike C2 IP
 49.233.32.31,9443,Possible Cobaltstrike C2 IP
 49.234.14.244,443,Possible Cobaltstrike C2 IP
-49.235.158.141,1111,Possible Cobaltstrike C2 IP
 49.235.158.141,18097,Possible Cobaltstrike C2 IP
 49.235.177.231,9999,Possible Cobaltstrike C2 IP
 49.235.84.148,5677,Possible Cobaltstrike C2 IP
@@ -441,6 +448,7 @@ ip,port,metadata_comment
 68.64.176.42,5566,Possible Cobaltstrike C2 IP
 68.64.178.130,80,Possible Cobaltstrike C2 IP
 69.63.200.182,443,Possible Cobaltstrike C2 IP
+70.34.196.238,53,Possible Cobaltstrike C2 IP
 8.130.13.250,443,Possible Cobaltstrike C2 IP
 8.133.225.94,80,Possible Cobaltstrike C2 IP
 8.134.167.76,8888,Possible Cobaltstrike C2 IP
@@ -469,6 +477,7 @@ ip,port,metadata_comment
 8.163.98.217,443,Possible Cobaltstrike C2 IP
 8.217.90.255,443,Possible Cobaltstrike C2 IP
 8.219.76.168,443,Possible Cobaltstrike C2 IP
+8.219.78.159,53,Possible Cobaltstrike C2 IP
 81.69.98.230,50010,Possible Cobaltstrike C2 IP
 81.69.98.230,50011,Possible Cobaltstrike C2 IP
 81.70.17.79,62202,Possible Cobaltstrike C2 IP
