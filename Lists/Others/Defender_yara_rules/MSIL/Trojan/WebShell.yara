@@ -964,3 +964,29 @@ rule Trojan_MSIL_WebShell_GR_2147984675_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_WebShell_AZ_2147985709_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/WebShell.AZ!MTB"
+        threat_id = "2147985709"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "WebShell"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "21"
+        strings_accuracy = "Low"
+    strings:
+        $x_2_1 = {0a 0b 07 8c ?? 00 00 1b 2d 12 28 ?? 00 00 2b 0b 02 7b ?? 00 00 0a 07 6f ?? ?? ?? ?? 07 0a 2b 00 06 2a}  //weight: 2, accuracy: Low
+        $x_5_2 = "Property ApplicationInstance() As ASP.global_asax" ascii //weight: 5
+        $x_2_3 = "return unescape(pairs[i].substr(name.length))" ascii //weight: 2
+        $x_3_4 = "My.Application.Log" ascii //weight: 3
+        $x_1_5 = "Response.Headers(\"ETag\")=" ascii //weight: 1
+        $x_8_6 = "FrontEnd/HttpProxy/ecp/auth/TimeoutLogout.aspx" ascii //weight: 8
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

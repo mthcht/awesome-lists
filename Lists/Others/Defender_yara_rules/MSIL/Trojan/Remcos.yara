@@ -3019,6 +3019,28 @@ rule Trojan_MSIL_Remcos_HA_2147809932_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Remcos_BK_2147810312_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Remcos.BK!MTB"
+        threat_id = "2147810312"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Remcos"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "3"
+        strings_accuracy = "Low"
+    strings:
+        $x_2_1 = {20 00 20 00 00 8d 0c 00 00 01 0c 2b 09 07 08 16 09 ?? ?? 00 00 0a 06 08 16 08 8e 69 ?? ?? 00 00 0a 25 0d 16 30 e7 07 ?? ?? 00 00 0a 13 04 de 14}  //weight: 2, accuracy: Low
+        $x_1_2 = "payload.bin" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
 rule Trojan_MSIL_Remcos_HB_2147810552_0
 {
     meta:

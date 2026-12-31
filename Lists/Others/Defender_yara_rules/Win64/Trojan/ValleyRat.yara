@@ -2360,3 +2360,24 @@ rule Trojan_Win64_ValleyRat_HX_2147985664_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_ValleyRat_GK_2147985713_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ValleyRat.GK!MTB"
+        threat_id = "2147985713"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ValleyRat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "1"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = {fe c7 8d 95 ?? ?? ?? ?? 0f b6 c7 03 d0 8a 1a 02 cb 0f b6 c1 88 8d ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 03 c8 0f b6 01 88 02 88 19 0f b6 02 8a 8d ?? ?? ?? ?? 02 c3 0f b6 c0 0f b6 84 05 ?? ?? ?? ?? 30 04 3e 46 81 fe ?? ?? ?? ?? 72}  //weight: 1, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

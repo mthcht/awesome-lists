@@ -2334,3 +2334,25 @@ rule Trojan_Win32_Tedy_GV_2147985500_0
         (all of ($x*))
 }
 
+rule Trojan_Win32_Tedy_HV_2147985715_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Tedy.HV!MTB"
+        threat_id = "2147985715"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "Low"
+    strings:
+        $x_4_1 = {4e 30 14 39 47 8b 4c 24}  //weight: 4, accuracy: High
+        $x_3_2 = {8a c8 c0 e1 ?? 2a c8 02 cb 32 0c 06 0f b6 c9 66}  //weight: 3, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
