@@ -263,6 +263,7 @@ I regularly update most of these lists after each tool i analyze in my [detectio
 - [Threat-Hunting with Splunk](https://github.com/mthcht/ThreatHunting-Keywords)
 - [Detection Lists](https://github.com/mthcht/awesome-lists/Lists)
 - [PurpleTeam atomics](https://github.com/redcanaryco/atomic-red-team)
+- [SOC Home Lab](https://github.com/szzxli/soc-home-lab) - Hands-on blue-team labs for students and SOC analysts: mini-SOC, phishing and IOC analysis, and KEV threat-hunting packs (87 hunt packs tracking 268 CVEs against the CISA KEV catalog), all with synthetic training data.
 
 </details> 
 
