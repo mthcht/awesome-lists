@@ -62,3 +62,29 @@ rule Trojan_Win64_DllSideLoading_PI_2147976124_1
         (all of ($x*))
 }
 
+rule Trojan_Win64_DllSideLoading_PJ_2147976145_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/DllSideLoading.PJ!MTB"
+        threat_id = "2147976145"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "DllSideLoading"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "4"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = "decrypted t=%u" ascii //weight: 1
+        $x_3_2 = {33 c0 3b c1 73 16 4c 8b 4d 90 8a 54 05 e0 8d 34 18 42 30 14 0e 41 03 c6 3b c1 72}  //weight: 3, accuracy: High
+        $x_1_3 = {4c 8b 74 24 ?? 0f 1f 40 ?? 0f 1f 84 00 00 00 00 00 0f b6 84 0c ?? 00 00 00 8d 1c 31 41 30 04 1e ff c1 3b ca 72}  //weight: 1, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_3_*) and 1 of ($x_1_*))) or
+            (all of ($x*))
+        )
+}
+

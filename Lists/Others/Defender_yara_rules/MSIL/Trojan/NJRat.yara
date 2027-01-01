@@ -405,3 +405,27 @@ rule Trojan_MSIL_NJRat_JVN_2147978596_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_NJRat_VC_2147985757_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/NJRat.VC!MTB"
+        threat_id = "2147985757"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "NJRat"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "13"
+        strings_accuracy = "Low"
+    strings:
+        $x_4_1 = {20 01 14 00 00 8d ?? ?? ?? ?? 80 ?? ?? ?? ?? 20 02 00 00 00 7e ?? ?? ?? ?? 7b ?? ?? ?? ?? 3a ?? ?? ?? ?? 26 20 16 00 00 00 38}  //weight: 4, accuracy: Low
+        $x_3_2 = "Plugin" ascii //weight: 3
+        $x_3_3 = "Sendb" ascii //weight: 3
+        $x_3_4 = "lastcap" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

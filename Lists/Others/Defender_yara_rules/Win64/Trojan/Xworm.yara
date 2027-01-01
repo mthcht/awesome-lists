@@ -242,3 +242,26 @@ rule Trojan_Win64_Xworm_MK_2147983716_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Xworm_AY_2147985753_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Xworm.AY!MTB"
+        threat_id = "2147985753"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Xworm"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "15"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {0f b6 04 16 89 d3 81 e3 ff 00 00 00 32 83 ?? ?? ?? ?? 88 04 17 42 39 ca 72}  //weight: 10, accuracy: Low
+        $x_3_2 = "cuckoomon.dll" ascii //weight: 3
+        $x_2_3 = "SOFTWARE\\VMware, Inc.\\VMware Tools" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

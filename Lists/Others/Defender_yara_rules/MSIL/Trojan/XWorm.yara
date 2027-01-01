@@ -7592,3 +7592,24 @@ rule Trojan_MSIL_XWorm_AU_2147985234_0
         (1 of ($x*))
 }
 
+rule Trojan_MSIL_XWorm_AY_2147985732_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/XWorm.AY!MTB"
+        threat_id = "2147985732"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "XWorm"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "High"
+    strings:
+        $x_6_1 = {13 04 02 28 1c 01 00 0a 0b 1f 09 13 09 38 c8 fe ff ff 11 04 75 a0 00 00 01 07 74 04 00 00 1b 16 07 75 04 00 00 1b 8e b7 6f 2d 01 00 0a 28 83 01 00 06 0d 18}  //weight: 6, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

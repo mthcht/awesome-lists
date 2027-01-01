@@ -257,6 +257,31 @@ rule Trojan_MSIL_Webshell_GV_2147922487_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "High"
+    strings:
+        $x_1_1 = "Dim r=HttpContext.Current.Response" ascii //weight: 1
+        $x_1_2 = "Dim t=System.IO.Path.GetTempPath" ascii //weight: 1
+        $x_1_3 = "r.WriteFile(t & \"o\")" ascii //weight: 1
+        $x_1_4 = "r.WriteFile(t & \"e\")" ascii //weight: 1
+        $x_1_5 = "/.../.../.../.../.../.../.../.../Windows/WinSxS/amd64_netfx4-aspnet_webadmin" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Webshell_GV_2147922487_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Webshell.GV!MTB"
+        threat_id = "2147922487"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Webshell"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "11"
         strings_accuracy = "High"
     strings:

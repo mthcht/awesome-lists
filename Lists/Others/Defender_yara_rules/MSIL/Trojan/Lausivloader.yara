@@ -1111,3 +1111,70 @@ rule Trojan_MSIL_Lausivloader_ET_2147985676_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Lausivloader_FT_2147985743_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Lausivloader.FT!MTB"
+        threat_id = "2147985743"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Lausivloader"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "13"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = {08 09 02 09 91 06 09 07 5d 91 61 d2 9c 00 09 17 58 0d}  //weight: 3, accuracy: High
+        $x_3_2 = {00 08 09 02 09 91 06 09 07 5d 91 61 d2 9c}  //weight: 3, accuracy: High
+        $x_2_3 = "abba.dat" ascii //weight: 2
+        $x_2_4 = "stub.exe" ascii //weight: 2
+        $x_2_5 = "wada.dat" ascii //weight: 2
+        $x_2_6 = "installer.exe" ascii //weight: 2
+        $x_1_7 = "https://ipinfo.io/country" ascii //weight: 1
+        $x_1_8 = "WriteAllBytes" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((1 of ($x_3_*) and 4 of ($x_2_*) and 2 of ($x_1_*))) or
+            ((2 of ($x_3_*) and 3 of ($x_2_*) and 1 of ($x_1_*))) or
+            ((2 of ($x_3_*) and 4 of ($x_2_*))) or
+            (all of ($x*))
+        )
+}
+
+rule Trojan_MSIL_Lausivloader_ZT_2147985744_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Lausivloader.ZT!MTB"
+        threat_id = "2147985744"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Lausivloader"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "18"
+        strings_accuracy = "Low"
+    strings:
+        $x_5_1 = {14 11 0a 7e ?? 00 00 0a 7e ?? 00 00 0a 17 1a 7e ?? 00 00 0a 11 0b 11 06 11 07 28}  //weight: 5, accuracy: Low
+        $x_1_2 = "Provides a single assembly wrapper for the Windows Task Scheduler" ascii //weight: 1
+        $x_1_3 = "CreateDecryptor" ascii //weight: 1
+        $x_1_4 = "VirtualAllocEx" ascii //weight: 1
+        $x_1_5 = "WriteProcessMemory" ascii //weight: 1
+        $x_1_6 = "get_UserName" ascii //weight: 1
+        $x_1_7 = "ZwUnmapViewOfSection" ascii //weight: 1
+        $x_1_8 = "SetThreadContext" ascii //weight: 1
+        $x_1_9 = "GetThreadContext" ascii //weight: 1
+        $x_1_10 = "ResumeThread" ascii //weight: 1
+        $x_1_11 = "CloseHandle" ascii //weight: 1
+        $x_1_12 = "FromBase64String" ascii //weight: 1
+        $x_1_13 = "ResourceA" ascii //weight: 1
+        $x_1_14 = "Microsoft.Win32.TaskScheduler.dll" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -1221,3 +1221,28 @@ rule Trojan_Win32_Midie_LR_2147976092_1
         (all of ($x*))
 }
 
+rule Trojan_Win32_Midie_LR_2147976092_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Midie.LR!MTB"
+        threat_id = "2147976092"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Midie"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "30"
+        strings_accuracy = "High"
+    strings:
+        $x_20_1 = {8b c2 c1 e0 0d 33 d0 8b c2 c1 e8 11 33 d0 8b c2 c1 e0 05 33 d0 88 14 0f 41}  //weight: 20, accuracy: High
+        $x_1_2 = "tg_pack_native.log" ascii //weight: 1
+        $x_2_3 = "candidate[%d] %s -> files=%d finish=%d" ascii //weight: 2
+        $x_3_4 = "%s\\wa-*.zip" ascii //weight: 3
+        $x_4_5 = "%sfy_pack_up_%d_%d.tmp" ascii //weight: 4
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

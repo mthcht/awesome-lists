@@ -1809,3 +1809,28 @@ rule Trojan_MSIL_Barys_NV_2147985159_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Barys_B_2147985734_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Barys.B!MTB"
+        threat_id = "2147985734"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Barys"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "150"
+        strings_accuracy = "High"
+    strings:
+        $x_50_1 = "TryMetaMaskVault" ascii //weight: 50
+        $x_40_2 = "Global\\WDHG-" ascii //weight: 40
+        $x_30_3 = "Global\\WDH-" ascii //weight: 30
+        $x_20_4 = "KeylogPump" ascii //weight: 20
+        $x_10_5 = "Unpersist" ascii //weight: 10
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

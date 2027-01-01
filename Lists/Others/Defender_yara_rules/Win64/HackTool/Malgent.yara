@@ -135,6 +135,34 @@ rule HackTool_Win64_Malgent_2147985006_5
         severity = "High"
         info = "atmn: an internal category used to refer to some threats"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "abe_hook_%lu.log" ascii //weight: 3
+        $x_3_2 = "baslik gecersiz len=%lu" ascii //weight: 3
+        $x_3_3 = "riid kabul %d hr=0x%08x" ascii //weight: 3
+        $x_1_4 = "abe_hook.dll" ascii //weight: 1
+        $x_1_5 = "pipe bagli" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((3 of ($x_3_*) and 1 of ($x_1_*))) or
+            (all of ($x*))
+        )
+}
+
+rule HackTool_Win64_Malgent_2147985006_6
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "HackTool:Win64/Malgent!atmn"
+        threat_id = "2147985006"
+        type = "HackTool"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Malgent"
+        severity = "High"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "12"
         strings_accuracy = "High"
     strings:
@@ -147,7 +175,7 @@ rule HackTool_Win64_Malgent_2147985006_5
         (all of ($x*))
 }
 
-rule HackTool_Win64_Malgent_2147985006_6
+rule HackTool_Win64_Malgent_2147985006_7
 {
     meta:
         author = "defender2yara"
@@ -171,7 +199,7 @@ rule HackTool_Win64_Malgent_2147985006_6
         (all of ($x*))
 }
 
-rule HackTool_Win64_Malgent_2147985006_7
+rule HackTool_Win64_Malgent_2147985006_8
 {
     meta:
         author = "defender2yara"

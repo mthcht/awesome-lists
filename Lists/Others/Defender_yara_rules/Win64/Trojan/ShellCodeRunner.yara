@@ -785,3 +785,24 @@ rule Trojan_Win64_ShellCodeRunner_GV_2147985499_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_ShellCodeRunner_YBW_2147985751_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/ShellCodeRunner.YBW!MTB"
+        threat_id = "2147985751"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "ShellCodeRunner"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "14"
+        strings_accuracy = "High"
+    strings:
+        $x_14_1 = {45 0f b6 db 49 c1 e3 30 44 31 c1 41 32 4c 1a 08 4d 09 f3 48 83 c3 09 0f b6 c9 48 c1 e1}  //weight: 14, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -74,3 +74,31 @@ rule TrojanDownloader_Win64_Malgent_2147985317_1
         )
 }
 
+rule TrojanDownloader_Win64_Malgent_2147985317_2
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "TrojanDownloader:Win64/Malgent!atmn"
+        threat_id = "2147985317"
+        type = "TrojanDownloader"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Malgent"
+        severity = "Critical"
+        info = "atmn: an internal category used to refer to some threats"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = "cdn-a3f9c2.mimopack.net" ascii //weight: 3
+        $x_3_2 = "SilvergateLabs.ServiceComponent" ascii //weight: 3
+        $x_3_3 = "https://%s/dns-query?dns=%s" ascii //weight: 3
+        $x_1_4 = "/fetch_archive/5a948c45cf8c3c8c8fdbfc58491ba7ee" ascii //weight: 1
+        $x_1_5 = "ServiceComponent.exe" wide //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (
+            ((3 of ($x_3_*) and 1 of ($x_1_*))) or
+            (all of ($x*))
+        )
+}
+

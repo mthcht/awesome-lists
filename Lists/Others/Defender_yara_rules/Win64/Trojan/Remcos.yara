@@ -415,3 +415,25 @@ rule Trojan_Win64_Remcos_AHA_2147976376_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Remcos_A_2147985733_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Remcos.A!MTB"
+        threat_id = "2147985733"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Remcos"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "50"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = "remcos-exit" ascii //weight: 20
+        $x_30_2 = {0f b6 54 24 6f 48 83 c0 ?? 32 50 ff 48 83 c1 ?? 88 51 ff 4c 39 c0 75}  //weight: 30, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

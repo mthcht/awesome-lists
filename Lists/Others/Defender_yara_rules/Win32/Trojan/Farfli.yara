@@ -6316,6 +6316,29 @@ rule Trojan_Win32_Farfli_LR_2147981437_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "24"
+        strings_accuracy = "Low"
+    strings:
+        $x_20_1 = {89 45 0c 5b 3b c6 7d ?? 8b 0f 80 34 01 13 40 3b c6 7c ?? 01 37 8b c6}  //weight: 20, accuracy: Low
+        $x_1_2 = "\\DisplaySessionContainers.log" ascii //weight: 1
+        $x_3_3 = "%s\\shell\\open\\command" ascii //weight: 3
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_Win32_Farfli_LR_2147981437_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win32/Farfli.LR!MTB"
+        threat_id = "2147981437"
+        type = "Trojan"
+        platform = "Win32: Windows 32-bit platform"
+        family = "Farfli"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "30"
         strings_accuracy = "High"
     strings:
@@ -6326,7 +6349,7 @@ rule Trojan_Win32_Farfli_LR_2147981437_0
         (all of ($x*))
 }
 
-rule Trojan_Win32_Farfli_LR_2147981437_1
+rule Trojan_Win32_Farfli_LR_2147981437_2
 {
     meta:
         author = "defender2yara"
