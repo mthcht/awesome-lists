@@ -42,7 +42,6 @@ domain,port,metadata_comment,ip
 1239f572a8573c0e.ish.stg.shinobi.security,443,Possible Interactsh Domain (Unverified),34.247.40.206
 1239f572a8573c0e.ish.stg.shinobi.security,80,Possible Interactsh Domain (Unverified),34.247.40.206
 143a.cearnetworks.com,8787,Possible ARTEX Domain (Unverified),207.148.119.241
-156.142.167.72.host.secureserver.net,8787,Possible ARTEX Domain (Unverified),72.167.142.156
 157-15-125-252.nevacloud.net,443,Possible ARTEX Domain (Unverified),157.15.125.252
 172-235-202-16.ip.linodeusercontent.com,8787,Possible ARTEX Domain (Unverified),172.235.202.16
 172-236-110-159.ip.linodeusercontent.com,80,Possible Interactsh Domain (Unverified),172.236.110.159
@@ -109,6 +108,7 @@ domain,port,metadata_comment,ip
 3xe.nl,25,Possible Interactsh Domain (Unverified),188.166.80.201
 3xe.nl,465,Possible Interactsh Domain (Unverified),188.166.80.201
 3xe.nl,587,Possible Interactsh Domain (Unverified),188.166.80.201
+4000778.com,8080,Possible CyberStrikeAI Domain (Unverified),143.92.48.7
 427vip.top,443,Possible ARTEX Domain (Unverified),39.109.108.167
 427vip.top,80,Possible ARTEX Domain (Unverified),39.109.108.167
 48c52125288fa3ff.com,8080,Possible DesRedTeam Domain (Unverified),27.124.4.112
@@ -273,6 +273,7 @@ ai.xktool.top,443,Possible ARTEX Domain (Unverified),59.110.170.234
 ai.yeflow.ink,18787,Possible ARTEX Domain (Unverified),60.22.3.196
 ai.zyv587s.top,8888,Possible CyberStrikeAI Domain (Unverified),103.236.73.76
 ai2.5hy13r.club,8787,Possible ARTEX Domain (Unverified),1.14.47.124
+ai314dao.com,8787,Possible ARTEX Domain (Unverified),103.238.227.10
 aiany.click,8080,Possible ARTEX Domain (Unverified),39.108.48.11
 aiclush.xyz,3000,Possible DeepAudit Domain (Unverified),45.207.207.23
 aiclush.xyz,443,Possible DeepAudit Domain (Unverified),45.207.207.23
@@ -334,6 +335,7 @@ api.center-edge-svc.com,80,Possible Interactsh Domain (Unverified),34.41.228.65
 api.chensuan.cc,8787,Possible ARTEX Domain (Unverified),38.76.161.109
 api.cloud.linecoflow.com,8799,Possible ARTEX Domain (Unverified),107.161.90.108
 api.data.primaryplus.life,443,Possible Interactsh Domain (Unverified),3.150.76.251
+api.decotableaux.fr,8787,Possible ARTEX Domain (Unverified),185.246.84.114
 api.detectmuse.com,443,Possible BurpSuite Collaborator Domain (Unverified),146.190.34.129
 api.detectmuse.com,8081,Possible BurpSuite Collaborator Domain (Unverified),146.190.34.129
 api.detectmuse.com,8444,Possible BurpSuite Collaborator Domain (Unverified),146.190.34.129
@@ -347,9 +349,6 @@ api.ios99.icu,8443,Possible PentAGI Domain (Unverified),104.233.217.211
 api.kaiyun.day,8787,Possible ARTEX Domain (Unverified),138.252.248.183
 api.letslynkup.com,443,Possible ARTEX Domain (Unverified),78.109.16.177
 api.letslynkup.com,80,Possible ARTEX Domain (Unverified),78.109.16.177
-api.manliaoba.com,443,Possible ARTEX Domain (Unverified),137.220.185.106
-api.manliaoba.com,80,Possible ARTEX Domain (Unverified),137.220.185.106
-api.manliaoba.com,8080,Possible ARTEX Domain (Unverified),137.220.185.106
 api.momentumai.systems,8080,Possible Hak5 Cloud C2 Domain (Unverified),45.55.67.173
 api.mubai27.dpdns.org,8787,Possible ARTEX Domain (Unverified),192.238.245.177
 api.openads.kr,443,Possible Interactsh Domain (Unverified),49.247.158.50
@@ -384,11 +383,12 @@ app.czjf.shop,8443,Possible PentAGI Domain (Unverified),103.212.98.138
 app.d.o4st.net,587,Possible Interactsh Domain (Unverified),172.238.169.75
 app.dapang.my.id,8787,Possible ARTEX Domain (Unverified),103.155.225.138
 app.lemieradicidigitali.it,8196,Possible ARTEX Domain (Unverified),151.79.59.123
-app.news-telegram.com.cn,8787,Possible ARTEX Domain (Unverified),143.92.48.177
 app.sentyn.io,8880,Possible Interactsh Domain (Unverified),161.97.108.7
 app.syneqis.com,80,Possible ARTEX Domain (Unverified),169.58.233.233
 app.vanitysplitkey.com,80,Possible Interactsh Domain (Unverified),147.93.184.216
 app.xn--lau-069dk71f.xyz,8787,Possible ARTEX Domain (Unverified),191.40.41.8
+apple-3a.top,80,Possible ARTEX Domain (Unverified),156.238.120.18
+apple-3a.top,8788,Possible ARTEX Domain (Unverified),156.238.120.18
 apple-pay-gateway-cert.apple.com.oob.kek.cx,80,Possible Interactsh Domain (Unverified),178.238.232.223
 appleee.top,80,Possible ARTEX Domain (Unverified),107.148.78.207
 appsdevsubpath.fatihinrajaya.dev,80,Possible ARTEX Domain (Unverified),43.157.223.23
@@ -399,7 +399,6 @@ aproveitalemerlin.com,9090,Possible Reverse_SSH Domain (Unverified),77.111.101.1
 aqbfjotld.xyz,443,Possible Interactsh Domain (Unverified),107.173.165.29
 aqbfjotld.xyz,80,Possible Interactsh Domain (Unverified),107.173.165.29
 aqbfjotld.xyz,8880,Possible Interactsh Domain (Unverified),107.173.165.29
-ar.convia.my.id,443,Possible ARTEX Domain (Unverified),43.157.208.200
 architectglimer.online,8787,Possible ARTEX Domain (Unverified),45.150.39.46
 archives.visasignature-asia.com,587,Possible Interactsh Domain (Unverified),84.247.165.70
 archives.visasignature-asia.com,80,Possible Interactsh Domain (Unverified),84.247.165.70
@@ -416,12 +415,9 @@ artex-worker.v3g3t4ble.space,80,Possible ARTEX Domain (Unverified),35.220.167.20
 artex.1818my.com,8443,Possible ARTEX Domain (Unverified),192.220.50.163
 artex.285.one,443,Possible ARTEX Domain (Unverified),154.95.24.134
 artex.aqwl.top,18787,Possible ARTEX Domain (Unverified),113.20.14.197
-artex.babioffice.asia,443,Possible ARTEX Domain (Unverified),129.121.87.93
 artex.bojemoi.me,443,Possible ARTEX Domain (Unverified),3.74.140.72
 artex.bojemoi.me,80,Possible ARTEX Domain (Unverified),3.74.140.72
-artex.byllbyll.com,443,Possible ARTEX Domain (Unverified),35.199.56.186
 artex.bymn.cn,443,Possible ARTEX Domain (Unverified),8.137.184.249
-artex.cfd,8787,Possible ARTEX Domain (Unverified),154.26.238.32
 artex.conves.io,443,Possible ARTEX Domain (Unverified),173.231.236.101
 artex.daydream.click,443,Possible ARTEX Domain (Unverified),140.238.214.81
 artex.daydream.click,80,Possible ARTEX Domain (Unverified),140.238.214.81
@@ -596,7 +592,6 @@ bc-hackner-security.com,443,Possible BurpSuite Collaborator Domain (Unverified),
 bc-hackner-security.com,80,Possible BurpSuite Collaborator Domain (Unverified),213.164.30.187
 bc.cybercloud.io,443,Possible BurpSuite Collaborator Domain (Unverified),167.71.68.76
 bc.cybercloud.io,80,Possible BurpSuite Collaborator Domain (Unverified),167.71.68.76
-bc.czaxy.com,8787,Possible ARTEX Domain (Unverified),149.88.76.179
 bc.foofussec.net,443,Possible BurpSuite Collaborator Domain (Unverified),64.73.162.3
 bc.foofussec.net,80,Possible BurpSuite Collaborator Domain (Unverified),64.73.162.3
 bc.gdxd.de,443,Possible BurpSuite Collaborator Domain (Unverified),194.156.84.21
@@ -670,7 +665,6 @@ bkk.minekuai.com,443,Possible ARTEX Domain (Unverified),8.213.231.132
 blackhydra.black,443,Possible ARTEX Domain (Unverified),85.120.226.155
 bld.os.sb2.10sp.2pb.wh.gl,443,Possible BurpSuite Collaborator Domain (Unverified),94.237.12.223
 bld.os.sb2.10sp.2pb.wh.gl,80,Possible BurpSuite Collaborator Domain (Unverified),94.237.12.223
-blinksecure.click,1337,Possible PureRAT Domain (Unverified),91.92.41.42
 block-apple.com,56003,Possible PureRAT Domain (Unverified),109.122.18.14
 blog.cqlnas.online,8080,Possible CyberStrikeAI Domain (Unverified),43.162.95.216
 blog.finitech.cn,8787,Possible ARTEX Domain (Unverified),206.187.222.96
@@ -1271,6 +1265,7 @@ con1g4ntf3rs02qvq86g3atjjuyfxbody.oast.site,25,Possible Interactsh Domain (Unver
 con1g4ntf3rs02qvq86g3atjjuyfxbody.oast.site,465,Possible Interactsh Domain (Unverified),178.128.16.97
 con1g4ntf3rs02qvq86g3atjjuyfxbody.oast.site,80,Possible Interactsh Domain (Unverified),178.128.16.97
 connector-sekandang.malika.ai,8787,Possible ARTEX Domain (Unverified),103.59.160.95
+consensus2026.jp,8787,Possible ARTEX Domain (Unverified),202.61.130.53
 contact.rockcreekfiredistrict.org,443,Possible BurpSuite Collaborator Domain (Unverified),162.243.213.181
 contact.rockcreekfiredistrict.org,80,Possible BurpSuite Collaborator Domain (Unverified),162.243.213.181
 contell-eu1-ws.maxleshax.icu,8787,Possible ARTEX Domain (Unverified),94.26.0.233
@@ -1466,6 +1461,7 @@ dinhhuong.net,443,Possible ARTEX Domain (Unverified),38.11.209.36
 dinotasshop.online,9000,Possible Interactsh Domain (Unverified),35.200.159.149
 direcciondeimpucolombia.st,4455,Possible Ligolo-ng Domain (Unverified),176.65.132.27
 direct.johnkenton.space,443,Possible SocGholish Domain (Unverified),51.15.16.116
+directsequences.world,8787,Possible ARTEX Domain (Unverified),85.239.144.129
 disc.moec.dev,888,Possible ARTEX Domain (Unverified),198.44.179.88
 disconicko.com,80,Possible Interactsh Domain (Unverified),209.38.83.114
 dispatch.niir.com.cn,443,Possible Interactsh Domain (Unverified),36.213.77.44
@@ -1519,6 +1515,7 @@ dnstrap.cc,465,Possible Interactsh Domain (Unverified),208.80.248.32
 dnstrap.cc,587,Possible Interactsh Domain (Unverified),208.80.248.32
 dnstrap.cc,80,Possible Interactsh Domain (Unverified),208.80.248.32
 dockervpn.ziqi.icu,8787,Possible ARTEX Domain (Unverified),156.67.101.87
+dockvp.tech,443,Possible ARTEX Domain (Unverified),159.195.104.248
 docs.livedocuments.net,25,Possible Interactsh Domain (Unverified),170.9.230.208
 docs.livedocuments.net,443,Possible Interactsh Domain (Unverified),170.9.230.208
 docs.livedocuments.net,587,Possible Interactsh Domain (Unverified),170.9.230.208
@@ -1547,6 +1544,7 @@ drammarltickets.top,8787,Possible ARTEX Domain (Unverified),141.229.22.142
 drieder.com,443,Possible BurpSuite Collaborator Domain (Unverified),83.137.117.44
 drieder.com,80,Possible BurpSuite Collaborator Domain (Unverified),83.137.117.44
 droidbox.xyz,465,Possible Interactsh Domain (Unverified),3.131.171.188
+drtyuigh.cyou,8787,Possible ARTEX Domain (Unverified),8.216.54.175
 ds.chfo.ai,25,Possible Interactsh Domain (Unverified),89.116.210.63
 ds.chfo.ai,443,Possible Interactsh Domain (Unverified),89.116.210.63
 ds.chfo.ai,465,Possible Interactsh Domain (Unverified),89.116.210.63
@@ -1615,6 +1613,7 @@ env-0894218.ktm.yetiappcloud.com,11048,Possible ARTEX Domain (Unverified),45.115
 env-222222.ktm.yetiappcloud.com,11015,Possible Xalgorix Domain (Unverified),45.115.217.5
 env01.mardas.site,8787,Possible ARTEX Domain (Unverified),172.93.163.232
 eny-soccer-referees.org,8787,Possible ARTEX Domain (Unverified),109.199.97.228
+ep.tkmconsulting.com.br,8787,Possible ARTEX Domain (Unverified),89.117.145.158
 epolpro.org,3790,Possible Metasploit Domain (Unverified),193.29.56.122
 erp.arcoiris-supplies.com,8787,Possible ARTEX Domain (Unverified),91.208.104.204
 erp.malogica.solar,443,Possible BurpSuite Collaborator Domain (Unverified),134.209.247.98
@@ -1665,8 +1664,6 @@ farfetch.silentgrid.io,443,Possible Interactsh Domain (Unverified),54.153.176.12
 farfetch.silentgrid.io,465,Possible Interactsh Domain (Unverified),54.153.176.122
 farfetch.silentgrid.io,587,Possible Interactsh Domain (Unverified),54.153.176.122
 farfetch.silentgrid.io,80,Possible Interactsh Domain (Unverified),54.153.176.122
-fargocyberstrikeai.com,80,Possible CyberStrikeAI Domain (Unverified),202.95.9.223
-fargocyberstrikeai.com,8080,Possible CyberStrikeAI Domain (Unverified),202.95.9.223
 fass.hako.zip,80,Possible Interactsh Domain (Unverified),31.70.119.66
 fazlani-export-temp.growthsystem.in,11601,Possible Ligolo-ng Domain (Unverified),148.113.37.118
 fde.xyz,80,Possible BurpSuite Collaborator Domain (Unverified),51.75.170.156
@@ -1707,6 +1704,7 @@ form3-infosec.com,80,Possible BurpSuite Collaborator Domain (Unverified),18.130.
 fortreumburp.net,80,Possible BurpSuite Collaborator Domain (Unverified),3.232.114.27
 fortuna.aokigaharahotel.ru,8787,Possible ARTEX Domain (Unverified),217.60.26.41
 foto-bingo.ch,80,Possible Interactsh Domain (Unverified),62.83.107.160
+fox.boxhahainput.space,29116,Possible CyberStrikeAI Domain (Unverified),107.149.104.96
 fpp04.bugworker.cc,443,Possible wstunnel Domain (Unverified),129.146.141.150
 free-node.wfuu-dwoc-eduy-ygdq.com,8787,Possible ARTEX Domain (Unverified),180.178.58.154
 freepbx-test.anp.support,80,Possible ARTEX Domain (Unverified),172.232.2.90
@@ -1730,7 +1728,7 @@ fy.mxdexp.com,8899,Possible ARTEX Domain (Unverified),8.220.214.128
 fydy.baota.pw,80,Possible ARTEX Domain (Unverified),154.36.166.238
 g2hoast.com,25,Possible Interactsh Domain (Unverified),52.78.88.183
 g2hoast.com,587,Possible Interactsh Domain (Unverified),52.78.88.183
-gadgetfloww.website,8123,Possible PentAGI Domain (Unverified),85.122.129.80
+gadget566w.daren91.cn,18789,Possible ARTEX Domain (Unverified),177.5.75.142
 game.arvinhk.com,8787,Possible ARTEX Domain (Unverified),111.170.175.93
 game.healthdebt.online,18787,Possible ARTEX Domain (Unverified),123.57.81.235
 gaynb.dpdns.org,443,Possible ARTEX Domain (Unverified),3.16.29.206
@@ -1749,7 +1747,6 @@ geoserver-mcp.app.wanantara.org,443,Possible ARTEX Domain (Unverified),103.197.1
 geoshiftpoint.com,7443,Possible Mythic Domain (Unverified),89.127.235.142
 gerae.help,80,Possible ARTEX Domain (Unverified),47.236.80.61
 germany.meepoenjoyer.info,80,Possible ARTEX Domain (Unverified),193.23.221.111
-germslf.msbsuper.org,8787,Possible ARTEX Domain (Unverified),145.63.128.219
 gf.hydramovies.site,8787,Possible ARTEX Domain (Unverified),84.46.245.145
 gfdsw.com,18080,Possible ARTEX Domain (Unverified),137.220.145.99
 gfdsw.com,8787,Possible ARTEX Domain (Unverified),137.220.145.99
@@ -1848,7 +1845,6 @@ harpiaoast.dpdns.org,80,Possible Interactsh Domain (Unverified),3.14.13.10
 harrow.click,8787,Possible ARTEX Domain (Unverified),194.35.120.22
 harryhacker.fi,80,Possible BurpSuite Collaborator Domain (Unverified),37.16.105.123
 hasd.nvjidss.cn,8787,Possible ARTEX Domain (Unverified),134.122.173.253
-hasdhsaf2233.shop,443,Possible ARTEX Domain (Unverified),103.213.248.90
 hasdhsaf2233.shop,80,Possible ARTEX Domain (Unverified),103.213.248.90
 hauwei.xyz,7443,Possible Mythic Domain (Unverified),50.114.172.164
 hb.gee-eff-kay.com,9080,Possible Interactsh Domain (Unverified),143.14.22.137
@@ -1907,6 +1903,7 @@ hook.lsytz.bfpro1.xyz,8787,Possible ARTEX Domain (Unverified),154.201.82.48
 hoppsan.online,80,Possible Interactsh Domain (Unverified),52.212.109.208
 hoppscotch.nneatcyber.com,443,Possible ARTEX Domain (Unverified),54.38.243.239
 hoppscotch.nneatcyber.com,80,Possible ARTEX Domain (Unverified),54.38.243.239
+hospital.quyikeji-rocketchat.cn,3500,Possible DeepAudit Domain (Unverified),8.133.194.254
 hostd7uuv720o37huqpeuh10bywf8ykeqtp8t.oast.online,443,Possible Interactsh Domain (Unverified),178.128.87.9
 hotdog.ng-vtt.com,443,Possible BurpSuite Collaborator Domain (Unverified),40.81.131.0
 hotdog.ng-vtt.com,80,Possible BurpSuite Collaborator Domain (Unverified),40.81.131.0
@@ -2259,7 +2256,6 @@ jg2.pw,465,Possible Interactsh Domain (Unverified),188.166.145.160
 jg2.pw,587,Possible Interactsh Domain (Unverified),188.166.145.160
 jg2.pw,80,Possible Interactsh Domain (Unverified),188.166.145.160
 jhccb.help,80,Possible ARTEX Domain (Unverified),43.155.130.39
-jiangxinyi.demo-web.online,443,Possible ARTEX Domain (Unverified),8.222.133.244
 jiba.erris.cn,443,Possible ARTEX Domain (Unverified),8.211.145.109
 jiba.erris.cn,80,Possible ARTEX Domain (Unverified),8.211.145.109
 jinpai.biz,8787,Possible ARTEX Domain (Unverified),82.158.226.116
@@ -2312,6 +2308,7 @@ kejichuangxin.ccwu.cc,80,Possible ARTEX Domain (Unverified),103.119.17.229
 kg0.pw,25,Possible Interactsh Domain (Unverified),47.236.244.11
 kg0.pw,587,Possible Interactsh Domain (Unverified),47.236.244.11
 khakasia.motochas.ru,80,Possible Interactsh Domain (Unverified),45.8.251.223
+khelgps.com,9137,Possible Xalgorix Domain (Unverified),169.58.206.25
 kida.perlemr.com,8443,Possible PentAGI Domain (Unverified),165.227.201.128
 kilopiu.com,23501,Possible Remcos Domain (Unverified),85.206.168.238
 kingscourtmin.org,443,Possible ARTEX Domain (Unverified),38.11.222.33
@@ -2387,6 +2384,7 @@ lingxi.cam,80,Possible ARTEX Domain (Unverified),198.34.98.153
 linkbukuvvip.duckdns.org,80,Possible Havoc Domain (Unverified),159.223.61.247
 liokida.com,8787,Possible ARTEX Domain (Unverified),96.62.218.179
 listen.blufantasy.online,8788,Possible ARTEX Domain (Unverified),14.1.28.179
+liubao.org.cn,80,Possible ARTEX Domain (Unverified),118.89.172.66
 livin.45mb.com,80,Possible ARTEX Domain (Unverified),66.154.100.76
 livin.45mb.com,8787,Possible ARTEX Domain (Unverified),66.154.100.76
 livosirakirazentoloriveltotunonovi.digital,8000,Possible PentAGI Domain (Unverified),13.143.164.85
@@ -2404,7 +2402,6 @@ log.hlkjsec.xyz,3000,Possible Interactsh Domain (Unverified),45.221.112.246
 log.hlkjsec.xyz,443,Possible Interactsh Domain (Unverified),45.221.112.246
 log.hlkjsec.xyz,80,Possible Interactsh Domain (Unverified),45.221.112.246
 log.hlkjsec.xyz,8080,Possible Interactsh Domain (Unverified),45.221.112.246
-log.wzjself.org,39187,Possible ARTEX Domain (Unverified),64.83.15.177
 log4j.assetnote-callback.com,25,Possible Interactsh Domain (Unverified),45.79.215.101
 log4j.assetnote-callback.com,465,Possible Interactsh Domain (Unverified),45.79.215.101
 log4j.assetnote-callback.com,587,Possible Interactsh Domain (Unverified),45.79.215.101
@@ -2465,7 +2462,6 @@ mail.euroasia-chemgroup.com,8787,Possible ARTEX Domain (Unverified),107.175.0.31
 mail.file-document-share.com,8787,Possible ARTEX Domain (Unverified),167.148.88.38
 mail.finceequitycapital.com,8787,Possible ARTEX Domain (Unverified),192.3.141.252
 mail.jibuchap.com,3000,Possible RedAmon Domain (Unverified),169.58.160.83
-mail.kiingxross.com,2096,Possible ARTEX Domain (Unverified),62.50.145.5
 mail.leakmonitorai.com,8787,Possible ARTEX Domain (Unverified),51.77.135.120
 mail.lumosvid.com,443,Possible ARTEX Domain (Unverified),158.220.110.99
 mail.m842c9fmd.zbet-club.com,8789,Possible ARTEX Domain (Unverified),205.186.67.212
@@ -2529,7 +2525,6 @@ mail.solarbr.lat,64001,Possible CyberStrikeAI Domain (Unverified),45.92.11.250
 mail.wrecknit.xyz,80,Possible Interactsh Domain (Unverified),76.179.112.65
 mail.xzlei.cn,443,Possible ARTEX Domain (Unverified),38.76.210.194
 mail.xzlei.cn,8787,Possible ARTEX Domain (Unverified),38.76.210.194
-mail.yells.net,8787,Possible ARTEX Domain (Unverified),217.156.64.53
 mail.yfr.lbtinfo.ru,3389,Possible Covenant Domain (Unverified),185.180.237.230
 mail.zhongdianli.top,31017,Possible ARTEX Domain (Unverified),192.161.53.55
 mail1.dickson.com.hk,443,Possible Bianlian Go Trojan Domain (Unverified),59.152.212.164
@@ -2568,6 +2563,7 @@ mesh.poseidonops.com,80,Possible Hak5 Cloud C2 Domain (Unverified),37.27.13.155
 mesh.sb110.fun,8080,Possible DesRedTeam Domain (Unverified),38.92.9.156
 met.vetupa.com,8443,Possible ARTEX Domain (Unverified),5.175.136.98
 methnerlaw.com,8787,Possible ARTEX Domain (Unverified),38.190.227.218
+metube.alone1122.xyz,9443,Possible ARTEX Domain (Unverified),142.91.104.124
 mfssr-1f91c9b0094c.foxarius.xyz,25,Possible Interactsh Domain (Unverified),72.62.147.156
 mghk.laneting.club,24387,Possible ARTEX Domain (Unverified),38.147.189.183
 mghk.laneting.club,24390,Possible ARTEX Domain (Unverified),38.147.189.183
@@ -2679,6 +2675,7 @@ next-scan.com,80,Possible Interactsh Domain (Unverified),110.40.229.122
 nextcloud.plezi.eu,2033,Possible ARTEX Domain (Unverified),185.226.78.203
 nextgpt.dev,443,Possible BurpSuite Collaborator Domain (Unverified),165.227.170.169
 nexustrade.kozow.com,9001,Possible ARTEX Domain (Unverified),205.234.170.91
+nh5.net,15001,Possible ARTEX Domain (Unverified),23.225.198.150
 nicephoto.com,80,Possible Viper Domain (Unverified),216.118.101.61
 ningdixunan.cn,8790,Possible ARTEX Domain (Unverified),38.22.235.46
 ningdixunan.cn,8792,Possible ARTEX Domain (Unverified),38.22.235.46
@@ -3598,8 +3595,6 @@ panel.bernadya.net,443,Possible Remcos Domain (Unverified),172.232.231.220
 panel.devpartner1.com,80,Possible ARTEX Domain (Unverified),193.84.3.33
 panel.finlandbox.space,8443,Possible PentAGI Domain (Unverified),177.1.193.32
 pangxie.y47.cn,8787,Possible ARTEX Domain (Unverified),114.66.36.166
-pao.skyguang.com,8080,Possible CyberStrikeAI Domain (Unverified),43.247.134.76
-pao.skyguang.com,8787,Possible ARTEX Domain (Unverified),43.247.134.76
 parentalparody.com,443,Possible ARTEX Domain (Unverified),38.11.209.48
 pareshkapuriya.com,443,Possible ARTEX Domain (Unverified),38.11.218.131
 parlak-yyldyz.fyi,8787,Possible ARTEX Domain (Unverified),82.38.4.86
@@ -3752,13 +3747,13 @@ qantaredem.cyou,8971,Possible ARTEX Domain (Unverified),102.134.35.160
 qaz.bounty.zip,8080,Possible Interactsh Domain (Unverified),116.203.139.44
 qemf4e.club,8787,Possible ARTEX Domain (Unverified),143.92.32.71
 qifengle.abrdns.com,8080,Possible CyberStrikeAI Domain (Unverified),47.121.133.57
-qingfeng.click,8080,Possible CyberStrikeAI Domain (Unverified),47.113.110.121
 qingfeng9527.fun,80,Possible CyberStrikeAI Domain (Unverified),121.40.47.149
 qingfeng9527.fun,8080,Possible CyberStrikeAI Domain (Unverified),121.40.47.149
 qn.jxhs.me,8443,Possible PentAGI Domain (Unverified),47.92.209.14
 qosurrward.cfd,8787,Possible ARTEX Domain (Unverified),185.38.142.63
 qrengine.rapidphish.com,3333,Possible Evilginx/EvilGoPhish Domain (Unverified),100.31.133.28
 qsy.aikanju.xyz,18787,Possible ARTEX Domain (Unverified),132.226.193.37
+qtzx.qiufeng06.top,8787,Possible ARTEX Domain (Unverified),103.42.182.248
 quay.deri.tech,8787,Possible ARTEX Domain (Unverified),188.239.20.193
 quipop.org,8808,Possible AsyncRAT Domain (Unverified),136.0.213.59
 qx.mimikatz.top,443,Possible ARTEX Domain (Unverified),106.54.240.229
@@ -3768,7 +3763,6 @@ qx.mimikatz.top,8448,Possible ARTEX Domain (Unverified),106.54.240.229
 qy7.bingtk.top,8787,Possible ARTEX Domain (Unverified),68.64.181.127
 qywx.mzlzkj.com,8080,Possible CyberStrikeAI Domain (Unverified),47.114.86.18
 qzs.yaxs.cn,9137,Possible Xalgorix Domain (Unverified),120.79.255.24
-r.mailto.nusadigital.cloud,80,Possible ARTEX Domain (Unverified),172.104.52.45
 r4.argusoast.com,25,Possible Interactsh Domain (Unverified),35.169.68.60
 r4.argusoast.com,465,Possible Interactsh Domain (Unverified),35.169.68.60
 r4.argusoast.com,587,Possible Interactsh Domain (Unverified),35.169.68.60
@@ -3819,7 +3813,6 @@ router.sintec.my.id,8787,Possible ARTEX Domain (Unverified),43.173.9.197
 rp1.vinic0.online,25,Possible Interactsh Domain (Unverified),81.88.19.65
 rp1.vinic0.online,587,Possible Interactsh Domain (Unverified),81.88.19.65
 rp1.vinic0.online,80,Possible Interactsh Domain (Unverified),81.88.19.65
-rpgconquer.duckdns.org,56002,Possible PureRAT Domain (Unverified),188.191.96.70
 rpgconquer.duckdns.org,56003,Possible PureRAT Domain (Unverified),188.191.96.70
 rpgfsky.com,80,Possible ARTEX Domain (Unverified),159.75.239.220
 rroo.siooken.top,5913,Possible ARTEX Domain (Unverified),206.187.203.72
@@ -3829,7 +3822,6 @@ rtgwbx.com,8080,Possible CyberStrikeAI Domain (Unverified),23.27.201.135
 ru.ht,80,Possible Interactsh Domain (Unverified),70.34.210.88
 runny-welt.autonode.net,65000,Possible Mythic Domain (Unverified),138.68.63.70
 rustdesk.ntsysv.net,80,Possible Interactsh Domain (Unverified),162.35.163.153
-rx989.cc,443,Possible ARTEX Domain (Unverified),202.79.168.26
 rykzp.holl0w.xyz,80,Possible BurpSuite Collaborator Domain (Unverified),91.98.174.184
 rzjzmd.easypanel.host,7443,Possible Mythic Domain (Unverified),137.184.226.134
 s-stnanih.va-ss.dev.p.ccaiplatform.com,443,Possible ARTEX Domain (Unverified),34.160.200.132
@@ -3878,6 +3870,7 @@ schlabbermampf.duckdns.org,2387,Possible ARTEX Domain (Unverified),49.12.8.39
 scopesentry.xazz.top,443,Possible ARTEX Domain (Unverified),129.150.44.191
 scopewatch.hackalypse.live,8787,Possible ARTEX Domain (Unverified),169.58.158.42
 screenshots.ridey.cc,80,Possible ARTEX Domain (Unverified),5.222.56.169
+sdbcameroon.com,9000,Possible ARTEX Domain (Unverified),38.242.130.202
 sdsdfff.jhb902.xyz,80,Possible ARTEX Domain (Unverified),216.173.65.111
 sdzfwh.com,18787,Possible ARTEX Domain (Unverified),43.139.159.229
 se1en.com,80,Possible Interactsh Domain (Unverified),1.229.247.42
@@ -4230,7 +4223,6 @@ u0h.me,443,Possible BurpSuite Collaborator Domain (Unverified),217.182.168.142
 u0h.me,80,Possible BurpSuite Collaborator Domain (Unverified),217.182.168.142
 u78dm.r4cafffq.com,443,Possible BurpSuite Collaborator Domain (Unverified),44.207.126.65
 u78dm.r4cafffq.com,80,Possible BurpSuite Collaborator Domain (Unverified),44.207.126.65
-udyhdbnjfs.cn,80,Possible ARTEX Domain (Unverified),134.122.173.221
 uhhncsb63r-correo.cfd,443,Possible ARTEX Domain (Unverified),38.246.88.17
 uhhncsb63r-correo.cfd,80,Possible ARTEX Domain (Unverified),38.246.88.17
 uk-fines.click,3790,Possible Metasploit Domain (Unverified),199.91.220.146
@@ -4309,7 +4301,6 @@ vmbc.azure.rabo.cloud,80,Possible BurpSuite Collaborator Domain (Unverified),20.
 vmi1911457.contaboserver.net,9443,Possible ARTEX Domain (Unverified),86.48.7.88
 vmi2095080.contaboserver.net,12700,Possible ARTEX Domain (Unverified),84.247.132.220
 vmi2292810.contaboserver.net,8787,Possible ARTEX Domain (Unverified),194.238.30.203
-vmi2419933.contaboserver.net,8787,Possible ARTEX Domain (Unverified),167.86.88.223
 vmi2655273.contaboserver.net,8787,Possible ARTEX Domain (Unverified),173.212.224.76
 vmi3062521.contaboserver.net,8787,Possible ARTEX Domain (Unverified),144.91.107.230
 vmi3078734.contaboserver.net,8787,Possible ARTEX Domain (Unverified),178.18.253.150
@@ -4434,7 +4425,6 @@ wmt.teslasecurity.pro,8880,Possible Interactsh Domain (Unverified),143.110.180.1
 work-sougou.com.cn,8787,Possible ARTEX Domain (Unverified),118.107.18.122
 work.htibinak.com,8790,Possible ARTEX Domain (Unverified),138.2.227.29
 wpod.tech,587,Possible Interactsh Domain (Unverified),31.44.88.180
-wps-ah.com.cn,8787,Possible ARTEX Domain (Unverified),118.107.18.124
 writeit.saqrisec.com,8787,Possible ARTEX Domain (Unverified),144.91.120.175
 ws.api.abode.com.ng,80,Possible Interactsh Domain (Unverified),138.197.188.55
 ws.api.abode.com.ng,9080,Possible Interactsh Domain (Unverified),138.197.188.55
@@ -4503,6 +4493,8 @@ www.casadaoracaobrasil.com,8843,Possible Interactsh Domain (Unverified),212.28.1
 www.casadaoracaobrasil.com,8880,Possible Interactsh Domain (Unverified),212.28.185.2
 www.centraldeprodutos.shop,8443,Possible PentAGI Domain (Unverified),159.89.54.66
 www.chalita-loves-english.cloud-ip.cc,80,Possible DeepAudit Domain (Unverified),66.154.113.23
+www.chengxinlvye.com,443,Possible ARTEX Domain (Unverified),38.147.167.176
+www.chengxinlvye.com,80,Possible ARTEX Domain (Unverified),38.147.167.176
 www.claimouts.fun,443,Possible ARTEX Domain (Unverified),104.207.73.249
 www.claimouts.fun,80,Possible ARTEX Domain (Unverified),104.207.73.249
 www.claimouts.fun,8787,Possible ARTEX Domain (Unverified),104.207.73.249
@@ -4546,6 +4538,7 @@ www.forkandbed.com,8787,Possible ARTEX Domain (Unverified),38.14.232.68
 www.ftyidc.top,8787,Possible ARTEX Domain (Unverified),154.219.107.57
 www.fz-lm.net,8444,Possible PentAGI Domain (Unverified),192.253.227.178
 www.fz-lm.net,8787,Possible ARTEX Domain (Unverified),192.253.227.178
+www.gaty.cc,8790,Possible ARTEX Domain (Unverified),192.252.183.220
 www.getartex.top,443,Possible ARTEX Domain (Unverified),66.80.3.110
 www.getartex.top,80,Possible ARTEX Domain (Unverified),66.80.3.110
 www.glorpwars.fun,80,Possible Interactsh Domain (Unverified),69.48.229.165
@@ -4555,6 +4548,7 @@ www.hacamatkursukonya.net,8787,Possible ARTEX Domain (Unverified),149.33.27.69
 www.hanvic.com,18080,Possible CyberStrikeAI Domain (Unverified),223.108.168.165
 www.heilongyk.top,8096,Possible CyberStrikeAI Domain (Unverified),118.107.44.22
 www.hendakhelifi.com,443,Possible DinDoor Domain (Unverified),179.43.169.8
+www.hengyu1.top,8787,Possible ARTEX Domain (Unverified),108.165.20.175
 www.hgueklfapk.cc,8790,Possible ARTEX Domain (Unverified),192.252.178.229
 www.hkfcxmlook.top,8787,Possible ARTEX Domain (Unverified),134.122.153.6
 www.hlgaviation.com,443,Possible ARTEX Domain (Unverified),38.11.200.104
@@ -4599,14 +4593,11 @@ www.mmkfinance.top,8787,Possible ARTEX Domain (Unverified),216.128.174.106
 www.mobilyaimalatcisi.com,443,Possible ARTEX Domain (Unverified),38.11.223.61
 www.moslam.nl,80,Possible BurpSuite Collaborator Domain (Unverified),45.14.224.175
 www.moweiyu.site,8787,Possible ARTEX Domain (Unverified),110.42.213.186
-www.mslhipp711tw.top,8080,Possible CyberStrikeAI Domain (Unverified),102.220.91.221
 www.myriadecredits.com,9999,Possible Interactsh Domain (Unverified),193.70.46.119
 www.myshorthair.work.gd,8787,Possible ARTEX Domain (Unverified),129.121.86.120
 www.mywatchhlyx.net,8787,Possible ARTEX Domain (Unverified),2.27.62.44
-www.nanocashloan.com,80,Possible ARTEX Domain (Unverified),8.213.235.181
 www.naughtynights.cc,56002,Possible PureRAT Domain (Unverified),132.243.212.208
 www.naughtynights.cc,56003,Possible PureRAT Domain (Unverified),132.243.212.208
-www.nexa-lease.co.uk,56002,Possible PureRAT Domain (Unverified),196.251.121.60
 www.nickclaridge.com,443,Possible ARTEX Domain (Unverified),38.11.223.36
 www.noahmark.com,443,Possible ARTEX Domain (Unverified),38.11.223.59
 www.nodeja.org,25,Possible Interactsh Domain (Unverified),143.14.50.105
@@ -4653,6 +4644,7 @@ www.serviceglobal-digitalsolution.com,11320,Possible ARTEX Domain (Unverified),1
 www.sico-europe.com,8080,Possible Interactsh Domain (Unverified),109.199.96.62
 www.sico-europe.com,8787,Possible ARTEX Domain (Unverified),109.199.96.62
 www.sico-europe.com,8795,Possible ARTEX Domain (Unverified),109.199.96.62
+www.silverthickethaven.digital,8787,Possible ARTEX Domain (Unverified),31.57.201.51
 www.siterankbd.com,443,Possible ARTEX Domain (Unverified),38.11.223.34
 www.slc.red,443,Possible ARTEX Domain (Unverified),203.154.224.138
 www.solaristiker.com,25,Possible Interactsh Domain (Unverified),167.172.228.164
@@ -4680,7 +4672,6 @@ www.thebulle.top,9445,Possible ARTEX Domain (Unverified),108.165.23.80
 www.theeasterncraft.com,443,Possible ARTEX Domain (Unverified),38.11.200.123
 www.threathub.org.cn,8080,Possible CyberStrikeAI Domain (Unverified),106.12.153.162
 www.trade-your.com,28787,Possible ARTEX Domain (Unverified),42.194.203.23
-www.tttppp.xyz,443,Possible ARTEX Domain (Unverified),147.90.205.200
 www.twitter188.com,8787,Possible ARTEX Domain (Unverified),149.88.69.60
 www.twitter188.com,8796,Possible ARTEX Domain (Unverified),149.88.69.60
 www.tyav88.xyz,8787,Possible ARTEX Domain (Unverified),186.244.231.108
@@ -4700,6 +4691,7 @@ www.werderfan-fahrten.de,3790,Possible Metasploit Domain (Unverified),88.99.214.
 www.windows-cam.casacam.net,1802,Possible AsyncRAT Domain (Unverified),104.243.248.63
 www.windows-cam.casacam.net,1803,Possible AsyncRAT Domain (Unverified),104.243.248.63
 www.windows-cam.casacam.net,3605,Possible AsyncRAT Domain (Unverified),104.243.248.63
+www.windows.rest,8443,Possible Tuoni Domain (Unverified),138.201.120.101
 www.winterimtalent.com,443,Possible ARTEX Domain (Unverified),38.11.199.90
 www.wjeq02wbry3xmhu.top,8080,Possible CyberStrikeAI Domain (Unverified),143.92.40.164
 www.wxhuabu.top,18080,Possible ARTEX Domain (Unverified),101.42.15.53
@@ -4804,7 +4796,6 @@ xktool.top,8787,Possible ARTEX Domain (Unverified),59.110.170.234
 xlk.xyz,80,Possible ARTEX Domain (Unverified),8.216.66.58
 xlys.closeclaw.vip,8787,Possible ARTEX Domain (Unverified),154.219.111.111
 xm.huoiaia.com,443,Possible ARTEX Domain (Unverified),144.225.33.77
-xn--h7ts98e.cc,443,Possible ARTEX Domain (Unverified),27.124.40.65
 xn--microsoftonlne-hgc.com,80,Possible Interactsh Domain (Unverified),18.136.3.189
 xn--ngb.google.com.xn--ngb.sv.uy,443,Possible Interactsh Domain (Unverified),140.82.10.155
 xn--ngb.google.com.xn--ngb.sv.uy,80,Possible Interactsh Domain (Unverified),140.82.10.155
@@ -4849,10 +4840,8 @@ xyzcollab.com,587,Possible Interactsh Domain (Unverified),129.213.193.223
 xyzm.952766.xyz,8787,Possible ARTEX Domain (Unverified),43.254.165.8
 y.oob.ovh,80,Possible Interactsh Domain (Unverified),158.178.205.106
 y04uw.696666666.xyz,443,Possible ARTEX Domain (Unverified),138.252.248.185
-yaksha-its.xyz,8787,Possible ARTEX Domain (Unverified),96.9.215.124
 yfy-svip.top,8787,Possible ARTEX Domain (Unverified),134.122.204.213
 yihsfpay.com,80,Possible ARTEX Domain (Unverified),103.115.57.68
-yihsfpay.com,8787,Possible ARTEX Domain (Unverified),103.115.57.68
 yinwj.com,18443,Possible CyberStrikeAI Domain (Unverified),118.178.184.175
 yinwj.com,8090,Possible ARTEX Domain (Unverified),118.178.184.175
 yiqianwan.gls-info.help,18999,Possible ARTEX Domain (Unverified),146.19.196.199
