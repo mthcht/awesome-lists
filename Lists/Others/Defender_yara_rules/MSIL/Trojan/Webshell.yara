@@ -257,31 +257,6 @@ rule Trojan_MSIL_Webshell_GV_2147922487_0
         severity = "Critical"
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
-        threshold = "5"
-        strings_accuracy = "High"
-    strings:
-        $x_1_1 = "Dim r=HttpContext.Current.Response" ascii //weight: 1
-        $x_1_2 = "Dim t=System.IO.Path.GetTempPath" ascii //weight: 1
-        $x_1_3 = "r.WriteFile(t & \"o\")" ascii //weight: 1
-        $x_1_4 = "r.WriteFile(t & \"e\")" ascii //weight: 1
-        $x_1_5 = "/.../.../.../.../.../.../.../.../Windows/WinSxS/amd64_netfx4-aspnet_webadmin" ascii //weight: 1
-    condition:
-        (filesize < 20MB) and
-        (all of ($x*))
-}
-
-rule Trojan_MSIL_Webshell_GV_2147922487_1
-{
-    meta:
-        author = "defender2yara"
-        detection_name = "Trojan:MSIL/Webshell.GV!MTB"
-        threat_id = "2147922487"
-        type = "Trojan"
-        platform = "MSIL: .NET intermediate language scripts"
-        family = "Webshell"
-        severity = "Critical"
-        info = "MTB: Microsoft Threat Behavior"
-        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "11"
         strings_accuracy = "High"
     strings:
@@ -299,6 +274,33 @@ rule Trojan_MSIL_Webshell_GV_2147922487_1
             ((2 of ($x_4_*) and 3 of ($x_1_*))) or
             (all of ($x*))
         )
+}
+
+rule Trojan_MSIL_Webshell_GV_2147922487_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Webshell.GV!MTB"
+        threat_id = "2147922487"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Webshell"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = "Dim r=HttpContext.Current.Response" ascii //weight: 1
+        $x_1_2 = {44 00 69 00 6d 00 20 00 74 00 3d 00 [0-32] 49 00 4f 00 2e 00 50 00 61 00 74 00 68 00 2e 00 47 00 65 00 74 00 54 00 65 00 6d 00 70 00 50 00 61 00 74 00 68 00}  //weight: 1, accuracy: Low
+        $x_1_3 = {44 69 6d 20 74 3d [0-32] 49 4f 2e 50 61 74 68 2e 47 65 74 54 65 6d 70 50 61 74 68}  //weight: 1, accuracy: Low
+        $x_1_4 = "r.WriteFile(t & \"o\")" ascii //weight: 1
+        $x_1_5 = "r.WriteFile(t & \"e\")" ascii //weight: 1
+        $x_1_6 = {2f 00 2e 00 2e 00 2e 00 2f 00 2e 00 2e 00 2e 00 2f 00 2e 00 2e 00 2e 00 2f 00 2e 00 2e 00 2e 00 2f 00 2e 00 2e 00 2e 00 2f 00 2e 00 2e 00 2e 00 2f 00 2e 00 2e 00 2e 00 2f 00 2e 00 2e 00 2e 00 2f 00 57 00 69 00 6e 00 64 00 6f 00 77 00 73 00 2f 00 57 00 69 00 6e 00 53 00 78 00 53 00 2f 00 [0-32] 5f 00 6e 00 65 00 74 00 66 00 78 00 34 00 2d 00 61 00 73 00 70 00 6e 00 65 00 74 00 5f 00 77 00 65 00 62 00 61 00 64 00 6d 00 69 00 6e 00}  //weight: 1, accuracy: Low
+        $x_1_7 = {2f 2e 2e 2e 2f 2e 2e 2e 2f 2e 2e 2e 2f 2e 2e 2e 2f 2e 2e 2e 2f 2e 2e 2e 2f 2e 2e 2e 2f 2e 2e 2e 2f 57 69 6e 64 6f 77 73 2f 57 69 6e 53 78 53 2f [0-32] 5f 6e 65 74 66 78 34 2d 61 73 70 6e 65 74 5f 77 65 62 61 64 6d 69 6e}  //weight: 1, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (5 of ($x*))
 }
 
 rule Trojan_MSIL_Webshell_AMI_2147922623_0

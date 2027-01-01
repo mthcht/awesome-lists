@@ -990,3 +990,85 @@ rule Trojan_MSIL_WebShell_AZ_2147985709_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_WebShell_GT_2147985797_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/WebShell.GT!MTB"
+        threat_id = "2147985797"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "WebShell"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "5"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = "Dim c=HttpContext.Current,r=c.Response" ascii //weight: 1
+        $x_1_2 = "Sub R(__ctrl)" ascii //weight: 1
+        $x_1_3 = "DebuggerHiddenAttribute" ascii //weight: 1
+        $x_1_4 = "HideModuleNameAttribute" ascii //weight: 1
+        $x_1_5 = {2f 00 2e 00 2e 00 2e 00 2f 00 2e 00 2e 00 2e 00 2f 00 2e 00 2e 00 2e 00 2f 00 2e 00 2e 00 2e 00 2f 00 2e 00 2e 00 2e 00 2f 00 2e 00 2e 00 2e 00 2f 00 2e 00 2e 00 2e 00 2f 00 2e 00 2e 00 2e 00 2f 00 57 00 69 00 6e 00 64 00 6f 00 77 00 73 00 2f 00 57 00 69 00 6e 00 53 00 78 00 53 00 2f 00 [0-32] 5f 00 6e 00 65 00 74 00 66 00 78 00 34 00 2d 00 61 00 73 00 70 00 6e 00 65 00 74 00 5f 00 77 00 65 00 62 00 61 00 64 00 6d 00 69 00 6e 00 5f 00 [0-255] 64 00 65 00 66 00 61 00 75 00 6c 00 74 00 2e 00 61 00 73 00 70 00 78 00}  //weight: 1, accuracy: Low
+        $x_1_6 = {2f 2e 2e 2e 2f 2e 2e 2e 2f 2e 2e 2e 2f 2e 2e 2e 2f 2e 2e 2e 2f 2e 2e 2e 2f 2e 2e 2e 2f 2e 2e 2e 2f 57 69 6e 64 6f 77 73 2f 57 69 6e 53 78 53 2f [0-32] 5f 6e 65 74 66 78 34 2d 61 73 70 6e 65 74 5f 77 65 62 61 64 6d 69 6e 5f [0-255] 64 65 66 61 75 6c 74 2e 61 73 70 78}  //weight: 1, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (5 of ($x*))
+}
+
+rule Trojan_MSIL_WebShell_GZ_2147985801_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/WebShell.GZ!MTB"
+        threat_id = "2147985801"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "WebShell"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = "WebUser" ascii //weight: 1
+        $x_1_2 = {43 00 72 00 65 00 61 00 74 00 65 00 5f 00 41 00 53 00 50 00 [0-16] 5f 00 5f 00 5f 00 31 00 5f 00 5f 00 5f 00 69 00 66 00 5f 00 6e 00 5f 00 30 00 5f 00 5f 00 63 00 6f 00 6e 00 73 00 74 00 5f 00 6e 00 5f 00 31 00}  //weight: 1, accuracy: Low
+        $x_1_3 = {43 72 65 61 74 65 5f 41 53 50 [0-16] 5f 5f 5f 31 5f 5f 5f 69 66 5f 6e 5f 30 5f 5f 63 6f 6e 73 74 5f 6e 5f 31}  //weight: 1, accuracy: Low
+        $x_1_4 = "windows_winsxs_msil_microsoft_windows" ascii //weight: 1
+        $x_1_5 = "Dim c=HttpContext.Current" ascii //weight: 1
+        $x_1_6 = "Sub F(__ctrl As Page)" ascii //weight: 1
+        $x_1_7 = "/.../.../.../.../.../.../.../.../Windows/WinSxS" ascii //weight: 1
+        $x_1_8 = {6d 00 73 00 69 00 6c 00 5f 00 6d 00 69 00 63 00 72 00 6f 00 73 00 6f 00 66 00 74 00 [0-255] 2e 00 61 00 73 00 70 00 78 00}  //weight: 1, accuracy: Low
+        $x_1_9 = {6d 73 69 6c 5f 6d 69 63 72 6f 73 6f 66 74 [0-255] 2e 61 73 70 78}  //weight: 1, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (7 of ($x*))
+}
+
+rule Trojan_MSIL_WebShell_GX_2147985806_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/WebShell.GX!MTB"
+        threat_id = "2147985806"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "WebShell"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "6"
+        strings_accuracy = "Low"
+    strings:
+        $x_1_1 = "Dim c=HttpContext.Current" ascii //weight: 1
+        $x_1_2 = "Create_ASP____1___if_n_0" ascii //weight: 1
+        $x_1_3 = "Sub F(__ctrl As Page)" ascii //weight: 1
+        $x_1_4 = "HideModuleNameAttribute" ascii //weight: 1
+        $x_1_5 = "ThreadSafeObjectProvider" ascii //weight: 1
+        $x_1_6 = {2f 00 2e 00 2e 00 2e 00 2f 00 2e 00 2e 00 2e 00 2f 00 2e 00 2e 00 2e 00 2f 00 2e 00 2e 00 2e 00 2f 00 2e 00 2e 00 2e 00 2f 00 2e 00 2e 00 2e 00 2f 00 2e 00 2e 00 2e 00 2f 00 2e 00 2e 00 2e 00 2f 00 57 00 69 00 6e 00 64 00 6f 00 77 00 73 00 2f 00 57 00 69 00 6e 00 53 00 78 00 53 00 2f 00 [0-32] 5f 00 6e 00 65 00 74 00 66 00 78 00 34 00 2d 00 61 00 73 00 70 00 6e 00 65 00 74 00 5f 00 77 00 65 00 62 00 61 00 64 00 6d 00 69 00 6e 00 5f 00 [0-255] 2e 00 61 00 73 00 70 00 78 00}  //weight: 1, accuracy: Low
+        $x_1_7 = {2f 2e 2e 2e 2f 2e 2e 2e 2f 2e 2e 2e 2f 2e 2e 2e 2f 2e 2e 2e 2f 2e 2e 2e 2f 2e 2e 2e 2f 2e 2e 2e 2f 57 69 6e 64 6f 77 73 2f 57 69 6e 53 78 53 2f [0-32] 5f 6e 65 74 66 78 34 2d 61 73 70 6e 65 74 5f 77 65 62 61 64 6d 69 6e 5f [0-255] 2e 61 73 70 78}  //weight: 1, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (6 of ($x*))
+}
+

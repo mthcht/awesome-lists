@@ -1862,3 +1862,24 @@ rule Trojan_Win64_DllHijack_LA_2147985481_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_DllHijack_GY_2147985802_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/DllHijack.GY!MTB"
+        threat_id = "2147985802"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "DllHijack"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "10"
+        strings_accuracy = "Low"
+    strings:
+        $x_10_1 = {8a 04 01 32 44 24 ?? 8a 4c 24 ?? d2 c8 32 44 24 ?? 02 44 24 ?? 0f b6 c8 f6 d8 80 7c 24 ?? ?? 0f b6 c0 0f 45 c1 8a 4c 24 ?? 30 c1 88 4c 24 ?? 48 8b 4c 24 ?? 48 8b 94 24 ?? ?? ?? ?? 88 04 11 4c 8b 84 24 ?? ?? ?? ?? 49 ff c0}  //weight: 10, accuracy: Low
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
