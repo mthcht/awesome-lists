@@ -180,6 +180,7 @@ I regularly update most of these lists after each tool i analyze in my [detectio
 - [ABUSE.CH BLACKLISTS](https://sslbl.abuse.ch/blacklist/)
 - [Block Lists](https://github.com/blocklistproject/Lists)
 - [DNS Block List](https://github.com/hagezi/dns-blocklists)
+- [DomainKits NRD Lookup Table (hourly offline newly registered domains lookup, 7/30/60d)](https://github.com/domainkits/nrd-lookup-table)
 - [Phishing Block List](https://github.com/jarelllama/Scam-Blocklist)
 - [Binary Defense IP Block List](https://www.binarydefense.com/banlist.txt)
 - [C2IntelFeeds](https://github.com/drb-ra/C2IntelFeeds)
