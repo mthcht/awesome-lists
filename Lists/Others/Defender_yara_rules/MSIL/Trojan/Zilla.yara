@@ -3037,3 +3037,26 @@ rule Trojan_MSIL_Zilla_AR_2147985041_0
         (all of ($x*))
 }
 
+rule Trojan_MSIL_Zilla_FM_2147985808_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Zilla.FM!MTB"
+        threat_id = "2147985808"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Zilla"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "7"
+        strings_accuracy = "Low"
+    strings:
+        $x_4_1 = {09 11 04 07 11 04 17 58 91 7e ?? ?? 00 04 11 04 08 58 7e ?? ?? 00 04 8e 69 5d 91 61 7e ?? ?? 00 04 11 04 20 ff 00 00 00 5f 91 08 58 20 ff 00 00 00 5f 61 d2 9c 11 04 17 58 13 04 11 04 09 8e 69 32 be}  //weight: 4, accuracy: Low
+        $x_2_2 = {08 09 06 09 17 58 91 7e ?? ?? 00 04 09 07 58 7e ?? ?? 00 04 8e 69 5d 91 61 09 20 d3 00 00 00 5a 07 58 20 ff 00 00 00 5f 61 d2 9c 09 17 59 0d 09 16 2f cd}  //weight: 2, accuracy: Low
+        $x_1_3 = "FromBase64String" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

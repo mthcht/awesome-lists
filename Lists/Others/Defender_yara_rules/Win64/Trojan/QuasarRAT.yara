@@ -478,3 +478,24 @@ rule Trojan_Win64_QuasarRAT_BM_2147984612_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_QuasarRAT_BN_2147985812_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/QuasarRAT.BN!MTB"
+        threat_id = "2147985812"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "QuasarRAT"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "3"
+        strings_accuracy = "High"
+    strings:
+        $x_3_1 = {66 0f fe eb 66 0f fe c3 66 0f fe f3 66 44 0f fe d3 66 44 0f db d7 66 0f db f7 66 44 0f 67 d6 66 0f db c7 66 0f db ef 66 0f 67 c5 66 44 0f 67 d0 66 44 0f ef 54 05 d0 66 44 0f 7f 54 05 d0}  //weight: 3, accuracy: High
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+

@@ -9988,3 +9988,35 @@ rule Trojan_Win64_Tedy_XV_2147985544_0
         (all of ($x*))
 }
 
+rule Trojan_Win64_Tedy_BU_2147985811_0
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:Win64/Tedy.BU!MTB"
+        threat_id = "2147985811"
+        type = "Trojan"
+        platform = "Win64: Windows 64-bit platform"
+        family = "Tedy"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "12"
+        strings_accuracy = "Low"
+    strings:
+        $x_2_1 = {43 00 3a 00 5c 00 57 00 69 00 6e 00 64 00 6f 00 77 00 73 00 5c 00 54 00 65 00 6d 00 70 00 5c 00 [0-15] 2e 00 62 00 69 00 6e 00}  //weight: 2, accuracy: Low
+        $x_2_2 = {43 3a 5c 57 69 6e 64 6f 77 73 5c 54 65 6d 70 5c [0-15] 2e 62 69 6e}  //weight: 2, accuracy: Low
+        $x_2_3 = "EXECret NULL -> abort map" ascii //weight: 2
+        $x_1_4 = "CreateFileA" ascii //weight: 1
+        $x_2_5 = "CreateThread" ascii //weight: 2
+        $x_2_6 = "VirtualProtect" ascii //weight: 2
+        $x_1_7 = "WriteFile" ascii //weight: 1
+        $x_2_8 = "MAIN loop start (keepalive)" ascii //weight: 2
+    condition:
+        (filesize < 20MB) and
+        (
+            ((5 of ($x_2_*) and 2 of ($x_1_*))) or
+            ((6 of ($x_2_*))) or
+            (all of ($x*))
+        )
+}
+

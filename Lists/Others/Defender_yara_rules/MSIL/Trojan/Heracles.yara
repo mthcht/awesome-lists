@@ -11107,6 +11107,29 @@ rule Trojan_MSIL_Heracles_BAW_2147971222_0
         info = "MTB: Microsoft Threat Behavior"
         signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
         threshold = "4"
+        strings_accuracy = "High"
+    strings:
+        $x_2_1 = {08 11 04 06 1a 11 04 58 91 06 09 11 04 1f 20 5d 58 91 61 d2 9c 11 04 17 58 13 04 11 04 07 32 e0}  //weight: 2, accuracy: High
+        $x_1_2 = "GetMethod" ascii //weight: 1
+        $x_1_3 = "Invoke" ascii //weight: 1
+    condition:
+        (filesize < 20MB) and
+        (all of ($x*))
+}
+
+rule Trojan_MSIL_Heracles_BAW_2147971222_1
+{
+    meta:
+        author = "defender2yara"
+        detection_name = "Trojan:MSIL/Heracles.BAW!MTB"
+        threat_id = "2147971222"
+        type = "Trojan"
+        platform = "MSIL: .NET intermediate language scripts"
+        family = "Heracles"
+        severity = "Critical"
+        info = "MTB: Microsoft Threat Behavior"
+        signature_type = "SIGNATURE_TYPE_PEHSTR_EXT"
+        threshold = "4"
         strings_accuracy = "Low"
     strings:
         $x_2_1 = {11 04 11 03 16 73 1a 00 00 0a 13 05 38 00 00 00 00 00 73 0a 00 00 0a 13 06 38 00 00 00 00 00 11 05 11 06 ?? ?? 00 00 0a 38 00 00 00 00 11 06 ?? ?? 00 00 0a 13 07 38 00 00 00 00 dd 44 ff ff ff}  //weight: 2, accuracy: Low
@@ -11117,7 +11140,7 @@ rule Trojan_MSIL_Heracles_BAW_2147971222_0
         (all of ($x*))
 }
 
-rule Trojan_MSIL_Heracles_BAW_2147971222_1
+rule Trojan_MSIL_Heracles_BAW_2147971222_2
 {
     meta:
         author = "defender2yara"
